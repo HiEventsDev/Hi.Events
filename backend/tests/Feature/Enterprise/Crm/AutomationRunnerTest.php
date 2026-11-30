@@ -22,6 +22,7 @@ use HiEvents\Enterprise\Crm\Services\Domain\Automation\Trigger\EventPublishedTri
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\CampaignLaunchService;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\CampaignMailFactory;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\CampaignSendGate;
+use HiEvents\Enterprise\Crm\Services\Domain\Campaign\Review\CampaignAiReviewService;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\Review\CampaignSupportInbox;
 use HiEvents\Enterprise\Crm\Services\Domain\Projection\ContactSyncService;
 use HiEvents\Jobs\Event\EventSpamCheckJob;
@@ -1127,6 +1128,7 @@ class AutomationRunnerTest extends TestCase
             app(MessagingEligibilityService::class),
             app('config'),
             app(CampaignSupportInbox::class),
+            app(CampaignAiReviewService::class),
         ])->makePartial();
         $gate->shouldReceive('evaluate')
             ->once()

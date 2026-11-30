@@ -74,6 +74,7 @@ class SendMessageHandlerTest extends TestCase
         $this->eligibilityService = m::mock(MessagingEligibilityService::class);
         $this->eventRepository = m::mock(EventRepositoryInterface::class);
         $this->aiReviewService = m::mock(MessageAiReviewService::class);
+        $this->aiReviewService->shouldReceive('isEnabled')->andReturn(false)->byDefault();
 
         $this->handler = new SendMessageHandler(
             orderRepository: $this->orderRepository,

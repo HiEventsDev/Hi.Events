@@ -9,6 +9,7 @@ use HiEvents\Enterprise\Crm\Jobs\DispatchCampaignJob;
 use HiEvents\Enterprise\Crm\Jobs\NotifyCampaignPendingReviewJob;
 use HiEvents\Enterprise\Crm\Jobs\ReviewCampaignWithAiJob;
 use HiEvents\Enterprise\Crm\Mail\CampaignPendingReviewMail;
+use HiEvents\Enterprise\Crm\Services\Domain\Campaign\CampaignSendGate;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\Review\CampaignAutoReviewService;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\Review\CampaignReviewAgent;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -49,6 +50,41 @@ class CampaignAiReviewTest extends TestCase
         Bus::assertDispatched(ReviewCampaignWithAiJob::class, fn (ReviewCampaignWithAiJob $job) => $job->campaignId === $this->campaignId);
         Bus::assertNotDispatched(NotifyCampaignPendingReviewJob::class);
         Bus::assertNotDispatched(DispatchCampaignJob::class);
+    }
+
+    public function test_a_campaign_from_an_established_account_is_still_held_for_the_automatic_check(): void
+    {
+        Bus::fake();
+        $this->verifyAccount(attributes: ['account_messaging_tier_id' => $this->messagingTierId('Premium'), 'is_manually_verified' => true]);
+        $this->insertCampaign(['status' => 'SENT', 'sent_at' => now()->subDays(3), 'launched_at' => now()->subDays(3)]);
+
+        $this->crm('GET', "campaigns/{$this->campaignId}/send-check", [], $this->ownerHeaders())
+            ->assertOk()
+            ->assertJsonPath('data.requires_review', true)
+            ->assertJsonPath('data.review_reason', CampaignSendGate::REVIEW_REASON_ROUTINE_CHECK);
+
+        $this->crm('POST', "campaigns/{$this->campaignId}/send", [], $this->ownerHeaders())
+            ->assertOk()
+            ->assertJsonPath('data.status', 'PENDING_REVIEW')
+            ->assertJsonPath('data.status_reason', CampaignSendGate::REVIEW_REASON_ROUTINE_CHECK);
+
+        Bus::assertDispatched(ReviewCampaignWithAiJob::class, fn (ReviewCampaignWithAiJob $job) => $job->campaignId === $this->campaignId);
+        Bus::assertNotDispatched(DispatchCampaignJob::class);
+    }
+
+    public function test_without_the_automatic_check_a_campaign_from_an_established_account_sends_straight_away(): void
+    {
+        Bus::fake();
+        config(['app.crm_campaign_ai_review_enabled' => false]);
+        $this->verifyAccount(attributes: ['account_messaging_tier_id' => $this->messagingTierId('Premium'), 'is_manually_verified' => true]);
+        $this->insertCampaign(['status' => 'SENT', 'sent_at' => now()->subDays(3), 'launched_at' => now()->subDays(3)]);
+
+        $this->crm('POST', "campaigns/{$this->campaignId}/send", [], $this->ownerHeaders())
+            ->assertOk()
+            ->assertJsonPath('data.status', 'SENDING');
+
+        Bus::assertDispatched(DispatchCampaignJob::class);
+        Bus::assertNotDispatched(ReviewCampaignWithAiJob::class);
     }
 
     public static function switchedOff(): array

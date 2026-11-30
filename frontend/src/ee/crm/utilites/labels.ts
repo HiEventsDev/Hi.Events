@@ -178,6 +178,8 @@ export const campaignStatusReason = (
             return t`Campaigns from new accounts are checked before they go out.`;
         case 'RECENT_IMPORT':
             return t`Some recipients only opted in through a recent import, so we check this campaign before it goes out.`;
+        case 'ROUTINE_CHECK':
+            return t`Every campaign gets a quick automatic check before it goes out.`;
         case 'REJECTED_BY_REVIEW': {
             const supportEmail = getConfig('VITE_PLATFORM_SUPPORT_EMAIL');
             if (supportEmail) {
@@ -333,6 +335,8 @@ export const reviewReasonLabel = (reason: string | null): string => {
             return t`Account not trusted yet`;
         case 'RECENT_IMPORT':
             return t`Reaches contacts from a recent import`;
+        case 'ROUTINE_CHECK':
+            return t`Routine check`;
         default:
             return '–';
     }

@@ -96,7 +96,10 @@ class SendMessageHandler
             ]);
         }
 
-        if ($eligibilityFailure !== null) {
+        $needsReview = $eligibilityFailure !== null
+            || (! $messageData->is_test && $this->aiReviewService->isEnabled());
+
+        if ($needsReview) {
             $status = MessageStatus::PENDING_REVIEW;
         } elseif ($isScheduled) {
             $status = MessageStatus::SCHEDULED;
@@ -132,7 +135,7 @@ class SendMessageHandler
         if ($status === MessageStatus::PENDING_REVIEW && $this->aiReviewService->isEnabled()) {
             ReviewMessageWithAiJob::dispatch($message->getId(), $messageData->is_test ? 1 : $recipientCount);
         } elseif ($status === MessageStatus::PENDING_REVIEW) {
-            MessagePendingReviewJob::dispatch($message->getId(), $eligibilityFailure->getFailureValues());
+            MessagePendingReviewJob::dispatch($message->getId(), $eligibilityFailure?->getFailureValues() ?? []);
         } elseif ($status === MessageStatus::PROCESSING) {
             $updatedData = SendMessageDTO::fromArray([
                 'account_id' => $messageData->account_id,
