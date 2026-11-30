@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {CreateButton} from "../CreateButton";
+import {WriteAccess} from "../WriteAccess";
 import {ActionIcon, Badge, Button, Group, LoadingOverlay, Modal, Stack, Text} from '@mantine/core';
 import {IconBrandStripe, IconEdit, IconMail, IconPlus, IconTrash} from '@tabler/icons-react';
 import {Callout} from '../Callout';
@@ -87,6 +88,7 @@ export const EmailTemplateSettingsBase = ({
     const accountRequiresManualVerification = isAccountFetched && account?.requires_manual_verification;
     const isModifyDisabled = !isAccountVerified || accountRequiresManualVerification;
 
+    const organizerOrderNotificationTemplate = templates.find(t => t.template_type === 'organizer_order_notification');
     const orderConfirmationTemplate = templates.find(t => t.template_type === 'order_confirmation');
     const attendeeTicketTemplate = templates.find(t => t.template_type === 'attendee_ticket');
     const occurrenceCancellationTemplate = templates.find(t => t.template_type === 'occurrence_cancellation');
@@ -200,12 +202,14 @@ export const EmailTemplateSettingsBase = ({
     };
 
     const templateTypeLabels: Record<EmailTemplateType, string> = {
+        'organizer_order_notification': t`New Order Notification`,
         'order_confirmation': t`Order Confirmation`,
         'attendee_ticket': t`Attendee Ticket`,
         'occurrence_cancellation': t`Date Cancellation`,
     };
 
     const templateDescriptions: Record<EmailTemplateType, string> = {
+        'organizer_order_notification': t`Sent to the organizer and opted-in team members when an order is placed`,
         'order_confirmation': t`Sent to customers when they place an order`,
         'attendee_ticket': t`Sent to each attendee with their ticket details`,
         'occurrence_cancellation': t`Sent to attendees when a scheduled date is cancelled`,
@@ -278,7 +282,7 @@ export const EmailTemplateSettingsBase = ({
 
                 <Group gap="xs">
                     {template ? (
-                        <>
+                        <WriteAccess>
                             <ActionIcon
                                 variant="subtle"
                                 onClick={() => handleEditTemplate(template)}
@@ -295,7 +299,7 @@ export const EmailTemplateSettingsBase = ({
                             >
                                 <IconTrash size={16}/>
                             </ActionIcon>
-                        </>
+                        </WriteAccess>
                     ) : (
                         <CreateButton
                             size="xs"
@@ -370,6 +374,13 @@ export const EmailTemplateSettingsBase = ({
                         template={orderConfirmationTemplate}
                         label={templateTypeLabels.order_confirmation}
                         description={templateDescriptions.order_confirmation}
+                    />
+
+                    <TemplateCard
+                        type="organizer_order_notification"
+                        template={organizerOrderNotificationTemplate}
+                        label={templateTypeLabels.organizer_order_notification}
+                        description={templateDescriptions.organizer_order_notification}
                     />
 
                     <TemplateCard

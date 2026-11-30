@@ -359,7 +359,7 @@ export interface CreateWebhookPayload {
 }
 
 export interface CreateEmailTemplatePayload {
-  template_type: 'order_confirmation' | 'attendee_ticket' | 'occurrence_cancellation';
+  template_type: 'organizer_order_notification' | 'order_confirmation' | 'attendee_ticket' | 'occurrence_cancellation';
   subject: string;
   body: string;
   ctaLabel: string;

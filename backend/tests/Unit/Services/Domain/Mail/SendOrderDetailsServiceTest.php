@@ -11,6 +11,7 @@ use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\DomainObjects\UserDomainObject;
 use HiEvents\Mail\Order\OrderSummary;
+use HiEvents\Mail\Organizer\OrderSummaryForOrganizer;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Domain\Attendee\SendAttendeeTicketService;
@@ -175,6 +176,7 @@ class SendOrderDetailsServiceTest extends TestCase
         $mailer->shouldReceive('send');
 
         $mailBuilderService = m::mock(MailBuilderService::class);
+        $mailBuilderService->shouldReceive('buildOrganizerOrderNotificationMail')->andReturn(m::mock(OrderSummaryForOrganizer::class));
         $mailBuilderService->shouldReceive('buildOrderSummaryMail')->andReturn(m::mock(OrderSummary::class));
 
         return new SendOrderDetailsService(

@@ -49,12 +49,11 @@ export const EmailTemplateEditor = ({
         },
     });
 
-    // Update form values when defaultTemplate is loaded (for new templates ONLY)
     useEffect(() => {
         if (!template && defaultTemplate && defaultTemplate.subject && defaultTemplate.body) {
             form.setFieldValue('subject', defaultTemplate.subject);
             form.setFieldValue('body', defaultTemplate.body);
-            const defaultCtaLabel = templateType === 'order_confirmation' ? t`View Order`
+            const defaultCtaLabel = (templateType === 'order_confirmation' || templateType === 'organizer_order_notification') ? t`View Order`
                 : templateType === 'occurrence_cancellation' ? t`View Event`
                 : t`View Ticket`;
             form.setFieldValue('ctaLabel', defaultCtaLabel);
@@ -62,19 +61,17 @@ export const EmailTemplateEditor = ({
         }
     }, [defaultTemplate, template]);
 
-    // Manual preview trigger only when preview tab is active
     const triggerPreview = () => {
         if (form.values.subject && form.values.body) {
             onPreview({
                 subject: form.values.subject,
                 body: form.values.body,
                 template_type: templateType,
-                ctaLabel: form.values.ctaLabel || (templateType === 'order_confirmation' ? t`View Order` : templateType === 'occurrence_cancellation' ? t`View Event` : t`View Ticket`),
+                ctaLabel: form.values.ctaLabel || ((templateType === 'order_confirmation' || templateType === 'organizer_order_notification') ? t`View Order` : templateType === 'occurrence_cancellation' ? t`View Event` : t`View Ticket`),
             });
         }
     };
 
-    // Trigger preview when switching to preview tab
     useEffect(() => {
         if (activeTab === 'preview' && form.values.subject && form.values.body) {
             triggerPreview();
@@ -94,6 +91,7 @@ export const EmailTemplateEditor = ({
     };
 
     const templateTypeLabels: Record<EmailTemplateType, string> = {
+        'organizer_order_notification': t`New Order Notification`,
         'order_confirmation': t`Order Confirmation`,
         'attendee_ticket': t`Attendee Ticket`,
         'occurrence_cancellation': t`Date Cancellation`,

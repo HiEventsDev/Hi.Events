@@ -294,6 +294,10 @@ class LiquidTemplateRenderer
         ];
 
         return match ($type) {
+            EmailTemplateType::ORGANIZER_ORDER_NOTIFICATION => array_merge($commonTokens, $orderTokens, [
+                ['token' => '{{ order.phone }}', 'description' => __('Mobile number'), 'example' => '+353123456789'],
+                ['token' => '{{ order.status }}', 'description' => __('Order Status:'), 'example' => 'Completed'],
+            ]),
             EmailTemplateType::ORDER_CONFIRMATION => array_merge($commonTokens, $orderTokens, $lineupTokens),
             EmailTemplateType::ATTENDEE_TICKET => array_merge($commonTokens, $orderTokens, $attendeeTokens, $lineupTokens),
             EmailTemplateType::OCCURRENCE_CANCELLATION => array_merge($commonTokens, $cancellationTokens),

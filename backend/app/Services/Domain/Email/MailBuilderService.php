@@ -16,6 +16,7 @@ use HiEvents\Helper\DateHelper;
 use HiEvents\Mail\Attendee\AttendeeTicketMail;
 use HiEvents\Mail\Occurrence\OccurrenceCancellationMail;
 use HiEvents\Mail\Order\OrderSummary;
+use HiEvents\Mail\Organizer\OrderSummaryForOrganizer;
 use HiEvents\Services\Domain\Email\DTO\RenderedEmailTemplateDTO;
 use HiEvents\Services\Domain\Lineup\DTO\EmailLineupHighlightsDTO;
 use HiEvents\Services\Domain\Lineup\EmailLineupHighlightsService;
@@ -104,6 +105,28 @@ class MailBuilderService
                 ),
             ),
         ];
+    }
+
+    public function buildOrganizerOrderNotificationMail(
+        OrderDomainObject $order,
+        EventDomainObject $event,
+        ?string $locale = null,
+    ): OrderSummaryForOrganizer {
+        $renderedTemplate = $this->withLocale($locale, function () use ($order, $event): ?RenderedEmailTemplateDTO {
+            $template = $this->emailTemplateService->getTemplateByType(
+                type: EmailTemplateType::ORGANIZER_ORDER_NOTIFICATION,
+                accountId: $event->getAccountId(),
+                eventId: $event->getId(),
+                organizerId: $event->getOrganizer()->getId(),
+            );
+
+            return $template === null ? null : $this->emailTemplateService->renderTemplate(
+                $template,
+                $this->tokenContextBuilder->buildOrganizerOrderNotificationContext($order, $event),
+            );
+        });
+
+        return new OrderSummaryForOrganizer($order, $event, $renderedTemplate);
     }
 
     public function buildOrderSummaryMail(
