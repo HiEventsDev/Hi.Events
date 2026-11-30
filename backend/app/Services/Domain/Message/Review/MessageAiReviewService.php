@@ -59,8 +59,10 @@ class MessageAiReviewService
         $event = $this->eventRepository->findFirstWhere(['id' => $message->getEventId()]);
         $organizer = $event === null ? null : $this->organizerRepository->findFirstWhere(['id' => $event->getOrganizerId()]);
 
+        $newAccountReasons = implode(', ', $message->eligibilityFailureValues()) ?: 'none';
+
         $facts = implode("\n", [
-            '<held_for_review_because>'.$this->promptText->clip(implode(', ', $message->eligibilityFailureValues()), self::NAME_MAX_LENGTH).'</held_for_review_because>',
+            '<new_account_reasons>'.$this->promptText->clip($newAccountReasons, self::NAME_MAX_LENGTH).'</new_account_reasons>',
             '<event_title>'.$this->promptText->clip((string) $event?->getTitle(), self::NAME_MAX_LENGTH).'</event_title>',
             '<organizer_name>'.$this->promptText->clip((string) $organizer?->getName(), self::NAME_MAX_LENGTH).'</organizer_name>',
             '<sent_to>'.$this->promptText->clip($message->getType(), self::NAME_MAX_LENGTH).'</sent_to>',

@@ -12,6 +12,7 @@ use HiEvents\Enterprise\Crm\Exceptions\NoMailableRecipientsException;
 use HiEvents\Enterprise\Crm\Repository\Interfaces\CrmCampaignRepositoryInterface;
 use HiEvents\Enterprise\Crm\Repository\Interfaces\CrmContactRepositoryInterface;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\DTO\CampaignSendDecisionDTO;
+use HiEvents\Enterprise\Crm\Services\Domain\Campaign\Review\CampaignAiReviewService;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\Review\CampaignSupportInbox;
 use HiEvents\Enterprise\Crm\Services\Domain\Segment\DTO\CompiledSegmentDTO;
 use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
@@ -26,6 +27,8 @@ class CampaignSendGate
 
     public const REVIEW_REASON_RECENT_IMPORT = 'RECENT_IMPORT';
 
+    public const REVIEW_REASON_ROUTINE_CHECK = 'ROUTINE_CHECK';
+
     public function __construct(
         private readonly AccountRepositoryInterface $accountRepository,
         private readonly CrmCampaignRepositoryInterface $campaignRepository,
@@ -33,6 +36,7 @@ class CampaignSendGate
         private readonly MessagingEligibilityService $eligibilityService,
         private readonly Repository $config,
         private readonly CampaignSupportInbox $supportInbox,
+        private readonly CampaignAiReviewService $aiReviewService,
     ) {}
 
     /**
@@ -153,6 +157,10 @@ class CampaignSendGate
 
         if ($this->reachesUnreviewedImports($campaign, $audience)) {
             return new CampaignSendDecisionDTO(requires_review: true, review_reason: self::REVIEW_REASON_RECENT_IMPORT);
+        }
+
+        if ($this->aiReviewService->isEnabled()) {
+            return new CampaignSendDecisionDTO(requires_review: true, review_reason: self::REVIEW_REASON_ROUTINE_CHECK);
         }
 
         return new CampaignSendDecisionDTO(requires_review: false, review_reason: null);
