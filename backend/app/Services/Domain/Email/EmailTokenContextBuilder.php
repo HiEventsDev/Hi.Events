@@ -109,6 +109,22 @@ class EmailTokenContextBuilder
         return $context;
     }
 
+    public function buildOrganizerOrderNotificationContext(
+        OrderDomainObject $order,
+        EventDomainObject $event,
+    ): array {
+        $context = $this->buildOrderConfirmationContext($order, $event, $event->getOrganizer(), $event->getEventSettings());
+        $context['order']['url'] = sprintf(
+            Url::getFrontEndUrlFromConfig(Url::ORGANIZER_ORDER_SUMMARY),
+            $event->getId(),
+            $order->getId(),
+        );
+        $context['order']['phone'] = $order->getPhone() ?? '';
+        $context['order']['status'] = $order->getHumanReadableStatus();
+
+        return $context;
+    }
+
     private function renderOfflinePaymentInstructions(array $context): string
     {
         $instructions = $context['settings']['offline_payment_instructions'];
@@ -245,13 +261,17 @@ class EmailTokenContextBuilder
                 ],
             ],
             'order' => [
-                'url' => 'https://example.com/order/ABC123',
+                'url' => $templateType === 'organizer_order_notification'
+                    ? 'https://example.com/manage/event/123/orders#order-456'
+                    : 'https://example.com/order/ABC123',
                 'number' => $previewOrderNumber,
                 'total' => '$150.00',
                 'date' => 'January 10, 2024',
                 'first_name' => 'John',
                 'last_name' => 'Smith',
                 'email' => 'john@example.com',
+                'phone' => '+353123456789',
+                'status' => __('Completed'),
                 'is_awaiting_offline_payment' => false,
                 'is_offline_payment' => false,
                 'payment_reference' => $previewOrderNumber,

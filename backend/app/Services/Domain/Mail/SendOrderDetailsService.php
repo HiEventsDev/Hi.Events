@@ -15,7 +15,6 @@ use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Mail\Order\OrderFailed;
-use HiEvents\Mail\Organizer\OrderSummaryForOrganizer;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
@@ -163,7 +162,7 @@ class SendOrderDetailsService
         if ($notifiesOrganizer) {
             $this->mailer
                 ->to($event->getOrganizer()->getEmail())
-                ->send(new OrderSummaryForOrganizer($order, $event));
+                ->send($this->mailBuilderService->buildOrganizerOrderNotificationMail($order, $event));
         }
 
         $teamRecipients = $this->teamRecipientService->recipientsFor(
@@ -175,7 +174,7 @@ class SendOrderDetailsService
             $this->mailer
                 ->to($user->getEmail())
                 ->locale($user->getLocale())
-                ->send(new OrderSummaryForOrganizer($order, $event));
+                ->send($this->mailBuilderService->buildOrganizerOrderNotificationMail($order, $event, $user->getLocale()));
         }
     }
 }

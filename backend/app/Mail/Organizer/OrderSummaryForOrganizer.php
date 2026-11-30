@@ -9,13 +9,11 @@ use HiEvents\Helper\Url;
 use HiEvents\Mail\BaseMail;
 use HiEvents\Mail\Concerns\ContainsEventContent;
 use HiEvents\Mail\Concerns\ProvidesEventContent;
+use HiEvents\Services\Domain\Email\DTO\RenderedEmailTemplateDTO;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Support\Str;
 
-/**
- * @uses /backend/resources/views/emails/orders/organizer/summary-for-organizer.blade.php
- */
 class OrderSummaryForOrganizer extends BaseMail implements ContainsEventContent
 {
     use ProvidesEventContent;
@@ -24,12 +22,15 @@ class OrderSummaryForOrganizer extends BaseMail implements ContainsEventContent
 
     private EventDomainObject $event;
 
-    public function __construct(OrderDomainObject $order, EventDomainObject $event)
+    private ?RenderedEmailTemplateDTO $renderedTemplate = null;
+
+    public function __construct(OrderDomainObject $order, EventDomainObject $event, ?RenderedEmailTemplateDTO $renderedTemplate = null)
     {
         parent::__construct();
 
         $this->order = $order;
         $this->event = $event;
+        $this->renderedTemplate = $renderedTemplate;
     }
 
     public function isSentToBuyers(): bool
@@ -39,12 +40,12 @@ class OrderSummaryForOrganizer extends BaseMail implements ContainsEventContent
 
     public function envelope(): Envelope
     {
-        $subject = $this->order->getTotalGross() > 0
+        $subject = $this->renderedTemplate?->subject ?? ($this->order->getTotalGross() > 0
             ? __('New order for :amount for :event 🎉', [
                 'amount' => Currency::format($this->order->getTotalGross(), $this->event->getCurrency()),
                 'event' => Str::limit($this->event->getTitle(), 75)]
             )
-            : __('New order for :event 🎉', ['event' => Str::limit($this->event->getTitle(), 75)]);
+            : __('New order for :event 🎉', ['event' => Str::limit($this->event->getTitle(), 75)]));
 
         return new Envelope(
             subject: $subject,
@@ -58,6 +59,17 @@ class OrderSummaryForOrganizer extends BaseMail implements ContainsEventContent
 
     public function content(): Content
     {
+        if ($this->renderedTemplate !== null) {
+            return new Content(
+                markdown: 'emails.custom-template',
+                with: [
+                    'renderedBody' => $this->renderedTemplate->body,
+                    'renderedCta' => $this->renderedTemplate->cta,
+                    'eventSettings' => $this->event->getEventSettings(),
+                ],
+            );
+        }
+
         return new Content(
             markdown: 'emails.orders.organizer.summary-for-organizer',
             with: [

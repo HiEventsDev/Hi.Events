@@ -2217,7 +2217,7 @@ export interface WebhookLog {
 }
 
 // Email Template Types
-export type EmailTemplateType = 'order_confirmation' | 'attendee_ticket' | 'occurrence_cancellation';
+export type EmailTemplateType = 'organizer_order_notification' | 'order_confirmation' | 'attendee_ticket' | 'occurrence_cancellation';
 export type EmailTemplateEngine = 'liquid' | 'blade';
 
 export interface EmailTemplate {

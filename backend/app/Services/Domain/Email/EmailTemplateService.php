@@ -141,6 +141,10 @@ class EmailTemplateService
     private function getDefaultCTAs(): array
     {
         return [
+            EmailTemplateType::ORGANIZER_ORDER_NOTIFICATION->value => [
+                'label' => __('View Order'),
+                'url_token' => 'order.url',
+            ],
             EmailTemplateType::ORDER_CONFIRMATION->value => [
                 'label' => __('View Order & Tickets'),
                 'url_token' => 'order.url',
@@ -159,6 +163,24 @@ class EmailTemplateService
     private function getDefaultTemplates(): array
     {
         return [
+            EmailTemplateType::ORGANIZER_ORDER_NOTIFICATION->value => [
+                'subject' => 'New order for {{ order.total }} for {{ event.title }} 🎉',
+                'body' => <<<'LIQUID'
+<strong>You've received a new order! 🎉</strong><br>
+Congratulations! You've received a new order for <strong>{{ event.title }}</strong>! Please find the details below.<br>
+<br>
+{% if order.is_awaiting_offline_payment %}
+<strong>ℹ️ This order is pending payment.</strong> Please mark the payment as received on the order management page once payment is received.<br>
+<br>
+{% endif %}
+<strong>Name:</strong> {{ order.first_name }} {{ order.last_name }}<br>
+<strong>Email:</strong> {{ order.email }}<br>
+{% if order.phone %}<strong>Mobile number:</strong> {{ order.phone }}<br>{% endif %}
+<strong>Order Amount:</strong> {{ order.total }}<br>
+<strong>Order ID:</strong> {{ order.number }}<br>
+<strong>Order Status:</strong> {{ order.status }}<br>
+LIQUID
+            ],
             EmailTemplateType::ORDER_CONFIRMATION->value => [
                 'subject' => '{% if order.is_awaiting_offline_payment %}Order placed: payment needed{% else %}Your Order is Confirmed! 🎉{% endif %}',
                 'body' => <<<'LIQUID'

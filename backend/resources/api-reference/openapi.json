@@ -5501,7 +5501,10 @@
                           "properties": {
                             "url": {
                               "type": "string",
-                              "const": "https://example.com/order/ABC123"
+                              "enum": [
+                                "https://example.com/manage/event/123/orders#order-456",
+                                "https://example.com/order/ABC123"
+                              ]
                             },
                             "number": {
                               "type": "string"
@@ -5525,6 +5528,14 @@
                             "email": {
                               "type": "string",
                               "const": "john@example.com"
+                            },
+                            "phone": {
+                              "type": "string",
+                              "const": "+353123456789"
+                            },
+                            "status": {
+                              "type": "string",
+                              "const": "Completed"
                             },
                             "is_awaiting_offline_payment": {
                               "type": "boolean"
@@ -5555,6 +5566,8 @@
                             "first_name",
                             "last_name",
                             "email",
+                            "phone",
+                            "status",
                             "is_awaiting_offline_payment",
                             "is_offline_payment",
                             "payment_reference",
@@ -5957,6 +5970,36 @@
                   "properties": {
                     "tokens": {
                       "anyOf": [
+                        {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "token": {
+                                  "type": "string",
+                                  "const": "{{ order.status }}"
+                                },
+                                "description": {
+                                  "type": "string",
+                                  "const": "Order Status:"
+                                },
+                                "example": {
+                                  "type": "string",
+                                  "const": "Completed"
+                                }
+                              },
+                              "required": [
+                                "token",
+                                "description",
+                                "example"
+                              ]
+                            }
+                          ],
+                          "minItems": 1,
+                          "maxItems": 1,
+                          "items": false
+                        },
                         {
                           "type": "array",
                           "prefixItems": [
@@ -6600,7 +6643,10 @@
                           "properties": {
                             "url": {
                               "type": "string",
-                              "const": "https://example.com/order/ABC123"
+                              "enum": [
+                                "https://example.com/manage/event/123/orders#order-456",
+                                "https://example.com/order/ABC123"
+                              ]
                             },
                             "number": {
                               "type": "string"
@@ -6624,6 +6670,14 @@
                             "email": {
                               "type": "string",
                               "const": "john@example.com"
+                            },
+                            "phone": {
+                              "type": "string",
+                              "const": "+353123456789"
+                            },
+                            "status": {
+                              "type": "string",
+                              "const": "Completed"
                             },
                             "is_awaiting_offline_payment": {
                               "type": "boolean"
@@ -6654,6 +6708,8 @@
                             "first_name",
                             "last_name",
                             "email",
+                            "phone",
+                            "status",
                             "is_awaiting_offline_payment",
                             "is_offline_payment",
                             "payment_reference",
@@ -32467,6 +32523,7 @@
       "EmailTemplateType": {
         "type": "string",
         "enum": [
+          "organizer_order_notification",
           "order_confirmation",
           "attendee_ticket",
           "occurrence_cancellation"
