@@ -19,6 +19,7 @@ use HiEvents\Enterprise\Crm\Services\Domain\Campaign\CampaignDeliveryService;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\CampaignDispatchService;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\CampaignLaunchService;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\CampaignSendGate;
+use HiEvents\Enterprise\Crm\Services\Domain\Campaign\Review\CampaignAiReviewService;
 use HiEvents\Enterprise\Crm\Services\Domain\Campaign\Review\CampaignSupportInbox;
 use HiEvents\Enterprise\Crm\Services\Domain\Projection\ContactSyncService;
 use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
@@ -632,6 +633,7 @@ class AutomationTriggersTest extends TestCase
             app(MessagingEligibilityService::class),
             app('config'),
             app(CampaignSupportInbox::class),
+            app(CampaignAiReviewService::class),
         ])->makePartial();
         $gate->shouldReceive('assertAccountMaySend')->andThrow(new CampaignNotSendableException('Too many.', CampaignNotSendableException::REASON_TOO_MANY_RECIPIENTS, ['count' => 3, 'max' => 2]));
         $this->app->instance(CampaignSendGate::class, $gate);

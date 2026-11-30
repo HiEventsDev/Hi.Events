@@ -1415,6 +1415,7 @@ class CampaignHttpTest extends TestCase
             [CampaignSendGate::REVIEW_REASON_FIRST_CAMPAIGN, 'This is the first campaign the account has sent.'],
             [CampaignSendGate::REVIEW_REASON_UNTRUSTED_ACCOUNT, 'The account is not trusted to send without review yet.'],
             [CampaignSendGate::REVIEW_REASON_RECENT_IMPORT, 'It reaches imported contacts that no approved campaign has reached yet.'],
+            [CampaignSendGate::REVIEW_REASON_ROUTINE_CHECK, 'Every campaign goes through the automatic check. Nothing about the account or audience flagged it.'],
         ];
     }
 

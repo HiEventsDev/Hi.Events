@@ -70,6 +70,7 @@ class SendMessageHandlerScheduledTest extends TestCase
         $this->config = m::mock(Repository::class);
         $this->eligibilityService = m::mock(MessagingEligibilityService::class);
         $this->aiReviewService = m::mock(MessageAiReviewService::class);
+        $this->aiReviewService->shouldReceive('isEnabled')->andReturn(false)->byDefault();
 
         $this->handler = new SendMessageHandler(
             $this->orderRepository,
@@ -346,6 +347,56 @@ class SendMessageHandlerScheduledTest extends TestCase
         Bus::assertNotDispatched(SendMessagesJob::class);
     }
 
+    public function test_established_account_message_is_held_for_the_ai_check_when_it_is_enabled(): void
+    {
+        Bus::fake();
+
+        $this->setupAccountMocks();
+        $this->setupRepositoryMocks();
+
+        $this->messageRepository->shouldReceive('create')
+            ->once()
+            ->withArgs(fn ($data) => $data['status'] === MessageStatus::PENDING_REVIEW->name
+                && $data['scheduled_at'] !== null
+                && $data['sent_at'] === null
+                && $data['eligibility_failures'] === null)
+            ->andReturn($this->makeCreatedMessage());
+        $this->aiReviewService->shouldReceive('isEnabled')->andReturn(true);
+
+        $this->handler->handle($this->makeTestDto(
+            Carbon::now('America/New_York')->addDays(2)->format('Y-m-d\TH:i'),
+            isTest: false,
+        ));
+
+        Bus::assertDispatched(
+            ReviewMessageWithAiJob::class,
+            fn (ReviewMessageWithAiJob $job) => $job->messageId === 1 && $job->recipientsCount === 1,
+        );
+        Bus::assertNotDispatched(MessagePendingReviewJob::class);
+        Bus::assertNotDispatched(SendMessagesJob::class);
+    }
+
+    public function test_established_account_test_send_skips_the_ai_check(): void
+    {
+        Bus::fake();
+
+        $this->setupAccountMocks();
+        $this->setupRepositoryMocks();
+
+        $this->messageRepository->shouldReceive('create')
+            ->once()
+            ->withArgs(fn ($data) => $data['status'] === MessageStatus::PROCESSING->name)
+            ->andReturn($this->makeCreatedMessage());
+        $this->aiReviewService->shouldReceive('isEnabled')->andReturn(true);
+
+        $this->handler->handle($this->makeTestDto(
+            Carbon::now('America/New_York')->addDays(2)->format('Y-m-d\TH:i'),
+        ));
+
+        Bus::assertDispatched(SendMessagesJob::class);
+        Bus::assertNotDispatched(ReviewMessageWithAiJob::class);
+    }
+
     private function makeCreatedMessage(): MessageDomainObject
     {
         $message = m::mock(MessageDomainObject::class);
@@ -357,7 +408,7 @@ class SendMessageHandlerScheduledTest extends TestCase
         return $message;
     }
 
-    private function makeTestDto(string $scheduledAt): SendMessageDTO
+    private function makeTestDto(string $scheduledAt, bool $isTest = true): SendMessageDTO
     {
         return new SendMessageDTO(
             account_id: 1,
@@ -365,7 +416,7 @@ class SendMessageHandlerScheduledTest extends TestCase
             subject: 'Hello',
             message: '<p>Test</p>',
             type: MessageTypeEnum::ALL_ATTENDEES,
-            is_test: true,
+            is_test: $isTest,
             send_copy_to_current_user: false,
             sent_by_user_id: 99,
             order_statuses: [],

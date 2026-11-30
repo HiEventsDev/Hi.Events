@@ -87,7 +87,7 @@ class MessageAiReviewServiceTest extends TestCase
 
         $this->service($this->enabledConfig())->review($this->message(), 40);
 
-        MessageReviewAgent::assertPrompted(static fn ($prompt) => $prompt->contains('<held_for_review_because>stripe_not_connected, event_too_new</held_for_review_because>')
+        MessageReviewAgent::assertPrompted(static fn ($prompt) => $prompt->contains('<new_account_reasons>stripe_not_connected, event_too_new</new_account_reasons>')
             && $prompt->contains('<event_title>Jazz ‹i›Night‹/i›</event_title>')
             && $prompt->contains('<organizer_name>Night Owls</organizer_name>')
             && $prompt->contains('<sent_to>ALL_ATTENDEES</sent_to>')

@@ -54,6 +54,7 @@ class CampaignPendingReviewMail extends BaseMail
                     CampaignSendGate::REVIEW_REASON_UNTRUSTED_ACCOUNT => __('The account is not trusted to send without review yet.'),
                     CampaignSendGate::REVIEW_REASON_FIRST_CAMPAIGN => __('This is the first campaign the account has sent.'),
                     CampaignSendGate::REVIEW_REASON_RECENT_IMPORT => __('It reaches imported contacts that no approved campaign has reached yet.'),
+                    CampaignSendGate::REVIEW_REASON_ROUTINE_CHECK => __('Every campaign goes through the automatic check. Nothing about the account or audience flagged it.'),
                     default => $this->reason,
                 },
                 'automaticCheckFindings' => array_map($this->onOneLine(...), $this->automaticCheckFindings),
