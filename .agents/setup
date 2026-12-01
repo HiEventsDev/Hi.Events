@@ -46,7 +46,7 @@ done_step
 
 step "Composer"
 if ! command -v composer >/dev/null 2>&1; then
-  sudo curl -fsSL https://getcomposer.org/download/latest-stable/composer.phar -o /usr/local/bin/composer
+  sudo curl -fsSL --compressed https://getcomposer.org/download/latest-stable/composer.phar -o /usr/local/bin/composer
   sudo chmod 0755 /usr/local/bin/composer
 fi
 composer --version
