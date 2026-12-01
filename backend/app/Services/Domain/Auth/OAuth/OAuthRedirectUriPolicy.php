@@ -21,7 +21,7 @@ class OAuthRedirectUriPolicy
     {
         $parts = parse_url($uri);
 
-        if ($parts === false || ! isset($parts['scheme']) || isset($parts['fragment']) || strlen($uri) > 2048) {
+        if ($parts === false || ! isset($parts['scheme']) || isset($parts['fragment']) || strlen($uri) > 2048 || preg_match('/[\\\\\x00-\x20\x7f]/', $uri) === 1) {
             return false;
         }
 
@@ -39,6 +39,10 @@ class OAuthRedirectUriPolicy
      */
     public function matches(array $registeredUris, string $requestedUri): bool
     {
+        if (! $this->isAllowed($requestedUri)) {
+            return false;
+        }
+
         foreach ($registeredUris as $registeredUri) {
             if ($registeredUri === $requestedUri || $this->matchesLoopbackIgnoringPort($registeredUri, $requestedUri)) {
                 return true;
@@ -70,6 +74,10 @@ class OAuthRedirectUriPolicy
 
     public function describe(string $uri): string
     {
+        if (! $this->isAllowed($uri)) {
+            return $uri;
+        }
+
         $parts = parse_url($uri) ?: [];
 
         if ($this->isLoopback($parts)) {
@@ -94,7 +102,8 @@ class OAuthRedirectUriPolicy
             return false;
         }
 
-        return strtolower($registered['host']) === strtolower($requested['host'])
+        return strtolower($registered['scheme']) === strtolower($requested['scheme'])
+            && strtolower($registered['host']) === strtolower($requested['host'])
             && ($registered['path'] ?? '') === ($requested['path'] ?? '')
             && ($registered['query'] ?? '') === ($requested['query'] ?? '');
     }
@@ -102,6 +111,8 @@ class OAuthRedirectUriPolicy
     private function isLoopback(array $parts): bool
     {
         return in_array(strtolower($parts['scheme'] ?? ''), ['http', 'https'], true)
+            && ! isset($parts['user'])
+            && ! isset($parts['pass'])
             && in_array(strtolower($parts['host'] ?? ''), self::LOOPBACK_HOSTS, true);
     }
 }

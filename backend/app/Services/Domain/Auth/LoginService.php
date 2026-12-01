@@ -116,6 +116,10 @@ class LoginService
 
         $accountId = $this->getAccountId($user, $accounts, $requestedAccountId);
 
+        if ($context->accountId !== null && $accountId !== $context->accountId) {
+            throw new UnauthorizedException(__('Account not found'));
+        }
+
         if ($accountId === null) {
             return new LoginResponse(
                 accounts: $accounts,

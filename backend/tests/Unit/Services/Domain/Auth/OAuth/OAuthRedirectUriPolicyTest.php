@@ -58,6 +58,33 @@ class OAuthRedirectUriPolicyTest extends TestCase
         $this->assertFalse($this->policy->matches(['https://claude.ai/cb'], 'https://claude.ai:444/cb'));
     }
 
+    public function test_uris_whose_host_parses_differently_in_browsers_are_refused(): void
+    {
+        foreach ([
+            'http://evil.example\@localhost/callback',
+            'https://evil.example\@localhost/callback',
+            'http://user@localhost/callback',
+            'http://localhost\evil.example/callback',
+            "http://localhost/call\tback",
+            'http://localhost/call back',
+            'cursor://app\@x/cb',
+        ] as $uri) {
+            $this->assertFalse($this->policy->isAllowed($uri), $uri);
+        }
+    }
+
+    public function test_loopback_matching_rejects_userinfo_backslashes_and_scheme_changes(): void
+    {
+        $registered = ['http://localhost/callback'];
+
+        $this->assertFalse($this->policy->matches($registered, 'https://evil.example\@localhost/callback'));
+        $this->assertFalse($this->policy->matches($registered, 'http://evil.example\@localhost:8080/callback'));
+        $this->assertFalse($this->policy->matches($registered, 'http://user@localhost/callback'));
+        $this->assertFalse($this->policy->matches($registered, 'https://localhost/callback'));
+        $this->assertFalse($this->policy->matches(['http://evil.example\@localhost/callback'], 'http://evil.example\@localhost/callback'));
+        $this->assertNotSame('localhost', $this->policy->describe('https://evil.example\@localhost/callback'));
+    }
+
     public function test_only_known_hosts_are_verified(): void
     {
         $this->assertTrue($this->policy->isVerified(['https://claude.ai/api/mcp/auth_callback']));

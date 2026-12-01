@@ -7,6 +7,7 @@ use Liquid\Exception\ParseException;
 use Liquid\Template;
 use RuntimeException;
 use Throwable;
+use Traversable;
 
 class LiquidTemplateRenderer
 {
@@ -15,7 +16,26 @@ class LiquidTemplateRenderer
     public function __construct()
     {
         $this->liquid = new Template;
+        $this->liquid->registerFilter('map', self::mapProperty(...));
         $this->liquid->parse('');
+    }
+
+    private static function mapProperty(mixed $input, mixed $property = null): mixed
+    {
+        if ($input instanceof Traversable) {
+            $input = iterator_to_array($input);
+        }
+
+        if (! is_array($input)) {
+            return $input;
+        }
+
+        return array_map(
+            static fn (mixed $element) => is_array($element) && (is_string($property) || is_int($property)) && array_key_exists($property, $element)
+                ? $element[$property]
+                : null,
+            $input,
+        );
     }
 
     public function render(string $template, array $context): string

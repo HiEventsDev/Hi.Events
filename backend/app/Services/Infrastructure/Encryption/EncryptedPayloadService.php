@@ -8,6 +8,7 @@ use HiEvents\Services\Infrastructure\Encryption\Exception\DecryptionFailedExcept
 use HiEvents\Services\Infrastructure\Encryption\Exception\EncryptedPayloadExpiredException;
 use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Contracts\Encryption\Encrypter;
+use Throwable;
 
 class EncryptedPayloadService
 {
@@ -34,12 +35,12 @@ class EncryptedPayloadService
     public function decryptPayload(string $encryptedPayload, EncryptedPayloadPurpose $purpose): array
     {
         try {
-            $decrypted = $this->encrypter->decrypt($encryptedPayload);
+            $decrypted = $this->unserializeArray($this->encrypter->decrypt($encryptedPayload, false));
         } catch (DecryptException) {
             throw new DecryptionFailedException(__('Payload could not be decrypted.'));
         }
 
-        if (! is_array($decrypted) || $this->purposeOf($decrypted) !== $purpose) {
+        if ($decrypted === null || $this->purposeOf($decrypted) !== $purpose) {
             throw new DecryptionFailedException(__('Payload could not be decrypted.'));
         }
 
@@ -48,6 +49,21 @@ class EncryptedPayloadService
         }
 
         return $decrypted;
+    }
+
+    private function unserializeArray(mixed $plaintext): ?array
+    {
+        if (! is_string($plaintext)) {
+            return null;
+        }
+
+        try {
+            $value = unserialize($plaintext, ['allowed_classes' => false]);
+        } catch (Throwable) {
+            return null;
+        }
+
+        return is_array($value) ? $value : null;
     }
 
     private function purposeOf(array $payload): ?EncryptedPayloadPurpose

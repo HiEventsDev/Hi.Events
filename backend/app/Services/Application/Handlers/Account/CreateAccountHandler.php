@@ -23,6 +23,7 @@ use HiEvents\Services\Domain\Account\AccountUserAssociationService;
 use HiEvents\Services\Domain\Account\AttributionSourceClassifier;
 use HiEvents\Services\Domain\User\EmailConfirmationService;
 use Illuminate\Config\Repository;
+use Illuminate\Contracts\Encryption\DecryptException;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Hashing\HashManager;
 use NumberFormatter;
@@ -192,13 +193,32 @@ class CreateAccountHandler
     }
 
     /**
+     * @throws DecryptException
+     */
+    private function accountConfigurationIdFromInviteToken(string $inviteToken): mixed
+    {
+        $plaintext = decrypt($inviteToken, false);
+
+        try {
+            $payload = unserialize($plaintext, ['allowed_classes' => false]);
+        } catch (Throwable) {
+            $payload = null;
+        }
+
+        if (! is_array($payload) || ! array_key_exists('account_configuration_id', $payload)) {
+            throw new DecryptException(__('Invalid invite token'));
+        }
+
+        return $payload['account_configuration_id'];
+    }
+
+    /**
      * @throws AccountConfigurationDoesNotExist
      */
     private function getAccountConfigurationId(CreateAccountDTO $accountData): int
     {
         if ($accountData->invite_token !== null) {
-            $decryptedInviteToken = decrypt($accountData->invite_token);
-            $accountConfigurationId = $decryptedInviteToken['account_configuration_id'];
+            $accountConfigurationId = $this->accountConfigurationIdFromInviteToken($accountData->invite_token);
 
             $accountConfiguration = $this->accountConfigurationRepository->findFirstWhere([
                 'id' => $accountConfigurationId,

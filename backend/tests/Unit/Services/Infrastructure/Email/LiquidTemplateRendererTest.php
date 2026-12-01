@@ -164,4 +164,42 @@ class LiquidTemplateRendererTest extends TestCase
         // Test that the template renders the content
         $this->assertStringContainsString('Message: <script>alert("xss")</script>', $result);
     }
+
+    public function test_map_extracts_a_property_from_each_item(): void
+    {
+        $template = '{{ order.items | map: "title" | join: ", " }}';
+        $context = [
+            'order' => [
+                'items' => [
+                    ['title' => 'General Admission'],
+                    ['title' => 'VIP Pass'],
+                    ['name' => 'No title'],
+                ],
+            ],
+        ];
+
+        $this->assertEquals('General Admission, VIP Pass, ', $this->renderer->render($template, $context));
+    }
+
+    public function test_map_never_calls_items_as_functions(): void
+    {
+        $template = '{{ "php_sapi_name" | split: "," | map: "title" | first }}|{{ "Tests\Unit\Services\Infrastructure\Email\LiquidMapProbe::touch" | split: "," | map: "x" | size }}';
+
+        $result = $this->renderer->render($template, []);
+
+        $this->assertSame('|1', $result);
+        $this->assertFalse(LiquidMapProbe::$touched);
+    }
+}
+
+class LiquidMapProbe
+{
+    public static bool $touched = false;
+
+    public static function touch(): string
+    {
+        self::$touched = true;
+
+        return 'touched';
+    }
 }
