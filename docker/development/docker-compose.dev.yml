@@ -128,7 +128,10 @@ services:
             retries: 3
             timeout: 5s
     minio:
-        image: 'minio/minio:latest'
+        build:
+            context: ./minio
+            target: minio
+        image: hievents-dev-minio
         ports:
             - '${FORWARD_MINIO_PORT:-9000}:9000'
             - '${FORWARD_MINIO_CONSOLE_PORT:-8900}:8900'
@@ -139,7 +142,7 @@ services:
             - 'app-minio:/data/minio'
         networks:
             - app
-        command: 'minio server /data/minio --console-address ":8900"'
+        command: 'server /data/minio --console-address ":8900"'
         healthcheck:
             test:
                 - CMD
@@ -150,7 +153,10 @@ services:
             timeout: 5s
 
     createbuckets:
-        image: minio/mc
+        build:
+            context: ./minio
+            target: mc
+        image: hievents-dev-mc
         depends_on:
             - minio
         environment:
