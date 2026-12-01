@@ -12,9 +12,6 @@ COPY ./frontend/package.json ./frontend/yarn.lock ./
 COPY ./frontend .
 COPY ./VERSION /app/VERSION
 
-# Node heap limit (MB) for the Vite build. Raise it if the build fails with
-# "JavaScript heap out of memory", or lower it on low-memory machines:
-#   docker compose build --build-arg NODE_MAX_OLD_SPACE_SIZE=6144
 ARG NODE_MAX_OLD_SPACE_SIZE=4096
 ENV NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_SIZE}"
 
