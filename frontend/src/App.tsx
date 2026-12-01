@@ -1,11 +1,12 @@
 import React, {FC, PropsWithChildren, useEffect} from "react";
-import {MantineProvider, v8CssVariablesResolver} from "@mantine/core";
+import {MantineProvider, NumberInput, v8CssVariablesResolver} from "@mantine/core";
 import {Notifications} from "@mantine/notifications";
 import {i18n} from "@lingui/core";
 import {I18nProvider} from "@lingui/react";
 import {ModalsProvider} from "@mantine/modals";
 import {DatesProvider} from "@mantine/dates";
-import {toDayjsLocale} from "./locales.ts";
+import {toDayjsLocale, toIntlLocale} from "./locales.ts";
+import {getDecimalSeparator} from "./utilites/numberFormat.ts";
 import {DehydratedState, HydrationBoundary, QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {Helmet, HelmetProvider} from "react-helmet-async";
 import type {ThemeColors} from "./utilites/themeColors.ts";
@@ -67,6 +68,11 @@ export const App: FC<
                     fontFamily: "Outfit, sans-serif",
                     primaryShade: 8,
                     defaultRadius: "sm",
+                    components: {
+                        NumberInput: NumberInput.extend({
+                            defaultProps: {decimalSeparator: getDecimalSeparator(toIntlLocale(props.locale))},
+                        }),
+                    },
                 }}
             >
                 <HelmetProvider context={props.helmetContext}>
