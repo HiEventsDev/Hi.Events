@@ -42,6 +42,7 @@ class UpdateMeAction extends BaseAction
                 'locale' => $request->validated('locale'),
                 'marketing_opt_in' => $request->has('marketing_opt_in') ? (bool) $request->validated('marketing_opt_in') : null,
                 'notify_new_orders' => $request->has('notify_new_orders') ? (bool) $request->validated('notify_new_orders') : null,
+                'show_feature_tips' => $request->has('show_feature_tips') ? (bool) $request->validated('show_feature_tips') : null,
                 'confirmation_password' => $request->validated('confirmation_password'),
                 'reauth_proof' => $request->validated('reauth_proof'),
                 'token_id' => $this->getAuthTokenId(),

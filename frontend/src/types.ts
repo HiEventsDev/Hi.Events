@@ -423,6 +423,7 @@ export interface User {
     sso_sign_in?: 'SSO' | 'EXEMPT' | 'PASSWORD' | null;
     locale?: SupportedLocales;
     marketing_opted_in_at?: string | null;
+    show_feature_tips?: boolean;
     feature_flags?: Record<string, boolean>;
     licence?: LicenceSummary;
 }

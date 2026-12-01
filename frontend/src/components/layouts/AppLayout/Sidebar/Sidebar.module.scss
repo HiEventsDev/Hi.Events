@@ -275,6 +275,15 @@
     flex-shrink: 0;
     position: relative;
     z-index: 2;
+
+    @media (min-width: 768px) and (min-height: 600px) {
+      &:has([data-sidebar-pinned]) {
+        position: sticky;
+        bottom: 0;
+        padding-top: 28px;
+        background: linear-gradient(180deg, transparent 0, var(--hi-ink-deep) 24px);
+      }
+    }
   }
 
   @media (max-width: 767px) {

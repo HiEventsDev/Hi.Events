@@ -73,6 +73,12 @@ readonly class UpdateMeHandler
                 : null;
         }
 
+        if ($updateUserData->show_feature_tips !== null) {
+            $updateArray['feature_tips_hidden_at'] = $updateUserData->show_feature_tips
+                ? null
+                : now()->toDateTimeString();
+        }
+
         $this->userRepository->updateWhere(
             attributes: $updateArray,
             where: [

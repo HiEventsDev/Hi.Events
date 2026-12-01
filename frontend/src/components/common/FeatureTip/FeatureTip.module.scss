@@ -1,0 +1,137 @@
+.card {
+  position: relative;
+  padding: 14px 14px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, white 7%, transparent);
+  border: 1px solid color-mix(in srgb, white 10%, transparent);
+  color: white;
+  animation: tipIn 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s both;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: color-mix(in srgb, white 55%, transparent);
+
+  &:hover {
+    color: white;
+    background: color-mix(in srgb, white 10%, transparent);
+  }
+}
+
+.illustration {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f7f4fd;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.45);
+  }
+}
+
+.title {
+  margin: 0 22px 4px 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  margin: 0 0 10px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: color-mix(in srgb, white 72%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+
+  svg {
+    transition: transform 0.15s ease;
+  }
+
+  &:hover svg {
+    transform: translateX(2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, white 60%, transparent);
+    outline-offset: 3px;
+  }
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, white 5%, transparent);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: color-mix(in srgb, white 78%, transparent);
+  animation: tipIn 0.24s ease both;
+}
+
+.noteAction {
+  align-self: flex-start;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, white 35%, transparent);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: white;
+  }
+}
+
+.noteLink {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-height: 820px) {
+  .illustration {
+    display: none;
+  }
+}
+
+@keyframes tipIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .note {
+    animation: none;
+  }
+}

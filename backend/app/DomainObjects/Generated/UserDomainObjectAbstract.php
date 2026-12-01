@@ -53,6 +53,8 @@ abstract class UserDomainObjectAbstract extends AbstractDomainObject
 
     final public const TOKENS_VALID_AFTER = 'tokens_valid_after';
 
+    final public const FEATURE_TIPS_HIDDEN_AT = 'feature_tips_hidden_at';
+
     protected int $id;
 
     protected string $email;
@@ -93,6 +95,8 @@ abstract class UserDomainObjectAbstract extends AbstractDomainObject
 
     protected ?string $tokens_valid_after = null;
 
+    protected ?string $feature_tips_hidden_at = null;
+
     public function toArray(): array
     {
         return [
@@ -116,6 +120,7 @@ abstract class UserDomainObjectAbstract extends AbstractDomainObject
             'two_factor_last_used_timestep' => $this->two_factor_last_used_timestep ?? null,
             'lifecycle_emails_unsubscribed_at' => $this->lifecycle_emails_unsubscribed_at ?? null,
             'tokens_valid_after' => $this->tokens_valid_after ?? null,
+            'feature_tips_hidden_at' => $this->feature_tips_hidden_at ?? null,
         ];
     }
 
@@ -357,5 +362,17 @@ abstract class UserDomainObjectAbstract extends AbstractDomainObject
     public function getTokensValidAfter(): ?string
     {
         return $this->tokens_valid_after;
+    }
+
+    public function setFeatureTipsHiddenAt(?string $feature_tips_hidden_at): self
+    {
+        $this->feature_tips_hidden_at = $feature_tips_hidden_at;
+
+        return $this;
+    }
+
+    public function getFeatureTipsHiddenAt(): ?string
+    {
+        return $this->feature_tips_hidden_at;
     }
 }

@@ -13,12 +13,12 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/layouts/Event/index.tsx:262
+#: src/components/layouts/Event/index.tsx:263
 #: src/components/layouts/OrganizerLayout/index.tsx:299
 msgid "- Click to Publish"
 msgstr "- Klicka för att publicera"
 
-#: src/components/layouts/Event/index.tsx:264
+#: src/components/layouts/Event/index.tsx:265
 #: src/components/layouts/OrganizerLayout/index.tsx:301
 msgid "- Click to Unpublish"
 msgstr "- Klicka för att avpublicera"
@@ -645,6 +645,10 @@ msgstr "{days, plural, one {# dag före varje datum · biljettinnehavare} other 
 msgid "{days, plural, one {# day} other {# days}}"
 msgstr "{days, plural, one {# dag} other {# dagar}}"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:22
+msgid "{days, plural, one {Doors open in # day} other {Doors open in # days}}"
+msgstr "{days, plural, one {Insläpp om # dag} other {Insläpp om # dagar}}"
+
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:25
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:47
 msgid "{days} days"
@@ -657,6 +661,10 @@ msgstr "{days} dagar före"
 #: src/components/common/Countdown/index.tsx:68
 msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{days} dagar, {hours} timmar, {minutes} minuter och {seconds} sekunder"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:62
+msgid "{daysToGo, plural, one {# day to go} other {# days to go}}"
+msgstr "{daysToGo, plural, one {# dag kvar} other {# dagar kvar}}"
 
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:29
 msgid "{diffHr}h ago"
@@ -673,6 +681,10 @@ msgstr "{diffSec} s sedan"
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:127
 msgid "{enforcedCount, plural, one {# member will need to sign in with {providerName}.} other {# members will need to sign in with {providerName}.}}"
 msgstr "{enforcedCount, plural, one {# medlem måste logga in med {providerName}.} other {# medlemmar måste logga in med {providerName}.}}"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:81
+msgid "{eventCount, plural, one {# event in. Meet your regulars.} other {# events in. Meet your regulars.}}"
+msgstr "{eventCount, plural, one {# evenemang avklarat. Lär känna dina stamgäster.} other {# evenemang avklarade. Lär känna dina stamgäster.}}"
 
 #: src/components/routes/settings/Team/MemberRow.tsx:52
 msgid "{eventCount, plural, one {# event} other {# events}}"
@@ -938,6 +950,18 @@ msgstr "{peopleAdded, plural, one {# person tillagd} other {# personer tillagda}
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:102
 msgid "{productCount} ticket types configured"
 msgstr "{productCount} biljettyper konfigurerade"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:118
+msgid "{productName} has {tierCount} price tiers. Turn on sequential release and each one opens as the last sells out."
+msgstr "{productName} har {tierCount} prisnivåer. Slå på sekventiell försäljning så öppnar varje nivå när den förra sålt slut."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:34
+msgid "{productName} is {percentSold}% sold"
+msgstr "{productName}: {percentSold} % sålt"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:31
+msgid "{productName} is sold out"
+msgstr "{productName} är slutsåld"
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
 msgid "{provider} video found"
@@ -1252,7 +1276,7 @@ msgstr "<0>Länkat evenemang:</0> {eventTitle}"
 msgid "<0>Opted in through an import only:</0> {importOnlyLabel}"
 msgstr "<0>Har bara tackat ja via en import:</0> {importOnlyLabel}"
 
-#: src/components/forms/ProductForm/index.tsx:326
+#: src/components/forms/ProductForm/index.tsx:327
 msgid "<0>Please enter the price excluding taxes and fees.</0><1>Taxes and fees can be added below.</1>"
 msgstr "<0>Vänligen ange priset exklusive skatter och avgifter.</0><1>Skatter och avgifter kan läggas till nedan.</1>"
 
@@ -1580,6 +1604,10 @@ msgstr "En profil kan ha upp till {MAX_IMAGES} foton."
 msgid "A promo code with no discount can be used to reveal hidden products."
 msgstr "En kampanjkod utan rabatt kan användas för att visa dolda produkter."
 
+#: src/components/common/FeatureTip/featureTipContent.ts:63
+msgid "A quick reminder the day before cuts no-shows. Write it now and schedule it to send itself."
+msgstr "En snabb påminnelse dagen före minskar antalet uteblivna. Skriv den nu och schemalägg den så skickas den av sig själv."
+
 #: src/components/routes/event/Settings/Sections/EventTypeSettings/index.tsx:71
 msgid "A recurring event can become a single event when it has exactly one active date and no orders. The date's own prices, product visibility, capacity and label are removed; its time and location are kept."
 msgstr "Ett återkommande evenemang kan bli ett enskilt evenemang när det har exakt ett aktivt datum och inga beställningar. Datumets egna priser, produktsynlighet, kapacitet och etikett tas bort; dess tid och plats behålls."
@@ -1716,7 +1744,7 @@ msgstr "När du godkänner blir biljetten din. Avsändarens kopia slutar fungera
 #: src/components/common/TeamAccessFields/index.tsx:205
 #: src/components/common/TeamAccessFields/index.tsx:207
 #: src/components/common/TeamAccessPanel/index.tsx:118
-#: src/components/forms/ProductForm/index.tsx:610
+#: src/components/forms/ProductForm/index.tsx:611
 #: src/components/routes/oauth/Connect/index.tsx:117
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:237
 #: src/components/routes/settings/Team/index.tsx:218
@@ -1967,7 +1995,7 @@ msgstr "Aktiva medlemmar"
 msgid "Active payment methods"
 msgstr "Aktiva betalsätt"
 
-#: src/components/routes/event/products.tsx:99
+#: src/components/routes/event/products.tsx:104
 msgid "Active purchases"
 msgstr "Aktiva köp"
 
@@ -2085,6 +2113,10 @@ msgstr "Lägg till textetikett"
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:85
 msgid "Add a title or pick someone from the lineup"
 msgstr "Lägg till en titel eller välj någon från line-upen"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:100
+msgid "Add a tracking link"
+msgstr "Lägg till en spårningslänk"
 
 #: src/components/common/WidgetEditor/InstallPanel.tsx:96
 msgid "Add after the embed code"
@@ -2342,7 +2374,7 @@ msgstr "Lägg till biljetter"
 msgid "Add tickets or products to this event to see their sales here."
 msgstr "Lägg till biljetter eller produkter i det här evenemanget så visas deras försäljning här."
 
-#: src/components/forms/ProductForm/index.tsx:385
+#: src/components/forms/ProductForm/index.tsx:386
 msgid "Add tier"
 msgstr "Lägg till prisnivå"
 
@@ -2394,11 +2426,11 @@ msgstr "Lägg till dina sociala mediekonton och din webbplats URL. Dessa kommer 
 msgid "Add-on only"
 msgstr "Endast som tillägg"
 
-#: src/components/forms/ProductForm/index.tsx:566
+#: src/components/forms/ProductForm/index.tsx:567
 msgid "Add-on products"
 msgstr "Tilläggsprodukter"
 
-#: src/components/forms/ProductForm/index.tsx:547
+#: src/components/forms/ProductForm/index.tsx:548
 #: src/components/routes/product-widget/SelectProducts/index.tsx:520
 msgid "Add-ons"
 msgstr "Tillägg"
@@ -2519,7 +2551,7 @@ msgstr "Adminpanel"
 msgid "Admins"
 msgstr "Administratörer"
 
-#: src/components/forms/ProductForm/index.tsx:233
+#: src/components/forms/ProductForm/index.tsx:234
 msgid "Admits attendees to your event"
 msgstr "Ger deltagarna tillträde till ditt evenemang"
 
@@ -2565,7 +2597,7 @@ msgstr "Partnerförsäljning kommer inte att spåras. Detta kommer att inaktiver
 msgid "Affiliate updated successfully"
 msgstr "Partern uppdaterades"
 
-#: src/components/layouts/Event/index.tsx:147
+#: src/components/layouts/Event/index.tsx:148
 #: src/components/modals/DuplicateEventModal/index.tsx:126
 #: src/components/routes/event/Affiliates/index.tsx:63
 msgid "Affiliates"
@@ -2587,7 +2619,7 @@ msgstr "efter"
 msgid "After an event ends, thank everyone who had a ticket."
 msgstr "Tacka alla som hade biljett när ett evenemang är slut."
 
-#: src/components/forms/ProductForm/index.tsx:636
+#: src/components/forms/ProductForm/index.tsx:637
 msgid "After purchase"
 msgstr "Efter köp"
 
@@ -2758,7 +2790,7 @@ msgstr "Alla datum"
 msgid "All Products"
 msgstr "Alla produkter"
 
-#: src/components/routes/event/products.tsx:102
+#: src/components/routes/event/products.tsx:107
 msgid "All purchases, including cancelled"
 msgstr "Alla köp, inklusive avbokade"
 
@@ -2829,11 +2861,11 @@ msgstr "Tillåt deltagare att uppdatera deras biljettinformation (namn, epost) v
 msgid "Allow buyers to copy their details to all attendees"
 msgstr "Tillåt köpare att kopiera sina uppgifter till alla deltagare"
 
-#: src/components/forms/ProductForm/index.tsx:479
+#: src/components/forms/ProductForm/index.tsx:480
 msgid "Allow customers to join a waitlist when this product is sold out"
 msgstr "Tillåt kunder att gå med i en väntelista när denna produkt är slutsåld"
 
-#: src/components/forms/ProductForm/index.tsx:478
+#: src/components/forms/ProductForm/index.tsx:479
 msgid "Allow customers to join a waitlist when this product is sold out. Customers join the waitlist for a specific date."
 msgstr "Tillåt kunder att gå med i en väntelista när denna produkt är slutsåld. Kunder går med i väntelistan för ett specifikt datum."
 
@@ -3027,7 +3059,7 @@ msgstr "En avregistrering från vilken adress som helst stoppar kampanjer till d
 msgid "An optional description of this category to display on the event page."
 msgstr "En valfri beskrivning av denna kategori som visas på evenemangssidan."
 
-#: src/components/forms/ProductForm/index.tsx:600
+#: src/components/forms/ProductForm/index.tsx:601
 msgid "An optional message to display on the highlighted product, e.g. \"Selling fast 🔥\" or \"Best value\""
 msgstr "Ett valfritt meddelande att visa på den markerade produkten, t.ex. \"Säljer snabbt 🔥\" eller \"Bästa värdet\""
 
@@ -3265,11 +3297,11 @@ msgstr "Gäller varje prissteg för den här biljetten"
 msgid "Applies to sessions started through {providerName}. People then sign in again."
 msgstr "Gäller sessioner som startats via {providerName}. Personer får sedan logga in igen."
 
-#: src/components/forms/ProductForm/index.tsx:653
+#: src/components/forms/ProductForm/index.tsx:654
 msgid "Applies when ticket resale is enabled in the event settings."
 msgstr "Gäller när vidareförsäljning av biljetter är aktiverad i evenemangsinställningarna."
 
-#: src/components/forms/ProductForm/index.tsx:646
+#: src/components/forms/ProductForm/index.tsx:647
 msgid "Applies when ticket transfers are enabled in the event settings. Turn this off for tickets that must stay with the person they were issued to."
 msgstr "Gäller när biljettöverlåtelse är aktiverad i evenemangsinställningarna. Stäng av för biljetter som måste stanna hos den som de utfärdades till."
 
@@ -3461,7 +3493,7 @@ msgstr "Är du säker på att du vill ta bort denna webhook?"
 msgid "Are you sure you want to leave?"
 msgstr "Är du säker på att du vill lämna?"
 
-#: src/components/layouts/Event/index.tsx:212
+#: src/components/layouts/Event/index.tsx:213
 msgid "Are you sure you want to make this event draft? This will make the event invisible to the public"
 msgstr "Är du säker på att du vill göra detta evenemang till ett utkast? Detta kommer att göra evenemanget osynligt för allmänheten"
 
@@ -3563,7 +3595,7 @@ msgstr "Som"
 msgid "As your business is based in Ireland, Irish VAT at 23% applies automatically to all platform fees."
 msgstr "Eftersom ditt företag är baserat i Irland tillämpas irländsk moms på 23% automatiskt på alla plattformsavgifter."
 
-#: src/components/layouts/Event/index.tsx:233
+#: src/components/layouts/Event/index.tsx:234
 #: src/components/layouts/OrganizerLayout/index.tsx:272
 msgid "Ask an account admin to give you access, or open one of your own events."
 msgstr "Be en kontoadministratör om åtkomst, eller öppna ett av dina egna evenemang."
@@ -3782,7 +3814,7 @@ msgstr "deltagare"
 #: src/components/common/ProductsTable/index.tsx:96
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:530
 #: src/components/common/StatBoxes/index.tsx:75
-#: src/components/layouts/Event/index.tsx:151
+#: src/components/layouts/Event/index.tsx:152
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
 #: src/components/modals/ManageOrderModal/index.tsx:356
 #: src/components/routes/admin/Dashboard/index.tsx:285
@@ -3858,6 +3890,10 @@ msgstr "Målgruppskampanjer"
 #: src/ee/licensing/components/LicenceModal/index.tsx:67
 msgid "Audience contacts can still be viewed and deleted. New orders stop being added, automations and scheduled campaigns stop sending, and segments and campaigns can't be created or sent."
 msgstr "Kontakter i målgruppen kan fortfarande visas och tas bort. Nya ordrar läggs inte längre till, automatiseringar och schemalagda kampanjer skickas inte, och segment och kampanjer kan inte skapas eller skickas."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:82
+msgid "Audience gathers every buyer from every event into one list, so you can email the people most likely to come back."
+msgstr "Målgrupp samlar alla köpare från alla evenemang i en lista, så att du kan mejla dem som mest sannolikt kommer tillbaka."
 
 #: src/ee/crm/components/AudienceShell/index.tsx:75
 msgid "Audience hasn't been turned on for this account yet."
@@ -4192,8 +4228,8 @@ msgstr "Grundpris"
 msgid "Based on {0}. This event keeps its own copy."
 msgstr "Baserad på {0}. Det här evenemanget behåller sin egen kopia."
 
-#: src/components/forms/ProductForm/index.tsx:443
-#: src/components/forms/ProductForm/index.tsx:446
+#: src/components/forms/ProductForm/index.tsx:444
+#: src/components/forms/ProductForm/index.tsx:447
 msgid "Based on the global sale period above, not per date"
 msgstr "Baseras på den övergripande försäljningsperioden ovan, inte per datum"
 
@@ -4399,7 +4435,7 @@ msgstr "biljettkassa"
 msgid "Box office"
 msgstr "Biljettkassa"
 
-#: src/components/layouts/Event/index.tsx:153
+#: src/components/layouts/Event/index.tsx:154
 #: src/components/routes/event/orders.tsx:86
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:65
 #: src/ee/box-office/components/routes/event/BoxOffices/index.tsx:50
@@ -4576,7 +4612,7 @@ msgstr "Köparens mobilnummer"
 msgid "Buyers can add a mobile number if they want to."
 msgstr "Köpare kan lägga till ett mobilnummer om de vill."
 
-#: src/components/forms/ProductForm/index.tsx:576
+#: src/components/forms/ProductForm/index.tsx:577
 msgid "Buyers can add these to their order when they select this product at checkout."
 msgstr "Köpare kan lägga till dessa i sin order när de väljer den här produkten i kassan."
 
@@ -4584,7 +4620,7 @@ msgstr "Köpare kan lägga till dessa i sin order när de väljer den här produ
 msgid "Buyers can move to a free seat in the same band from their ticket page until the event starts."
 msgstr "Köpare kan byta till en ledig plats i samma prisgrupp från sin biljettsida fram till att evenemanget börjar."
 
-#: src/components/forms/ProductForm/index.tsx:652
+#: src/components/forms/ProductForm/index.tsx:653
 msgid "Buyers can resell this ticket"
 msgstr "Köpare kan sälja vidare den här biljetten"
 
@@ -4936,7 +4972,7 @@ msgstr "Avbryt radering"
 msgid "Cancel deletion request"
 msgstr "Avbryt raderingsbegäran"
 
-#: src/components/routes/settings/Profile/index.tsx:187
+#: src/components/routes/settings/Profile/index.tsx:191
 msgid "Cancel email change"
 msgstr "Avbryt ändring av e-postadress"
 
@@ -5044,7 +5080,7 @@ msgstr "Kapacitetstilldelningar"
 msgid "Capacity management"
 msgstr "Kapacitetshantering"
 
-#: src/components/layouts/Event/index.tsx:159
+#: src/components/layouts/Event/index.tsx:160
 msgid "Capacity Management"
 msgstr "Kapacitetshantering"
 
@@ -5122,7 +5158,7 @@ msgstr "Mottagen kontant"
 msgid "Categories allow you to group products together. For example, you might have a category for \"Tickets\" and another for \"Merchandise\"."
 msgstr "Kategorier låter dig gruppera produkter. Till exempel kan du ha en kategori för \"Biljetter\" och en annan för \"Merchandise\"."
 
-#: src/components/forms/ProductForm/index.tsx:279
+#: src/components/forms/ProductForm/index.tsx:280
 msgid "Categories help you organize your products. This title will be displayed on the public event page."
 msgstr "Kategorier hjälper dig att organisera dina produkter. Denna titel visas på den publika evenemangssidan."
 
@@ -5132,7 +5168,7 @@ msgstr "Kategorierna har sorterats om"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
 #: src/components/modals/CreateEventModal/index.tsx:449
-#: src/components/routes/event/products.tsx:146
+#: src/components/routes/event/products.tsx:151
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
 #: src/components/routes/welcome/FirstEventStep.tsx:245
 msgid "Category"
@@ -5178,7 +5214,7 @@ msgstr "Växel"
 msgid "Change duration"
 msgstr "Ändra längd"
 
-#: src/components/routes/settings/Profile/index.tsx:288
+#: src/components/routes/settings/Profile/index.tsx:306
 msgid "Change email"
 msgstr "Ändra e-postadress"
 
@@ -5455,7 +5491,7 @@ msgstr "Incheckningslistan hittades inte"
 msgid "Check-in lists"
 msgstr "Incheckningslistor"
 
-#: src/components/layouts/Event/index.tsx:152
+#: src/components/layouts/Event/index.tsx:153
 #: src/components/routes/event/CheckInLists/index.tsx:38
 msgid "Check-In Lists"
 msgstr "Incheckningslistor"
@@ -6035,7 +6071,7 @@ msgstr "Samarbeta med ditt team för att skapa fantastiska evenemang tillsammans
 msgid "Collapse {label}"
 msgstr "Fäll ihop {label}"
 
-#: src/components/forms/ProductForm/index.tsx:463
+#: src/components/forms/ProductForm/index.tsx:464
 msgid "Collapse this product when the event page is initially loaded"
 msgstr "Fäll ihop denna produkt när evenemangssidan laddas"
 
@@ -6268,7 +6304,7 @@ msgstr "Bekräfta ändring av e-postadress"
 
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:124
 #: src/components/common/VerifyEmailModal/index.tsx:78
-#: src/components/routes/settings/Profile/index.tsx:286
+#: src/components/routes/settings/Profile/index.tsx:304
 msgid "Confirm it's you"
 msgstr "Bekräfta att det är du"
 
@@ -6319,7 +6355,7 @@ msgstr "Bekräfta din e-postadress"
 msgid "Confirm your email address to take signups"
 msgstr "Bekräfta din e-postadress för att ta emot anmälningar"
 
-#: src/components/layouts/Event/index.tsx:340
+#: src/components/layouts/Event/index.tsx:341
 msgid "Confirm your email to access all features."
 msgstr "Bekräfta din e-postadress för att få tillgång till alla funktioner."
 
@@ -7032,7 +7068,7 @@ msgid "Covers every ticket"
 msgstr "Omfattar alla biljetter"
 
 #: src/components/routes/event/attendees.tsx:252
-#: src/components/routes/event/products.tsx:124
+#: src/components/routes/event/products.tsx:129
 #: src/components/routes/event/promo-codes.tsx:58
 msgid "Create"
 msgstr "Skapa"
@@ -7116,9 +7152,17 @@ msgstr "Skapa konto"
 msgid "Create Affiliate"
 msgstr "Skapa partner"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:128
+msgid "Create an add-on"
+msgstr "Skapa ett tillägg"
+
 #: src/components/routes/admin/Announcements/index.tsx:245
 msgid "Create an announcement to show a message to your users."
 msgstr "Skapa ett meddelande för att visa information för dina användare."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:92
+msgid "Create an embed"
+msgstr "Skapa en inbäddning"
 
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:82
 msgid "Create an event to see how it performs here."
@@ -7136,7 +7180,7 @@ msgstr "Skapa och ändra evenemang, beställningar, deltagare och mer."
 msgid "Create and change events, tickets, questions and settings."
 msgstr "Skapa och ändra evenemang, biljetter, frågor och inställningar."
 
-#: src/components/routes/event/products.tsx:67
+#: src/components/routes/event/products.tsx:72
 msgid "Create and configure tickets and merchandise for sale."
 msgstr "Skapa och konfigurera biljetter och produkter till försäljning."
 
@@ -7237,7 +7281,7 @@ msgstr "Skapa formulär"
 msgid "Create key"
 msgstr "Skapa nyckel"
 
-#: src/components/forms/ProductForm/index.tsx:573
+#: src/components/forms/ProductForm/index.tsx:574
 msgid "Create more tickets or products to offer them as add-ons"
 msgstr "Skapa fler biljetter eller produkter för att erbjuda dem som tillägg"
 
@@ -7295,7 +7339,7 @@ msgstr "Skapa sittplatskarta"
 msgid "Create tax"
 msgstr "Skapa skatt"
 
-#: src/components/forms/ProductForm/index.tsx:514
+#: src/components/forms/ProductForm/index.tsx:515
 msgid "Create Tax or Fee"
 msgstr "Skapa skatt eller avgift"
 
@@ -7609,7 +7653,7 @@ msgid "Dark"
 msgstr "Mörk"
 
 #: src/components/layouts/Admin/index.tsx:25
-#: src/components/layouts/Event/index.tsx:118
+#: src/components/layouts/Event/index.tsx:119
 #: src/components/routes/admin/Dashboard/index.tsx:332
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:60
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:158
@@ -8210,8 +8254,8 @@ msgstr "Djup"
 
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:32
 #: src/components/forms/ProductCategoryForm/index.tsx:29
-#: src/components/forms/ProductForm/index.tsx:406
-#: src/components/forms/ProductForm/index.tsx:412
+#: src/components/forms/ProductForm/index.tsx:407
+#: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
 #: src/components/modals/CreateEventModal/index.tsx:351
@@ -8417,6 +8461,10 @@ msgstr "Dölj checklistan för uppstart"
 msgid "Dismiss this message"
 msgstr "Stäng detta meddelande"
 
+#: src/components/common/FeatureTip/index.tsx:127
+msgid "Dismiss tip"
+msgstr "Stäng tips"
+
 #: src/components/routes/admin/Announcements/index.tsx:158
 msgid "Dismissed"
 msgstr "Stängt"
@@ -8471,7 +8519,7 @@ msgid "Don't let buyers leave a single empty seat"
 msgstr "Låt inte köpare lämna en enstaka tom plats"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:469
-#: src/components/forms/ProductForm/index.tsx:302
+#: src/components/forms/ProductForm/index.tsx:303
 #: src/utilites/eventListingLabels.ts:22
 msgid "Donation"
 msgstr "Donation"
@@ -8505,6 +8553,14 @@ msgstr "Din entrépersonal loggar in med biljettkassans länk och en PIN-kod —
 #: src/ee/seating/components/lib/templates.ts:176
 msgid "Doors"
 msgstr "Dörrar"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:15
+msgid "Doors open today"
+msgstr "Insläpp i dag"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:19
+msgid "Doors open tomorrow"
+msgstr "Insläpp i morgon"
 
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:87
 msgid "Download"
@@ -8543,7 +8599,7 @@ msgstr "Ladda ner kalkylblad (.xlsx)"
 msgid "Downloading Invoice"
 msgstr "Laddar ner faktura"
 
-#: src/components/layouts/Event/index.tsx:261
+#: src/components/layouts/Event/index.tsx:262
 #: src/components/layouts/OrganizerLayout/index.tsx:298
 #: src/components/routes/admin/Announcements/index.tsx:134
 #: src/components/routes/admin/Announcements/index.tsx:482
@@ -8618,6 +8674,10 @@ msgstr "Rita rader med platser"
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:430
 msgid "Drop a spreadsheet here or click to choose"
 msgstr "Släpp ett kalkylblad här eller klicka för att välja"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:91
+msgid "Drop a ticket widget, a buy button or your lineup into any site. It takes about two minutes."
+msgstr "Lägg in en biljettwidget, en köpknapp eller din line-up på valfri webbplats. Det tar ungefär två minuter."
 
 #: src/components/common/CapacityHelp/index.tsx:31
 msgid "Drop-in"
@@ -8814,7 +8874,7 @@ msgstr "Varje biljett utfärdas till sin egen deltagare, så den når rätt pers
 msgid "Each ticket keeps the price set on the ticket itself — only change it here if a band should cost more or less."
 msgstr "Varje biljett behåller priset som är satt på själva biljetten — ändra det här bara om en prisgrupp ska kosta mer eller mindre."
 
-#: src/components/forms/ProductForm/index.tsx:392
+#: src/components/forms/ProductForm/index.tsx:393
 msgid "Each tier goes on sale only after the tiers above it sell out or end. Every tier except the last needs a quantity."
 msgstr "Varje nivå säljs först när nivåerna ovanför är slutsålda eller avslutade. Alla nivåer utom den sista behöver ett antal."
 
@@ -9005,8 +9065,8 @@ msgstr "Redigera namn"
 msgid "Edit Order Details"
 msgstr "Redigera orderdetaljer"
 
-#: src/components/modals/EditProductModal/index.tsx:117
 #: src/components/modals/EditProductModal/index.tsx:121
+#: src/components/modals/EditProductModal/index.tsx:125
 msgid "Edit Product"
 msgstr "Redigera produkt"
 
@@ -9125,7 +9185,7 @@ msgstr "Giltiga incheckningslistor"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:82
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:390
-#: src/components/routes/settings/Profile/index.tsx:215
+#: src/components/routes/settings/Profile/index.tsx:219
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:89
 #: src/ee/crm/components/ImportSuppressionsModal/index.tsx:25
 #: src/ee/crm/components/NewCampaignModal/index.tsx:101
@@ -9181,17 +9241,17 @@ msgstr "E-postinnehåll"
 msgid "Email cancelled"
 msgstr "Mejlet avbröts"
 
-#: src/components/routes/settings/Profile/index.tsx:128
+#: src/components/routes/settings/Profile/index.tsx:132
 msgid "Email change cancelled successfully"
 msgstr "Ändring av e-postadress avbröts"
 
-#: src/components/routes/settings/Profile/index.tsx:174
+#: src/components/routes/settings/Profile/index.tsx:178
 msgid "Email change pending"
 msgstr "Ändring av e-postadress väntar"
 
-#: src/components/layouts/Event/index.tsx:99
+#: src/components/layouts/Event/index.tsx:100
 #: src/components/layouts/OrganizerLayout/index.tsx:193
-#: src/components/routes/settings/Profile/index.tsx:136
+#: src/components/routes/settings/Profile/index.tsx:140
 msgid "Email confirmation resent successfully"
 msgstr "E-postbekräftelse skickades igen"
 
@@ -9222,7 +9282,7 @@ msgstr "Skicka via e-post"
 msgid "Email me a link to set a password"
 msgstr "Mejla mig en länk för att ange ett lösenord"
 
-#: src/components/routes/settings/Profile/index.tsx:264
+#: src/components/routes/settings/Profile/index.tsx:282
 msgid "Email me about new orders on the events I can access"
 msgstr "Mejla mig om nya beställningar på evenemang jag har åtkomst till"
 
@@ -9234,7 +9294,7 @@ msgstr "Mejla mig nyheter och uppdateringar från {organizerName}"
 msgid "Email newsletter"
 msgstr "Nyhetsbrev via e-post"
 
-#: src/components/routes/settings/Profile/index.tsx:154
+#: src/components/routes/settings/Profile/index.tsx:158
 msgid "Email not verified"
 msgstr "E-post ej verifierad"
 
@@ -9388,7 +9448,7 @@ msgstr "Aktivera denna kapacitet för att stoppa försäljning när gränsen nå
 msgid "Enable this template for sending emails"
 msgstr "Aktivera denna mall för att skicka e-post"
 
-#: src/components/forms/ProductForm/index.tsx:481
+#: src/components/forms/ProductForm/index.tsx:482
 msgid "Enable Waitlist"
 msgstr "Aktivera väntelista"
 
@@ -9866,7 +9926,7 @@ msgstr "Evenemanget är inte tillgängligt"
 msgid "Event not live"
 msgstr "Evenemanget är inte live"
 
-#: src/components/layouts/Event/index.tsx:329
+#: src/components/layouts/Event/index.tsx:330
 msgid "Event Page"
 msgstr "Evenemangssida"
 
@@ -9878,7 +9938,7 @@ msgstr "Förhandsvisning av evenemang"
 msgid "Event restored successfully"
 msgstr "Evenemanget har återställts"
 
-#: src/components/layouts/Event/index.tsx:135
+#: src/components/layouts/Event/index.tsx:136
 #: src/components/routes/event/Settings/index.tsx:146
 msgid "Event Settings"
 msgstr "Evenemangsinställningar"
@@ -9887,13 +9947,13 @@ msgstr "Evenemangsinställningar"
 msgid "Event setup"
 msgstr "Skapa evenemang"
 
-#: src/components/layouts/Event/index.tsx:223
+#: src/components/layouts/Event/index.tsx:224
 #: src/components/modals/PublishEventModal/index.tsx:153
 #: src/hooks/useEventActions.tsx:45
 msgid "Event status update failed. Please try again later"
 msgstr "Uppdatering av evenemangsstatus misslyckades. Försök igen senare."
 
-#: src/components/layouts/Event/index.tsx:220
+#: src/components/layouts/Event/index.tsx:221
 #: src/hooks/useEventActions.tsx:42
 msgid "Event status updated"
 msgstr "Evenemangsstatus uppdaterad"
@@ -10108,7 +10168,7 @@ msgstr "Alla som tackat ja"
 msgid "Everyone who opted in to texts"
 msgstr "Alla som tackat ja till sms"
 
-#: src/components/forms/ProductForm/index.tsx:401
+#: src/components/forms/ProductForm/index.tsx:402
 msgid "Everything else — tap to edit"
 msgstr "Allt annat – tryck för att redigera"
 
@@ -10232,7 +10292,7 @@ msgstr "Exportera CSV"
 msgid "Export failed. Please try again."
 msgstr "Export misslyckades. Försök igen."
 
-#: src/components/routes/event/products.tsx:91
+#: src/components/routes/event/products.tsx:96
 msgid "Export purchases"
 msgstr "Exportera köp"
 
@@ -10440,7 +10500,7 @@ msgid "Failed to export orders"
 msgstr "Misslyckades med att exportera ordrar"
 
 #: src/components/modals/ProductPurchasesModal/index.tsx:169
-#: src/components/routes/event/products.tsx:58
+#: src/components/routes/event/products.tsx:63
 msgid "Failed to export purchases. Please try again."
 msgstr "Det gick inte att exportera köp. Försök igen."
 
@@ -10662,6 +10722,10 @@ msgstr "Funktionsflaggor"
 msgid "Feature Flags"
 msgstr "Funktionsflaggor"
 
+#: src/components/routes/settings/Profile/index.tsx:267
+msgid "Feature tips"
+msgstr "Funktionstips"
+
 #: src/components/routes/event/Lineup/LineupPreview.tsx:20
 #: src/utilites/lineup.ts:47
 msgid "Featured"
@@ -10709,7 +10773,7 @@ msgstr "Flöde"
 
 #: src/components/common/InlineOrderSummary/index.tsx:164
 #: src/components/common/OrdersTable/index.tsx:235
-#: src/components/forms/ProductForm/index.tsx:502
+#: src/components/forms/ProductForm/index.tsx:503
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
 #: src/components/routes/settings/TaxesAndFees/index.tsx:126
 msgid "Fees"
@@ -10907,8 +10971,8 @@ msgstr "Första fakturanummer"
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:35
 #: src/components/routes/product-widget/CollectInformation/index.tsx:547
 #: src/components/routes/product-widget/CollectInformation/index.tsx:787
-#: src/components/routes/settings/Profile/index.tsx:199
-#: src/components/routes/settings/Profile/index.tsx:200
+#: src/components/routes/settings/Profile/index.tsx:203
+#: src/components/routes/settings/Profile/index.tsx:204
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
 #: src/components/routes/ticket-transfer/Claim/index.tsx:161
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:85
@@ -11142,7 +11206,7 @@ msgstr "Foajé"
 #: src/components/common/OrderSummary/index.tsx:111
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
-#: src/components/forms/ProductForm/index.tsx:301
+#: src/components/forms/ProductForm/index.tsx:302
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:157
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:229
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
@@ -11389,6 +11453,10 @@ msgstr "GitHub"
 msgid "Give an existing member access"
 msgstr "Ge en befintlig medlem åtkomst"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:99
+msgid "Give each promoter, partner or channel its own tracking link and see exactly what each one brings in."
+msgstr "Ge varje promotor, partner eller kanal en egen spårningslänk och se exakt vad var och en drar in."
+
 #: src/components/routes/event/Lineup/index.tsx:349
 msgid "Give everyone a time"
 msgstr "Ge alla en tid"
@@ -11487,7 +11555,7 @@ msgstr "Gå till schemat"
 msgid "Go to seating settings"
 msgstr "Gå till platsinställningar"
 
-#: src/components/layouts/Event/index.tsx:234
+#: src/components/layouts/Event/index.tsx:235
 #: src/components/layouts/OrganizerLayout/index.tsx:273
 #: src/ee/crm/components/routes/AudienceOverview/index.tsx:272
 #: src/ee/crm/components/routes/AudienceOverview/index.tsx:298
@@ -11518,6 +11586,10 @@ msgstr "Google Kalender"
 #: src/components/common/CheckIn/CheckInDescriptionModal.tsx:40
 msgid "Got it"
 msgstr "Uppfattat"
+
+#: src/components/common/FeatureTip/index.tsx:92
+msgid "Got it. We'll save the next tip for another day."
+msgstr "Uppfattat. Vi sparar nästa tips till en annan dag."
 
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:33
 #: src/ee/licensing/licenceNotice.ts:80
@@ -11597,7 +11669,7 @@ msgstr "Väx din lista bortom biljettköparna. Alla bekräftar via e-post innan 
 msgid "Guest"
 msgstr "Gäst"
 
-#: src/components/layouts/Event/index.tsx:150
+#: src/components/layouts/Event/index.tsx:151
 msgid "Guest Management"
 msgstr "Gästhantering"
 
@@ -11831,6 +11903,10 @@ msgstr "Dölj ”Har du en kampanjkod?”"
 msgid "Hide {label}"
 msgstr "Dölj {label}"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:107
+msgid "Hide a ticket until someone enters a promo code. Handy for VIPs, crew or early access."
+msgstr "Dölj en biljett tills någon anger en kampanjkod. Perfekt för VIP, crew eller förköp."
+
 #: src/components/common/AdvancedOptions/index.tsx:28
 msgid "Hide advanced options"
 msgstr "Dölj avancerade alternativ"
@@ -11873,19 +11949,19 @@ msgstr "Dölj Hi.Events-varumärket"
 msgid "Hide Preview"
 msgstr "Dölj förhandsgranskning"
 
-#: src/components/forms/ProductForm/index.tsx:445
+#: src/components/forms/ProductForm/index.tsx:446
 msgid "Hide product after sale end date"
 msgstr "Dölj produkt efter försäljningens slutdatum"
 
-#: src/components/forms/ProductForm/index.tsx:442
+#: src/components/forms/ProductForm/index.tsx:443
 msgid "Hide product before sale start date"
 msgstr "Dölj produkt före försäljningens startdatum"
 
-#: src/components/forms/ProductForm/index.tsx:622
+#: src/components/forms/ProductForm/index.tsx:623
 msgid "Hide product unless user has applicable promo code"
 msgstr "Dölj produkt om användaren saknar giltig kampanjkod"
 
-#: src/components/forms/ProductForm/index.tsx:461
+#: src/components/forms/ProductForm/index.tsx:462
 msgid "Hide product when sold out"
 msgstr "Dölj produkt när den är slutsåld"
 
@@ -11905,7 +11981,7 @@ msgstr "Dölj datumet"
 msgid "Hide this category?"
 msgstr "Dölj denna kategori?"
 
-#: src/components/forms/ProductForm/index.tsx:627
+#: src/components/forms/ProductForm/index.tsx:628
 msgid "Hide this product from customers"
 msgstr "Dölj denna produkt för kunder"
 
@@ -11921,15 +11997,15 @@ msgstr "Döljer slutsålda"
 msgid "Hiding a product will prevent users from seeing it on the event page."
 msgstr "Att dölja en produkt förhindrar att användare ser den på evenemangssidan."
 
-#: src/components/forms/ProductForm/index.tsx:585
+#: src/components/forms/ProductForm/index.tsx:586
 msgid "Highlight"
 msgstr "Markera"
 
-#: src/components/forms/ProductForm/index.tsx:599
+#: src/components/forms/ProductForm/index.tsx:600
 msgid "Highlight Message"
 msgstr "Markeringsmeddelande"
 
-#: src/components/forms/ProductForm/index.tsx:592
+#: src/components/forms/ProductForm/index.tsx:593
 msgid "Highlight this product"
 msgstr "Markera denna produkt"
 
@@ -11938,7 +12014,7 @@ msgstr "Markera denna produkt"
 msgid "Highlighted"
 msgstr "Markerad"
 
-#: src/components/forms/ProductForm/index.tsx:593
+#: src/components/forms/ProductForm/index.tsx:594
 msgid "Highlighted products will have a different background color to make them stand out on the event page."
 msgstr "Markerade produkter får en annan bakgrundsfärg för att sticka ut på evenemangssidan."
 
@@ -11964,7 +12040,7 @@ msgstr "Håll tillbaka {0} platser på {dateCount} datum"
 msgid "Hold places for"
 msgstr "Håll platser i"
 
-#: src/components/forms/ProductForm/index.tsx:645
+#: src/components/forms/ProductForm/index.tsx:646
 msgid "Holders can transfer this ticket"
 msgstr "Innehavare kan överlåta den här biljetten"
 
@@ -11973,7 +12049,7 @@ msgstr "Innehavare kan överlåta den här biljetten"
 msgid "Homepage Design"
 msgstr "Startsidedesign"
 
-#: src/components/layouts/Event/index.tsx:137
+#: src/components/layouts/Event/index.tsx:138
 #: src/components/layouts/OrganizerLayout/index.tsx:173
 msgid "Homepage Designer"
 msgstr "Startsidedesigner"
@@ -12195,7 +12271,7 @@ msgstr "Om widgeten inte visas kan ett säkerhetstillägg ta bort skript. Tillå
 msgid "If you cancel within 30 days, access comes back, but your events stay unpublished until you publish them again."
 msgstr "Om du avbryter inom 30 dagar får du tillbaka åtkomsten, men dina evenemang förblir avpublicerade tills du publicerar dem igen."
 
-#: src/components/routes/settings/Profile/index.tsx:179
+#: src/components/routes/settings/Profile/index.tsx:183
 msgid "If you did not request this change, please immediately change your password."
 msgstr "Om du inte begärde denna ändring, ändra omedelbart ditt lösenord."
 
@@ -12529,7 +12605,7 @@ msgstr "Direkta Stripe-utbetalningar"
 msgid "Instructions"
 msgstr "Instruktioner"
 
-#: src/components/layouts/Event/index.tsx:165
+#: src/components/layouts/Event/index.tsx:166
 #: src/components/layouts/OrganizerLayout/index.tsx:181
 #: src/components/modals/DuplicateEventModal/index.tsx:165
 msgid "Integrations"
@@ -12957,7 +13033,7 @@ msgstr "Liggande"
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:41
 #: src/components/modals/CreateAttendeeModal/index.tsx:240
 #: src/components/modals/ManageAttendeeModal/index.tsx:197
-#: src/components/routes/settings/Profile/index.tsx:227
+#: src/components/routes/settings/Profile/index.tsx:231
 msgid "Language"
 msgstr "Språk"
 
@@ -13042,8 +13118,8 @@ msgstr "Senast bekräftad"
 #: src/components/modals/ManageAttendeeModal/index.tsx:245
 #: src/components/modals/ManageOrderModal/index.tsx:299
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:36
-#: src/components/routes/settings/Profile/index.tsx:206
-#: src/components/routes/settings/Profile/index.tsx:207
+#: src/components/routes/settings/Profile/index.tsx:210
+#: src/components/routes/settings/Profile/index.tsx:211
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:189
 #: src/components/routes/ticket-transfer/Claim/index.tsx:162
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:86
@@ -13206,6 +13282,10 @@ msgstr "Vänster flygel"
 msgid "Length"
 msgstr "Längd"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:72
+msgid "Let attendees pass a ticket to a friend, or resell it through your event page. The seller is refunded automatically."
+msgstr "Låt deltagare ge en biljett till en vän eller sälja den vidare via din evenemangssida. Säljaren får pengarna tillbaka automatiskt."
+
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:46
 msgid "Let buyers change their seat after booking"
 msgstr "Låt köpare byta plats efter bokning"
@@ -13258,6 +13338,10 @@ msgstr "Låt ditt team logga in med Okta, Microsoft Entra ID eller Google Worksp
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:69
 msgid "Let your team sign in with your identity provider"
 msgstr "Låt ditt team logga in med din identitetsleverantör"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:117
+msgid "Let your tiers release themselves"
+msgstr "Låt nivåerna släppas av sig själva"
 
 #: src/components/routes/admin/FeatureFlags/featureFlagLabels.ts:19
 msgid "Lets accounts connect their identity provider, verify email domains and require single sign-on."
@@ -13356,7 +13440,7 @@ msgstr "Line-up"
 msgid "Lineup & schedule"
 msgstr "Line-up & schema"
 
-#: src/components/layouts/Event/index.tsx:136
+#: src/components/layouts/Event/index.tsx:137
 #: src/components/routes/event/Lineup/index.tsx:58
 msgid "Lineup & Schedule"
 msgstr "Line-up och schema"
@@ -13476,7 +13560,7 @@ msgstr "Annonsen är stängd. Säljaren har fått ett e-postmeddelande."
 msgid "Listing withdrawn. Your ticket works again."
 msgstr "Annonsen har dragits tillbaka. Din biljett fungerar igen."
 
-#: src/components/layouts/Event/index.tsx:263
+#: src/components/layouts/Event/index.tsx:264
 #: src/components/layouts/OrganizerLayout/index.tsx:300
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:122
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
@@ -13885,7 +13969,7 @@ msgstr "Max mottagare / meddelande"
 msgid "Maximum {cap} per order"
 msgstr "Max {cap} per beställning"
 
-#: src/components/forms/ProductForm/index.tsx:539
+#: src/components/forms/ProductForm/index.tsx:540
 msgid "Maximum Per Order"
 msgstr "Max per order"
 
@@ -14016,7 +14100,7 @@ msgid "Message Sent"
 msgstr "Meddelande skickat"
 
 #: src/components/layouts/Admin/index.tsx:30
-#: src/components/layouts/Event/index.tsx:154
+#: src/components/layouts/Event/index.tsx:155
 #: src/components/routes/event/messages.tsx:235
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:146
 msgid "Messages"
@@ -14056,11 +14140,11 @@ msgstr "Mezzanin ståplats"
 msgid "Min {min} per order"
 msgstr "Minst {min} per order"
 
-#: src/components/forms/ProductForm/index.tsx:537
+#: src/components/forms/ProductForm/index.tsx:538
 msgid "Minimum Per Order"
 msgstr "Min per order"
 
-#: src/components/forms/ProductForm/index.tsx:324
+#: src/components/forms/ProductForm/index.tsx:325
 msgid "Minimum Price"
 msgstr "Minimipris"
 
@@ -14372,7 +14456,7 @@ msgstr "Mina biljetter"
 #: src/components/forms/CheckInListForm/index.tsx:100
 #: src/components/forms/ProductCategoryForm/index.tsx:15
 #: src/components/forms/ProductCategoryForm/index.tsx:16
-#: src/components/forms/ProductForm/index.tsx:208
+#: src/components/forms/ProductForm/index.tsx:209
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
 #: src/components/modals/DuplicateEventModal/index.tsx:223
 #: src/components/routes/admin/Configurations/index.tsx:224
@@ -14382,7 +14466,7 @@ msgstr "Mina biljetter"
 #: src/components/routes/organizer/People/index.tsx:119
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
-#: src/components/routes/settings/Profile/index.tsx:195
+#: src/components/routes/settings/Profile/index.tsx:199
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:91
 #: src/ee/crm/components/routes/AudienceAutomations/AutomationModal.tsx:156
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:571
@@ -14576,7 +14660,7 @@ msgstr "Ny etikett"
 msgid "New location"
 msgstr "Ny plats"
 
-#: src/components/routes/settings/Profile/index.tsx:263
+#: src/components/routes/settings/Profile/index.tsx:281
 msgid "New order emails"
 msgstr "E-post om nya ordrar"
 
@@ -14740,6 +14824,10 @@ msgstr "Nästa: betalning"
 #: src/components/routes/product-widget/Payment/index.tsx:121
 msgid "Next: review your order"
 msgstr "Nästa: granska din order"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:45
+msgid "Nice problem to have. Turn on the waitlist so people can queue for a spot instead of leaving empty-handed."
+msgstr "Ett trevligt problem. Slå på väntelistan så kan folk ställa sig i kö för en plats i stället för att gå tomhänta."
 
 #: src/constants/eventCategories.ts:4
 msgid "Nightlife"
@@ -15961,7 +16049,7 @@ msgstr "Datum"
 msgid "Occurrence Cancelled"
 msgstr "Datum inställt"
 
-#: src/components/layouts/Event/index.tsx:131
+#: src/components/layouts/Event/index.tsx:132
 #: src/components/routes/event/OccurrencesTab/index.tsx:498
 msgid "Occurrence Schedule"
 msgstr "Datumschema"
@@ -16005,6 +16093,10 @@ msgstr "Av"
 #: src/components/modals/OfferWaitlistModal/index.tsx:229
 msgid "Offer"
 msgstr "Erbjud"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:127
+msgid "Offer merch, parking or drink tokens as add-ons, right in checkout."
+msgstr "Sälj merch, parkering eller dryckesbiljetter som tillägg direkt i kassan."
 
 #: src/components/common/WaitlistTable/index.tsx:80
 msgid "Offer Spot"
@@ -16117,7 +16209,7 @@ msgstr "den {position} {day}"
 msgid "On the day"
 msgstr "Samma dag"
 
-#: src/components/forms/ProductForm/index.tsx:452
+#: src/components/forms/ProductForm/index.tsx:453
 msgid "On the event page"
 msgstr "På evenemangssidan"
 
@@ -16202,6 +16294,10 @@ msgstr "Ett sista steg"
 #: src/ee/crm/components/ContactDrawer/MergeModal.tsx:35
 msgid "One of these addresses marked a campaign as spam, so the merged contact won't receive campaigns."
 msgstr "En av dessa adresser markerade en kampanj som skräppost, så den sammanslagna kontakten kommer inte att få kampanjer."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:27
+msgid "One of your dates is filling up"
+msgstr "Ett av dina datum börjar bli fullt"
 
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:57
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:69
@@ -16302,7 +16398,7 @@ msgstr "Endast kontoadministratörer kan ändra de här inställningarna."
 msgid "Only admins can manage team access."
 msgstr "Endast administratörer kan hantera teamets åtkomst."
 
-#: src/components/forms/ProductForm/index.tsx:560
+#: src/components/forms/ProductForm/index.tsx:561
 msgid "Only available as an add-on"
 msgstr "Tillgänglig endast som tillägg"
 
@@ -16456,6 +16552,7 @@ msgstr "Öppna"
 msgid "Open and click rates are a share of delivered emails and only cover streams with tracking turned on. Hard bounces are highlighted at 2% or more."
 msgstr "Öppnings- och klickfrekvenser är en andel av levererade e-postmeddelanden och gäller bara strömmar med spårning påslagen. Hårda studsar markeras från 2 %."
 
+#: src/components/common/FeatureTip/featureTipContent.ts:83
 #: src/ee/crm/components/EventDashboardAudience/index.tsx:163
 msgid "Open Audience"
 msgstr "Öppna Målgrupp"
@@ -16475,6 +16572,10 @@ msgstr "Öppna incheckning"
 #: src/components/routes/event/CheckInLists/index.tsx:58
 msgid "Open Check-In"
 msgstr "Öppna incheckning"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:54
+msgid "Open check-in lists"
+msgstr "Öppna incheckningslistor"
 
 #: src/components/common/CheckInListList/index.tsx:167
 #: src/components/common/CheckInListTable/index.tsx:165
@@ -16538,6 +16639,10 @@ msgstr "Öppna spelschema"
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:173
 msgid "Open your authenticator app, tap the + button and scan the code."
 msgstr "Öppna din autentiseringsapp, tryck på +-knappen och skanna koden."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:119
+msgid "Open your tickets"
+msgstr "Öppna dina biljetter"
 
 #: src/components/routes/admin/EmailDelivery/index.tsx:97
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:37
@@ -16824,7 +16929,7 @@ msgstr "Beställningsinnehavare"
 msgid "Order ID"
 msgstr "Order-ID"
 
-#: src/components/forms/ProductForm/index.tsx:531
+#: src/components/forms/ProductForm/index.tsx:532
 msgid "Order limits"
 msgstr "Ordergränser"
 
@@ -16933,7 +17038,7 @@ msgstr "ordrar"
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:65
 #: src/components/common/WidgetEditor/WidgetStats.tsx:16
 #: src/components/layouts/Admin/index.tsx:29
-#: src/components/layouts/Event/index.tsx:145
+#: src/components/layouts/Event/index.tsx:146
 #: src/components/modals/ManageOccurrenceModal/index.tsx:183
 #: src/components/routes/admin/Attribution/index.tsx:140
 #: src/components/routes/admin/Dashboard/index.tsx:224
@@ -17018,7 +17123,7 @@ msgstr "Arrangör"
 msgid "Organizer archived successfully"
 msgstr "Arrangören har arkiverats"
 
-#: src/components/layouts/Event/index.tsx:111
+#: src/components/layouts/Event/index.tsx:112
 #: src/components/layouts/OrganizerLayout/index.tsx:113
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:158
 msgid "Organizer Dashboard"
@@ -17156,7 +17261,7 @@ msgstr "Anpassning borttagen"
 msgid "Override the global default for this account."
 msgstr "Åsidosätt den globala standarden för detta konto."
 
-#: src/components/layouts/Event/index.tsx:117
+#: src/components/layouts/Event/index.tsx:118
 #: src/components/layouts/OrganizerLayout/index.tsx:131
 msgid "Overview"
 msgstr "Översikt"
@@ -17208,7 +17313,7 @@ msgstr "Sidor: {pageCount}"
 msgid "paid"
 msgstr "betald"
 
-#: src/components/forms/ProductForm/index.tsx:300
+#: src/components/forms/ProductForm/index.tsx:301
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:439
 msgid "Paid"
 msgstr "Betald"
@@ -17579,7 +17684,7 @@ msgstr "Väntande inbjudningar"
 msgid "Pending review"
 msgstr "Väntar på granskning"
 
-#: src/components/layouts/Event/index.tsx:259
+#: src/components/layouts/Event/index.tsx:260
 #: src/components/routes/admin/Messages/index.tsx:270
 #: src/utilites/eventSummary.ts:28
 msgid "Pending Review"
@@ -17908,6 +18013,10 @@ msgstr "Plan"
 msgid "Planning an event?"
 msgstr "Planerar du ett evenemang?"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:71
+msgid "Plans change. Tickets can too."
+msgstr "Planer ändras. Biljetter kan också."
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:50
 msgid "Platform"
 msgstr "Plattform"
@@ -17957,7 +18066,7 @@ msgstr "Kontrollera din e-postadress och ditt lösenord och försök igen"
 msgid "Please check your email is valid"
 msgstr "Kontrollera att din e-postadress är giltig"
 
-#: src/components/routes/settings/Profile/index.tsx:149
+#: src/components/routes/settings/Profile/index.tsx:153
 msgid "Please check your email to confirm your email address"
 msgstr "Kontrollera din e-post för att bekräfta din e-postadress"
 
@@ -18156,8 +18265,8 @@ msgstr "Förhandsgranska kassan för"
 msgid "Preview as"
 msgstr "Förhandsgranska som"
 
-#: src/components/layouts/Event/index.tsx:322
-#: src/components/layouts/Event/index.tsx:326
+#: src/components/layouts/Event/index.tsx:323
+#: src/components/layouts/Event/index.tsx:327
 msgid "Preview Event page"
 msgstr "Förhandsgranska evenemangssidan"
 
@@ -18195,7 +18304,7 @@ msgstr "Föregående foto"
 
 #: src/components/common/AttendeeTicket/index.tsx:156
 #: src/components/common/ProductsTable/index.tsx:93
-#: src/components/forms/ProductForm/index.tsx:324
+#: src/components/forms/ProductForm/index.tsx:325
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
 msgid "Price"
 msgstr "Pris"
@@ -18236,11 +18345,11 @@ msgstr "Pris detta datum"
 msgid "Price Tier"
 msgstr "Prisnivå"
 
-#: src/components/forms/ProductForm/index.tsx:357
+#: src/components/forms/ProductForm/index.tsx:358
 msgid "Price Tiers"
 msgstr "Prisnivåer"
 
-#: src/components/forms/ProductForm/index.tsx:292
+#: src/components/forms/ProductForm/index.tsx:293
 msgid "Pricing"
 msgstr "Priser"
 
@@ -18325,7 +18434,7 @@ msgstr "Behandlar order"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/common/WaitlistTable/index.tsx:167
-#: src/components/forms/ProductForm/index.tsx:239
+#: src/components/forms/ProductForm/index.tsx:240
 #: src/components/modals/ManageAttendeeModal/index.tsx:254
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
 #: src/components/routes/event/orders.tsx:68
@@ -18337,7 +18446,7 @@ msgstr "Produkt"
 msgid "Product answers"
 msgstr "Produktsvar"
 
-#: src/components/forms/ProductForm/index.tsx:278
+#: src/components/forms/ProductForm/index.tsx:279
 msgid "Product Category"
 msgstr "Produktkategori"
 
@@ -18357,7 +18466,7 @@ msgstr "Produkt borttagen"
 msgid "Product deleted successfully"
 msgstr "Produkten togs bort"
 
-#: src/components/forms/ProductForm/index.tsx:309
+#: src/components/forms/ProductForm/index.tsx:310
 msgid "Product Price Type"
 msgstr "Produktens pristyp"
 
@@ -18381,8 +18490,8 @@ msgstr "Produktinställningarna har sparats"
 msgid "Product Tier"
 msgstr "Produktnivå"
 
-#: src/components/forms/ProductForm/index.tsx:224
-#: src/components/forms/ProductForm/index.tsx:267
+#: src/components/forms/ProductForm/index.tsx:225
+#: src/components/forms/ProductForm/index.tsx:268
 msgid "Product Type"
 msgstr "Produkttyp"
 
@@ -18390,7 +18499,7 @@ msgstr "Produkttyp"
 msgid "Product Updated"
 msgstr "Produkt uppdaterad"
 
-#: src/components/routes/settings/Profile/index.tsx:251
+#: src/components/routes/settings/Profile/index.tsx:255
 msgid "Product updates"
 msgstr "Produktnyheter"
 
@@ -18428,7 +18537,7 @@ msgstr "Professionell"
 
 #: src/components/layouts/SettingsLayout/index.tsx:62
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:271
-#: src/components/routes/settings/Profile/index.tsx:170
+#: src/components/routes/settings/Profile/index.tsx:174
 msgid "Profile"
 msgstr "Profil"
 
@@ -18440,7 +18549,7 @@ msgstr "Profilen har skapats. Du kan lägga till bilder nu."
 msgid "Profile deleted"
 msgstr "Profilen har raderats"
 
-#: src/components/routes/settings/Profile/index.tsx:95
+#: src/components/routes/settings/Profile/index.tsx:99
 msgid "Profile updated successfully"
 msgstr "Profilen uppdaterades"
 
@@ -18479,7 +18588,7 @@ msgstr "Kampanjkod {0}"
 msgid "Promo code only"
 msgstr "Endast med kampanjkod"
 
-#: src/components/forms/ProductForm/index.tsx:620
+#: src/components/forms/ProductForm/index.tsx:621
 msgid "Promo Code page"
 msgstr "Sida för kampanjkoder"
 
@@ -18493,7 +18602,7 @@ msgstr "Kampanjkod krävs"
 msgid "Promo codes"
 msgstr "Kampanjkoder"
 
-#: src/components/layouts/Event/index.tsx:146
+#: src/components/layouts/Event/index.tsx:147
 #: src/components/routes/event/promo-codes.tsx:34
 msgid "Promo Codes"
 msgstr "Kampanjkoder"
@@ -18521,6 +18630,10 @@ msgstr "Ange minst ett adressfält (plats, gata, stad eller land)."
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:440
 msgid "Provide the following before Stripe's next review to keep payouts flowing."
 msgstr "Lämna följande före Stripes nästa granskning så att utbetalningarna fortsätter."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:106
+msgid "Psst. Secret tickets."
+msgstr "Psst. Hemliga biljetter."
 
 #: src/components/forms/ProductForm/ledgerSummaries.ts:184
 msgid "Public"
@@ -18858,7 +18971,7 @@ msgstr "Anledningar"
 
 #: src/components/routes/auth/AcceptInvitation/index.tsx:282
 #: src/components/routes/auth/Register/index.tsx:183
-#: src/components/routes/settings/Profile/index.tsx:252
+#: src/components/routes/settings/Profile/index.tsx:256
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:197
 msgid "Receive product updates from {0}."
 msgstr "Ta emot produktuppdateringar från {0}."
@@ -19126,7 +19239,7 @@ msgstr "Registrera ditt avsändarnamn hos ComReg, annars visas sms som \"Likely 
 msgid "Register your sender name with the ACMA (needs an ABN), or texts show as \"Unverified\". Texts end with an opt-out link."
 msgstr "Registrera ditt avsändarnamn hos ACMA (kräver ABN), annars visas sms som \"Unverified\". Sms slutar med en avregistreringslänk."
 
-#: src/components/layouts/Event/index.tsx:140
+#: src/components/layouts/Event/index.tsx:141
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:194
 msgid "Registration Questions"
 msgstr "Registreringsfrågor"
@@ -19151,7 +19264,7 @@ msgstr "Släpp {0} platser"
 msgid "Release {0} seats on {dateCount} dates"
 msgstr "Släpp {0} platser på {dateCount} datum"
 
-#: src/components/forms/ProductForm/index.tsx:391
+#: src/components/forms/ProductForm/index.tsx:392
 msgid "Release tiers in order"
 msgstr "Släpp nivåer i ordning"
 
@@ -19466,7 +19579,7 @@ msgstr "Rapportperiod: {currentLabel}"
 
 #: src/components/common/ReportWorkspace/index.tsx:73
 #: src/components/common/ReportWorkspace/index.tsx:79
-#: src/components/layouts/Event/index.tsx:121
+#: src/components/layouts/Event/index.tsx:122
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/routes/event/Reports/index.tsx:25
 #: src/components/routes/organizer/Reports/index.tsx:33
@@ -19585,13 +19698,13 @@ msgstr "Skicka bekräftelse igen"
 msgid "Resend Confirmation Email"
 msgstr "Skicka bekräftelsemail igen"
 
-#: src/components/layouts/Event/index.tsx:342
+#: src/components/layouts/Event/index.tsx:343
 #: src/components/modals/PublishEventModal/index.tsx:94
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:169
 msgid "Resend email"
 msgstr "Skicka e-post igen"
 
-#: src/components/routes/settings/Profile/index.tsx:162
+#: src/components/routes/settings/Profile/index.tsx:166
 msgid "Resend email confirmation"
 msgstr "Skicka e-postbekräftelse igen"
 
@@ -19999,7 +20112,7 @@ msgstr "Försäljning"
 msgid "Sale complete"
 msgstr "Försäljning slutförd"
 
-#: src/components/forms/ProductForm/index.tsx:438
+#: src/components/forms/ProductForm/index.tsx:439
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:196
 msgid "Sale End Date"
 msgstr "Slutdatum för försäljning"
@@ -20025,11 +20138,11 @@ msgstr "Försäljningen har gått ut"
 msgid "Sale Period"
 msgstr "Försäljningsperiod"
 
-#: src/components/forms/ProductForm/index.tsx:429
+#: src/components/forms/ProductForm/index.tsx:430
 msgid "Sale period dates apply across all dates in your schedule. To adjust prices, per-date quantities or availability for individual dates, use the overrides on the <0>Occurrence Schedule page</0>."
 msgstr "Försäljningsperiodens datum gäller för alla datum i ditt schema. För att justera priser, antal per datum eller tillgänglighet för enskilda datum använder du åsidosättningarna på <0>sidan Datumschema</0>."
 
-#: src/components/forms/ProductForm/index.tsx:436
+#: src/components/forms/ProductForm/index.tsx:437
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:192
 msgid "Sale Start Date"
 msgstr "Startdatum för försäljning"
@@ -20038,7 +20151,7 @@ msgstr "Startdatum för försäljning"
 msgid "Sale starts {0}"
 msgstr "Försäljningen startar {0}"
 
-#: src/components/forms/ProductForm/index.tsx:422
+#: src/components/forms/ProductForm/index.tsx:423
 msgid "Sale window"
 msgstr "Försäljningsperiod"
 
@@ -20412,6 +20525,10 @@ msgstr "Schemalägg \"{campaignTitle}\""
 msgid "Schedule ({slotRowCount})"
 msgstr "Schema ({slotRowCount})"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:64
+msgid "Schedule a reminder"
+msgstr "Schemalägg en påminnelse"
+
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:112
 msgid "Schedule added"
 msgstr "Schema tillagt"
@@ -20651,7 +20768,7 @@ msgstr "Sök arrangörer"
 msgid "Search organizers and events"
 msgstr "Sök arrangörer och evenemang"
 
-#: src/components/routes/event/products.tsx:74
+#: src/components/routes/event/products.tsx:79
 msgid "Search products"
 msgstr "Sök produkter"
 
@@ -20781,7 +20898,7 @@ msgstr "Platsförsäljning och tillbakahållna platser"
 msgid "Seat spacing"
 msgstr "Platsavstånd"
 
-#: src/components/layouts/Event/index.tsx:139
+#: src/components/layouts/Event/index.tsx:140
 #: src/components/routes/event/Reports/index.tsx:62
 #: src/ee/seating/components/routes/event/Seating/AttachSeatMap.tsx:40
 #: src/ee/seating/components/routes/event/Seating/index.tsx:62
@@ -20991,7 +21108,7 @@ msgstr "Välj deltagargrupp"
 msgid "Select camera"
 msgstr "Välj kamera"
 
-#: src/components/forms/ProductForm/index.tsx:281
+#: src/components/forms/ProductForm/index.tsx:282
 msgid "Select category..."
 msgstr "Välj kategori..."
 
@@ -21028,7 +21145,7 @@ msgstr "Välj produktnivå"
 msgid "Select products"
 msgstr "Välj produkter"
 
-#: src/components/forms/ProductForm/index.tsx:567
+#: src/components/forms/ProductForm/index.tsx:568
 msgid "Select products..."
 msgstr "Välj produkter..."
 
@@ -21059,7 +21176,7 @@ msgstr "Välj vilka deltagare som ska få detta meddelande"
 msgid "Select which events will trigger this webhook"
 msgstr "Välj vilka evenemang som ska utlösa denna webhook"
 
-#: src/components/forms/ProductForm/index.tsx:497
+#: src/components/forms/ProductForm/index.tsx:498
 msgid "Select..."
 msgstr "Välj..."
 
@@ -21108,6 +21225,10 @@ msgstr "Sälj vid dörren"
 msgid "Sell cash only"
 msgstr "Sälj endast kontant"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:126
+msgid "Sell more than the ticket"
+msgstr "Sälj mer än biljetten"
+
 #: src/components/layouts/AuthLayout/AuthShell.tsx:55
 #: src/components/routes/auth/Register/index.tsx:103
 msgid "Sell out your event."
@@ -21122,6 +21243,10 @@ msgstr "Sälj den här biljetten"
 #: src/ee/box-office/components/routes/event/BoxOffices/index.tsx:48
 msgid "Sell tickets at the door with cash, comps, or a card reader."
 msgstr "Sälj biljetter vid dörren med kontanter, fribiljetter eller kortläsare."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:90
+msgid "Sell tickets on your own website"
+msgstr "Sälj biljetter på din egen webbplats"
 
 #: src/components/common/WidgetEditor/index.tsx:232
 msgid "Sell tickets on your own website. Pick a widget, then paste its code into your site."
@@ -21147,7 +21272,7 @@ msgstr "Säljer som"
 msgid "Selling as {signedInName}"
 msgstr "Säljer som {signedInName}"
 
-#: src/components/forms/ProductForm/index.tsx:601
+#: src/components/forms/ProductForm/index.tsx:602
 msgid "Selling fast 🔥"
 msgstr "Säljer snabbt 🔥"
 
@@ -21521,6 +21646,10 @@ msgstr "Ange som obegränsat (ta bort gränsen)"
 msgid "Set up"
 msgstr "Ställ in"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:108
+msgid "Set up a hidden ticket"
+msgstr "Skapa en dold biljett"
+
 #: src/components/routes/event/OccurrencesTab/index.tsx:608
 msgid "Set up a recurring schedule to automatically create dates, or add them one at a time."
 msgstr "Ställ in ett återkommande schema så att datum skapas automatiskt, eller lägg till dem ett i taget."
@@ -21555,6 +21684,10 @@ msgstr "Konfigurera sms"
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:99
 msgid "Set up the tickets you'll sell and their prices"
 msgstr "Ange biljetterna du ska sälja och deras priser"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:73
+msgid "Set up transfers"
+msgstr "Ställ in överlåtelser"
 
 #: src/components/routes/settings/Security/EnableTwoFactorModal.tsx:15
 msgid "Set up two-factor authentication"
@@ -21594,7 +21727,7 @@ msgstr "Inställningar"
 msgid "Settings section"
 msgstr "Inställningsavsnitt"
 
-#: src/components/layouts/Event/index.tsx:128
+#: src/components/layouts/Event/index.tsx:129
 msgid "Setup & Design"
 msgstr "Konfiguration och design"
 
@@ -21639,13 +21772,17 @@ msgstr "Dela"
 msgid "Share \"{name}\""
 msgstr "Dela \"{name}\""
 
+#: src/components/common/FeatureTip/featureTipContent.ts:53
+msgid "Share a check-in list with your door team. They scan tickets with their phone camera, no account needed."
+msgstr "Dela en incheckningslista med teamet vid entrén. De skannar biljetter med mobilkameran, utan konto."
+
 #: src/components/common/AffiliateTable/index.tsx:161
 #: src/components/common/AffiliateTable/index.tsx:227
 msgid "Share Affiliate Link"
 msgstr "Dela affiliate-länk"
 
-#: src/components/layouts/Event/index.tsx:279
-#: src/components/layouts/Event/index.tsx:285
+#: src/components/layouts/Event/index.tsx:280
+#: src/components/layouts/Event/index.tsx:286
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:101
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:130
 msgid "Share Event"
@@ -21737,7 +21874,7 @@ msgstr "Visa i kassan"
 msgid "Show attendee notes to non-logged-in staff"
 msgstr "Visa deltagaranteckningar för personal som inte är inloggad"
 
-#: src/components/forms/ProductForm/index.tsx:459
+#: src/components/forms/ProductForm/index.tsx:460
 msgid "Show available product quantity"
 msgstr "Visa tillgängligt produktantal"
 
@@ -21851,6 +21988,10 @@ msgstr "Visa kryssruta för sms-samtycke"
 #: src/components/routes/organizer/Settings/Sections/EventDefaults/index.tsx:136
 msgid "Show text message opt-in checkbox by default"
 msgstr "Visa kryssruta för sms-samtycke som standard"
+
+#: src/components/routes/settings/Profile/index.tsx:268
+msgid "Show the occasional tip in the event sidebar about features that fit what you're working on"
+msgstr "Visa då och då tips i evenemangets sidofält om funktioner som passar det du arbetar med"
 
 #: src/components/forms/QuestionForm/index.tsx:254
 msgid "Show this question"
@@ -22511,7 +22652,7 @@ msgstr "Något gick fel. Försök igen senare."
 
 #: src/components/common/StatusToggle/index.tsx:75
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
-#: src/components/layouts/Event/index.tsx:103
+#: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:197
 #: src/components/routes/admin/DeletionRequests/index.tsx:69
 #: src/components/routes/admin/Users/index.tsx:33
@@ -22528,8 +22669,8 @@ msgstr "Något gick fel. Försök igen senare."
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:123
 #: src/components/routes/settings/ApiKeys/index.tsx:81
-#: src/components/routes/settings/Profile/index.tsx:129
-#: src/components/routes/settings/Profile/index.tsx:139
+#: src/components/routes/settings/Profile/index.tsx:133
+#: src/components/routes/settings/Profile/index.tsx:143
 #: src/components/routes/settings/Security/DisableTwoFactorModal.tsx:46
 #: src/components/routes/settings/Security/index.tsx:52
 #: src/components/routes/settings/Security/index.tsx:100
@@ -23337,7 +23478,7 @@ msgstr "Standardinställningar för plattformsavgifter uppdaterades"
 msgid "Successfully Updated Platform Fee Settings"
 msgstr "Inställningar för plattformsavgifter uppdaterades"
 
-#: src/components/modals/EditProductModal/index.tsx:106
+#: src/components/modals/EditProductModal/index.tsx:110
 msgid "Successfully updated product"
 msgstr "Produkt uppdaterad"
 
@@ -23481,7 +23622,7 @@ msgid "System Default"
 msgstr "Systemstandard"
 
 #: src/components/common/CapacityHelp/index.tsx:65
-#: src/components/forms/ProductForm/index.tsx:209
+#: src/components/forms/ProductForm/index.tsx:210
 msgid "T-shirt"
 msgstr "T-shirt"
 
@@ -23490,7 +23631,7 @@ msgstr "T-shirt"
 msgid "T-shirt size"
 msgstr "T-shirtstorlek"
 
-#: src/components/forms/ProductForm/index.tsx:240
+#: src/components/forms/ProductForm/index.tsx:241
 msgid "T-shirts, mugs and more"
 msgstr "T-shirts, muggar och mycket mer"
 
@@ -23636,12 +23777,12 @@ msgid "Tax updated"
 msgstr "Skatt uppdaterad"
 
 #: src/components/common/InlineOrderSummary/index.tsx:195
-#: src/components/forms/ProductForm/index.tsx:499
+#: src/components/forms/ProductForm/index.tsx:500
 #: src/components/routes/settings/TaxesAndFees/index.tsx:123
 msgid "Taxes"
 msgstr "Moms"
 
-#: src/components/forms/ProductForm/index.tsx:489
+#: src/components/forms/ProductForm/index.tsx:490
 msgid "Taxes & fees"
 msgstr "Skatter och avgifter"
 
@@ -23654,11 +23795,11 @@ msgstr "Moms och avgifter tillämpade"
 msgid "Taxes and fees"
 msgstr "Skatter och avgifter"
 
-#: src/components/forms/ProductForm/index.tsx:496
+#: src/components/forms/ProductForm/index.tsx:497
 msgid "Taxes and Fees"
 msgstr "Moms och avgifter"
 
-#: src/components/layouts/Event/index.tsx:168
+#: src/components/layouts/Event/index.tsx:169
 #: src/components/layouts/OrganizerLayout/index.tsx:184
 #: src/components/layouts/SettingsLayout/index.tsx:67
 #: src/components/routes/event/Team/index.tsx:13
@@ -23667,7 +23808,7 @@ msgstr "Moms och avgifter"
 msgid "Team"
 msgstr "Team"
 
-#: src/components/layouts/Event/index.tsx:169
+#: src/components/layouts/Event/index.tsx:170
 #: src/components/layouts/OrganizerLayout/index.tsx:185
 msgid "Team Access"
 msgstr "Teamåtkomst"
@@ -24512,7 +24653,7 @@ msgstr "Dessa siffror är vägledande. Din Stripe-instrumentpanel har den fullst
 msgid "These people opted in to marketing emails from us"
 msgstr "De här personerna har tackat ja till marknadsföringsmejl från oss"
 
-#: src/components/forms/ProductForm/index.tsx:360
+#: src/components/forms/ProductForm/index.tsx:361
 msgid "These prices apply across all dates in your schedule, and each tier's quantity can be per date or a total across all dates. Sale dates on tiers apply globally. You can override prices and per-date quantities for individual dates on the <0>Occurrence Schedule page</0>."
 msgstr "Dessa priser gäller för alla datum i ditt schema, och varje nivås antal kan vara per datum eller ett totalt antal för alla datum. Försäljningsdatum för nivåer gäller globalt. Du kan åsidosätta priser och antal per datum för enskilda datum på <0>sidan Datumschema</0>."
 
@@ -24889,7 +25030,7 @@ msgstr "Det här evenemanget är inte publicerat. Försäljningar registreras ä
 msgid "This event is open to healthcare professionals only."
 msgstr "Det här evenemanget är endast öppet för vårdpersonal."
 
-#: src/components/layouts/Event/index.tsx:203
+#: src/components/layouts/Event/index.tsx:204
 msgid "This event is pending manual review and cannot be published until the review is complete."
 msgstr "Det här evenemanget väntar på manuell granskning och kan inte publiceras förrän granskningen är klar."
 
@@ -25117,7 +25258,7 @@ msgstr "Den här arrangören"
 msgid "This organizer profile is not published yet"
 msgstr "Den här arrangörsprofilen är inte publicerad ännu"
 
-#: src/components/forms/ProductForm/index.tsx:625
+#: src/components/forms/ProductForm/index.tsx:626
 msgid "This overrides all visibility settings and will hide the product from all customers."
 msgstr "Detta åsidosätter alla synlighetsinställningar och döljer produkten för alla kunder."
 
@@ -25145,7 +25286,7 @@ msgstr "Den här produkten är markerad på evenemangssidan"
 msgid "This product is sold out"
 msgstr "Den här produkten är slutsåld"
 
-#: src/components/forms/ProductForm/index.tsx:561
+#: src/components/forms/ProductForm/index.tsx:562
 msgid "This product won't appear on the event page on its own — buyers only see it as an add-on to the products it's attached to."
 msgstr "Den här produkten visas inte separat på evenemangssidan – köpare ser den bara som tillägg till de produkter den är kopplad till."
 
@@ -25347,7 +25488,7 @@ msgstr "biljett"
 #: src/components/common/AttendeeTicket/index.tsx:149
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
-#: src/components/forms/ProductForm/index.tsx:232
+#: src/components/forms/ProductForm/index.tsx:233
 #: src/components/modals/CreateAttendeeModal/index.tsx:247
 #: src/components/modals/ManageAttendeeModal/index.tsx:150
 #: src/components/modals/ManageAttendeeModal/index.tsx:294
@@ -25388,7 +25529,7 @@ msgstr "Biljettdesign"
 msgid "Ticket design saved successfully"
 msgstr "Biljettdesignen sparades"
 
-#: src/components/layouts/Event/index.tsx:138
+#: src/components/layouts/Event/index.tsx:139
 msgid "Ticket Designer"
 msgstr "Biljettdesigner"
 
@@ -25454,7 +25595,7 @@ msgstr "Biljettlogotyp"
 msgid "Ticket Not Found"
 msgstr "Biljett hittades inte"
 
-#: src/components/routes/event/products.tsx:136
+#: src/components/routes/event/products.tsx:141
 msgid "Ticket or Product"
 msgstr "Biljett eller produkt"
 
@@ -25466,7 +25607,7 @@ msgstr "Biljettförhandsvisning för"
 msgid "Ticket price"
 msgstr "Biljettpris"
 
-#: src/components/layouts/Event/index.tsx:156
+#: src/components/layouts/Event/index.tsx:157
 #: src/components/routes/event/Resale/index.tsx:72
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:260
 msgid "Ticket resale"
@@ -25533,7 +25674,7 @@ msgstr "Biljetten avbokades"
 msgid "Ticket was used"
 msgstr "Biljetten användes"
 
-#: src/components/layouts/Event/index.tsx:143
+#: src/components/layouts/Event/index.tsx:144
 msgid "Ticketing & Sales"
 msgstr "Biljetter och försäljning"
 
@@ -25555,8 +25696,8 @@ msgstr "biljetter"
 msgid "Tickets"
 msgstr "Biljetter"
 
-#: src/components/layouts/Event/index.tsx:144
-#: src/components/routes/event/products.tsx:68
+#: src/components/layouts/Event/index.tsx:145
+#: src/components/routes/event/products.tsx:73
 msgid "Tickets & Products"
 msgstr "Biljetter och produkter"
 
@@ -25658,11 +25799,11 @@ msgstr "Biljetter: {ticketsLabel}. Vanlig närvaro: {usualRate}."
 msgid "Tier {0}"
 msgstr "Nivå {0}"
 
-#: src/components/forms/ProductForm/index.tsx:351
+#: src/components/forms/ProductForm/index.tsx:352
 msgid "Tiered products allow you to offer multiple price options for the same product. This is perfect for early bird products, or offering different price options for different groups of people."
 msgstr "Produkter med nivåer låter dig erbjuda flera prisalternativ för samma produkt. Perfekt för early bird-produkter eller för att erbjuda olika priser till olika grupper."
 
-#: src/components/forms/ProductForm/index.tsx:303
+#: src/components/forms/ProductForm/index.tsx:304
 msgid "Tiers"
 msgstr "Nivåer"
 
@@ -25747,7 +25888,7 @@ msgstr "Spelschema"
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:171
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:491
 #: src/components/routes/settings/Account/index.tsx:96
-#: src/components/routes/settings/Profile/index.tsx:239
+#: src/components/routes/settings/Profile/index.tsx:243
 #: src/components/routes/welcome/FirstEventStep.tsx:276
 msgid "Timezone"
 msgstr "Tidszon"
@@ -25759,6 +25900,14 @@ msgstr "Tidszon krävs"
 #: src/components/common/ThemeColorControls/index.tsx:111
 msgid "Tints the blurred cover image behind your page"
 msgstr "Tonar den suddiga omslagsbilden bakom din sida"
+
+#: src/components/common/FeatureTip/index.tsx:121
+msgid "Tip"
+msgstr "Tips"
+
+#: src/components/common/FeatureTip/index.tsx:108
+msgid "Tips are off. You can turn them back on in your <0>profile</0>."
+msgstr "Tipsen är avstängda. Du kan slå på dem igen i din <0>profil</0>."
 
 #: src/components/routes/admin/Announcements/index.tsx:119
 #: src/components/routes/admin/Announcements/index.tsx:391
@@ -25784,7 +25933,7 @@ msgstr "till"
 msgid "To"
 msgstr "Till"
 
-#: src/components/routes/settings/Profile/index.tsx:287
+#: src/components/routes/settings/Profile/index.tsx:305
 msgid "To change the email you sign in with, confirm it's you. We'll send a confirmation link to {0}."
 msgstr "Bekräfta att det är du för att ändra e-postadressen du loggar in med. Vi skickar en bekräftelselänk till {0}."
 
@@ -26123,6 +26272,10 @@ msgstr "Stäng av vidareförsäljning"
 msgid "Turn off ticket resale?"
 msgstr "Stänga av vidareförsäljning av biljetter?"
 
+#: src/components/common/FeatureTip/index.tsx:98
+msgid "Turn off tips"
+msgstr "Stäng av tips"
+
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:53
 msgid "Turn off to set the height yourself: give the widget element a height on your page and the widget fills it."
 msgstr "Stäng av för att ställa in höjden själv: ge widgetelementet en höjd på din sida så fyller widgeten ut den."
@@ -26161,6 +26314,10 @@ msgstr "Slå på vidareförsäljning"
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:106
 msgid "Turn on sign-in with {providerName} and verify a domain first."
 msgstr "Slå på inloggning med {providerName} och verifiera en domän först."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:46
+msgid "Turn on the waitlist"
+msgstr "Slå på väntelistan"
 
 #: src/components/routes/event/Resale/ResaleSettings.tsx:47
 msgid "Turn on ticket resale?"
@@ -26972,7 +27129,7 @@ msgstr "Använde förturslänken, eller klickade och beställde sedan"
 msgid "Used to measure and personalise ads."
 msgstr "Används för att mäta och anpassa annonser."
 
-#: src/components/routes/settings/Profile/index.tsx:216
+#: src/components/routes/settings/Profile/index.tsx:220
 msgid "Used to sign in. Changing it sends a confirmation link to the new address."
 msgstr "Används för att logga in. Om du ändrar den skickas en bekräftelselänk till den nya adressen."
 
@@ -27194,7 +27351,7 @@ msgstr "Verifiera e-postadress"
 msgid "Verify recovery code"
 msgstr "Verifiera återställningskod"
 
-#: src/components/layouts/Event/index.tsx:339
+#: src/components/layouts/Event/index.tsx:340
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:163
 msgid "Verify your email"
 msgstr "Verifiera din e-postadress"
@@ -27335,7 +27492,7 @@ msgstr "Visa meddelande"
 msgid "View on event page"
 msgstr "Visa på evenemangssidan"
 
-#: src/components/layouts/Event/index.tsx:249
+#: src/components/layouts/Event/index.tsx:250
 #: src/components/layouts/OrganizerLayout/index.tsx:288
 msgid "View only"
 msgstr "Endast visning"
@@ -27418,7 +27575,7 @@ msgstr "Vimeo"
 msgid "VIP check-in list"
 msgstr "VIP-incheckningslista"
 
-#: src/components/forms/ProductForm/index.tsx:209
+#: src/components/forms/ProductForm/index.tsx:210
 msgid "VIP Ticket"
 msgstr "VIP-biljett"
 
@@ -27491,9 +27648,9 @@ msgstr "Väntar på bekräftelse"
 msgid "Waiting to send"
 msgstr "Väntar på att skickas"
 
-#: src/components/forms/ProductForm/index.tsx:471
+#: src/components/forms/ProductForm/index.tsx:472
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
-#: src/components/layouts/Event/index.tsx:155
+#: src/components/layouts/Event/index.tsx:156
 #: src/components/routes/event/Settings/index.tsx:90
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:56
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -28157,7 +28314,7 @@ msgstr "Webhooken skickar inga notiser"
 msgid "Webhook will send notifications"
 msgstr "Webhooken skickar notiser"
 
-#: src/components/layouts/Event/index.tsx:167
+#: src/components/layouts/Event/index.tsx:168
 #: src/components/layouts/OrganizerLayout/index.tsx:182
 #: src/components/modals/DuplicateEventModal/index.tsx:167
 #: src/components/routes/event/Webhooks/index.tsx:74
@@ -28226,7 +28383,7 @@ msgstr "Hälsa"
 msgid "What"
 msgstr "Vad"
 
-#: src/components/forms/ProductForm/index.tsx:350
+#: src/components/forms/ProductForm/index.tsx:351
 msgid "What are Tiered Products?"
 msgstr "Vad är nivåindelade produkter?"
 
@@ -28535,6 +28692,10 @@ msgstr "Vem får det"
 msgid "Who's on?"
 msgstr "Vem står på scen?"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:98
+msgid "Who's selling your tickets?"
+msgstr "Vem säljer dina biljetter?"
+
 #: src/components/common/TeamAccessFields/index.tsx:112
 #: src/components/common/TeamAccessPanel/index.tsx:90
 #: src/components/routes/settings/Team/MemberRow.tsx:45
@@ -28557,7 +28718,7 @@ msgstr "Widget skapad"
 msgid "Widget deleted"
 msgstr "Widget borttagen"
 
-#: src/components/layouts/Event/index.tsx:166
+#: src/components/layouts/Event/index.tsx:167
 #: src/components/layouts/OrganizerLayout/index.tsx:174
 msgid "Widget Embed"
 msgstr "Bädda in widget"
@@ -28729,7 +28890,7 @@ msgstr "Ja – jag har ett giltigt EU-momsregistreringsnummer"
 msgid "Yes, cancel my order"
 msgstr "Ja, avbryt min order"
 
-#: src/components/forms/ProductForm/index.tsx:523
+#: src/components/forms/ProductForm/index.tsx:524
 msgid "Yes, remove them"
 msgstr "Ja, ta bort dem"
 
@@ -28816,7 +28977,7 @@ msgstr "Du kan välja upp till {max} platser per beställning"
 msgid "You can configure additional service fees and taxes in your account settings."
 msgstr "Du kan konfigurera ytterligare serviceavgifter och skatter i dina kontoinställningar."
 
-#: src/components/forms/ProductForm/index.tsx:617
+#: src/components/forms/ProductForm/index.tsx:618
 msgid "You can create a promo code which targets this product on the"
 msgstr "Du kan skapa en kampanjkod som riktar sig mot den här produkten på"
 
@@ -28880,7 +29041,7 @@ msgstr "Du kan inte använda den här biljetten medan den är utlagd."
 msgid "You cannot archive the last active organizer on your account."
 msgstr "Du kan inte arkivera den sista aktiva arrangören på ditt konto."
 
-#: src/components/forms/ProductForm/index.tsx:218
+#: src/components/forms/ProductForm/index.tsx:219
 msgid "You cannot change the product type as there are attendees associated with this product."
 msgstr "Du kan inte ändra produkttyp eftersom det finns deltagare kopplade till den här produkten."
 
@@ -28905,7 +29066,7 @@ msgstr "Du har ändrat leverantörsuppgifterna, så ange klienthemligheten igen.
 msgid "You confirmed it's you. Continue within a few minutes."
 msgstr "Du har bekräftat att det är du. Fortsätt inom några minuter."
 
-#: src/components/layouts/Event/index.tsx:232
+#: src/components/layouts/Event/index.tsx:233
 msgid "You don't have access to this event"
 msgstr "Du har inte åtkomst till det här evenemanget"
 
@@ -28937,7 +29098,7 @@ msgstr "Du har nått din meddelandegräns."
 msgid "You have run out of time to complete your order."
 msgstr "Tiden för att slutföra din order har gått ut."
 
-#: src/components/forms/ProductForm/index.tsx:521
+#: src/components/forms/ProductForm/index.tsx:522
 msgid "You have taxes and fees added to a Free Product. Would you like to remove them?"
 msgstr "Du har lagt till skatter och avgifter på en gratis produkt. Vill du ta bort dem?"
 
@@ -29276,7 +29437,7 @@ msgstr "Dina uppgifter"
 msgid "Your Email"
 msgstr "Din e-postadress"
 
-#: src/components/routes/settings/Profile/index.tsx:176
+#: src/components/routes/settings/Profile/index.tsx:180
 msgid "Your email request change to <0>{0}</0> is pending. Please check your email to confirm"
 msgstr "Din begäran om att ändra e-postadress till <0>{0}</0> väntar. Kontrollera din e-post för att bekräfta."
 
@@ -29369,7 +29530,7 @@ msgstr "Ditt namn"
 msgid "Your Name"
 msgstr "Ditt namn"
 
-#: src/components/routes/settings/Profile/index.tsx:171
+#: src/components/routes/settings/Profile/index.tsx:175
 msgid "Your name, sign-in email and preferences."
 msgstr "Ditt namn, din inloggningsadress och dina inställningar."
 

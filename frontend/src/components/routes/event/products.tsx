@@ -7,6 +7,7 @@ import {IconCategory, IconChevronDown, IconDownload, IconPlus, IconShoppingCart}
 import {PageTitle} from "../../common/PageTitle";
 import {PageBody} from "../../common/PageBody";
 import {CreateProductModal} from "../../modals/CreateProductModal";
+import {EditProductModal} from "../../modals/EditProductModal";
 import {ProductCategoryList} from "../../common/ProductsTable";
 import {ToolBar} from "../../common/ToolBar";
 import {TableSkeleton} from "../../common/TableSkeleton";
@@ -22,6 +23,8 @@ import {productClient} from "../../../api/product.client.ts";
 import {downloadBinary} from "../../../utilites/download.ts";
 import {showError} from "../../../utilites/notifications.tsx";
 
+const WAITLIST_PRODUCT_HASH = /^#waitlist-(\d+)$/;
+
 export const Products = () => {
     const [createProductModalOpen, {
         open: openCreateProductModal,
@@ -36,6 +39,7 @@ export const Products = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategoryId, setSelectedCategoryId] = useState<IdParam>();
     const [isExporting, setIsExporting] = useState(false);
+    const [waitlistProductId, setWaitlistProductId] = useState<string>();
 
     const productCategoriesQuery = useGetEventProductCategories(eventId);
     const productCategories = productCategoriesQuery?.data?.data;
@@ -43,6 +47,7 @@ export const Products = () => {
     const {can, isReadOnly} = useAccess();
     const canViewFinancials = can('VIEW_FINANCIALS');
     useUrlHash('create-product', () => !isReadOnly && openCreateProductModal());
+    useUrlHash(WAITLIST_PRODUCT_HASH, (matches) => !isReadOnly && matches && setWaitlistProductId(matches[1]));
 
     const openCreateProduct = (categoryId: IdParam) => {
         setSelectedCategoryId(() => categoryId);
@@ -166,6 +171,13 @@ export const Products = () => {
                                     isOpen={createProductModalOpen}/>}
             {createProductCategoryModalOpen && <CreateProductCategoryModal onClose={closeCreateProductCategoryModal}
                                                                            isOpen={createProductCategoryModalOpen}/>}
+            {waitlistProductId && (
+                <EditProductModal
+                    productId={waitlistProductId}
+                    initialOpenRow="waitlist"
+                    onClose={() => setWaitlistProductId(undefined)}
+                />
+            )}
         </PageBody>
     );
 };
