@@ -26,6 +26,29 @@ class RejectPublishedSecretsTest extends TestCase
             ->assertHeader('Access-Control-Allow-Origin', 'https://tickets.example.com');
     }
 
+    public function test_requests_are_refused_while_a_published_jwt_placeholder_is_configured(): void
+    {
+        config(['jwt.secret' => 'your_generated_jwt_secret']);
+
+        $this->getJson('/public/instance')->assertStatus(503);
+    }
+
+    public function test_requests_are_refused_while_the_example_app_key_is_configured(): void
+    {
+        config(['app.key' => 'base64:DwMidgIu8YVSEg0BLMrh5JS2dk1POpCn3rvDaZk3fEQ=']);
+
+        $this->getJson('/public/instance')->assertStatus(503);
+    }
+
+    public function test_development_secrets_are_allowed_locally_but_refused_in_production(): void
+    {
+        $this->getJson('/public/instance')->assertOk();
+
+        $this->app['env'] = 'production';
+
+        $this->getJson('/public/instance')->assertStatus(503);
+    }
+
     public function test_requests_are_served_with_installation_specific_secrets(): void
     {
         $this->getJson('/public/instance')->assertOk();

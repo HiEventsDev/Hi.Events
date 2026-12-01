@@ -9,6 +9,7 @@ use HiEvents\Resources\Organizer\OrganizerSettingsResource;
 use HiEvents\Services\Application\Handlers\Organizer\DTO\PartialUpdateOrganizerSettingsDTO;
 use HiEvents\Services\Application\Handlers\Organizer\Settings\PartialUpdateOrganizerSettingsHandler;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Arr;
 
 class PartialUpdateOrganizerSettingsAction extends BaseAction
 {
@@ -20,12 +21,11 @@ class PartialUpdateOrganizerSettingsAction extends BaseAction
     {
         $this->isActionAuthorized($organizerId, OrganizerDomainObject::class);
 
-        $request->merge([
-            'accountId' => $this->getAuthenticatedAccountId(),
-            'organizerId' => $organizerId,
-        ]);
-
-        $organizerSettings = $this->handler->handle(PartialUpdateOrganizerSettingsDTO::from($request->all()));
+        $organizerSettings = $this->handler->handle(PartialUpdateOrganizerSettingsDTO::from([
+            ...Arr::except($request->all(), ['organizerId', 'accountId', 'organizer_id', 'account_id']),
+            'organizer_id' => $organizerId,
+            'account_id' => $this->getAuthenticatedAccountId(),
+        ]));
 
         return $this->resourceResponse(
             resource: OrganizerSettingsResource::class,
