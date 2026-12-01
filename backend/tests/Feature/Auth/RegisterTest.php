@@ -296,6 +296,34 @@ class RegisterTest extends TestCase
         $this->assertSame(429, $statuses[3]);
     }
 
+    public function test_an_invite_token_assigns_its_account_configuration(): void
+    {
+        Config::set('app.disable_registration', false);
+        $configuration = AccountConfiguration::create([
+            'name' => 'Invited',
+            'is_system_default' => false,
+            'application_fees' => ['percentage' => 0, 'fixed' => 0],
+        ]);
+
+        $this->postJson(self::REGISTER_ROUTE, $this->registrationPayload([
+            'invite_token' => encrypt(['account_configuration_id' => $configuration->id]),
+        ]))->assertCreated();
+
+        $this->assertSame(
+            $configuration->id,
+            Account::query()->where('email', 'new.organizer@example.com')->value('account_configuration_id'),
+        );
+    }
+
+    public function test_an_invite_token_without_an_array_payload_is_rejected(): void
+    {
+        Config::set('app.disable_registration', false);
+
+        $this->postJson(self::REGISTER_ROUTE, $this->registrationPayload([
+            'invite_token' => encrypt('not-an-array'),
+        ]))->assertJsonValidationErrors(['invite_token']);
+    }
+
     private function registrationPayload(array $overrides = []): array
     {
         return [
