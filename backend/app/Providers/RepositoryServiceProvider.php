@@ -88,6 +88,7 @@ use HiEvents\Repository\Eloquent\EventSpaceRepository;
 use HiEvents\Repository\Eloquent\EventSpamCheckRepository;
 use HiEvents\Repository\Eloquent\EventStatisticRepository;
 use HiEvents\Repository\Eloquent\FeatureFlagRepository;
+use HiEvents\Repository\Eloquent\FeatureTipDismissalRepository;
 use HiEvents\Repository\Eloquent\ImageRepository;
 use HiEvents\Repository\Eloquent\InvoiceRepository;
 use HiEvents\Repository\Eloquent\LifecycleEmailTemplateRepository;
@@ -171,6 +172,7 @@ use HiEvents\Repository\Interfaces\EventSpaceRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSpamCheckRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\FeatureFlagRepositoryInterface;
+use HiEvents\Repository\Interfaces\FeatureTipDismissalRepositoryInterface;
 use HiEvents\Repository\Interfaces\ImageRepositoryInterface;
 use HiEvents\Repository\Interfaces\InvoiceRepositoryInterface;
 use HiEvents\Repository\Interfaces\LifecycleEmailTemplateRepositoryInterface;
@@ -317,6 +319,7 @@ class RepositoryServiceProvider extends ServiceProvider
         AccountSubscriptionRepositoryInterface::class => AccountSubscriptionRepository::class,
         AnnouncementRepositoryInterface::class => AnnouncementRepository::class,
         AnnouncementUserRepositoryInterface::class => AnnouncementUserRepository::class,
+        FeatureTipDismissalRepositoryInterface::class => FeatureTipDismissalRepository::class,
         WaitlistEntryRepositoryInterface::class => WaitlistEntryRepository::class,
         WidgetRepositoryInterface::class => WidgetRepository::class,
         UserIdentityRepositoryInterface::class => UserIdentityRepository::class,

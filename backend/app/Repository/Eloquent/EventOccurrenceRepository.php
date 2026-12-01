@@ -49,6 +49,29 @@ class EventOccurrenceRepository extends BaseRepository implements EventOccurrenc
             ->all());
     }
 
+    public function findNextUnfinishedForEvent(int $eventId): ?EventOccurrenceDomainObject
+    {
+        $model = $this->runQuery(fn () => EventOccurrence::query()
+            ->where(EventOccurrenceDomainObjectAbstract::EVENT_ID, $eventId)
+            ->where(EventOccurrenceDomainObjectAbstract::STATUS, '!=', EventOccurrenceStatus::CANCELLED->name)
+            ->whereRaw('COALESCE(end_date, start_date) > ?', [now()])
+            ->orderBy(EventOccurrenceDomainObjectAbstract::START_DATE)
+            ->first());
+
+        return $model === null ? null : $this->handleSingleResult($model);
+    }
+
+    public function hasUpcomingAtCapacityRatio(int $eventId, float $ratio): bool
+    {
+        return $this->runQuery(fn () => EventOccurrence::query()
+            ->where(EventOccurrenceDomainObjectAbstract::EVENT_ID, $eventId)
+            ->where(EventOccurrenceDomainObjectAbstract::STATUS, '!=', EventOccurrenceStatus::CANCELLED->name)
+            ->where(EventOccurrenceDomainObjectAbstract::START_DATE, '>', now())
+            ->where(EventOccurrenceDomainObjectAbstract::CAPACITY, '>', 0)
+            ->whereRaw('used_capacity >= capacity * CAST(? AS numeric)', [$ratio])
+            ->exists());
+    }
+
     public function findByEventId(int $eventId, QueryParamsDTO $params): LengthAwarePaginator
     {
         $this->model = $this->model->newQuery()->orderBy(

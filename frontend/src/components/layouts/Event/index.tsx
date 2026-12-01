@@ -52,6 +52,7 @@ import {useDisclosure} from "@mantine/hooks";
 import {TopBarButton} from "../../common/TopBarButton";
 import {useWindowWidth} from "../../../hooks/useWindowWidth.ts";
 import {SidebarCallout} from "../../common/SidebarCallout";
+import {EventFeatureTip} from "../../common/FeatureTip";
 import {useGetMe} from "../../../queries/useGetMe.ts";
 import {FeatureFlag} from "../../../constants/featureFlags.ts";
 import {useResendEmailConfirmation} from "../../../mutations/useResendEmailConfirmation.ts";
@@ -342,7 +343,7 @@ const EventLayout = () => {
                             buttonText={t`Resend email`}
                             onClick={() => handleEmailConfirmationResend()}
                         />
-                    ) : null)
+                    ) : (eventId ? <EventFeatureTip key={eventId} eventId={eventId}/> : null))
                 }
             />
         </OrganizerDatesProvider>

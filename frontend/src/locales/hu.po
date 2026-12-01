@@ -13,12 +13,12 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/layouts/Event/index.tsx:262
+#: src/components/layouts/Event/index.tsx:263
 #: src/components/layouts/OrganizerLayout/index.tsx:299
 msgid "- Click to Publish"
 msgstr "- Kattintson a közzétételhez"
 
-#: src/components/layouts/Event/index.tsx:264
+#: src/components/layouts/Event/index.tsx:265
 #: src/components/layouts/OrganizerLayout/index.tsx:301
 msgid "- Click to Unpublish"
 msgstr "- Kattintson a visszavonáshoz"
@@ -645,6 +645,10 @@ msgstr "{days, plural, one {# nappal minden időpont előtt · jegytulajdonosok}
 msgid "{days, plural, one {# day} other {# days}}"
 msgstr "{days, plural, one {# nap} other {# nap}}"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:22
+msgid "{days, plural, one {Doors open in # day} other {Doors open in # days}}"
+msgstr "{days, plural, one {Kapunyitás # nap múlva} other {Kapunyitás # nap múlva}}"
+
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:25
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:47
 msgid "{days} days"
@@ -657,6 +661,10 @@ msgstr "{days} nappal előtte"
 #: src/components/common/Countdown/index.tsx:68
 msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{days} nap, {hours} óra, {minutes} perc, és {seconds} másodperc"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:62
+msgid "{daysToGo, plural, one {# day to go} other {# days to go}}"
+msgstr "{daysToGo, plural, one {Még # nap} other {Még # nap}}"
 
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:29
 msgid "{diffHr}h ago"
@@ -673,6 +681,10 @@ msgstr "{diffSec} másodperce"
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:127
 msgid "{enforcedCount, plural, one {# member will need to sign in with {providerName}.} other {# members will need to sign in with {providerName}.}}"
 msgstr "{enforcedCount, plural, one {# tagnak a(z) {providerName} szolgáltatással kell majd bejelentkeznie.} other {# tagnak a(z) {providerName} szolgáltatással kell majd bejelentkeznie.}}"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:81
+msgid "{eventCount, plural, one {# event in. Meet your regulars.} other {# events in. Meet your regulars.}}"
+msgstr "{eventCount, plural, one {# esemény már megvolt. Ismerje meg törzsvendégeit.} other {# esemény már megvolt. Ismerje meg törzsvendégeit.}}"
 
 #: src/components/routes/settings/Team/MemberRow.tsx:52
 msgid "{eventCount, plural, one {# event} other {# events}}"
@@ -938,6 +950,18 @@ msgstr "{peopleAdded, plural, one {# személy hozzáadva} other {# személy hozz
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:102
 msgid "{productCount} ticket types configured"
 msgstr "{productCount} jegytípus beállítva"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:118
+msgid "{productName} has {tierCount} price tiers. Turn on sequential release and each one opens as the last sells out."
+msgstr "{productName}: {tierCount} árszint. Kapcsolja be az egymás utáni kiadást, és mindegyik akkor nyílik meg, amikor az előző elfogy."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:34
+msgid "{productName} is {percentSold}% sold"
+msgstr "{productName}: {percentSold}% elkelt"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:31
+msgid "{productName} is sold out"
+msgstr "{productName}: elfogyott"
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
 msgid "{provider} video found"
@@ -1252,7 +1276,7 @@ msgstr "<0>Kapcsolt esemény:</0> {eventTitle}"
 msgid "<0>Opted in through an import only:</0> {importOnlyLabel}"
 msgstr "<0>Csak importálással járult hozzá:</0> {importOnlyLabel}"
 
-#: src/components/forms/ProductForm/index.tsx:326
+#: src/components/forms/ProductForm/index.tsx:327
 msgid "<0>Please enter the price excluding taxes and fees.</0><1>Taxes and fees can be added below.</1>"
 msgstr "<0>Kérjük, adja meg az árat adók és díjak nélkül.</0><1>Az adók és díjak alább adhatók hozzá.</1>"
 
@@ -1580,6 +1604,10 @@ msgstr "Egy profilhoz legfeljebb {MAX_IMAGES} fotó tartozhat."
 msgid "A promo code with no discount can be used to reveal hidden products."
 msgstr "A kedvezmény nélküli promóciós kód elrejtett termékek felfedésére használható."
 
+#: src/components/common/FeatureTip/featureTipContent.ts:63
+msgid "A quick reminder the day before cuts no-shows. Write it now and schedule it to send itself."
+msgstr "Egy rövid emlékeztető előző nap kevesebb távolmaradót jelent. Írja meg most, és ütemezze, hogy magától menjen ki."
+
 #: src/components/routes/event/Settings/Sections/EventTypeSettings/index.tsx:71
 msgid "A recurring event can become a single event when it has exactly one active date and no orders. The date's own prices, product visibility, capacity and label are removed; its time and location are kept."
 msgstr "Egy ismétlődő esemény akkor alakítható egyszeri eseménnyé, ha pontosan egy aktív időpontja van és nincs rendelése. Az időpont saját árai, termékláthatósága, kapacitása és címkéje törlődik; az időpont és a helyszín megmarad."
@@ -1716,7 +1744,7 @@ msgstr "Az elfogadással a jegy a tiéd lesz. A feladó példánya azonnal érv�
 #: src/components/common/TeamAccessFields/index.tsx:205
 #: src/components/common/TeamAccessFields/index.tsx:207
 #: src/components/common/TeamAccessPanel/index.tsx:118
-#: src/components/forms/ProductForm/index.tsx:610
+#: src/components/forms/ProductForm/index.tsx:611
 #: src/components/routes/oauth/Connect/index.tsx:117
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:237
 #: src/components/routes/settings/Team/index.tsx:218
@@ -1967,7 +1995,7 @@ msgstr "Aktív tagok"
 msgid "Active payment methods"
 msgstr "Aktív fizetési módok"
 
-#: src/components/routes/event/products.tsx:99
+#: src/components/routes/event/products.tsx:104
 msgid "Active purchases"
 msgstr "Aktív vásárlások"
 
@@ -2085,6 +2113,10 @@ msgstr "Szöveges címke hozzáadása"
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:85
 msgid "Add a title or pick someone from the lineup"
 msgstr "Adjon meg egy címet, vagy válasszon valakit a line-upból"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:100
+msgid "Add a tracking link"
+msgstr "Követőlink hozzáadása"
 
 #: src/components/common/WidgetEditor/InstallPanel.tsx:96
 msgid "Add after the embed code"
@@ -2342,7 +2374,7 @@ msgstr "Jegyek hozzáadása"
 msgid "Add tickets or products to this event to see their sales here."
 msgstr "Adjon jegyeket vagy termékeket az eseményhez, hogy itt megjelenjen az értékesítésük."
 
-#: src/components/forms/ProductForm/index.tsx:385
+#: src/components/forms/ProductForm/index.tsx:386
 msgid "Add tier"
 msgstr "Szint hozzáadása"
 
@@ -2394,11 +2426,11 @@ msgstr "Adja hozzá közösségi média hivatkozásait és weboldalának URL-jé
 msgid "Add-on only"
 msgstr "Csak kiegészítőként"
 
-#: src/components/forms/ProductForm/index.tsx:566
+#: src/components/forms/ProductForm/index.tsx:567
 msgid "Add-on products"
 msgstr "Kiegészítő termékek"
 
-#: src/components/forms/ProductForm/index.tsx:547
+#: src/components/forms/ProductForm/index.tsx:548
 #: src/components/routes/product-widget/SelectProducts/index.tsx:520
 msgid "Add-ons"
 msgstr "Kiegészítők"
@@ -2519,7 +2551,7 @@ msgstr "Admin vezérlőpult"
 msgid "Admins"
 msgstr "Adminisztrátorok"
 
-#: src/components/forms/ProductForm/index.tsx:233
+#: src/components/forms/ProductForm/index.tsx:234
 msgid "Admits attendees to your event"
 msgstr "Belépésre jogosít az eseményére"
 
@@ -2565,7 +2597,7 @@ msgstr "A partneri értékesítések nem kerülnek nyomon követésre. Ez inakti
 msgid "Affiliate updated successfully"
 msgstr "Partner sikeresen frissítve"
 
-#: src/components/layouts/Event/index.tsx:147
+#: src/components/layouts/Event/index.tsx:148
 #: src/components/modals/DuplicateEventModal/index.tsx:126
 #: src/components/routes/event/Affiliates/index.tsx:63
 msgid "Affiliates"
@@ -2587,7 +2619,7 @@ msgstr "után"
 msgid "After an event ends, thank everyone who had a ticket."
 msgstr "Az esemény vége után köszönetet mond mindenkinek, akinek volt jegye."
 
-#: src/components/forms/ProductForm/index.tsx:636
+#: src/components/forms/ProductForm/index.tsx:637
 msgid "After purchase"
 msgstr "Vásárlás után"
 
@@ -2758,7 +2790,7 @@ msgstr "Minden időpont"
 msgid "All Products"
 msgstr "Minden termék"
 
-#: src/components/routes/event/products.tsx:102
+#: src/components/routes/event/products.tsx:107
 msgid "All purchases, including cancelled"
 msgstr "Minden vásárlás, a lemondottakkal együtt"
 
@@ -2829,11 +2861,11 @@ msgstr "Engedélyezi a résztvevőknek, hogy frissítsék jegyinformációikat (
 msgid "Allow buyers to copy their details to all attendees"
 msgstr "A vásárlók átmásolhatják adataikat az összes résztvevőhöz"
 
-#: src/components/forms/ProductForm/index.tsx:479
+#: src/components/forms/ProductForm/index.tsx:480
 msgid "Allow customers to join a waitlist when this product is sold out"
 msgstr "Lehetővé teszi az ügyfelek számára, hogy feliratkozzanak a várólistára, ha ez a termék elfogyott"
 
-#: src/components/forms/ProductForm/index.tsx:478
+#: src/components/forms/ProductForm/index.tsx:479
 msgid "Allow customers to join a waitlist when this product is sold out. Customers join the waitlist for a specific date."
 msgstr "Lehetővé teszi az ügyfelek számára, hogy feliratkozzanak a várólistára, ha ez a termék elfogyott. Az ügyfelek egy adott dátumra iratkoznak fel a várólistára."
 
@@ -3027,7 +3059,7 @@ msgstr "Bármely címről történő leiratkozás leállítja a kampányokat enn
 msgid "An optional description of this category to display on the event page."
 msgstr "A kategória opcionális leírása, amely az esemény oldalán jelenik meg."
 
-#: src/components/forms/ProductForm/index.tsx:600
+#: src/components/forms/ProductForm/index.tsx:601
 msgid "An optional message to display on the highlighted product, e.g. \"Selling fast 🔥\" or \"Best value\""
 msgstr "Opcionális üzenet a kiemelt termék megjelenítéséhez, pl. \"Gyorsan fogy 🔥\" vagy \"Legjobb ár\""
 
@@ -3265,11 +3297,11 @@ msgstr "A jegy minden árszintjére vonatkozik"
 msgid "Applies to sessions started through {providerName}. People then sign in again."
 msgstr "A(z) {providerName} szolgáltatáson keresztül indított munkamenetekre vonatkozik. Ezután a személyek újra bejelentkeznek."
 
-#: src/components/forms/ProductForm/index.tsx:653
+#: src/components/forms/ProductForm/index.tsx:654
 msgid "Applies when ticket resale is enabled in the event settings."
 msgstr "Akkor érvényes, ha a jegyek viszonteladása be van kapcsolva az esemény beállításaiban."
 
-#: src/components/forms/ProductForm/index.tsx:646
+#: src/components/forms/ProductForm/index.tsx:647
 msgid "Applies when ticket transfers are enabled in the event settings. Turn this off for tickets that must stay with the person they were issued to."
 msgstr "Akkor érvényes, ha az esemény beállításaiban engedélyezve van a jegyek átruházása. Kapcsold ki azoknál a jegyeknél, amelyeknek annál kell maradniuk, akinek kiállították őket."
 
@@ -3461,7 +3493,7 @@ msgstr "Biztosan törölni szeretné ezt a webhookot?"
 msgid "Are you sure you want to leave?"
 msgstr "Biztos, hogy el akarsz menni?"
 
-#: src/components/layouts/Event/index.tsx:212
+#: src/components/layouts/Event/index.tsx:213
 msgid "Are you sure you want to make this event draft? This will make the event invisible to the public"
 msgstr "Biztosan piszkozatba szeretné tenni ezt az eseményt? Ezzel az esemény láthatatlanná válik a nyilvánosság számára."
 
@@ -3563,7 +3595,7 @@ msgstr "Mint"
 msgid "As your business is based in Ireland, Irish VAT at 23% applies automatically to all platform fees."
 msgstr "Mivel vállalkozása Írországban található, az ír 23%-os ÁFA automatikusan vonatkozik minden platformdíjra."
 
-#: src/components/layouts/Event/index.tsx:233
+#: src/components/layouts/Event/index.tsx:234
 #: src/components/layouts/OrganizerLayout/index.tsx:272
 msgid "Ask an account admin to give you access, or open one of your own events."
 msgstr "Kérje meg egy fiókadminisztrátort, hogy adjon Önnek hozzáférést, vagy nyissa meg az egyik saját eseményét."
@@ -3782,7 +3814,7 @@ msgstr "résztvevő"
 #: src/components/common/ProductsTable/index.tsx:96
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:530
 #: src/components/common/StatBoxes/index.tsx:75
-#: src/components/layouts/Event/index.tsx:151
+#: src/components/layouts/Event/index.tsx:152
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
 #: src/components/modals/ManageOrderModal/index.tsx:356
 #: src/components/routes/admin/Dashboard/index.tsx:285
@@ -3858,6 +3890,10 @@ msgstr "Közönségkampányok"
 #: src/ee/licensing/components/LicenceModal/index.tsx:67
 msgid "Audience contacts can still be viewed and deleted. New orders stop being added, automations and scheduled campaigns stop sending, and segments and campaigns can't be created or sent."
 msgstr "A közönség kapcsolatai továbbra is megtekinthetők és törölhetők. Új megrendelések nem kerülnek hozzá, az automatizálások és az ütemezett kampányok nem küldenek, szegmensek és kampányok pedig nem hozhatók létre és nem küldhetők el."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:82
+msgid "Audience gathers every buyer from every event into one list, so you can email the people most likely to come back."
+msgstr "A Közönség minden esemény vásárlóit egy listába gyűjti, így írhat azoknak, akik a legnagyobb eséllyel visszatérnek."
 
 #: src/ee/crm/components/AudienceShell/index.tsx:75
 msgid "Audience hasn't been turned on for this account yet."
@@ -4192,8 +4228,8 @@ msgstr "Alapár"
 msgid "Based on {0}. This event keeps its own copy."
 msgstr "A(z) {0} alapján. Ez az esemény saját másolatot őriz meg."
 
-#: src/components/forms/ProductForm/index.tsx:443
-#: src/components/forms/ProductForm/index.tsx:446
+#: src/components/forms/ProductForm/index.tsx:444
+#: src/components/forms/ProductForm/index.tsx:447
 msgid "Based on the global sale period above, not per date"
 msgstr "A fenti általános értékesítési időszak alapján, nem időpontonként"
 
@@ -4399,7 +4435,7 @@ msgstr "helyszíni jegypénztár"
 msgid "Box office"
 msgstr "Pénztár"
 
-#: src/components/layouts/Event/index.tsx:153
+#: src/components/layouts/Event/index.tsx:154
 #: src/components/routes/event/orders.tsx:86
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:65
 #: src/ee/box-office/components/routes/event/BoxOffices/index.tsx:50
@@ -4576,7 +4612,7 @@ msgstr "A vásárló mobilszáma"
 msgid "Buyers can add a mobile number if they want to."
 msgstr "A vásárlók megadhatnak mobilszámot, ha szeretnének."
 
-#: src/components/forms/ProductForm/index.tsx:576
+#: src/components/forms/ProductForm/index.tsx:577
 msgid "Buyers can add these to their order when they select this product at checkout."
 msgstr "A vásárlók a fizetéskor hozzáadhatják ezeket a megrendelésükhöz, ha kiválasztják ezt a terméket."
 
@@ -4584,7 +4620,7 @@ msgstr "A vásárlók a fizetéskor hozzáadhatják ezeket a megrendelésükhöz
 msgid "Buyers can move to a free seat in the same band from their ticket page until the event starts."
 msgstr "A vásárlók az esemény kezdetéig a jegyoldalukról átülhetnek egy szabad helyre ugyanabban a kategóriában."
 
-#: src/components/forms/ProductForm/index.tsx:652
+#: src/components/forms/ProductForm/index.tsx:653
 msgid "Buyers can resell this ticket"
 msgstr "A vásárlók továbbadhatják ezt a jegyet"
 
@@ -4936,7 +4972,7 @@ msgstr "Törlés megszakítása"
 msgid "Cancel deletion request"
 msgstr "Törlési kérelem megszakítása"
 
-#: src/components/routes/settings/Profile/index.tsx:187
+#: src/components/routes/settings/Profile/index.tsx:191
 msgid "Cancel email change"
 msgstr "E-mail cím módosításának visszavonása"
 
@@ -5044,7 +5080,7 @@ msgstr "Kapacitás-hozzárendelések"
 msgid "Capacity management"
 msgstr "Kapacitáskezelés"
 
-#: src/components/layouts/Event/index.tsx:159
+#: src/components/layouts/Event/index.tsx:160
 msgid "Capacity Management"
 msgstr "Kapacitás kezelése"
 
@@ -5122,7 +5158,7 @@ msgstr "Átvett készpénz"
 msgid "Categories allow you to group products together. For example, you might have a category for \"Tickets\" and another for \"Merchandise\"."
 msgstr "A kategóriák lehetővé teszik a termékek csoportosítását. Például létrehozhat egy kategóriát „Jegyek” néven, és egy másikat „Árucikkek” néven."
 
-#: src/components/forms/ProductForm/index.tsx:279
+#: src/components/forms/ProductForm/index.tsx:280
 msgid "Categories help you organize your products. This title will be displayed on the public event page."
 msgstr "A kategóriák segítenek a termékek rendszerezésében. Ez a cím megjelenik a nyilvános eseményoldalon."
 
@@ -5132,7 +5168,7 @@ msgstr "Kategóriák sikeresen átrendezve."
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
 #: src/components/modals/CreateEventModal/index.tsx:449
-#: src/components/routes/event/products.tsx:146
+#: src/components/routes/event/products.tsx:151
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
 #: src/components/routes/welcome/FirstEventStep.tsx:245
 msgid "Category"
@@ -5178,7 +5214,7 @@ msgstr "Visszajáró"
 msgid "Change duration"
 msgstr "Időtartam módosítása"
 
-#: src/components/routes/settings/Profile/index.tsx:288
+#: src/components/routes/settings/Profile/index.tsx:306
 msgid "Change email"
 msgstr "E-mail-cím módosítása"
 
@@ -5455,7 +5491,7 @@ msgstr "Bejelentkezési lista nem található"
 msgid "Check-in lists"
 msgstr "Beléptetési listák"
 
-#: src/components/layouts/Event/index.tsx:152
+#: src/components/layouts/Event/index.tsx:153
 #: src/components/routes/event/CheckInLists/index.tsx:38
 msgid "Check-In Lists"
 msgstr "Bejelentkezési listák"
@@ -6035,7 +6071,7 @@ msgstr "Kollaboráljon csapatával, hogy csodálatos eseményeket hozzanak létr
 msgid "Collapse {label}"
 msgstr "{label} összecsukása"
 
-#: src/components/forms/ProductForm/index.tsx:463
+#: src/components/forms/ProductForm/index.tsx:464
 msgid "Collapse this product when the event page is initially loaded"
 msgstr "Összecsukja ezt a terméket, amikor az eseményoldal kezdetben betöltődik"
 
@@ -6268,7 +6304,7 @@ msgstr "E-mail cím módosításának megerősítése"
 
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:124
 #: src/components/common/VerifyEmailModal/index.tsx:78
-#: src/components/routes/settings/Profile/index.tsx:286
+#: src/components/routes/settings/Profile/index.tsx:304
 msgid "Confirm it's you"
 msgstr "Erősítsd meg, hogy te vagy az"
 
@@ -6319,7 +6355,7 @@ msgstr "Erősítse meg e-mail-címét"
 msgid "Confirm your email address to take signups"
 msgstr "Feliratkozások fogadásához erősítse meg az e-mail-címét"
 
-#: src/components/layouts/Event/index.tsx:340
+#: src/components/layouts/Event/index.tsx:341
 msgid "Confirm your email to access all features."
 msgstr "Erősítse meg e-mail címét az összes funkció eléréséhez."
 
@@ -7032,7 +7068,7 @@ msgid "Covers every ticket"
 msgstr "Minden jegyre vonatkozik"
 
 #: src/components/routes/event/attendees.tsx:252
-#: src/components/routes/event/products.tsx:124
+#: src/components/routes/event/products.tsx:129
 #: src/components/routes/event/promo-codes.tsx:58
 msgid "Create"
 msgstr "Létrehozás"
@@ -7116,9 +7152,17 @@ msgstr "Fiók létrehozása"
 msgid "Create Affiliate"
 msgstr "Partner létrehozása"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:128
+msgid "Create an add-on"
+msgstr "Kiegészítő létrehozása"
+
 #: src/components/routes/admin/Announcements/index.tsx:245
 msgid "Create an announcement to show a message to your users."
 msgstr "Hozzon létre egy közleményt, hogy üzenetet jelenítsen meg felhasználóinak."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:92
+msgid "Create an embed"
+msgstr "Beágyazás létrehozása"
 
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:82
 msgid "Create an event to see how it performs here."
@@ -7136,7 +7180,7 @@ msgstr "Események, megrendelések, résztvevők és egyebek létrehozása és m
 msgid "Create and change events, tickets, questions and settings."
 msgstr "Események, jegyek, kérdések és beállítások létrehozása és módosítása."
 
-#: src/components/routes/event/products.tsx:67
+#: src/components/routes/event/products.tsx:72
 msgid "Create and configure tickets and merchandise for sale."
 msgstr "Jegyek és árucikkek létrehozása és konfigurálása értékesítéshez."
 
@@ -7237,7 +7281,7 @@ msgstr "Űrlap létrehozása"
 msgid "Create key"
 msgstr "Kulcs létrehozása"
 
-#: src/components/forms/ProductForm/index.tsx:573
+#: src/components/forms/ProductForm/index.tsx:574
 msgid "Create more tickets or products to offer them as add-ons"
 msgstr "Hozzon létre további jegyeket vagy termékeket, hogy kiegészítőként kínálhassa őket"
 
@@ -7295,7 +7339,7 @@ msgstr "Ülésterv létrehozása"
 msgid "Create tax"
 msgstr "Adó létrehozása"
 
-#: src/components/forms/ProductForm/index.tsx:514
+#: src/components/forms/ProductForm/index.tsx:515
 msgid "Create Tax or Fee"
 msgstr "Adó vagy díj létrehozása"
 
@@ -7609,7 +7653,7 @@ msgid "Dark"
 msgstr "Sötét"
 
 #: src/components/layouts/Admin/index.tsx:25
-#: src/components/layouts/Event/index.tsx:118
+#: src/components/layouts/Event/index.tsx:119
 #: src/components/routes/admin/Dashboard/index.tsx:332
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:60
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:158
@@ -8210,8 +8254,8 @@ msgstr "Mélység"
 
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:32
 #: src/components/forms/ProductCategoryForm/index.tsx:29
-#: src/components/forms/ProductForm/index.tsx:406
-#: src/components/forms/ProductForm/index.tsx:412
+#: src/components/forms/ProductForm/index.tsx:407
+#: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
 #: src/components/modals/CreateEventModal/index.tsx:351
@@ -8417,6 +8461,10 @@ msgstr "Beállítási lista elrejtése"
 msgid "Dismiss this message"
 msgstr "Üzenet elvetése"
 
+#: src/components/common/FeatureTip/index.tsx:127
+msgid "Dismiss tip"
+msgstr "Tipp bezárása"
+
 #: src/components/routes/admin/Announcements/index.tsx:158
 msgid "Dismissed"
 msgstr "Elvetve"
@@ -8471,7 +8519,7 @@ msgid "Don't let buyers leave a single empty seat"
 msgstr "Ne engedje, hogy a vásárlók egyetlen üres széket hagyjanak"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:469
-#: src/components/forms/ProductForm/index.tsx:302
+#: src/components/forms/ProductForm/index.tsx:303
 #: src/utilites/eventListingLabels.ts:22
 msgid "Donation"
 msgstr "Adomány"
@@ -8505,6 +8553,14 @@ msgstr "A bejáratnál dolgozó személyzet a jegypénztár linkjével és egy P
 #: src/ee/seating/components/lib/templates.ts:176
 msgid "Doors"
 msgstr "Ajtók"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:15
+msgid "Doors open today"
+msgstr "Kapunyitás ma"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:19
+msgid "Doors open tomorrow"
+msgstr "Kapunyitás holnap"
 
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:87
 msgid "Download"
@@ -8543,7 +8599,7 @@ msgstr "Táblázat letöltése (.xlsx)"
 msgid "Downloading Invoice"
 msgstr "Számla letöltése"
 
-#: src/components/layouts/Event/index.tsx:261
+#: src/components/layouts/Event/index.tsx:262
 #: src/components/layouts/OrganizerLayout/index.tsx:298
 #: src/components/routes/admin/Announcements/index.tsx:134
 #: src/components/routes/admin/Announcements/index.tsx:482
@@ -8618,6 +8674,10 @@ msgstr "Üléssorok rajzolása"
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:430
 msgid "Drop a spreadsheet here or click to choose"
 msgstr "Húzzon ide egy táblázatot, vagy kattintson a kiválasztáshoz"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:91
+msgid "Drop a ticket widget, a buy button or your lineup into any site. It takes about two minutes."
+msgstr "Tegyen jegywidgetet, vásárlás gombot vagy a line-upot bármelyik weboldalra. Nagyjából két perc az egész."
 
 #: src/components/common/CapacityHelp/index.tsx:31
 msgid "Drop-in"
@@ -8814,7 +8874,7 @@ msgstr "Minden jegy a saját résztvevőjére szól, így a megfelelő személyh
 msgid "Each ticket keeps the price set on the ticket itself — only change it here if a band should cost more or less."
 msgstr "Minden jegy megtartja a jegyen beállított árat — csak akkor módosítsd itt, ha egy kategóriának többe vagy kevesebbe kell kerülnie."
 
-#: src/components/forms/ProductForm/index.tsx:392
+#: src/components/forms/ProductForm/index.tsx:393
 msgid "Each tier goes on sale only after the tiers above it sell out or end. Every tier except the last needs a quantity."
 msgstr "Minden szint csak akkor kerül értékesítésre, ha a felette lévő szintek elfogytak vagy lezárultak. Az utolsó kivételével minden szinthez mennyiség szükséges."
 
@@ -9005,8 +9065,8 @@ msgstr "Név szerkesztése"
 msgid "Edit Order Details"
 msgstr "Rendelés részleteinek szerkesztése"
 
-#: src/components/modals/EditProductModal/index.tsx:117
 #: src/components/modals/EditProductModal/index.tsx:121
+#: src/components/modals/EditProductModal/index.tsx:125
 msgid "Edit Product"
 msgstr "Termék szerkesztése"
 
@@ -9125,7 +9185,7 @@ msgstr "Jogosult bejelentkezési listák"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:82
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:390
-#: src/components/routes/settings/Profile/index.tsx:215
+#: src/components/routes/settings/Profile/index.tsx:219
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:89
 #: src/ee/crm/components/ImportSuppressionsModal/index.tsx:25
 #: src/ee/crm/components/NewCampaignModal/index.tsx:101
@@ -9181,17 +9241,17 @@ msgstr "E-mail törzse"
 msgid "Email cancelled"
 msgstr "E-mail lemondva"
 
-#: src/components/routes/settings/Profile/index.tsx:128
+#: src/components/routes/settings/Profile/index.tsx:132
 msgid "Email change cancelled successfully"
 msgstr "E-mail cím módosítása sikeresen törölve"
 
-#: src/components/routes/settings/Profile/index.tsx:174
+#: src/components/routes/settings/Profile/index.tsx:178
 msgid "Email change pending"
 msgstr "E-mail cím módosítása függőben"
 
-#: src/components/layouts/Event/index.tsx:99
+#: src/components/layouts/Event/index.tsx:100
 #: src/components/layouts/OrganizerLayout/index.tsx:193
-#: src/components/routes/settings/Profile/index.tsx:136
+#: src/components/routes/settings/Profile/index.tsx:140
 msgid "Email confirmation resent successfully"
 msgstr "E-mail megerősítés sikeresen újraküldve"
 
@@ -9222,7 +9282,7 @@ msgstr "Küldés e-mailben"
 msgid "Email me a link to set a password"
 msgstr "Jelszóbeállító link küldése e-mailben"
 
-#: src/components/routes/settings/Profile/index.tsx:264
+#: src/components/routes/settings/Profile/index.tsx:282
 msgid "Email me about new orders on the events I can access"
 msgstr "Küldj e-mailt az általam elérhető események új rendeléseiről"
 
@@ -9234,7 +9294,7 @@ msgstr "Küldjenek e-mailben híreket és újdonságokat tőle: {organizerName}"
 msgid "Email newsletter"
 msgstr "E-mail hírlevél"
 
-#: src/components/routes/settings/Profile/index.tsx:154
+#: src/components/routes/settings/Profile/index.tsx:158
 msgid "Email not verified"
 msgstr "E-mail nem ellenőrzött"
 
@@ -9388,7 +9448,7 @@ msgstr "Engedélyezze ezt a kapacitást, hogy leállítsa a termékértékesít�
 msgid "Enable this template for sending emails"
 msgstr "Sablon engedélyezése e-mailek küldéséhez"
 
-#: src/components/forms/ProductForm/index.tsx:481
+#: src/components/forms/ProductForm/index.tsx:482
 msgid "Enable Waitlist"
 msgstr "Várólista engedélyezése"
 
@@ -9866,7 +9926,7 @@ msgstr "Esemény nem elérhető"
 msgid "Event not live"
 msgstr "Az esemény nem élő"
 
-#: src/components/layouts/Event/index.tsx:329
+#: src/components/layouts/Event/index.tsx:330
 msgid "Event Page"
 msgstr "Eseményoldal"
 
@@ -9878,7 +9938,7 @@ msgstr "Esemény előnézete"
 msgid "Event restored successfully"
 msgstr "Az esemény sikeresen visszaállítva"
 
-#: src/components/layouts/Event/index.tsx:135
+#: src/components/layouts/Event/index.tsx:136
 #: src/components/routes/event/Settings/index.tsx:146
 msgid "Event Settings"
 msgstr "Esemény beállítások"
@@ -9887,13 +9947,13 @@ msgstr "Esemény beállítások"
 msgid "Event setup"
 msgstr "Esemény beállítása"
 
-#: src/components/layouts/Event/index.tsx:223
+#: src/components/layouts/Event/index.tsx:224
 #: src/components/modals/PublishEventModal/index.tsx:153
 #: src/hooks/useEventActions.tsx:45
 msgid "Event status update failed. Please try again later"
 msgstr "Esemény állapotának frissítése sikertelen. Kérjük, próbálja újra később."
 
-#: src/components/layouts/Event/index.tsx:220
+#: src/components/layouts/Event/index.tsx:221
 #: src/hooks/useEventActions.tsx:42
 msgid "Event status updated"
 msgstr "Esemény állapota frissítve"
@@ -10108,7 +10168,7 @@ msgstr "Mindenki, aki hozzájárult"
 msgid "Everyone who opted in to texts"
 msgstr "Mindenki, aki hozzájárult az SMS-ekhez"
 
-#: src/components/forms/ProductForm/index.tsx:401
+#: src/components/forms/ProductForm/index.tsx:402
 msgid "Everything else — tap to edit"
 msgstr "Minden más – koppintson a szerkesztéshez"
 
@@ -10232,7 +10292,7 @@ msgstr "CSV exportálása"
 msgid "Export failed. Please try again."
 msgstr "Exportálás sikertelen. Kérjük, próbálja újra."
 
-#: src/components/routes/event/products.tsx:91
+#: src/components/routes/event/products.tsx:96
 msgid "Export purchases"
 msgstr "Vásárlások exportálása"
 
@@ -10440,7 +10500,7 @@ msgid "Failed to export orders"
 msgstr "Megrendelések exportálása sikertelen"
 
 #: src/components/modals/ProductPurchasesModal/index.tsx:169
-#: src/components/routes/event/products.tsx:58
+#: src/components/routes/event/products.tsx:63
 msgid "Failed to export purchases. Please try again."
 msgstr "A vásárlások exportálása nem sikerült. Kérjük, próbálja újra."
 
@@ -10662,6 +10722,10 @@ msgstr "Funkciókapcsolók"
 msgid "Feature Flags"
 msgstr "Funkciókapcsolók"
 
+#: src/components/routes/settings/Profile/index.tsx:267
+msgid "Feature tips"
+msgstr "Funkciótippek"
+
 #: src/components/routes/event/Lineup/LineupPreview.tsx:20
 #: src/utilites/lineup.ts:47
 msgid "Featured"
@@ -10709,7 +10773,7 @@ msgstr "Hírfolyam"
 
 #: src/components/common/InlineOrderSummary/index.tsx:164
 #: src/components/common/OrdersTable/index.tsx:235
-#: src/components/forms/ProductForm/index.tsx:502
+#: src/components/forms/ProductForm/index.tsx:503
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
 #: src/components/routes/settings/TaxesAndFees/index.tsx:126
 msgid "Fees"
@@ -10907,8 +10971,8 @@ msgstr "Első számla száma"
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:35
 #: src/components/routes/product-widget/CollectInformation/index.tsx:547
 #: src/components/routes/product-widget/CollectInformation/index.tsx:787
-#: src/components/routes/settings/Profile/index.tsx:199
-#: src/components/routes/settings/Profile/index.tsx:200
+#: src/components/routes/settings/Profile/index.tsx:203
+#: src/components/routes/settings/Profile/index.tsx:204
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
 #: src/components/routes/ticket-transfer/Claim/index.tsx:161
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:85
@@ -11142,7 +11206,7 @@ msgstr "Előcsarnok"
 #: src/components/common/OrderSummary/index.tsx:111
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
-#: src/components/forms/ProductForm/index.tsx:301
+#: src/components/forms/ProductForm/index.tsx:302
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:157
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:229
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
@@ -11389,6 +11453,10 @@ msgstr "GitHub"
 msgid "Give an existing member access"
 msgstr "Hozzáférés adása meglévő tagnak"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:99
+msgid "Give each promoter, partner or channel its own tracking link and see exactly what each one brings in."
+msgstr "Adjon minden promóternek, partnernek vagy csatornának saját követőlinket, és lássa pontosan, ki mennyit hoz."
+
 #: src/components/routes/event/Lineup/index.tsx:349
 msgid "Give everyone a time"
 msgstr "Adjon mindenkinek időpontot"
@@ -11487,7 +11555,7 @@ msgstr "Ugrás az ütemtervhez"
 msgid "Go to seating settings"
 msgstr "Ugrás az ülésbeállításokhoz"
 
-#: src/components/layouts/Event/index.tsx:234
+#: src/components/layouts/Event/index.tsx:235
 #: src/components/layouts/OrganizerLayout/index.tsx:273
 #: src/ee/crm/components/routes/AudienceOverview/index.tsx:272
 #: src/ee/crm/components/routes/AudienceOverview/index.tsx:298
@@ -11518,6 +11586,10 @@ msgstr "Google Naptár"
 #: src/components/common/CheckIn/CheckInDescriptionModal.tsx:40
 msgid "Got it"
 msgstr "Értem"
+
+#: src/components/common/FeatureTip/index.tsx:92
+msgid "Got it. We'll save the next tip for another day."
+msgstr "Rendben. A következő tippet máskorra tartogatjuk."
 
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:33
 #: src/ee/licensing/licenceNotice.ts:80
@@ -11597,7 +11669,7 @@ msgstr "Bővítse listáját a jegyvásárlókon túl. Mindenki e-mailben meger�
 msgid "Guest"
 msgstr "Vendég"
 
-#: src/components/layouts/Event/index.tsx:150
+#: src/components/layouts/Event/index.tsx:151
 msgid "Guest Management"
 msgstr "Vendégkezelés"
 
@@ -11831,6 +11903,10 @@ msgstr "„Van promóciós kódja?” elrejtése"
 msgid "Hide {label}"
 msgstr "{label} elrejtése"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:107
+msgid "Hide a ticket until someone enters a promo code. Handy for VIPs, crew or early access."
+msgstr "Rejtsen el egy jegyet, amíg valaki be nem ír egy promóciós kódot. Jól jön VIP-eknek, a stábnak vagy elővásárláshoz."
+
 #: src/components/common/AdvancedOptions/index.tsx:28
 msgid "Hide advanced options"
 msgstr "Speciális beállítások elrejtése"
@@ -11873,19 +11949,19 @@ msgstr "Hi.Events arculat elrejtése"
 msgid "Hide Preview"
 msgstr "Előnézet elrejtése"
 
-#: src/components/forms/ProductForm/index.tsx:445
+#: src/components/forms/ProductForm/index.tsx:446
 msgid "Hide product after sale end date"
 msgstr "Termék elrejtése az értékesítés befejezési dátuma után"
 
-#: src/components/forms/ProductForm/index.tsx:442
+#: src/components/forms/ProductForm/index.tsx:443
 msgid "Hide product before sale start date"
 msgstr "Termék elrejtése az értékesítés kezdési dátuma előtt"
 
-#: src/components/forms/ProductForm/index.tsx:622
+#: src/components/forms/ProductForm/index.tsx:623
 msgid "Hide product unless user has applicable promo code"
 msgstr "Termék elrejtése, kivéve, ha a felhasználónak van érvényes promóciós kódja"
 
-#: src/components/forms/ProductForm/index.tsx:461
+#: src/components/forms/ProductForm/index.tsx:462
 msgid "Hide product when sold out"
 msgstr "Termék elrejtése, ha elfogyott"
 
@@ -11905,7 +11981,7 @@ msgstr "Dátum elrejtése"
 msgid "Hide this category?"
 msgstr "Elrejti ezt a kategóriát?"
 
-#: src/components/forms/ProductForm/index.tsx:627
+#: src/components/forms/ProductForm/index.tsx:628
 msgid "Hide this product from customers"
 msgstr "Termék elrejtése az ügyfelek elől"
 
@@ -11921,15 +11997,15 @@ msgstr "Elrejti az elfogyottakat"
 msgid "Hiding a product will prevent users from seeing it on the event page."
 msgstr "Egy termék elrejtése megakadályozza, hogy a felhasználók lássák azt az eseményoldalon."
 
-#: src/components/forms/ProductForm/index.tsx:585
+#: src/components/forms/ProductForm/index.tsx:586
 msgid "Highlight"
 msgstr "Kiemelés"
 
-#: src/components/forms/ProductForm/index.tsx:599
+#: src/components/forms/ProductForm/index.tsx:600
 msgid "Highlight Message"
 msgstr "Kiemelt üzenet"
 
-#: src/components/forms/ProductForm/index.tsx:592
+#: src/components/forms/ProductForm/index.tsx:593
 msgid "Highlight this product"
 msgstr "Termék kiemelése"
 
@@ -11938,7 +12014,7 @@ msgstr "Termék kiemelése"
 msgid "Highlighted"
 msgstr "Kiemelt"
 
-#: src/components/forms/ProductForm/index.tsx:593
+#: src/components/forms/ProductForm/index.tsx:594
 msgid "Highlighted products will have a different background color to make them stand out on the event page."
 msgstr "A kiemelt termékek eltérő háttérszínnel jelennek meg, hogy kiemelkedjenek az esemény oldalán."
 
@@ -11964,7 +12040,7 @@ msgstr "{0} szék visszatartása {dateCount} időpontra"
 msgid "Hold places for"
 msgstr "Helyek foglalása"
 
-#: src/components/forms/ProductForm/index.tsx:645
+#: src/components/forms/ProductForm/index.tsx:646
 msgid "Holders can transfer this ticket"
 msgstr "A birtokosok átruházhatják ezt a jegyet"
 
@@ -11973,7 +12049,7 @@ msgstr "A birtokosok átruházhatják ezt a jegyet"
 msgid "Homepage Design"
 msgstr "Honlaptervezés"
 
-#: src/components/layouts/Event/index.tsx:137
+#: src/components/layouts/Event/index.tsx:138
 #: src/components/layouts/OrganizerLayout/index.tsx:173
 msgid "Homepage Designer"
 msgstr "Honlaptervező"
@@ -12195,7 +12271,7 @@ msgstr "Ha a widget nem jelenik meg, lehet, hogy egy biztonsági bővítmény el
 msgid "If you cancel within 30 days, access comes back, but your events stay unpublished until you publish them again."
 msgstr "Ha 30 napon belül visszavonja, a hozzáférés visszaáll, de az eseményei nem lesznek közzétéve, amíg újra közzé nem teszi őket."
 
-#: src/components/routes/settings/Profile/index.tsx:179
+#: src/components/routes/settings/Profile/index.tsx:183
 msgid "If you did not request this change, please immediately change your password."
 msgstr "Ha nem Ön kérte ezt a módosítást, kérjük, azonnal változtassa meg jelszavát."
 
@@ -12529,7 +12605,7 @@ msgstr "Azonnali Stripe-kifizetések"
 msgid "Instructions"
 msgstr "Utasítások"
 
-#: src/components/layouts/Event/index.tsx:165
+#: src/components/layouts/Event/index.tsx:166
 #: src/components/layouts/OrganizerLayout/index.tsx:181
 #: src/components/modals/DuplicateEventModal/index.tsx:165
 msgid "Integrations"
@@ -12957,7 +13033,7 @@ msgstr "Fekvő"
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:41
 #: src/components/modals/CreateAttendeeModal/index.tsx:240
 #: src/components/modals/ManageAttendeeModal/index.tsx:197
-#: src/components/routes/settings/Profile/index.tsx:227
+#: src/components/routes/settings/Profile/index.tsx:231
 msgid "Language"
 msgstr "Nyelv"
 
@@ -13042,8 +13118,8 @@ msgstr "Utolsó megerősítés"
 #: src/components/modals/ManageAttendeeModal/index.tsx:245
 #: src/components/modals/ManageOrderModal/index.tsx:299
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:36
-#: src/components/routes/settings/Profile/index.tsx:206
-#: src/components/routes/settings/Profile/index.tsx:207
+#: src/components/routes/settings/Profile/index.tsx:210
+#: src/components/routes/settings/Profile/index.tsx:211
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:189
 #: src/components/routes/ticket-transfer/Claim/index.tsx:162
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:86
@@ -13206,6 +13282,10 @@ msgstr "Bal szárny"
 msgid "Length"
 msgstr "Hossz"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:72
+msgid "Let attendees pass a ticket to a friend, or resell it through your event page. The seller is refunded automatically."
+msgstr "Engedje, hogy a résztvevők átadják jegyüket egy barátnak, vagy viszonteladásra kínálják az eseményoldalon. Az eladó automatikusan visszatérítést kap."
+
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:46
 msgid "Let buyers change their seat after booking"
 msgstr "Engedélyezze a vásárlóknak, hogy foglalás után másik székre váltsanak"
@@ -13258,6 +13338,10 @@ msgstr "Engedje, hogy a csapata Okta, Microsoft Entra ID vagy Google Workspace h
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:69
 msgid "Let your team sign in with your identity provider"
 msgstr "Engedje, hogy a csapata az identitásszolgáltatóján keresztül jelentkezzen be"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:117
+msgid "Let your tiers release themselves"
+msgstr "Nyíljanak meg maguktól az árszintek"
 
 #: src/components/routes/admin/FeatureFlags/featureFlagLabels.ts:19
 msgid "Lets accounts connect their identity provider, verify email domains and require single sign-on."
@@ -13356,7 +13440,7 @@ msgstr "Line-up"
 msgid "Lineup & schedule"
 msgstr "Fellépők és program"
 
-#: src/components/layouts/Event/index.tsx:136
+#: src/components/layouts/Event/index.tsx:137
 #: src/components/routes/event/Lineup/index.tsx:58
 msgid "Lineup & Schedule"
 msgstr "Line-up és program"
@@ -13476,7 +13560,7 @@ msgstr "Hirdetés lezárva. Az eladót e-mailben értesítettük."
 msgid "Listing withdrawn. Your ticket works again."
 msgstr "Hirdetés visszavonva. A jegyed újra érvényes."
 
-#: src/components/layouts/Event/index.tsx:263
+#: src/components/layouts/Event/index.tsx:264
 #: src/components/layouts/OrganizerLayout/index.tsx:300
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:122
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
@@ -13885,7 +13969,7 @@ msgstr "Max címzettek / üzenet"
 msgid "Maximum {cap} per order"
 msgstr "Legfeljebb {cap} rendelésenként"
 
-#: src/components/forms/ProductForm/index.tsx:539
+#: src/components/forms/ProductForm/index.tsx:540
 msgid "Maximum Per Order"
 msgstr "Maximum megrendelésenként"
 
@@ -14016,7 +14100,7 @@ msgid "Message Sent"
 msgstr "Üzenet elküldve"
 
 #: src/components/layouts/Admin/index.tsx:30
-#: src/components/layouts/Event/index.tsx:154
+#: src/components/layouts/Event/index.tsx:155
 #: src/components/routes/event/messages.tsx:235
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:146
 msgid "Messages"
@@ -14056,11 +14140,11 @@ msgstr "Félemeleti állóhely"
 msgid "Min {min} per order"
 msgstr "Min. {min} megrendelésenként"
 
-#: src/components/forms/ProductForm/index.tsx:537
+#: src/components/forms/ProductForm/index.tsx:538
 msgid "Minimum Per Order"
 msgstr "Minimum megrendelésenként"
 
-#: src/components/forms/ProductForm/index.tsx:324
+#: src/components/forms/ProductForm/index.tsx:325
 msgid "Minimum Price"
 msgstr "Minimális ár"
 
@@ -14372,7 +14456,7 @@ msgstr "Jegyeim"
 #: src/components/forms/CheckInListForm/index.tsx:100
 #: src/components/forms/ProductCategoryForm/index.tsx:15
 #: src/components/forms/ProductCategoryForm/index.tsx:16
-#: src/components/forms/ProductForm/index.tsx:208
+#: src/components/forms/ProductForm/index.tsx:209
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
 #: src/components/modals/DuplicateEventModal/index.tsx:223
 #: src/components/routes/admin/Configurations/index.tsx:224
@@ -14382,7 +14466,7 @@ msgstr "Jegyeim"
 #: src/components/routes/organizer/People/index.tsx:119
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
-#: src/components/routes/settings/Profile/index.tsx:195
+#: src/components/routes/settings/Profile/index.tsx:199
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:91
 #: src/ee/crm/components/routes/AudienceAutomations/AutomationModal.tsx:156
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:571
@@ -14576,7 +14660,7 @@ msgstr "Új címke"
 msgid "New location"
 msgstr "Új helyszín"
 
-#: src/components/routes/settings/Profile/index.tsx:263
+#: src/components/routes/settings/Profile/index.tsx:281
 msgid "New order emails"
 msgstr "E-mailek új megrendelésekről"
 
@@ -14740,6 +14824,10 @@ msgstr "Következik: fizetés"
 #: src/components/routes/product-widget/Payment/index.tsx:121
 msgid "Next: review your order"
 msgstr "Következik: megrendelés ellenőrzése"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:45
+msgid "Nice problem to have. Turn on the waitlist so people can queue for a spot instead of leaving empty-handed."
+msgstr "Szép gond. Kapcsolja be a várólistát, hogy az érdeklődők sorba állhassanak egy helyért, ahelyett hogy üres kézzel távoznának."
 
 #: src/constants/eventCategories.ts:4
 msgid "Nightlife"
@@ -15961,7 +16049,7 @@ msgstr "Időpont"
 msgid "Occurrence Cancelled"
 msgstr "Időpont lemondva"
 
-#: src/components/layouts/Event/index.tsx:131
+#: src/components/layouts/Event/index.tsx:132
 #: src/components/routes/event/OccurrencesTab/index.tsx:498
 msgid "Occurrence Schedule"
 msgstr "Időpontok ütemterve"
@@ -16005,6 +16093,10 @@ msgstr "Ki"
 #: src/components/modals/OfferWaitlistModal/index.tsx:229
 msgid "Offer"
 msgstr "Felajánlás"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:127
+msgid "Offer merch, parking or drink tokens as add-ons, right in checkout."
+msgstr "Kínáljon ajándéktárgyat, parkolást vagy italjegyet kiegészítőként, közvetlenül a fizetésnél."
 
 #: src/components/common/WaitlistTable/index.tsx:80
 msgid "Offer Spot"
@@ -16117,7 +16209,7 @@ msgstr "a(z) {position} {day} napján"
 msgid "On the day"
 msgstr "Aznap"
 
-#: src/components/forms/ProductForm/index.tsx:452
+#: src/components/forms/ProductForm/index.tsx:453
 msgid "On the event page"
 msgstr "Az esemény oldalán"
 
@@ -16202,6 +16294,10 @@ msgstr "Még egy lépés"
 #: src/ee/crm/components/ContactDrawer/MergeModal.tsx:35
 msgid "One of these addresses marked a campaign as spam, so the merged contact won't receive campaigns."
 msgstr "Az egyik cím spamként jelölt meg egy kampányt, így az egyesített kapcsolat nem kap kampányokat."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:27
+msgid "One of your dates is filling up"
+msgstr "Az egyik időpontja kezd betelni"
 
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:57
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:69
@@ -16302,7 +16398,7 @@ msgstr "Ezeket a beállításokat csak a fiók adminisztrátorai módosíthatjá
 msgid "Only admins can manage team access."
 msgstr "Csak adminisztrátorok kezelhetik a csapat hozzáférését."
 
-#: src/components/forms/ProductForm/index.tsx:560
+#: src/components/forms/ProductForm/index.tsx:561
 msgid "Only available as an add-on"
 msgstr "Csak kiegészítőként érhető el"
 
@@ -16456,6 +16552,7 @@ msgstr "Megnyitás"
 msgid "Open and click rates are a share of delivered emails and only cover streams with tracking turned on. Hard bounces are highlighted at 2% or more."
 msgstr "A megnyitási és kattintási arány a kézbesített e-mailekhez viszonyított, és csak a követést engedélyező streameket tartalmazza. A végleges visszapattanások 2% felett kiemelve jelennek meg."
 
+#: src/components/common/FeatureTip/featureTipContent.ts:83
 #: src/ee/crm/components/EventDashboardAudience/index.tsx:163
 msgid "Open Audience"
 msgstr "Közönség megnyitása"
@@ -16475,6 +16572,10 @@ msgstr "Beléptetés megnyitása"
 #: src/components/routes/event/CheckInLists/index.tsx:58
 msgid "Open Check-In"
 msgstr "Bejelentkezés megnyitása"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:54
+msgid "Open check-in lists"
+msgstr "Bejelentkeztetési listák megnyitása"
 
 #: src/components/common/CheckInListList/index.tsx:167
 #: src/components/common/CheckInListTable/index.tsx:165
@@ -16538,6 +16639,10 @@ msgstr "Időbeosztás megnyitása"
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:173
 msgid "Open your authenticator app, tap the + button and scan the code."
 msgstr "Nyissa meg a hitelesítő alkalmazást, koppintson a + gombra, és olvassa be a kódot."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:119
+msgid "Open your tickets"
+msgstr "Jegyek megnyitása"
 
 #: src/components/routes/admin/EmailDelivery/index.tsx:97
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:37
@@ -16824,7 +16929,7 @@ msgstr "Rendelés tulajdonosok"
 msgid "Order ID"
 msgstr "Rendelésszám"
 
-#: src/components/forms/ProductForm/index.tsx:531
+#: src/components/forms/ProductForm/index.tsx:532
 msgid "Order limits"
 msgstr "Megrendelési korlátok"
 
@@ -16933,7 +17038,7 @@ msgstr "megrendelés"
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:65
 #: src/components/common/WidgetEditor/WidgetStats.tsx:16
 #: src/components/layouts/Admin/index.tsx:29
-#: src/components/layouts/Event/index.tsx:145
+#: src/components/layouts/Event/index.tsx:146
 #: src/components/modals/ManageOccurrenceModal/index.tsx:183
 #: src/components/routes/admin/Attribution/index.tsx:140
 #: src/components/routes/admin/Dashboard/index.tsx:224
@@ -17018,7 +17123,7 @@ msgstr "Szervező"
 msgid "Organizer archived successfully"
 msgstr "A szervező sikeresen archiválva"
 
-#: src/components/layouts/Event/index.tsx:111
+#: src/components/layouts/Event/index.tsx:112
 #: src/components/layouts/OrganizerLayout/index.tsx:113
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:158
 msgid "Organizer Dashboard"
@@ -17156,7 +17261,7 @@ msgstr "Egyedi beállítás eltávolítva"
 msgid "Override the global default for this account."
 msgstr "A globális alapértelmezés felülírása ennél a fióknál."
 
-#: src/components/layouts/Event/index.tsx:117
+#: src/components/layouts/Event/index.tsx:118
 #: src/components/layouts/OrganizerLayout/index.tsx:131
 msgid "Overview"
 msgstr "Áttekintés"
@@ -17208,7 +17313,7 @@ msgstr "Oldalak: {pageCount}"
 msgid "paid"
 msgstr "fizetett"
 
-#: src/components/forms/ProductForm/index.tsx:300
+#: src/components/forms/ProductForm/index.tsx:301
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:439
 msgid "Paid"
 msgstr "Fizetve"
@@ -17579,7 +17684,7 @@ msgstr "Függő meghívások"
 msgid "Pending review"
 msgstr "Felülvizsgálatra vár"
 
-#: src/components/layouts/Event/index.tsx:259
+#: src/components/layouts/Event/index.tsx:260
 #: src/components/routes/admin/Messages/index.tsx:270
 #: src/utilites/eventSummary.ts:28
 msgid "Pending Review"
@@ -17908,6 +18013,10 @@ msgstr "Csomag"
 msgid "Planning an event?"
 msgstr "Eseményt tervez?"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:71
+msgid "Plans change. Tickets can too."
+msgstr "A tervek változnak. A jegyek is változhatnak."
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:50
 msgid "Platform"
 msgstr "Platform"
@@ -17957,7 +18066,7 @@ msgstr "Kérjük, ellenőrizze e-mail címét és jelszavát, majd próbálja ú
 msgid "Please check your email is valid"
 msgstr "Kérjük, ellenőrizze, hogy az e-mail címe érvényes-e."
 
-#: src/components/routes/settings/Profile/index.tsx:149
+#: src/components/routes/settings/Profile/index.tsx:153
 msgid "Please check your email to confirm your email address"
 msgstr "Kérjük, ellenőrizze e-mail címét az e-mail cím megerősítéséhez."
 
@@ -18156,8 +18265,8 @@ msgstr "Fizetés előnézete ehhez:"
 msgid "Preview as"
 msgstr "Előnézet mint"
 
-#: src/components/layouts/Event/index.tsx:322
-#: src/components/layouts/Event/index.tsx:326
+#: src/components/layouts/Event/index.tsx:323
+#: src/components/layouts/Event/index.tsx:327
 msgid "Preview Event page"
 msgstr "Eseményoldal előnézete"
 
@@ -18195,7 +18304,7 @@ msgstr "Előző fotó"
 
 #: src/components/common/AttendeeTicket/index.tsx:156
 #: src/components/common/ProductsTable/index.tsx:93
-#: src/components/forms/ProductForm/index.tsx:324
+#: src/components/forms/ProductForm/index.tsx:325
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
 msgid "Price"
 msgstr "Ár"
@@ -18236,11 +18345,11 @@ msgstr "Ár ezen a dátumon"
 msgid "Price Tier"
 msgstr "Ársáv"
 
-#: src/components/forms/ProductForm/index.tsx:357
+#: src/components/forms/ProductForm/index.tsx:358
 msgid "Price Tiers"
 msgstr "Ár szintek"
 
-#: src/components/forms/ProductForm/index.tsx:292
+#: src/components/forms/ProductForm/index.tsx:293
 msgid "Pricing"
 msgstr "Árazás"
 
@@ -18325,7 +18434,7 @@ msgstr "Rendelés feldolgozása"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/common/WaitlistTable/index.tsx:167
-#: src/components/forms/ProductForm/index.tsx:239
+#: src/components/forms/ProductForm/index.tsx:240
 #: src/components/modals/ManageAttendeeModal/index.tsx:254
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
 #: src/components/routes/event/orders.tsx:68
@@ -18337,7 +18446,7 @@ msgstr "Termék"
 msgid "Product answers"
 msgstr "Termékválaszok"
 
-#: src/components/forms/ProductForm/index.tsx:278
+#: src/components/forms/ProductForm/index.tsx:279
 msgid "Product Category"
 msgstr "Termékkategória"
 
@@ -18357,7 +18466,7 @@ msgstr "Termék törölve"
 msgid "Product deleted successfully"
 msgstr "Termék sikeresen törölve"
 
-#: src/components/forms/ProductForm/index.tsx:309
+#: src/components/forms/ProductForm/index.tsx:310
 msgid "Product Price Type"
 msgstr "Termék ár típusa"
 
@@ -18381,8 +18490,8 @@ msgstr "A termékbeállítások mentve"
 msgid "Product Tier"
 msgstr "Terméksor"
 
-#: src/components/forms/ProductForm/index.tsx:224
-#: src/components/forms/ProductForm/index.tsx:267
+#: src/components/forms/ProductForm/index.tsx:225
+#: src/components/forms/ProductForm/index.tsx:268
 msgid "Product Type"
 msgstr "Termék típusa"
 
@@ -18390,7 +18499,7 @@ msgstr "Termék típusa"
 msgid "Product Updated"
 msgstr "Termék frissítve"
 
-#: src/components/routes/settings/Profile/index.tsx:251
+#: src/components/routes/settings/Profile/index.tsx:255
 msgid "Product updates"
 msgstr "Termékfrissítések"
 
@@ -18428,7 +18537,7 @@ msgstr "Szakmai"
 
 #: src/components/layouts/SettingsLayout/index.tsx:62
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:271
-#: src/components/routes/settings/Profile/index.tsx:170
+#: src/components/routes/settings/Profile/index.tsx:174
 msgid "Profile"
 msgstr "Profil"
 
@@ -18440,7 +18549,7 @@ msgstr "Profil létrehozva. Most már hozzáadhat fotókat."
 msgid "Profile deleted"
 msgstr "Profil törölve"
 
-#: src/components/routes/settings/Profile/index.tsx:95
+#: src/components/routes/settings/Profile/index.tsx:99
 msgid "Profile updated successfully"
 msgstr "Profil sikeresen frissítve"
 
@@ -18479,7 +18588,7 @@ msgstr "Promóciós kód: {0}"
 msgid "Promo code only"
 msgstr "Csak promóciós kóddal"
 
-#: src/components/forms/ProductForm/index.tsx:620
+#: src/components/forms/ProductForm/index.tsx:621
 msgid "Promo Code page"
 msgstr "Promóciós kód oldal"
 
@@ -18493,7 +18602,7 @@ msgstr "Promóciós kód szükséges"
 msgid "Promo codes"
 msgstr "Promóciós kódok"
 
-#: src/components/layouts/Event/index.tsx:146
+#: src/components/layouts/Event/index.tsx:147
 #: src/components/routes/event/promo-codes.tsx:34
 msgid "Promo Codes"
 msgstr "Promóciós kódok"
@@ -18521,6 +18630,10 @@ msgstr "Adjon meg legalább egy címmezőt (helyszín, utca, város vagy ország
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:440
 msgid "Provide the following before Stripe's next review to keep payouts flowing."
 msgstr "A kifizetések folyamatossága érdekében adja meg az alábbiakat a Stripe következő ellenőrzése előtt."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:106
+msgid "Psst. Secret tickets."
+msgstr "Pszt. Titkos jegyek."
 
 #: src/components/forms/ProductForm/ledgerSummaries.ts:184
 msgid "Public"
@@ -18858,7 +18971,7 @@ msgstr "Indokok"
 
 #: src/components/routes/auth/AcceptInvitation/index.tsx:282
 #: src/components/routes/auth/Register/index.tsx:183
-#: src/components/routes/settings/Profile/index.tsx:252
+#: src/components/routes/settings/Profile/index.tsx:256
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:197
 msgid "Receive product updates from {0}."
 msgstr "Termékfrissítések fogadása a {0}-től."
@@ -19126,7 +19239,7 @@ msgstr "Regisztrálja a feladónevét a ComRegnél, különben az SMS-ek \"Likel
 msgid "Register your sender name with the ACMA (needs an ABN), or texts show as \"Unverified\". Texts end with an opt-out link."
 msgstr "Regisztrálja a feladónevét az ACMA-nál (ABN szükséges), különben az SMS-ek \"Unverified\" jelöléssel jelennek meg. Az SMS-ek végén leiratkozási link áll."
 
-#: src/components/layouts/Event/index.tsx:140
+#: src/components/layouts/Event/index.tsx:141
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:194
 msgid "Registration Questions"
 msgstr "Regisztrációs kérdések"
@@ -19151,7 +19264,7 @@ msgstr "{0} szék felszabadítása"
 msgid "Release {0} seats on {dateCount} dates"
 msgstr "{0} szék felszabadítása {dateCount} időpontra"
 
-#: src/components/forms/ProductForm/index.tsx:391
+#: src/components/forms/ProductForm/index.tsx:392
 msgid "Release tiers in order"
 msgstr "Szintek sorrendben történő megnyitása"
 
@@ -19466,7 +19579,7 @@ msgstr "Jelentési időszak: {currentLabel}"
 
 #: src/components/common/ReportWorkspace/index.tsx:73
 #: src/components/common/ReportWorkspace/index.tsx:79
-#: src/components/layouts/Event/index.tsx:121
+#: src/components/layouts/Event/index.tsx:122
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/routes/event/Reports/index.tsx:25
 #: src/components/routes/organizer/Reports/index.tsx:33
@@ -19585,13 +19698,13 @@ msgstr "Visszaigazolás újraküldése"
 msgid "Resend Confirmation Email"
 msgstr "Megerősítő e-mail újraküldése"
 
-#: src/components/layouts/Event/index.tsx:342
+#: src/components/layouts/Event/index.tsx:343
 #: src/components/modals/PublishEventModal/index.tsx:94
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:169
 msgid "Resend email"
 msgstr "E-mail újraküldése"
 
-#: src/components/routes/settings/Profile/index.tsx:162
+#: src/components/routes/settings/Profile/index.tsx:166
 msgid "Resend email confirmation"
 msgstr "E-mail megerősítés újraküldése"
 
@@ -19999,7 +20112,7 @@ msgstr "Eladás"
 msgid "Sale complete"
 msgstr "Eladás kész"
 
-#: src/components/forms/ProductForm/index.tsx:438
+#: src/components/forms/ProductForm/index.tsx:439
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:196
 msgid "Sale End Date"
 msgstr "Értékesítés befejezési dátuma"
@@ -20025,11 +20138,11 @@ msgstr "Az eladás lejárt"
 msgid "Sale Period"
 msgstr "Értékesítési időszak"
 
-#: src/components/forms/ProductForm/index.tsx:429
+#: src/components/forms/ProductForm/index.tsx:430
 msgid "Sale period dates apply across all dates in your schedule. To adjust prices, per-date quantities or availability for individual dates, use the overrides on the <0>Occurrence Schedule page</0>."
 msgstr "Az értékesítési időszak dátumai az ütemterv összes dátumára vonatkoznak. Az egyes dátumok árainak, dátumonkénti mennyiségeinek vagy elérhetőségének módosításához használja a felülbírálásokat a <0>Dátumütemterv oldalon</0>."
 
-#: src/components/forms/ProductForm/index.tsx:436
+#: src/components/forms/ProductForm/index.tsx:437
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:192
 msgid "Sale Start Date"
 msgstr "Értékesítés kezdési dátuma"
@@ -20038,7 +20151,7 @@ msgstr "Értékesítés kezdési dátuma"
 msgid "Sale starts {0}"
 msgstr "Értékesítés kezdete {0}"
 
-#: src/components/forms/ProductForm/index.tsx:422
+#: src/components/forms/ProductForm/index.tsx:423
 msgid "Sale window"
 msgstr "Értékesítési időszak"
 
@@ -20412,6 +20525,10 @@ msgstr "\"{campaignTitle}\" ütemezése"
 msgid "Schedule ({slotRowCount})"
 msgstr "Program ({slotRowCount})"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:64
+msgid "Schedule a reminder"
+msgstr "Emlékeztető ütemezése"
+
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:112
 msgid "Schedule added"
 msgstr "Ütemterv hozzáadva"
@@ -20651,7 +20768,7 @@ msgstr "Szervezők keresése"
 msgid "Search organizers and events"
 msgstr "Szervezők és események keresése"
 
-#: src/components/routes/event/products.tsx:74
+#: src/components/routes/event/products.tsx:79
 msgid "Search products"
 msgstr "Termékek keresése"
 
@@ -20781,7 +20898,7 @@ msgstr "Székértékesítés és visszatartott székek"
 msgid "Seat spacing"
 msgstr "Székek távolsága"
 
-#: src/components/layouts/Event/index.tsx:139
+#: src/components/layouts/Event/index.tsx:140
 #: src/components/routes/event/Reports/index.tsx:62
 #: src/ee/seating/components/routes/event/Seating/AttachSeatMap.tsx:40
 #: src/ee/seating/components/routes/event/Seating/index.tsx:62
@@ -20991,7 +21108,7 @@ msgstr "Résztvevő csoport kiválasztása"
 msgid "Select camera"
 msgstr "Kamera kiválasztása"
 
-#: src/components/forms/ProductForm/index.tsx:281
+#: src/components/forms/ProductForm/index.tsx:282
 msgid "Select category..."
 msgstr "Kategória kiválasztása..."
 
@@ -21028,7 +21145,7 @@ msgstr "Terméksor kiválasztása"
 msgid "Select products"
 msgstr "Termékek kiválasztása"
 
-#: src/components/forms/ProductForm/index.tsx:567
+#: src/components/forms/ProductForm/index.tsx:568
 msgid "Select products..."
 msgstr "Termékek kiválasztása..."
 
@@ -21059,7 +21176,7 @@ msgstr "Válassza ki, mely résztvevők kapják meg ezt az üzenetet"
 msgid "Select which events will trigger this webhook"
 msgstr "Válassza ki, mely események indítják el ezt a webhookot."
 
-#: src/components/forms/ProductForm/index.tsx:497
+#: src/components/forms/ProductForm/index.tsx:498
 msgid "Select..."
 msgstr "Válasszon..."
 
@@ -21108,6 +21225,10 @@ msgstr "Eladás a bejáratnál"
 msgid "Sell cash only"
 msgstr "Csak készpénzes eladás"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:126
+msgid "Sell more than the ticket"
+msgstr "Adjon el többet a jegynél"
+
 #: src/components/layouts/AuthLayout/AuthShell.tsx:55
 #: src/components/routes/auth/Register/index.tsx:103
 msgid "Sell out your event."
@@ -21122,6 +21243,10 @@ msgstr "Jegy eladása"
 #: src/ee/box-office/components/routes/event/BoxOffices/index.tsx:48
 msgid "Sell tickets at the door with cash, comps, or a card reader."
 msgstr "Adj el jegyeket a bejáratnál készpénzzel, tiszteletjeggyel vagy kártyaolvasóval."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:90
+msgid "Sell tickets on your own website"
+msgstr "Adjon el jegyeket a saját weboldalán"
 
 #: src/components/common/WidgetEditor/index.tsx:232
 msgid "Sell tickets on your own website. Pick a widget, then paste its code into your site."
@@ -21147,7 +21272,7 @@ msgstr "Eladóként"
 msgid "Selling as {signedInName}"
 msgstr "Eladás mint {signedInName}"
 
-#: src/components/forms/ProductForm/index.tsx:601
+#: src/components/forms/ProductForm/index.tsx:602
 msgid "Selling fast 🔥"
 msgstr "Gyorsan fogy 🔥"
 
@@ -21521,6 +21646,10 @@ msgstr "Beállítás korlátlanra (korlát eltávolítása)"
 msgid "Set up"
 msgstr "Beállítás"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:108
+msgid "Set up a hidden ticket"
+msgstr "Rejtett jegy beállítása"
+
 #: src/components/routes/event/OccurrencesTab/index.tsx:608
 msgid "Set up a recurring schedule to automatically create dates, or add them one at a time."
 msgstr "Állítson be ismétlődő ütemtervet az időpontok automatikus létrehozásához, vagy adja hozzá őket egyesével."
@@ -21555,6 +21684,10 @@ msgstr "SMS beállítása"
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:99
 msgid "Set up the tickets you'll sell and their prices"
 msgstr "Állítsa be az eladni kívánt jegyeket és azok árát"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:73
+msgid "Set up transfers"
+msgstr "Átruházás beállítása"
 
 #: src/components/routes/settings/Security/EnableTwoFactorModal.tsx:15
 msgid "Set up two-factor authentication"
@@ -21594,7 +21727,7 @@ msgstr "Beállítások"
 msgid "Settings section"
 msgstr "Beállítási szakasz"
 
-#: src/components/layouts/Event/index.tsx:128
+#: src/components/layouts/Event/index.tsx:129
 msgid "Setup & Design"
 msgstr "Beállítás és tervezés"
 
@@ -21639,13 +21772,17 @@ msgstr "Megosztás"
 msgid "Share \"{name}\""
 msgstr "A(z) \"{name}\" megosztása"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:53
+msgid "Share a check-in list with your door team. They scan tickets with their phone camera, no account needed."
+msgstr "Ossza meg a bejelentkeztetési listát a beléptető csapattal. Telefonkamerával olvassák be a jegyeket, fiók nélkül."
+
 #: src/components/common/AffiliateTable/index.tsx:161
 #: src/components/common/AffiliateTable/index.tsx:227
 msgid "Share Affiliate Link"
 msgstr "Partnerlink megosztása"
 
-#: src/components/layouts/Event/index.tsx:279
-#: src/components/layouts/Event/index.tsx:285
+#: src/components/layouts/Event/index.tsx:280
+#: src/components/layouts/Event/index.tsx:286
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:101
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:130
 msgid "Share Event"
@@ -21737,7 +21874,7 @@ msgstr "Megjelenítés fizetéskor"
 msgid "Show attendee notes to non-logged-in staff"
 msgstr "Résztvevői megjegyzések mutatása a be nem jelentkezett személyzetnek"
 
-#: src/components/forms/ProductForm/index.tsx:459
+#: src/components/forms/ProductForm/index.tsx:460
 msgid "Show available product quantity"
 msgstr "Elérhető termékmennyiség megjelenítése"
 
@@ -21851,6 +21988,10 @@ msgstr "SMS-hozzájárulási jelölőnégyzet megjelenítése"
 #: src/components/routes/organizer/Settings/Sections/EventDefaults/index.tsx:136
 msgid "Show text message opt-in checkbox by default"
 msgstr "SMS-hozzájárulási jelölőnégyzet alapértelmezett megjelenítése"
+
+#: src/components/routes/settings/Profile/index.tsx:268
+msgid "Show the occasional tip in the event sidebar about features that fit what you're working on"
+msgstr "Időnként tippek megjelenítése az esemény oldalsávjában olyan funkciókról, amelyek illenek ahhoz, amin éppen dolgozik"
 
 #: src/components/forms/QuestionForm/index.tsx:254
 msgid "Show this question"
@@ -22511,7 +22652,7 @@ msgstr "Valami hiba történt. Kérjük, próbálja újra később."
 
 #: src/components/common/StatusToggle/index.tsx:75
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
-#: src/components/layouts/Event/index.tsx:103
+#: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:197
 #: src/components/routes/admin/DeletionRequests/index.tsx:69
 #: src/components/routes/admin/Users/index.tsx:33
@@ -22528,8 +22669,8 @@ msgstr "Valami hiba történt. Kérjük, próbálja újra később."
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:123
 #: src/components/routes/settings/ApiKeys/index.tsx:81
-#: src/components/routes/settings/Profile/index.tsx:129
-#: src/components/routes/settings/Profile/index.tsx:139
+#: src/components/routes/settings/Profile/index.tsx:133
+#: src/components/routes/settings/Profile/index.tsx:143
 #: src/components/routes/settings/Security/DisableTwoFactorModal.tsx:46
 #: src/components/routes/settings/Security/index.tsx:52
 #: src/components/routes/settings/Security/index.tsx:100
@@ -23337,7 +23478,7 @@ msgstr "Platformdíj alapértékek sikeresen frissítve"
 msgid "Successfully Updated Platform Fee Settings"
 msgstr "Platformdíj beállítások sikeresen frissítve"
 
-#: src/components/modals/EditProductModal/index.tsx:106
+#: src/components/modals/EditProductModal/index.tsx:110
 msgid "Successfully updated product"
 msgstr "Termék sikeresen frissítve"
 
@@ -23481,7 +23622,7 @@ msgid "System Default"
 msgstr "Rendszer alapértelmezett"
 
 #: src/components/common/CapacityHelp/index.tsx:65
-#: src/components/forms/ProductForm/index.tsx:209
+#: src/components/forms/ProductForm/index.tsx:210
 msgid "T-shirt"
 msgstr "Póló"
 
@@ -23490,7 +23631,7 @@ msgstr "Póló"
 msgid "T-shirt size"
 msgstr "Pólóméret"
 
-#: src/components/forms/ProductForm/index.tsx:240
+#: src/components/forms/ProductForm/index.tsx:241
 msgid "T-shirts, mugs and more"
 msgstr "Pólók, bögrék és még sok más"
 
@@ -23636,12 +23777,12 @@ msgid "Tax updated"
 msgstr "Adó frissítve"
 
 #: src/components/common/InlineOrderSummary/index.tsx:195
-#: src/components/forms/ProductForm/index.tsx:499
+#: src/components/forms/ProductForm/index.tsx:500
 #: src/components/routes/settings/TaxesAndFees/index.tsx:123
 msgid "Taxes"
 msgstr "Adók"
 
-#: src/components/forms/ProductForm/index.tsx:489
+#: src/components/forms/ProductForm/index.tsx:490
 msgid "Taxes & fees"
 msgstr "Adók és díjak"
 
@@ -23654,11 +23795,11 @@ msgstr "Adók és díjak alkalmazva"
 msgid "Taxes and fees"
 msgstr "Adók és díjak"
 
-#: src/components/forms/ProductForm/index.tsx:496
+#: src/components/forms/ProductForm/index.tsx:497
 msgid "Taxes and Fees"
 msgstr "Adók és díjak"
 
-#: src/components/layouts/Event/index.tsx:168
+#: src/components/layouts/Event/index.tsx:169
 #: src/components/layouts/OrganizerLayout/index.tsx:184
 #: src/components/layouts/SettingsLayout/index.tsx:67
 #: src/components/routes/event/Team/index.tsx:13
@@ -23667,7 +23808,7 @@ msgstr "Adók és díjak"
 msgid "Team"
 msgstr "Csapat"
 
-#: src/components/layouts/Event/index.tsx:169
+#: src/components/layouts/Event/index.tsx:170
 #: src/components/layouts/OrganizerLayout/index.tsx:185
 msgid "Team Access"
 msgstr "Csapat hozzáférése"
@@ -24512,7 +24653,7 @@ msgstr "Ezek az adatok tájékoztató jellegűek. A teljes fizetési előzménye
 msgid "These people opted in to marketing emails from us"
 msgstr "Ezek a személyek hozzájárultak a marketing e-mailjeinkhez"
 
-#: src/components/forms/ProductForm/index.tsx:360
+#: src/components/forms/ProductForm/index.tsx:361
 msgid "These prices apply across all dates in your schedule, and each tier's quantity can be per date or a total across all dates. Sale dates on tiers apply globally. You can override prices and per-date quantities for individual dates on the <0>Occurrence Schedule page</0>."
 msgstr "Ezek az árak az ütemterv összes dátumára vonatkoznak, és az egyes szintek mennyisége lehet dátumonkénti vagy az összes dátumra vonatkozó összmennyiség. A szintek értékesítési dátumai globálisan érvényesek. Az egyes dátumok árait és dátumonkénti mennyiségeit a <0>Dátumütemterv oldalon</0> bírálhatja felül."
 
@@ -24889,7 +25030,7 @@ msgstr "Ez az esemény nincs közzétéve. Az eladásokat ettől függetlenül r
 msgid "This event is open to healthcare professionals only."
 msgstr "Ez az esemény csak egészségügyi szakembereknek szól."
 
-#: src/components/layouts/Event/index.tsx:203
+#: src/components/layouts/Event/index.tsx:204
 msgid "This event is pending manual review and cannot be published until the review is complete."
 msgstr "Ez az esemény kézi felülvizsgálatra vár, és nem tehető közzé, amíg a felülvizsgálat be nem fejeződik."
 
@@ -25117,7 +25258,7 @@ msgstr "Ez a szervező"
 msgid "This organizer profile is not published yet"
 msgstr "Ez a szervezői profil még nem került közzétételre."
 
-#: src/components/forms/ProductForm/index.tsx:625
+#: src/components/forms/ProductForm/index.tsx:626
 msgid "This overrides all visibility settings and will hide the product from all customers."
 msgstr "Ez felülírja az összes láthatósági beállítást, és elrejti a terméket minden ügyfél elől."
 
@@ -25145,7 +25286,7 @@ msgstr "Ez a termék kiemelten szerepel az esemény oldalán"
 msgid "This product is sold out"
 msgstr "Ez a termék elfogyott"
 
-#: src/components/forms/ProductForm/index.tsx:561
+#: src/components/forms/ProductForm/index.tsx:562
 msgid "This product won't appear on the event page on its own — buyers only see it as an add-on to the products it's attached to."
 msgstr "Ez a termék önmagában nem jelenik meg az esemény oldalán – a vásárlók csak azoknak a termékeknek a kiegészítőjeként látják, amelyekhez hozzá van rendelve."
 
@@ -25347,7 +25488,7 @@ msgstr "jegy"
 #: src/components/common/AttendeeTicket/index.tsx:149
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
-#: src/components/forms/ProductForm/index.tsx:232
+#: src/components/forms/ProductForm/index.tsx:233
 #: src/components/modals/CreateAttendeeModal/index.tsx:247
 #: src/components/modals/ManageAttendeeModal/index.tsx:150
 #: src/components/modals/ManageAttendeeModal/index.tsx:294
@@ -25388,7 +25529,7 @@ msgstr "Jegy tervezés"
 msgid "Ticket design saved successfully"
 msgstr "Jegy tervezés sikeresen mentve"
 
-#: src/components/layouts/Event/index.tsx:138
+#: src/components/layouts/Event/index.tsx:139
 msgid "Ticket Designer"
 msgstr "Jegy tervező"
 
@@ -25454,7 +25595,7 @@ msgstr "Jegy logó"
 msgid "Ticket Not Found"
 msgstr "Jegy nem található"
 
-#: src/components/routes/event/products.tsx:136
+#: src/components/routes/event/products.tsx:141
 msgid "Ticket or Product"
 msgstr "Jegy vagy termék"
 
@@ -25466,7 +25607,7 @@ msgstr "Jegy előnézet ehhez:"
 msgid "Ticket price"
 msgstr "Jegyár"
 
-#: src/components/layouts/Event/index.tsx:156
+#: src/components/layouts/Event/index.tsx:157
 #: src/components/routes/event/Resale/index.tsx:72
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:260
 msgid "Ticket resale"
@@ -25533,7 +25674,7 @@ msgstr "A jegyet törölték"
 msgid "Ticket was used"
 msgstr "A jegyet felhasználták"
 
-#: src/components/layouts/Event/index.tsx:143
+#: src/components/layouts/Event/index.tsx:144
 msgid "Ticketing & Sales"
 msgstr "Jegyértékesítés"
 
@@ -25555,8 +25696,8 @@ msgstr "jegyek"
 msgid "Tickets"
 msgstr "Jegyek"
 
-#: src/components/layouts/Event/index.tsx:144
-#: src/components/routes/event/products.tsx:68
+#: src/components/layouts/Event/index.tsx:145
+#: src/components/routes/event/products.tsx:73
 msgid "Tickets & Products"
 msgstr "Jegyek és termékek"
 
@@ -25658,11 +25799,11 @@ msgstr "Jegyek: {ticketsLabel}. Szokásos megjelenési arány: {usualRate}."
 msgid "Tier {0}"
 msgstr "Szint {0}"
 
-#: src/components/forms/ProductForm/index.tsx:351
+#: src/components/forms/ProductForm/index.tsx:352
 msgid "Tiered products allow you to offer multiple price options for the same product. This is perfect for early bird products, or offering different price options for different groups of people."
 msgstr "A többszintű termékek lehetővé teszik, hogy ugyanahhoz a termékhez több árlehetőséget kínáljon. Ez tökéletes a korai madár termékekhez, vagy különböző árlehetőségek kínálásához különböző embercsoportok számára."
 
-#: src/components/forms/ProductForm/index.tsx:303
+#: src/components/forms/ProductForm/index.tsx:304
 msgid "Tiers"
 msgstr "Sávok"
 
@@ -25747,7 +25888,7 @@ msgstr "Időbeosztás"
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:171
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:491
 #: src/components/routes/settings/Account/index.tsx:96
-#: src/components/routes/settings/Profile/index.tsx:239
+#: src/components/routes/settings/Profile/index.tsx:243
 #: src/components/routes/welcome/FirstEventStep.tsx:276
 msgid "Timezone"
 msgstr "Időzóna"
@@ -25759,6 +25900,14 @@ msgstr "Az időzóna megadása kötelező"
 #: src/components/common/ThemeColorControls/index.tsx:111
 msgid "Tints the blurred cover image behind your page"
 msgstr "Színezi az oldalad mögötti elmosott borítóképet"
+
+#: src/components/common/FeatureTip/index.tsx:121
+msgid "Tip"
+msgstr "Tipp"
+
+#: src/components/common/FeatureTip/index.tsx:108
+msgid "Tips are off. You can turn them back on in your <0>profile</0>."
+msgstr "A tippek ki vannak kapcsolva. A <0>profiljában</0> újra bekapcsolhatja őket."
 
 #: src/components/routes/admin/Announcements/index.tsx:119
 #: src/components/routes/admin/Announcements/index.tsx:391
@@ -25784,7 +25933,7 @@ msgstr "eddig:"
 msgid "To"
 msgstr "Címzett"
 
-#: src/components/routes/settings/Profile/index.tsx:287
+#: src/components/routes/settings/Profile/index.tsx:305
 msgid "To change the email you sign in with, confirm it's you. We'll send a confirmation link to {0}."
 msgstr "A bejelentkezéshez használt e-mail-cím módosításához erősítse meg, hogy Ön az. Megerősítő linket küldünk a(z) {0} címre."
 
@@ -26123,6 +26272,10 @@ msgstr "Viszonteladás kikapcsolása"
 msgid "Turn off ticket resale?"
 msgstr "Kikapcsolod a jegyek viszonteladását?"
 
+#: src/components/common/FeatureTip/index.tsx:98
+msgid "Turn off tips"
+msgstr "Tippek kikapcsolása"
+
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:53
 msgid "Turn off to set the height yourself: give the widget element a height on your page and the widget fills it."
 msgstr "Kapcsolja ki, ha saját maga szeretné beállítani a magasságot: adjon magasságot a widget elemnek az oldalán, és a widget kitölti azt."
@@ -26161,6 +26314,10 @@ msgstr "Viszonteladás bekapcsolása"
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:106
 msgid "Turn on sign-in with {providerName} and verify a domain first."
 msgstr "Először kapcsolja be a bejelentkezést a(z) {providerName} szolgáltatással, és erősítsen meg egy tartományt."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:46
+msgid "Turn on the waitlist"
+msgstr "Várólista bekapcsolása"
 
 #: src/components/routes/event/Resale/ResaleSettings.tsx:47
 msgid "Turn on ticket resale?"
@@ -26972,7 +27129,7 @@ msgstr "Az elővásárlási linket használta, vagy kattintott, majd rendelt"
 msgid "Used to measure and personalise ads."
 msgstr "Hirdetések mérésére és személyre szabására szolgál."
 
-#: src/components/routes/settings/Profile/index.tsx:216
+#: src/components/routes/settings/Profile/index.tsx:220
 msgid "Used to sign in. Changing it sends a confirmation link to the new address."
 msgstr "Bejelentkezéshez használatos. Módosításakor megerősítő linket küldünk az új címre."
 
@@ -27194,7 +27351,7 @@ msgstr "E-mail ellenőrzése"
 msgid "Verify recovery code"
 msgstr "Helyreállítási kód ellenőrzése"
 
-#: src/components/layouts/Event/index.tsx:339
+#: src/components/layouts/Event/index.tsx:340
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:163
 msgid "Verify your email"
 msgstr "Ellenőrizze e-mail címét"
@@ -27335,7 +27492,7 @@ msgstr "Üzenet megtekintése"
 msgid "View on event page"
 msgstr "Megtekintés az eseményoldalon"
 
-#: src/components/layouts/Event/index.tsx:249
+#: src/components/layouts/Event/index.tsx:250
 #: src/components/layouts/OrganizerLayout/index.tsx:288
 msgid "View only"
 msgstr "Csak megtekintés"
@@ -27418,7 +27575,7 @@ msgstr "Vimeo"
 msgid "VIP check-in list"
 msgstr "VIP bejelentkezési lista"
 
-#: src/components/forms/ProductForm/index.tsx:209
+#: src/components/forms/ProductForm/index.tsx:210
 msgid "VIP Ticket"
 msgstr "VIP jegy"
 
@@ -27491,9 +27648,9 @@ msgstr "Megerősítésre vár"
 msgid "Waiting to send"
 msgstr "Küldésre vár"
 
-#: src/components/forms/ProductForm/index.tsx:471
+#: src/components/forms/ProductForm/index.tsx:472
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
-#: src/components/layouts/Event/index.tsx:155
+#: src/components/layouts/Event/index.tsx:156
 #: src/components/routes/event/Settings/index.tsx:90
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:56
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -28157,7 +28314,7 @@ msgstr "A Webhook nem küld értesítéseket."
 msgid "Webhook will send notifications"
 msgstr "A Webhook értesítéseket küld."
 
-#: src/components/layouts/Event/index.tsx:167
+#: src/components/layouts/Event/index.tsx:168
 #: src/components/layouts/OrganizerLayout/index.tsx:182
 #: src/components/modals/DuplicateEventModal/index.tsx:167
 #: src/components/routes/event/Webhooks/index.tsx:74
@@ -28226,7 +28383,7 @@ msgstr "Wellness"
 msgid "What"
 msgstr "Mi"
 
-#: src/components/forms/ProductForm/index.tsx:350
+#: src/components/forms/ProductForm/index.tsx:351
 msgid "What are Tiered Products?"
 msgstr "Mik azok a többszintű termékek?"
 
@@ -28535,6 +28692,10 @@ msgstr "Ki kapja meg"
 msgid "Who's on?"
 msgstr "Ki lép fel?"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:98
+msgid "Who's selling your tickets?"
+msgstr "Ki adja el a jegyeit?"
+
 #: src/components/common/TeamAccessFields/index.tsx:112
 #: src/components/common/TeamAccessPanel/index.tsx:90
 #: src/components/routes/settings/Team/MemberRow.tsx:45
@@ -28557,7 +28718,7 @@ msgstr "Widget létrehozva"
 msgid "Widget deleted"
 msgstr "Widget törölve"
 
-#: src/components/layouts/Event/index.tsx:166
+#: src/components/layouts/Event/index.tsx:167
 #: src/components/layouts/OrganizerLayout/index.tsx:174
 msgid "Widget Embed"
 msgstr "Widget beágyazása"
@@ -28729,7 +28890,7 @@ msgstr "Igen - Van érvényes EU ÁFA regisztrációs számom"
 msgid "Yes, cancel my order"
 msgstr "Igen, rendelés törlése"
 
-#: src/components/forms/ProductForm/index.tsx:523
+#: src/components/forms/ProductForm/index.tsx:524
 msgid "Yes, remove them"
 msgstr "Igen, távolítsa el őket."
 
@@ -28816,7 +28977,7 @@ msgstr "Rendelésenként legfeljebb {max} széket választhat"
 msgid "You can configure additional service fees and taxes in your account settings."
 msgstr "További szolgáltatási díjakat és adókat konfigurálhat a fiókbeállításokban."
 
-#: src/components/forms/ProductForm/index.tsx:617
+#: src/components/forms/ProductForm/index.tsx:618
 msgid "You can create a promo code which targets this product on the"
 msgstr "Létrehozhat egy promóciós kódot, amely ezt a terméket célozza meg a"
 
@@ -28880,7 +29041,7 @@ msgstr "Nem használhatod ezt a jegyet, amíg meg van hirdetve."
 msgid "You cannot archive the last active organizer on your account."
 msgstr "Nem archiválhatja a fiókján lévő utolsó aktív szervezőt."
 
-#: src/components/forms/ProductForm/index.tsx:218
+#: src/components/forms/ProductForm/index.tsx:219
 msgid "You cannot change the product type as there are attendees associated with this product."
 msgstr "Nem módosíthatja a terméktípust, mivel ehhez a termékhez résztvevők vannak társítva."
 
@@ -28905,7 +29066,7 @@ msgstr "Módosította a szolgáltató adatait, ezért adja meg újra a client se
 msgid "You confirmed it's you. Continue within a few minutes."
 msgstr "Megerősítette, hogy Ön az. Néhány percen belül folytassa."
 
-#: src/components/layouts/Event/index.tsx:232
+#: src/components/layouts/Event/index.tsx:233
 msgid "You don't have access to this event"
 msgstr "Nincs hozzáférése ehhez az eseményhez"
 
@@ -28937,7 +29098,7 @@ msgstr "Elérte az üzenetküldési korlátot."
 msgid "You have run out of time to complete your order."
 msgstr "Kifutott az időből a megrendelés befejezéséhez."
 
-#: src/components/forms/ProductForm/index.tsx:521
+#: src/components/forms/ProductForm/index.tsx:522
 msgid "You have taxes and fees added to a Free Product. Would you like to remove them?"
 msgstr "Adók és díjak vannak hozzáadva egy ingyenes termékhez. Szeretné eltávolítani őket?"
 
@@ -29276,7 +29437,7 @@ msgstr "Az Ön adatai"
 msgid "Your Email"
 msgstr "Az Ön e-mail címe"
 
-#: src/components/routes/settings/Profile/index.tsx:176
+#: src/components/routes/settings/Profile/index.tsx:180
 msgid "Your email request change to <0>{0}</0> is pending. Please check your email to confirm"
 msgstr "E-mail cím módosítási kérelme a következőre: <0>{0}</0> függőben. Kérjük, ellenőrizze e-mail címét a megerősítéshez."
 
@@ -29369,7 +29530,7 @@ msgstr "A neved"
 msgid "Your Name"
 msgstr "Az Ön neve"
 
-#: src/components/routes/settings/Profile/index.tsx:171
+#: src/components/routes/settings/Profile/index.tsx:175
 msgid "Your name, sign-in email and preferences."
 msgstr "Az Ön neve, bejelentkezési e-mail-címe és beállításai."
 

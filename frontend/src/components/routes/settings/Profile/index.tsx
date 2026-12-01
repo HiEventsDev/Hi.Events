@@ -3,6 +3,7 @@ import {Anchor, Button, Select, Switch, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {t, Trans} from "@lingui/macro";
 import {useGetMe} from "../../../../queries/useGetMe.ts";
+import {useGetAccount} from "../../../../queries/useGetAccount.ts";
 import {useAccess} from "../../../../hooks/useAccess.ts";
 import {useUpdateMe} from "../../../../mutations/useUpdateMe.ts";
 import {useCancelEmailChange} from "../../../../mutations/useCancelEmailChange.ts";
@@ -36,6 +37,7 @@ const Profile = () => {
     const errorHandler = useFormErrorResponseHandler();
     const [confirmationResent, setConfirmationResent] = useState(false);
     const canViewFinancials = useAccess().can('VIEW_FINANCIALS');
+    const {data: account} = useGetAccount();
     const resumeAction = useResumeAction();
     const [confirmingEmailChange, setConfirmingEmailChange] = useState(false);
 
@@ -49,6 +51,7 @@ const Profile = () => {
             locale: '' as string,
             marketing_opt_in: false,
             notify_new_orders: false,
+            show_feature_tips: true,
         },
     });
 
@@ -64,6 +67,7 @@ const Profile = () => {
             locale: me.locale ?? '',
             marketing_opt_in: !!me.marketing_opted_in_at,
             notify_new_orders: !!me.notify_new_orders,
+            show_feature_tips: me.show_feature_tips ?? true,
         };
         form.setInitialValues(values);
         form.setValues(values);
@@ -258,6 +262,20 @@ const Profile = () => {
                                 {...form.getInputProps('marketing_opt_in', {type: 'checkbox'})}
                             />
                         </SettingsRow>
+                        {account?.is_saas_mode_enabled && (
+                            <SettingsRow
+                                label={t`Feature tips`}
+                                description={t`Show the occasional tip in the event sidebar about features that fit what you're working on`}
+                                htmlFor="profile-show-feature-tips"
+                                inlineControl
+                            >
+                                <Switch
+                                    id="profile-show-feature-tips"
+                                    data-testid="profile-show-feature-tips"
+                                    {...form.getInputProps('show_feature_tips', {type: 'checkbox'})}
+                                />
+                            </SettingsRow>
+                        )}
                         {canViewFinancials && (
                             <SettingsRow
                                 label={t`New order emails`}

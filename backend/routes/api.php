@@ -337,6 +337,8 @@ use HiEvents\Http\Actions\EventSettings\EditEventSettingsAction;
 use HiEvents\Http\Actions\EventSettings\GetEventSettingsAction;
 use HiEvents\Http\Actions\EventSettings\GetPlatformFeePreviewAction;
 use HiEvents\Http\Actions\EventSettings\PartialEditEventSettingsAction;
+use HiEvents\Http\Actions\FeatureTips\DismissFeatureTipAction;
+use HiEvents\Http\Actions\FeatureTips\GetEventFeatureTipAction;
 use HiEvents\Http\Actions\Images\CreateImageAction;
 use HiEvents\Http\Actions\Images\DeleteImageAction;
 use HiEvents\Http\Actions\LifecycleEmails\UnsubscribeFromLifecycleEmailsAction;
@@ -624,6 +626,8 @@ $router->middleware(['auth:api'])->group(
         $router->post('/users/{user_id}/two-factor/reset', ResetAccountUserTwoFactorAction::class)->whereNumber('user_id');
         $router->get('/announcements/active', GetActiveAnnouncementsAction::class);
         $router->post('/announcements/{announcement_id}/dismiss', DismissAnnouncementAction::class);
+        $router->get('/events/{event_id}/feature-tip', GetEventFeatureTipAction::class)->whereNumber('event_id');
+        $router->post('/feature-tips/{tip}/dismiss', DismissFeatureTipAction::class)->middleware('throttle:60,1,feature-tip-dismiss');
         $router->post('/accounts/deletion-request', RequestAccountDeletionAction::class);
         $router->delete('/accounts/deletion-request', CancelAccountDeletionAction::class);
         $router->get('/accounts/deletion-request', GetAccountDeletionStatusAction::class);

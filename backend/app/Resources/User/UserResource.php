@@ -40,6 +40,8 @@ class UserResource extends BaseResource
                 /** @var bool */
                 'has_password' => app(PasswordLoginPolicy::class)->canConfirmWithPassword($this->resource),
                 'marketing_opted_in_at' => $this->getMarketingOptedInAt(),
+                /** @var bool */
+                'show_feature_tips' => $this->getFeatureTipsHiddenAt() === null,
             ]),
             $this->mergeWhen($isImpersonating, [
                 'is_impersonating' => true,

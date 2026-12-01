@@ -73,6 +73,7 @@ import {DateTimeField} from "../../common/DateTimeField";
 interface ProductFormProps {
     form: UseFormReturnType<Product>,
     product?: Product,
+    initialOpenRow?: LedgerRowId,
 }
 
 const LEDGER_ROW_ORDER: LedgerRowId[] = [
@@ -101,9 +102,9 @@ const FIELD_TO_LEDGER_ROW: Array<[RegExp, LedgerRowId]> = [
     [/^(is_transferable|is_resellable)$/, 'after-purchase'],
 ];
 
-export const ProductForm = ({form, product}: ProductFormProps) => {
+export const ProductForm = ({form, product, initialOpenRow}: ProductFormProps) => {
     const {eventId} = useParams();
-    const [openRows, setOpenRows] = useState<Set<LedgerRowId>>(new Set());
+    const [openRows, setOpenRows] = useState<Set<LedgerRowId>>(() => new Set(initialOpenRow ? [initialOpenRow] : []));
     const [taxFeeModalOpen, {open: openTaxFeeModal, close: closeTaxFeeModal}] = useDisclosure(false);
     const isFreeProduct = form.values.type === 'FREE';
     const isDonationProduct = form.values.type === 'DONATION';

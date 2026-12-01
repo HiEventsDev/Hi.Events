@@ -18,9 +18,9 @@ class UpdateMeRequest extends BaseRequest
         return [
             'first_name' => $this->nameRules($this->user()?->first_name),
             'last_name' => $this->nameRules($this->user()?->last_name),
-            'email' => 'required_without_all:current_password,password,password_confirmation,notify_new_orders|email',
-            'timezone' => 'required_without_all:current_password,password,password_confirmation,notify_new_orders|timezone',
-            'locale' => 'required_without_all:current_password,password,password_confirmation,notify_new_orders|in:'.implode(',', Locale::getSupportedLocales()),
+            'email' => 'required_without_all:current_password,password,password_confirmation,notify_new_orders,show_feature_tips|email',
+            'timezone' => 'required_without_all:current_password,password,password_confirmation,notify_new_orders,show_feature_tips|timezone',
+            'locale' => 'required_without_all:current_password,password,password_confirmation,notify_new_orders,show_feature_tips|in:'.implode(',', Locale::getSupportedLocales()),
 
             'current_password' => [
                 'required_with:password,password_confirmation',
@@ -35,13 +35,14 @@ class UpdateMeRequest extends BaseRequest
             'reauth_proof' => ['nullable', 'string', 'max:128'],
             'marketing_opt_in' => 'boolean|nullable',
             'notify_new_orders' => 'boolean|nullable',
+            'show_feature_tips' => 'boolean|nullable',
         ];
     }
 
     private function nameRules(?string $currentValue): array
     {
         return [
-            'required_without_all:current_password,password,password_confirmation,notify_new_orders',
+            'required_without_all:current_password,password,password_confirmation,notify_new_orders,show_feature_tips',
             'string',
             'min:1',
             'max:'.PersonNameRule::maxLengthFor($currentValue),
