@@ -446,4 +446,21 @@ class EnterpriseSsoLoginTest extends TestCase
         $this->assertSame($accountId, $payload['account_id']);
         $this->assertSame($connection->id, $payload['sso_connection_id']);
     }
+
+    public function test_a_connection_sign_in_never_issues_a_session_for_another_account(): void
+    {
+        [, $accountId] = $this->createAccountOwner();
+        $connection = $this->createConnection($accountId);
+        $this->addDomain($accountId, 'acme.test');
+        [, $otherAccountId] = $this->createAccountOwner();
+        $member = User::factory()->create(['email' => 'pinned@acme.test']);
+        $member->accounts()->attach($accountId, ['role' => 'ORGANIZER', 'status' => 'ACTIVE', 'is_account_owner' => false]);
+        $member->accounts()->attach($otherAccountId, ['role' => 'ADMIN', 'status' => 'ACTIVE', 'is_account_owner' => false]);
+        DB::table('accounts')->where('id', $accountId)->update(['suspended_at' => now()]);
+
+        $response = $this->exchangeOidcCode($this->startConnectionFlow($connection), $this->connectionClaims('okta-pinned', 'pinned@acme.test'));
+
+        $this->assertNotSame('AUTHENTICATED', $response->json('data.status'));
+        $this->assertNull($response->json('data.token'));
+    }
 }
