@@ -13,12 +13,12 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/components/layouts/Event/index.tsx:262
+#: src/components/layouts/Event/index.tsx:263
 #: src/components/layouts/OrganizerLayout/index.tsx:299
 msgid "- Click to Publish"
 msgstr "- 클릭하여 게시"
 
-#: src/components/layouts/Event/index.tsx:264
+#: src/components/layouts/Event/index.tsx:265
 #: src/components/layouts/OrganizerLayout/index.tsx:301
 msgid "- Click to Unpublish"
 msgstr "- 클릭하여 게시 취소"
@@ -645,6 +645,10 @@ msgstr "{days, plural, one {각 일정 #일 전 · 티켓 소지자} other {각 
 msgid "{days, plural, one {# day} other {# days}}"
 msgstr "{days, plural, other {#일}}"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:22
+msgid "{days, plural, one {Doors open in # day} other {Doors open in # days}}"
+msgstr "{days, plural, other {입장까지 #일}}"
+
 #: src/components/routes/product-widget/Payment/PaymentLink/index.tsx:25
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:47
 msgid "{days} days"
@@ -657,6 +661,10 @@ msgstr "{days}일 전"
 #: src/components/common/Countdown/index.tsx:68
 msgid "{days} days, {hours} hours, {minutes} minutes, and {seconds} seconds"
 msgstr "{days}일 {hours}시간 {minutes}분 {seconds}초"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:62
+msgid "{daysToGo, plural, one {# day to go} other {# days to go}}"
+msgstr "{daysToGo, plural, other {#일 남았어요}}"
 
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:29
 msgid "{diffHr}h ago"
@@ -673,6 +681,10 @@ msgstr "{diffSec}초 전"
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:127
 msgid "{enforcedCount, plural, one {# member will need to sign in with {providerName}.} other {# members will need to sign in with {providerName}.}}"
 msgstr "{enforcedCount, plural, other {구성원 #명이 {providerName}(으)로 로그인해야 합니다.}}"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:81
+msgid "{eventCount, plural, one {# event in. Meet your regulars.} other {# events in. Meet your regulars.}}"
+msgstr "{eventCount, plural, other {이벤트 #회째. 단골을 만나보세요.}}"
 
 #: src/components/routes/settings/Team/MemberRow.tsx:52
 msgid "{eventCount, plural, one {# event} other {# events}}"
@@ -938,6 +950,18 @@ msgstr "{peopleAdded, plural, other {#명 추가됨}}"
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:102
 msgid "{productCount} ticket types configured"
 msgstr "티켓 유형 {productCount}개 설정됨"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:118
+msgid "{productName} has {tierCount} price tiers. Turn on sequential release and each one opens as the last sells out."
+msgstr "{productName}에는 가격 등급이 {tierCount}개 있습니다. 순차 판매를 켜면 이전 등급이 매진될 때마다 다음 등급이 열립니다."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:34
+msgid "{productName} is {percentSold}% sold"
+msgstr "{productName} {percentSold}% 판매"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:31
+msgid "{productName} is sold out"
+msgstr "{productName} 매진"
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/SectionContentEditor.tsx:224
 msgid "{provider} video found"
@@ -1252,7 +1276,7 @@ msgstr "<0>연결된 이벤트:</0> {eventTitle}"
 msgid "<0>Opted in through an import only:</0> {importOnlyLabel}"
 msgstr "<0>가져오기로만 수신 동의:</0> {importOnlyLabel}"
 
-#: src/components/forms/ProductForm/index.tsx:326
+#: src/components/forms/ProductForm/index.tsx:327
 msgid "<0>Please enter the price excluding taxes and fees.</0><1>Taxes and fees can be added below.</1>"
 msgstr "<0>세금과 수수료를 제외한 가격을 입력해 주세요.</0><1>세금과 수수료는 아래에서 추가할 수 있습니다.</1>"
 
@@ -1580,6 +1604,10 @@ msgstr "프로필당 사진은 최대 {MAX_IMAGES}장까지 추가할 수 있습
 msgid "A promo code with no discount can be used to reveal hidden products."
 msgstr "할인이 없는 프로모션 코드는 숨겨진 상품을 노출하는 데 사용할 수 있습니다."
 
+#: src/components/common/FeatureTip/featureTipContent.ts:63
+msgid "A quick reminder the day before cuts no-shows. Write it now and schedule it to send itself."
+msgstr "전날 보내는 짧은 리마인더로 노쇼를 줄여 보세요. 지금 작성하고 자동 발송을 예약하세요."
+
 #: src/components/routes/event/Settings/Sections/EventTypeSettings/index.tsx:71
 msgid "A recurring event can become a single event when it has exactly one active date and no orders. The date's own prices, product visibility, capacity and label are removed; its time and location are kept."
 msgstr "반복 이벤트는 활성 날짜가 정확히 하나이고 주문이 없을 때 단일 이벤트로 변경할 수 있습니다. 해당 날짜의 개별 가격, 상품 표시 설정, 정원, 라벨은 삭제되며 시간과 장소는 유지됩니다."
@@ -1716,7 +1744,7 @@ msgstr "수락하면 이 티켓은 내 것이 됩니다. 보낸 사람의 티켓
 #: src/components/common/TeamAccessFields/index.tsx:205
 #: src/components/common/TeamAccessFields/index.tsx:207
 #: src/components/common/TeamAccessPanel/index.tsx:118
-#: src/components/forms/ProductForm/index.tsx:610
+#: src/components/forms/ProductForm/index.tsx:611
 #: src/components/routes/oauth/Connect/index.tsx:117
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:237
 #: src/components/routes/settings/Team/index.tsx:218
@@ -1967,7 +1995,7 @@ msgstr "활성 멤버"
 msgid "Active payment methods"
 msgstr "활성 결제 수단"
 
-#: src/components/routes/event/products.tsx:99
+#: src/components/routes/event/products.tsx:104
 msgid "Active purchases"
 msgstr "유효한 구매"
 
@@ -2085,6 +2113,10 @@ msgstr "텍스트 레이블 추가"
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:85
 msgid "Add a title or pick someone from the lineup"
 msgstr "제목을 추가하거나 라인업에서 출연자 선택"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:100
+msgid "Add a tracking link"
+msgstr "추적 링크 추가"
 
 #: src/components/common/WidgetEditor/InstallPanel.tsx:96
 msgid "Add after the embed code"
@@ -2342,7 +2374,7 @@ msgstr "티켓 추가"
 msgid "Add tickets or products to this event to see their sales here."
 msgstr "이 이벤트에 티켓이나 상품을 추가하면 판매 내역이 여기에 표시됩니다."
 
-#: src/components/forms/ProductForm/index.tsx:385
+#: src/components/forms/ProductForm/index.tsx:386
 msgid "Add tier"
 msgstr "등급 추가"
 
@@ -2394,11 +2426,11 @@ msgstr "소셜 미디어 계정과 웹사이트 URL을 추가하세요. 공개 �
 msgid "Add-on only"
 msgstr "추가 옵션 전용"
 
-#: src/components/forms/ProductForm/index.tsx:566
+#: src/components/forms/ProductForm/index.tsx:567
 msgid "Add-on products"
 msgstr "추가 옵션 상품"
 
-#: src/components/forms/ProductForm/index.tsx:547
+#: src/components/forms/ProductForm/index.tsx:548
 #: src/components/routes/product-widget/SelectProducts/index.tsx:520
 msgid "Add-ons"
 msgstr "추가 옵션"
@@ -2519,7 +2551,7 @@ msgstr "관리자 대시보드"
 msgid "Admins"
 msgstr "관리자"
 
-#: src/components/forms/ProductForm/index.tsx:233
+#: src/components/forms/ProductForm/index.tsx:234
 msgid "Admits attendees to your event"
 msgstr "참가자를 이벤트에 입장시킵니다"
 
@@ -2565,7 +2597,7 @@ msgstr "제휴사 판매가 추적되지 않습니다. 제휴사가 비활성화
 msgid "Affiliate updated successfully"
 msgstr "제휴사가 성공적으로 수정되었습니다"
 
-#: src/components/layouts/Event/index.tsx:147
+#: src/components/layouts/Event/index.tsx:148
 #: src/components/modals/DuplicateEventModal/index.tsx:126
 #: src/components/routes/event/Affiliates/index.tsx:63
 msgid "Affiliates"
@@ -2587,7 +2619,7 @@ msgstr "이후"
 msgid "After an event ends, thank everyone who had a ticket."
 msgstr "이벤트가 끝나면 티켓을 보유했던 모든 사람에게 감사 인사를 보냅니다."
 
-#: src/components/forms/ProductForm/index.tsx:636
+#: src/components/forms/ProductForm/index.tsx:637
 msgid "After purchase"
 msgstr "구매 후"
 
@@ -2758,7 +2790,7 @@ msgstr "모든 회차"
 msgid "All Products"
 msgstr "모든 상품"
 
-#: src/components/routes/event/products.tsx:102
+#: src/components/routes/event/products.tsx:107
 msgid "All purchases, including cancelled"
 msgstr "취소된 구매를 포함한 모든 구매"
 
@@ -2829,11 +2861,11 @@ msgstr "참가자가 주문 확인서와 함께 전송된 보안 링크를 통�
 msgid "Allow buyers to copy their details to all attendees"
 msgstr "구매자가 자신의 정보를 모든 참가자에게 복사할 수 있도록 허용"
 
-#: src/components/forms/ProductForm/index.tsx:479
+#: src/components/forms/ProductForm/index.tsx:480
 msgid "Allow customers to join a waitlist when this product is sold out"
 msgstr "이 상품이 매진되면 고객이 대기자 명단에 등록할 수 있도록 허용"
 
-#: src/components/forms/ProductForm/index.tsx:478
+#: src/components/forms/ProductForm/index.tsx:479
 msgid "Allow customers to join a waitlist when this product is sold out. Customers join the waitlist for a specific date."
 msgstr "이 상품이 매진되면 고객이 대기자 명단에 등록할 수 있도록 허용합니다. 고객은 특정 날짜의 대기자 명단에 등록합니다."
 
@@ -3027,7 +3059,7 @@ msgstr "어떤 주소에서든 수신 거부하면 이 사람에게 보내는 �
 msgid "An optional description of this category to display on the event page."
 msgstr "이벤트 페이지에 표시할 이 카테고리의 선택적 설명입니다."
 
-#: src/components/forms/ProductForm/index.tsx:600
+#: src/components/forms/ProductForm/index.tsx:601
 msgid "An optional message to display on the highlighted product, e.g. \"Selling fast 🔥\" or \"Best value\""
 msgstr "강조 표시된 상품에 표시할 선택적 메시지입니다. 예: \"빠르게 판매 중 🔥\" 또는 \"최고의 가치\""
 
@@ -3265,11 +3297,11 @@ msgstr "이 티켓의 모든 가격 단계에 적용됩니다"
 msgid "Applies to sessions started through {providerName}. People then sign in again."
 msgstr "{providerName}을(를) 통해 시작된 세션에 적용됩니다. 이후 다시 로그인해야 합니다."
 
-#: src/components/forms/ProductForm/index.tsx:653
+#: src/components/forms/ProductForm/index.tsx:654
 msgid "Applies when ticket resale is enabled in the event settings."
 msgstr "이벤트 설정에서 티켓 재판매가 켜져 있을 때 적용됩니다."
 
-#: src/components/forms/ProductForm/index.tsx:646
+#: src/components/forms/ProductForm/index.tsx:647
 msgid "Applies when ticket transfers are enabled in the event settings. Turn this off for tickets that must stay with the person they were issued to."
 msgstr "이벤트 설정에서 티켓 양도를 켠 경우에 적용됩니다. 발급받은 사람이 계속 가지고 있어야 하는 티켓은 끄세요."
 
@@ -3461,7 +3493,7 @@ msgstr "이 웹훅을 삭제하시겠습니까?"
 msgid "Are you sure you want to leave?"
 msgstr "나가시겠습니까?"
 
-#: src/components/layouts/Event/index.tsx:212
+#: src/components/layouts/Event/index.tsx:213
 msgid "Are you sure you want to make this event draft? This will make the event invisible to the public"
 msgstr "이 이벤트를 초안으로 변경하시겠습니까? 이벤트가 공개적으로 표시되지 않습니다"
 
@@ -3563,7 +3595,7 @@ msgstr "대상"
 msgid "As your business is based in Ireland, Irish VAT at 23% applies automatically to all platform fees."
 msgstr "귀하의 사업체가 아일랜드에 소재하므로 모든 플랫폼 수수료에 아일랜드 부가가치세 23%가 자동으로 적용됩니다."
 
-#: src/components/layouts/Event/index.tsx:233
+#: src/components/layouts/Event/index.tsx:234
 #: src/components/layouts/OrganizerLayout/index.tsx:272
 msgid "Ask an account admin to give you access, or open one of your own events."
 msgstr "계정 관리자에게 접근 권한을 요청하거나 본인의 이벤트 중 하나를 여세요."
@@ -3782,7 +3814,7 @@ msgstr "참가자"
 #: src/components/common/ProductsTable/index.tsx:96
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:530
 #: src/components/common/StatBoxes/index.tsx:75
-#: src/components/layouts/Event/index.tsx:151
+#: src/components/layouts/Event/index.tsx:152
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
 #: src/components/modals/ManageOrderModal/index.tsx:356
 #: src/components/routes/admin/Dashboard/index.tsx:285
@@ -3858,6 +3890,10 @@ msgstr "오디언스 캠페인"
 #: src/ee/licensing/components/LicenceModal/index.tsx:67
 msgid "Audience contacts can still be viewed and deleted. New orders stop being added, automations and scheduled campaigns stop sending, and segments and campaigns can't be created or sent."
 msgstr "오디언스 연락처는 계속 보고 삭제할 수 있습니다. 새 주문은 더 이상 추가되지 않고, 자동화와 예약된 캠페인은 발송이 중지되며, 세그먼트와 캠페인을 만들거나 발송할 수 없습니다."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:82
+msgid "Audience gathers every buyer from every event into one list, so you can email the people most likely to come back."
+msgstr "오디언스는 모든 이벤트의 구매자를 하나의 목록으로 모아, 다시 올 가능성이 높은 사람들에게 이메일을 보낼 수 있게 해 줍니다."
 
 #: src/ee/crm/components/AudienceShell/index.tsx:75
 msgid "Audience hasn't been turned on for this account yet."
@@ -4192,8 +4228,8 @@ msgstr "기본 가격"
 msgid "Based on {0}. This event keeps its own copy."
 msgstr "{0}을(를) 기반으로 합니다. 이 행사는 자체 사본을 유지합니다."
 
-#: src/components/forms/ProductForm/index.tsx:443
-#: src/components/forms/ProductForm/index.tsx:446
+#: src/components/forms/ProductForm/index.tsx:444
+#: src/components/forms/ProductForm/index.tsx:447
 msgid "Based on the global sale period above, not per date"
 msgstr "날짜별이 아닌 위의 전체 판매 기간 기준"
 
@@ -4399,7 +4435,7 @@ msgstr "현장 매표소"
 msgid "Box office"
 msgstr "매표소"
 
-#: src/components/layouts/Event/index.tsx:153
+#: src/components/layouts/Event/index.tsx:154
 #: src/components/routes/event/orders.tsx:86
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:65
 #: src/ee/box-office/components/routes/event/BoxOffices/index.tsx:50
@@ -4576,7 +4612,7 @@ msgstr "구매자 휴대폰 번호"
 msgid "Buyers can add a mobile number if they want to."
 msgstr "구매자는 원하면 휴대폰 번호를 추가할 수 있습니다."
 
-#: src/components/forms/ProductForm/index.tsx:576
+#: src/components/forms/ProductForm/index.tsx:577
 msgid "Buyers can add these to their order when they select this product at checkout."
 msgstr "구매자가 결제 시 이 상품을 선택하면 이 항목을 주문에 추가할 수 있습니다."
 
@@ -4584,7 +4620,7 @@ msgstr "구매자가 결제 시 이 상품을 선택하면 이 항목을 주문�
 msgid "Buyers can move to a free seat in the same band from their ticket page until the event starts."
 msgstr "구매자는 이벤트가 시작되기 전까지 티켓 페이지에서 같은 등급의 빈 좌석으로 옮길 수 있습니다."
 
-#: src/components/forms/ProductForm/index.tsx:652
+#: src/components/forms/ProductForm/index.tsx:653
 msgid "Buyers can resell this ticket"
 msgstr "구매자가 이 티켓을 재판매할 수 있음"
 
@@ -4936,7 +4972,7 @@ msgstr "삭제 취소"
 msgid "Cancel deletion request"
 msgstr "삭제 요청 취소"
 
-#: src/components/routes/settings/Profile/index.tsx:187
+#: src/components/routes/settings/Profile/index.tsx:191
 msgid "Cancel email change"
 msgstr "이메일 변경 취소"
 
@@ -5044,7 +5080,7 @@ msgstr "수용 인원 할당"
 msgid "Capacity management"
 msgstr "정원 관리"
 
-#: src/components/layouts/Event/index.tsx:159
+#: src/components/layouts/Event/index.tsx:160
 msgid "Capacity Management"
 msgstr "정원 관리"
 
@@ -5122,7 +5158,7 @@ msgstr "받은 현금"
 msgid "Categories allow you to group products together. For example, you might have a category for \"Tickets\" and another for \"Merchandise\"."
 msgstr "카테고리를 사용하면 상품을 그룹화할 수 있습니다. 예를 들어 \"티켓\" 카테고리와 \"굿즈\" 카테고리를 만들 수 있습니다."
 
-#: src/components/forms/ProductForm/index.tsx:279
+#: src/components/forms/ProductForm/index.tsx:280
 msgid "Categories help you organize your products. This title will be displayed on the public event page."
 msgstr "카테고리는 상품을 정리하는 데 도움이 됩니다. 이 제목은 공개 이벤트 페이지에 표시됩니다."
 
@@ -5132,7 +5168,7 @@ msgstr "카테고리 순서가 성공적으로 변경되었습니다."
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
 #: src/components/modals/CreateEventModal/index.tsx:449
-#: src/components/routes/event/products.tsx:146
+#: src/components/routes/event/products.tsx:151
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
 #: src/components/routes/welcome/FirstEventStep.tsx:245
 msgid "Category"
@@ -5178,7 +5214,7 @@ msgstr "거스름돈"
 msgid "Change duration"
 msgstr "소요 시간 변경"
 
-#: src/components/routes/settings/Profile/index.tsx:288
+#: src/components/routes/settings/Profile/index.tsx:306
 msgid "Change email"
 msgstr "이메일 변경"
 
@@ -5455,7 +5491,7 @@ msgstr "체크인 목록을 찾을 수 없습니다"
 msgid "Check-in lists"
 msgstr "체크인 목록"
 
-#: src/components/layouts/Event/index.tsx:152
+#: src/components/layouts/Event/index.tsx:153
 #: src/components/routes/event/CheckInLists/index.tsx:38
 msgid "Check-In Lists"
 msgstr "체크인 목록"
@@ -6035,7 +6071,7 @@ msgstr "팀과 협업하여 함께 멋진 이벤트를 만드세요."
 msgid "Collapse {label}"
 msgstr "{label} 접기"
 
-#: src/components/forms/ProductForm/index.tsx:463
+#: src/components/forms/ProductForm/index.tsx:464
 msgid "Collapse this product when the event page is initially loaded"
 msgstr "이벤트 페이지가 처음 로드될 때 이 상품을 접기"
 
@@ -6268,7 +6304,7 @@ msgstr "이메일 변경 확인"
 
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:124
 #: src/components/common/VerifyEmailModal/index.tsx:78
-#: src/components/routes/settings/Profile/index.tsx:286
+#: src/components/routes/settings/Profile/index.tsx:304
 msgid "Confirm it's you"
 msgstr "본인 확인"
 
@@ -6319,7 +6355,7 @@ msgstr "이메일 주소를 인증하세요"
 msgid "Confirm your email address to take signups"
 msgstr "가입을 받으려면 이메일 주소를 확인하세요"
 
-#: src/components/layouts/Event/index.tsx:340
+#: src/components/layouts/Event/index.tsx:341
 msgid "Confirm your email to access all features."
 msgstr "모든 기능을 이용하려면 이메일을 확인하세요."
 
@@ -7032,7 +7068,7 @@ msgid "Covers every ticket"
 msgstr "모든 티켓에 적용"
 
 #: src/components/routes/event/attendees.tsx:252
-#: src/components/routes/event/products.tsx:124
+#: src/components/routes/event/products.tsx:129
 #: src/components/routes/event/promo-codes.tsx:58
 msgid "Create"
 msgstr "생성"
@@ -7116,9 +7152,17 @@ msgstr "계정 만들기"
 msgid "Create Affiliate"
 msgstr "제휴사 생성"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:128
+msgid "Create an add-on"
+msgstr "추가 옵션 만들기"
+
 #: src/components/routes/admin/Announcements/index.tsx:245
 msgid "Create an announcement to show a message to your users."
 msgstr "사용자에게 메시지를 표시할 공지를 생성하세요."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:92
+msgid "Create an embed"
+msgstr "임베드 만들기"
 
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:82
 msgid "Create an event to see how it performs here."
@@ -7136,7 +7180,7 @@ msgstr "이벤트, 주문, 참가자 등을 만들고 변경합니다."
 msgid "Create and change events, tickets, questions and settings."
 msgstr "이벤트, 티켓, 질문 및 설정 생성과 변경."
 
-#: src/components/routes/event/products.tsx:67
+#: src/components/routes/event/products.tsx:72
 msgid "Create and configure tickets and merchandise for sale."
 msgstr "판매할 티켓과 상품을 생성하고 설정하세요."
 
@@ -7237,7 +7281,7 @@ msgstr "양식 만들기"
 msgid "Create key"
 msgstr "키 만들기"
 
-#: src/components/forms/ProductForm/index.tsx:573
+#: src/components/forms/ProductForm/index.tsx:574
 msgid "Create more tickets or products to offer them as add-ons"
 msgstr "추가 옵션으로 제공하려면 티켓이나 상품을 더 생성하세요"
 
@@ -7295,7 +7339,7 @@ msgstr "좌석 배치도 만들기"
 msgid "Create tax"
 msgstr "세금 생성"
 
-#: src/components/forms/ProductForm/index.tsx:514
+#: src/components/forms/ProductForm/index.tsx:515
 msgid "Create Tax or Fee"
 msgstr "세금 또는 수수료 생성"
 
@@ -7609,7 +7653,7 @@ msgid "Dark"
 msgstr "다크"
 
 #: src/components/layouts/Admin/index.tsx:25
-#: src/components/layouts/Event/index.tsx:118
+#: src/components/layouts/Event/index.tsx:119
 #: src/components/routes/admin/Dashboard/index.tsx:332
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:60
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:158
@@ -8210,8 +8254,8 @@ msgstr "깊이"
 
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:32
 #: src/components/forms/ProductCategoryForm/index.tsx:29
-#: src/components/forms/ProductForm/index.tsx:406
-#: src/components/forms/ProductForm/index.tsx:412
+#: src/components/forms/ProductForm/index.tsx:407
+#: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
 #: src/components/modals/CreateEventModal/index.tsx:351
@@ -8417,6 +8461,10 @@ msgstr "설정 체크리스트 닫기"
 msgid "Dismiss this message"
 msgstr "이 메시지 닫기"
 
+#: src/components/common/FeatureTip/index.tsx:127
+msgid "Dismiss tip"
+msgstr "팁 닫기"
+
 #: src/components/routes/admin/Announcements/index.tsx:158
 msgid "Dismissed"
 msgstr "닫힘"
@@ -8471,7 +8519,7 @@ msgid "Don't let buyers leave a single empty seat"
 msgstr "구매자가 좌석 하나만 비워두지 않도록 하세요"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:469
-#: src/components/forms/ProductForm/index.tsx:302
+#: src/components/forms/ProductForm/index.tsx:303
 #: src/utilites/eventListingLabels.ts:22
 msgid "Donation"
 msgstr "기부"
@@ -8505,6 +8553,14 @@ msgstr "현장 스태프는 매표소 링크와 PIN으로 로그인하며 계정
 #: src/ee/seating/components/lib/templates.ts:176
 msgid "Doors"
 msgstr "출입문"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:15
+msgid "Doors open today"
+msgstr "오늘 입장 시작"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:19
+msgid "Doors open tomorrow"
+msgstr "내일 입장 시작"
 
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:87
 msgid "Download"
@@ -8543,7 +8599,7 @@ msgstr "스프레드시트 다운로드(.xlsx)"
 msgid "Downloading Invoice"
 msgstr "인보이스 다운로드 중"
 
-#: src/components/layouts/Event/index.tsx:261
+#: src/components/layouts/Event/index.tsx:262
 #: src/components/layouts/OrganizerLayout/index.tsx:298
 #: src/components/routes/admin/Announcements/index.tsx:134
 #: src/components/routes/admin/Announcements/index.tsx:482
@@ -8618,6 +8674,10 @@ msgstr "좌석 열 그리기"
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:430
 msgid "Drop a spreadsheet here or click to choose"
 msgstr "스프레드시트를 여기에 놓거나 클릭해서 선택하세요"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:91
+msgid "Drop a ticket widget, a buy button or your lineup into any site. It takes about two minutes."
+msgstr "티켓 위젯, 구매 버튼, 라인업을 어떤 사이트에든 넣어 보세요. 2분이면 충분해요."
 
 #: src/components/common/CapacityHelp/index.tsx:31
 msgid "Drop-in"
@@ -8814,7 +8874,7 @@ msgstr "각 티켓이 해당 참석자 앞으로 발급되어 올바른 사람�
 msgid "Each ticket keeps the price set on the ticket itself — only change it here if a band should cost more or less."
 msgstr "각 티켓은 티켓 자체에 설정된 가격을 유지합니다. 특정 등급의 가격이 더 높거나 낮아야 할 때만 여기에서 변경하세요."
 
-#: src/components/forms/ProductForm/index.tsx:392
+#: src/components/forms/ProductForm/index.tsx:393
 msgid "Each tier goes on sale only after the tiers above it sell out or end. Every tier except the last needs a quantity."
 msgstr "각 등급은 상위 등급이 매진되거나 종료된 후에만 판매가 시작됩니다. 마지막 등급을 제외한 모든 등급에는 수량이 필요합니다."
 
@@ -9005,8 +9065,8 @@ msgstr "이름 수정"
 msgid "Edit Order Details"
 msgstr "주문 정보 수정"
 
-#: src/components/modals/EditProductModal/index.tsx:117
 #: src/components/modals/EditProductModal/index.tsx:121
+#: src/components/modals/EditProductModal/index.tsx:125
 msgid "Edit Product"
 msgstr "상품 수정"
 
@@ -9125,7 +9185,7 @@ msgstr "해당하는 체크인 목록"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:70
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:82
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:390
-#: src/components/routes/settings/Profile/index.tsx:215
+#: src/components/routes/settings/Profile/index.tsx:219
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:89
 #: src/ee/crm/components/ImportSuppressionsModal/index.tsx:25
 #: src/ee/crm/components/NewCampaignModal/index.tsx:101
@@ -9181,17 +9241,17 @@ msgstr "이메일 본문"
 msgid "Email cancelled"
 msgstr "이메일이 취소되었습니다"
 
-#: src/components/routes/settings/Profile/index.tsx:128
+#: src/components/routes/settings/Profile/index.tsx:132
 msgid "Email change cancelled successfully"
 msgstr "이메일 변경이 성공적으로 취소되었습니다"
 
-#: src/components/routes/settings/Profile/index.tsx:174
+#: src/components/routes/settings/Profile/index.tsx:178
 msgid "Email change pending"
 msgstr "이메일 변경 대기 중"
 
-#: src/components/layouts/Event/index.tsx:99
+#: src/components/layouts/Event/index.tsx:100
 #: src/components/layouts/OrganizerLayout/index.tsx:193
-#: src/components/routes/settings/Profile/index.tsx:136
+#: src/components/routes/settings/Profile/index.tsx:140
 msgid "Email confirmation resent successfully"
 msgstr "이메일 확인이 성공적으로 재발송되었습니다"
 
@@ -9222,7 +9282,7 @@ msgstr "이메일로 보내기"
 msgid "Email me a link to set a password"
 msgstr "비밀번호 설정 링크를 이메일로 받기"
 
-#: src/components/routes/settings/Profile/index.tsx:264
+#: src/components/routes/settings/Profile/index.tsx:282
 msgid "Email me about new orders on the events I can access"
 msgstr "접근 가능한 이벤트에 새 주문이 들어오면 이메일로 알림"
 
@@ -9234,7 +9294,7 @@ msgstr "{organizerName}의 소식과 업데이트를 이메일로 받기"
 msgid "Email newsletter"
 msgstr "이메일 뉴스레터"
 
-#: src/components/routes/settings/Profile/index.tsx:154
+#: src/components/routes/settings/Profile/index.tsx:158
 msgid "Email not verified"
 msgstr "이메일이 인증되지 않았습니다"
 
@@ -9388,7 +9448,7 @@ msgstr "이 정원을 활성화하면 한도에 도달했을 때 상품 판매�
 msgid "Enable this template for sending emails"
 msgstr "이메일 발송에 이 템플릿 사용"
 
-#: src/components/forms/ProductForm/index.tsx:481
+#: src/components/forms/ProductForm/index.tsx:482
 msgid "Enable Waitlist"
 msgstr "대기자 명단 활성화"
 
@@ -9866,7 +9926,7 @@ msgstr "이용할 수 없는 이벤트입니다"
 msgid "Event not live"
 msgstr "이벤트가 게시되지 않음"
 
-#: src/components/layouts/Event/index.tsx:329
+#: src/components/layouts/Event/index.tsx:330
 msgid "Event Page"
 msgstr "이벤트 페이지"
 
@@ -9878,7 +9938,7 @@ msgstr "이벤트 미리보기"
 msgid "Event restored successfully"
 msgstr "이벤트가 성공적으로 복원되었습니다"
 
-#: src/components/layouts/Event/index.tsx:135
+#: src/components/layouts/Event/index.tsx:136
 #: src/components/routes/event/Settings/index.tsx:146
 msgid "Event Settings"
 msgstr "이벤트 설정"
@@ -9887,13 +9947,13 @@ msgstr "이벤트 설정"
 msgid "Event setup"
 msgstr "이벤트 설정"
 
-#: src/components/layouts/Event/index.tsx:223
+#: src/components/layouts/Event/index.tsx:224
 #: src/components/modals/PublishEventModal/index.tsx:153
 #: src/hooks/useEventActions.tsx:45
 msgid "Event status update failed. Please try again later"
 msgstr "이벤트 상태 업데이트에 실패했습니다. 나중에 다시 시도해 주세요"
 
-#: src/components/layouts/Event/index.tsx:220
+#: src/components/layouts/Event/index.tsx:221
 #: src/hooks/useEventActions.tsx:42
 msgid "Event status updated"
 msgstr "이벤트 상태가 업데이트되었습니다"
@@ -10108,7 +10168,7 @@ msgstr "수신 동의한 모든 사람"
 msgid "Everyone who opted in to texts"
 msgstr "문자 수신에 동의한 모든 사람"
 
-#: src/components/forms/ProductForm/index.tsx:401
+#: src/components/forms/ProductForm/index.tsx:402
 msgid "Everything else — tap to edit"
 msgstr "나머지 항목 — 탭하여 편집"
 
@@ -10232,7 +10292,7 @@ msgstr "CSV 내보내기"
 msgid "Export failed. Please try again."
 msgstr "내보내기에 실패했습니다. 다시 시도해 주세요."
 
-#: src/components/routes/event/products.tsx:91
+#: src/components/routes/event/products.tsx:96
 msgid "Export purchases"
 msgstr "구매 내역 내보내기"
 
@@ -10440,7 +10500,7 @@ msgid "Failed to export orders"
 msgstr "주문 내보내기에 실패했습니다"
 
 #: src/components/modals/ProductPurchasesModal/index.tsx:169
-#: src/components/routes/event/products.tsx:58
+#: src/components/routes/event/products.tsx:63
 msgid "Failed to export purchases. Please try again."
 msgstr "구매 내역을 내보내지 못했습니다. 다시 시도해 주세요."
 
@@ -10662,6 +10722,10 @@ msgstr "기능 플래그"
 msgid "Feature Flags"
 msgstr "기능 플래그"
 
+#: src/components/routes/settings/Profile/index.tsx:267
+msgid "Feature tips"
+msgstr "기능 팁"
+
 #: src/components/routes/event/Lineup/LineupPreview.tsx:20
 #: src/utilites/lineup.ts:47
 msgid "Featured"
@@ -10709,7 +10773,7 @@ msgstr "피드"
 
 #: src/components/common/InlineOrderSummary/index.tsx:164
 #: src/components/common/OrdersTable/index.tsx:235
-#: src/components/forms/ProductForm/index.tsx:502
+#: src/components/forms/ProductForm/index.tsx:503
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
 #: src/components/routes/settings/TaxesAndFees/index.tsx:126
 msgid "Fees"
@@ -10907,8 +10971,8 @@ msgstr "첫 인보이스 번호"
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:35
 #: src/components/routes/product-widget/CollectInformation/index.tsx:547
 #: src/components/routes/product-widget/CollectInformation/index.tsx:787
-#: src/components/routes/settings/Profile/index.tsx:199
-#: src/components/routes/settings/Profile/index.tsx:200
+#: src/components/routes/settings/Profile/index.tsx:203
+#: src/components/routes/settings/Profile/index.tsx:204
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:182
 #: src/components/routes/ticket-transfer/Claim/index.tsx:161
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:85
@@ -11142,7 +11206,7 @@ msgstr "로비"
 #: src/components/common/OrderSummary/index.tsx:111
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:160
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:170
-#: src/components/forms/ProductForm/index.tsx:301
+#: src/components/forms/ProductForm/index.tsx:302
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:157
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:229
 #: src/ee/box-office/components/layouts/BoxOffice/AmountSheet.tsx:37
@@ -11389,6 +11453,10 @@ msgstr "GitHub"
 msgid "Give an existing member access"
 msgstr "기존 멤버에게 접근 권한 부여"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:99
+msgid "Give each promoter, partner or channel its own tracking link and see exactly what each one brings in."
+msgstr "프로모터, 파트너, 채널마다 전용 추적 링크를 만들어 각각의 성과를 정확히 확인하세요."
+
 #: src/components/routes/event/Lineup/index.tsx:349
 msgid "Give everyone a time"
 msgstr "모두에게 시간 지정"
@@ -11487,7 +11555,7 @@ msgstr "일정으로 이동"
 msgid "Go to seating settings"
 msgstr "좌석 설정으로 이동"
 
-#: src/components/layouts/Event/index.tsx:234
+#: src/components/layouts/Event/index.tsx:235
 #: src/components/layouts/OrganizerLayout/index.tsx:273
 #: src/ee/crm/components/routes/AudienceOverview/index.tsx:272
 #: src/ee/crm/components/routes/AudienceOverview/index.tsx:298
@@ -11518,6 +11586,10 @@ msgstr "Google 캘린더"
 #: src/components/common/CheckIn/CheckInDescriptionModal.tsx:40
 msgid "Got it"
 msgstr "확인"
+
+#: src/components/common/FeatureTip/index.tsx:92
+msgid "Got it. We'll save the next tip for another day."
+msgstr "알겠어요. 다음 팁은 다른 날을 위해 아껴 둘게요."
 
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:33
 #: src/ee/licensing/licenceNotice.ts:80
@@ -11597,7 +11669,7 @@ msgstr "티켓 구매자 외에도 목록을 넓혀 보세요. 모든 사람은 
 msgid "Guest"
 msgstr "게스트"
 
-#: src/components/layouts/Event/index.tsx:150
+#: src/components/layouts/Event/index.tsx:151
 msgid "Guest Management"
 msgstr "참가자 관리"
 
@@ -11831,6 +11903,10 @@ msgstr "\"프로모션 코드가 있으신가요?\" 숨기기"
 msgid "Hide {label}"
 msgstr "{label} 숨기기"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:107
+msgid "Hide a ticket until someone enters a promo code. Handy for VIPs, crew or early access."
+msgstr "프로모션 코드를 입력해야만 보이는 티켓을 만드세요. VIP, 스태프, 얼리 액세스에 딱이에요."
+
 #: src/components/common/AdvancedOptions/index.tsx:28
 msgid "Hide advanced options"
 msgstr "고급 옵션 숨기기"
@@ -11873,19 +11949,19 @@ msgstr "Hi.Events 브랜딩 숨기기"
 msgid "Hide Preview"
 msgstr "미리보기 숨기기"
 
-#: src/components/forms/ProductForm/index.tsx:445
+#: src/components/forms/ProductForm/index.tsx:446
 msgid "Hide product after sale end date"
 msgstr "판매 종료일 이후 상품 숨기기"
 
-#: src/components/forms/ProductForm/index.tsx:442
+#: src/components/forms/ProductForm/index.tsx:443
 msgid "Hide product before sale start date"
 msgstr "판매 시작일 이전 상품 숨기기"
 
-#: src/components/forms/ProductForm/index.tsx:622
+#: src/components/forms/ProductForm/index.tsx:623
 msgid "Hide product unless user has applicable promo code"
 msgstr "해당 프로모션 코드가 없으면 상품 숨기기"
 
-#: src/components/forms/ProductForm/index.tsx:461
+#: src/components/forms/ProductForm/index.tsx:462
 msgid "Hide product when sold out"
 msgstr "매진 시 상품 숨기기"
 
@@ -11905,7 +11981,7 @@ msgstr "날짜 숨기기"
 msgid "Hide this category?"
 msgstr "이 카테고리를 숨기시겠습니까?"
 
-#: src/components/forms/ProductForm/index.tsx:627
+#: src/components/forms/ProductForm/index.tsx:628
 msgid "Hide this product from customers"
 msgstr "고객에게 이 상품 숨기기"
 
@@ -11921,15 +11997,15 @@ msgstr "매진 숨김"
 msgid "Hiding a product will prevent users from seeing it on the event page."
 msgstr "상품을 숨기면 사용자가 이벤트 페이지에서 볼 수 없습니다."
 
-#: src/components/forms/ProductForm/index.tsx:585
+#: src/components/forms/ProductForm/index.tsx:586
 msgid "Highlight"
 msgstr "강조"
 
-#: src/components/forms/ProductForm/index.tsx:599
+#: src/components/forms/ProductForm/index.tsx:600
 msgid "Highlight Message"
 msgstr "강조 메시지"
 
-#: src/components/forms/ProductForm/index.tsx:592
+#: src/components/forms/ProductForm/index.tsx:593
 msgid "Highlight this product"
 msgstr "이 상품 강조하기"
 
@@ -11938,7 +12014,7 @@ msgstr "이 상품 강조하기"
 msgid "Highlighted"
 msgstr "강조됨"
 
-#: src/components/forms/ProductForm/index.tsx:593
+#: src/components/forms/ProductForm/index.tsx:594
 msgid "Highlighted products will have a different background color to make them stand out on the event page."
 msgstr "강조된 상품은 배경색이 달라져 이벤트 페이지에서 눈에 띕니다."
 
@@ -11964,7 +12040,7 @@ msgstr "{dateCount}개 날짜에서 좌석 {0}개 보류"
 msgid "Hold places for"
 msgstr "좌석 보류 시간"
 
-#: src/components/forms/ProductForm/index.tsx:645
+#: src/components/forms/ProductForm/index.tsx:646
 msgid "Holders can transfer this ticket"
 msgstr "소지자가 이 티켓을 양도할 수 있음"
 
@@ -11973,7 +12049,7 @@ msgstr "소지자가 이 티켓을 양도할 수 있음"
 msgid "Homepage Design"
 msgstr "홈페이지 디자인"
 
-#: src/components/layouts/Event/index.tsx:137
+#: src/components/layouts/Event/index.tsx:138
 #: src/components/layouts/OrganizerLayout/index.tsx:173
 msgid "Homepage Designer"
 msgstr "홈페이지 디자이너"
@@ -12195,7 +12271,7 @@ msgstr "위젯이 표시되지 않으면 보안 플러그인이 스크립트를 
 msgid "If you cancel within 30 days, access comes back, but your events stay unpublished until you publish them again."
 msgstr "30일 이내에 취소하면 액세스가 복원되지만, 이벤트는 다시 게시할 때까지 비공개 상태로 유지됩니다."
 
-#: src/components/routes/settings/Profile/index.tsx:179
+#: src/components/routes/settings/Profile/index.tsx:183
 msgid "If you did not request this change, please immediately change your password."
 msgstr "이 변경을 요청하지 않으셨다면 즉시 비밀번호를 변경해 주세요."
 
@@ -12529,7 +12605,7 @@ msgstr "즉시 Stripe 정산"
 msgid "Instructions"
 msgstr "안내"
 
-#: src/components/layouts/Event/index.tsx:165
+#: src/components/layouts/Event/index.tsx:166
 #: src/components/layouts/OrganizerLayout/index.tsx:181
 #: src/components/modals/DuplicateEventModal/index.tsx:165
 msgid "Integrations"
@@ -12957,7 +13033,7 @@ msgstr "가로"
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:41
 #: src/components/modals/CreateAttendeeModal/index.tsx:240
 #: src/components/modals/ManageAttendeeModal/index.tsx:197
-#: src/components/routes/settings/Profile/index.tsx:227
+#: src/components/routes/settings/Profile/index.tsx:231
 msgid "Language"
 msgstr "언어"
 
@@ -13042,8 +13118,8 @@ msgstr "최근 확인"
 #: src/components/modals/ManageAttendeeModal/index.tsx:245
 #: src/components/modals/ManageOrderModal/index.tsx:299
 #: src/components/routes/event/Questions/CheckoutPreview.tsx:36
-#: src/components/routes/settings/Profile/index.tsx:206
-#: src/components/routes/settings/Profile/index.tsx:207
+#: src/components/routes/settings/Profile/index.tsx:210
+#: src/components/routes/settings/Profile/index.tsx:211
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:189
 #: src/components/routes/ticket-transfer/Claim/index.tsx:162
 #: src/ee/box-office/components/layouts/BoxOffice/BuyerSheet.tsx:86
@@ -13206,6 +13282,10 @@ msgstr "왼쪽 윙"
 msgid "Length"
 msgstr "길이"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:72
+msgid "Let attendees pass a ticket to a friend, or resell it through your event page. The seller is refunded automatically."
+msgstr "참가자가 친구에게 티켓을 양도하거나 이벤트 페이지에서 재판매할 수 있어요. 판매자에게는 자동으로 환불됩니다."
+
 #: src/ee/seating/components/routes/event/Seating/SeatingRulesCard.tsx:46
 msgid "Let buyers change their seat after booking"
 msgstr "구매자가 예매 후 좌석을 변경할 수 있도록 허용"
@@ -13258,6 +13338,10 @@ msgstr "Okta, Microsoft Entra ID 또는 Google Workspace로 팀이 로그인하�
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:69
 msgid "Let your team sign in with your identity provider"
 msgstr "ID 공급자로 팀이 로그인하도록 설정하세요"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:117
+msgid "Let your tiers release themselves"
+msgstr "등급이 알아서 열리게 하세요"
 
 #: src/components/routes/admin/FeatureFlags/featureFlagLabels.ts:19
 msgid "Lets accounts connect their identity provider, verify email domains and require single sign-on."
@@ -13356,7 +13440,7 @@ msgstr "라인업"
 msgid "Lineup & schedule"
 msgstr "라인업 및 일정표"
 
-#: src/components/layouts/Event/index.tsx:136
+#: src/components/layouts/Event/index.tsx:137
 #: src/components/routes/event/Lineup/index.tsx:58
 msgid "Lineup & Schedule"
 msgstr "라인업 및 일정"
@@ -13476,7 +13560,7 @@ msgstr "등록이 종료되었습니다. 판매자에게 이메일로 알렸습�
 msgid "Listing withdrawn. Your ticket works again."
 msgstr "등록이 철회되었습니다. 티켓을 다시 사용할 수 있습니다."
 
-#: src/components/layouts/Event/index.tsx:263
+#: src/components/layouts/Event/index.tsx:264
 #: src/components/layouts/OrganizerLayout/index.tsx:300
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:122
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
@@ -13885,7 +13969,7 @@ msgstr "최대 수신자 수 / 메시지"
 msgid "Maximum {cap} per order"
 msgstr "주문당 최대 {cap}개"
 
-#: src/components/forms/ProductForm/index.tsx:539
+#: src/components/forms/ProductForm/index.tsx:540
 msgid "Maximum Per Order"
 msgstr "주문당 최대 수량"
 
@@ -14016,7 +14100,7 @@ msgid "Message Sent"
 msgstr "메시지 전송됨"
 
 #: src/components/layouts/Admin/index.tsx:30
-#: src/components/layouts/Event/index.tsx:154
+#: src/components/layouts/Event/index.tsx:155
 #: src/components/routes/event/messages.tsx:235
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:146
 msgid "Messages"
@@ -14056,11 +14140,11 @@ msgstr "메자닌 스탠딩"
 msgid "Min {min} per order"
 msgstr "주문당 최소 {min}개"
 
-#: src/components/forms/ProductForm/index.tsx:537
+#: src/components/forms/ProductForm/index.tsx:538
 msgid "Minimum Per Order"
 msgstr "주문당 최소 수량"
 
-#: src/components/forms/ProductForm/index.tsx:324
+#: src/components/forms/ProductForm/index.tsx:325
 msgid "Minimum Price"
 msgstr "최소 가격"
 
@@ -14372,7 +14456,7 @@ msgstr "내 티켓"
 #: src/components/forms/CheckInListForm/index.tsx:100
 #: src/components/forms/ProductCategoryForm/index.tsx:15
 #: src/components/forms/ProductCategoryForm/index.tsx:16
-#: src/components/forms/ProductForm/index.tsx:208
+#: src/components/forms/ProductForm/index.tsx:209
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
 #: src/components/modals/DuplicateEventModal/index.tsx:223
 #: src/components/routes/admin/Configurations/index.tsx:224
@@ -14382,7 +14466,7 @@ msgstr "내 티켓"
 #: src/components/routes/organizer/People/index.tsx:119
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
-#: src/components/routes/settings/Profile/index.tsx:195
+#: src/components/routes/settings/Profile/index.tsx:199
 #: src/ee/box-office/components/forms/BoxOfficeForm/index.tsx:91
 #: src/ee/crm/components/routes/AudienceAutomations/AutomationModal.tsx:156
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:571
@@ -14576,7 +14660,7 @@ msgstr "새 라벨"
 msgid "New location"
 msgstr "새 위치"
 
-#: src/components/routes/settings/Profile/index.tsx:263
+#: src/components/routes/settings/Profile/index.tsx:281
 msgid "New order emails"
 msgstr "새 주문 이메일"
 
@@ -14740,6 +14824,10 @@ msgstr "다음: 결제"
 #: src/components/routes/product-widget/Payment/index.tsx:121
 msgid "Next: review your order"
 msgstr "다음: 주문 확인"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:45
+msgid "Nice problem to have. Turn on the waitlist so people can queue for a spot instead of leaving empty-handed."
+msgstr "즐거운 고민이네요. 대기자 명단을 켜면 빈손으로 돌아가는 대신 자리를 기다리며 줄을 설 수 있어요."
 
 #: src/constants/eventCategories.ts:4
 msgid "Nightlife"
@@ -15961,7 +16049,7 @@ msgstr "회차"
 msgid "Occurrence Cancelled"
 msgstr "회차 취소됨"
 
-#: src/components/layouts/Event/index.tsx:131
+#: src/components/layouts/Event/index.tsx:132
 #: src/components/routes/event/OccurrencesTab/index.tsx:498
 msgid "Occurrence Schedule"
 msgstr "회차 일정"
@@ -16005,6 +16093,10 @@ msgstr "끄기"
 #: src/components/modals/OfferWaitlistModal/index.tsx:229
 msgid "Offer"
 msgstr "제안"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:127
+msgid "Offer merch, parking or drink tokens as add-ons, right in checkout."
+msgstr "굿즈, 주차권, 음료 쿠폰을 결제 단계에서 바로 추가 옵션으로 판매하세요."
 
 #: src/components/common/WaitlistTable/index.tsx:80
 msgid "Offer Spot"
@@ -16117,7 +16209,7 @@ msgstr "{position} {day}"
 msgid "On the day"
 msgstr "당일"
 
-#: src/components/forms/ProductForm/index.tsx:452
+#: src/components/forms/ProductForm/index.tsx:453
 msgid "On the event page"
 msgstr "이벤트 페이지에서"
 
@@ -16202,6 +16294,10 @@ msgstr "마지막 단계"
 #: src/ee/crm/components/ContactDrawer/MergeModal.tsx:35
 msgid "One of these addresses marked a campaign as spam, so the merged contact won't receive campaigns."
 msgstr "이 주소 중 하나가 캠페인을 스팸으로 신고했기 때문에 병합된 연락처는 캠페인을 받지 않습니다."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:27
+msgid "One of your dates is filling up"
+msgstr "일정 하나가 빠르게 차고 있어요"
 
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:57
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:69
@@ -16302,7 +16398,7 @@ msgstr "계정 관리자만 이 설정을 변경할 수 있습니다."
 msgid "Only admins can manage team access."
 msgstr "관리자만 팀 접근 권한을 관리할 수 있습니다."
 
-#: src/components/forms/ProductForm/index.tsx:560
+#: src/components/forms/ProductForm/index.tsx:561
 msgid "Only available as an add-on"
 msgstr "추가 상품으로만 이용 가능"
 
@@ -16456,6 +16552,7 @@ msgstr "열기"
 msgid "Open and click rates are a share of delivered emails and only cover streams with tracking turned on. Hard bounces are highlighted at 2% or more."
 msgstr "열람률과 클릭률은 전달된 이메일 기준이며 추적이 켜진 스트림만 포함합니다. 하드 바운스가 2% 이상이면 강조 표시됩니다."
 
+#: src/components/common/FeatureTip/featureTipContent.ts:83
 #: src/ee/crm/components/EventDashboardAudience/index.tsx:163
 msgid "Open Audience"
 msgstr "오디언스 열기"
@@ -16475,6 +16572,10 @@ msgstr "체크인 열기"
 #: src/components/routes/event/CheckInLists/index.tsx:58
 msgid "Open Check-In"
 msgstr "체크인 열기"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:54
+msgid "Open check-in lists"
+msgstr "체크인 목록 열기"
 
 #: src/components/common/CheckInListList/index.tsx:167
 #: src/components/common/CheckInListTable/index.tsx:165
@@ -16538,6 +16639,10 @@ msgstr "타임테이블 열기"
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:173
 msgid "Open your authenticator app, tap the + button and scan the code."
 msgstr "인증 앱을 열고 + 버튼을 눌러 코드를 스캔하세요."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:119
+msgid "Open your tickets"
+msgstr "티켓 열기"
 
 #: src/components/routes/admin/EmailDelivery/index.tsx:97
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:37
@@ -16824,7 +16929,7 @@ msgstr "주문자"
 msgid "Order ID"
 msgstr "주문 ID"
 
-#: src/components/forms/ProductForm/index.tsx:531
+#: src/components/forms/ProductForm/index.tsx:532
 msgid "Order limits"
 msgstr "주문 제한"
 
@@ -16933,7 +17038,7 @@ msgstr "주문"
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:65
 #: src/components/common/WidgetEditor/WidgetStats.tsx:16
 #: src/components/layouts/Admin/index.tsx:29
-#: src/components/layouts/Event/index.tsx:145
+#: src/components/layouts/Event/index.tsx:146
 #: src/components/modals/ManageOccurrenceModal/index.tsx:183
 #: src/components/routes/admin/Attribution/index.tsx:140
 #: src/components/routes/admin/Dashboard/index.tsx:224
@@ -17018,7 +17123,7 @@ msgstr "주최자"
 msgid "Organizer archived successfully"
 msgstr "주최자가 성공적으로 보관되었습니다"
 
-#: src/components/layouts/Event/index.tsx:111
+#: src/components/layouts/Event/index.tsx:112
 #: src/components/layouts/OrganizerLayout/index.tsx:113
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:158
 msgid "Organizer Dashboard"
@@ -17156,7 +17261,7 @@ msgstr "재정의가 제거되었습니다"
 msgid "Override the global default for this account."
 msgstr "이 계정의 전역 기본값을 재정의합니다."
 
-#: src/components/layouts/Event/index.tsx:117
+#: src/components/layouts/Event/index.tsx:118
 #: src/components/layouts/OrganizerLayout/index.tsx:131
 msgid "Overview"
 msgstr "개요"
@@ -17208,7 +17313,7 @@ msgstr "페이지: {pageCount}"
 msgid "paid"
 msgstr "결제 완료"
 
-#: src/components/forms/ProductForm/index.tsx:300
+#: src/components/forms/ProductForm/index.tsx:301
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:439
 msgid "Paid"
 msgstr "결제 완료"
@@ -17579,7 +17684,7 @@ msgstr "대기 중인 초대"
 msgid "Pending review"
 msgstr "검토 대기 중"
 
-#: src/components/layouts/Event/index.tsx:259
+#: src/components/layouts/Event/index.tsx:260
 #: src/components/routes/admin/Messages/index.tsx:270
 #: src/utilites/eventSummary.ts:28
 msgid "Pending Review"
@@ -17908,6 +18013,10 @@ msgstr "플랜"
 msgid "Planning an event?"
 msgstr "이벤트를 계획 중이신가요?"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:71
+msgid "Plans change. Tickets can too."
+msgstr "계획은 바뀌죠. 티켓도요."
+
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:50
 msgid "Platform"
 msgstr "플랫폼"
@@ -17957,7 +18066,7 @@ msgstr "이메일과 비밀번호를 확인하고 다시 시도해 주세요"
 msgid "Please check your email is valid"
 msgstr "유효한 이메일인지 확인해 주세요"
 
-#: src/components/routes/settings/Profile/index.tsx:149
+#: src/components/routes/settings/Profile/index.tsx:153
 msgid "Please check your email to confirm your email address"
 msgstr "이메일을 확인하여 이메일 주소를 인증해 주세요"
 
@@ -18156,8 +18265,8 @@ msgstr "결제 미리보기 대상"
 msgid "Preview as"
 msgstr "미리보기 대상"
 
-#: src/components/layouts/Event/index.tsx:322
-#: src/components/layouts/Event/index.tsx:326
+#: src/components/layouts/Event/index.tsx:323
+#: src/components/layouts/Event/index.tsx:327
 msgid "Preview Event page"
 msgstr "이벤트 페이지 미리보기"
 
@@ -18195,7 +18304,7 @@ msgstr "이전 사진"
 
 #: src/components/common/AttendeeTicket/index.tsx:156
 #: src/components/common/ProductsTable/index.tsx:93
-#: src/components/forms/ProductForm/index.tsx:324
+#: src/components/forms/ProductForm/index.tsx:325
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
 msgid "Price"
 msgstr "가격"
@@ -18236,11 +18345,11 @@ msgstr "이 날짜의 가격"
 msgid "Price Tier"
 msgstr "가격 등급"
 
-#: src/components/forms/ProductForm/index.tsx:357
+#: src/components/forms/ProductForm/index.tsx:358
 msgid "Price Tiers"
 msgstr "가격 등급"
 
-#: src/components/forms/ProductForm/index.tsx:292
+#: src/components/forms/ProductForm/index.tsx:293
 msgid "Pricing"
 msgstr "가격 책정"
 
@@ -18325,7 +18434,7 @@ msgstr "주문 처리 중"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
 #: src/components/common/WaitlistTable/index.tsx:167
-#: src/components/forms/ProductForm/index.tsx:239
+#: src/components/forms/ProductForm/index.tsx:240
 #: src/components/modals/ManageAttendeeModal/index.tsx:254
 #: src/components/modals/OfferWaitlistModal/index.tsx:169
 #: src/components/routes/event/orders.tsx:68
@@ -18337,7 +18446,7 @@ msgstr "상품"
 msgid "Product answers"
 msgstr "상품 답변"
 
-#: src/components/forms/ProductForm/index.tsx:278
+#: src/components/forms/ProductForm/index.tsx:279
 msgid "Product Category"
 msgstr "상품 카테고리"
 
@@ -18357,7 +18466,7 @@ msgstr "상품 삭제됨"
 msgid "Product deleted successfully"
 msgstr "상품이 성공적으로 삭제되었습니다"
 
-#: src/components/forms/ProductForm/index.tsx:309
+#: src/components/forms/ProductForm/index.tsx:310
 msgid "Product Price Type"
 msgstr "상품 가격 유형"
 
@@ -18381,8 +18490,8 @@ msgstr "상품 설정이 성공적으로 저장되었습니다"
 msgid "Product Tier"
 msgstr "상품 등급"
 
-#: src/components/forms/ProductForm/index.tsx:224
-#: src/components/forms/ProductForm/index.tsx:267
+#: src/components/forms/ProductForm/index.tsx:225
+#: src/components/forms/ProductForm/index.tsx:268
 msgid "Product Type"
 msgstr "상품 유형"
 
@@ -18390,7 +18499,7 @@ msgstr "상품 유형"
 msgid "Product Updated"
 msgstr "상품 수정됨"
 
-#: src/components/routes/settings/Profile/index.tsx:251
+#: src/components/routes/settings/Profile/index.tsx:255
 msgid "Product updates"
 msgstr "제품 업데이트"
 
@@ -18428,7 +18537,7 @@ msgstr "전문적인"
 
 #: src/components/layouts/SettingsLayout/index.tsx:62
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:271
-#: src/components/routes/settings/Profile/index.tsx:170
+#: src/components/routes/settings/Profile/index.tsx:174
 msgid "Profile"
 msgstr "프로필"
 
@@ -18440,7 +18549,7 @@ msgstr "프로필이 생성되었습니다. 이제 사진을 추가할 수 있�
 msgid "Profile deleted"
 msgstr "프로필이 삭제되었습니다"
 
-#: src/components/routes/settings/Profile/index.tsx:95
+#: src/components/routes/settings/Profile/index.tsx:99
 msgid "Profile updated successfully"
 msgstr "프로필이 성공적으로 수정되었습니다"
 
@@ -18479,7 +18588,7 @@ msgstr "프로모션 코드 {0}"
 msgid "Promo code only"
 msgstr "프로모션 코드 전용"
 
-#: src/components/forms/ProductForm/index.tsx:620
+#: src/components/forms/ProductForm/index.tsx:621
 msgid "Promo Code page"
 msgstr "프로모션 코드 페이지"
 
@@ -18493,7 +18602,7 @@ msgstr "프로모션 코드 필요"
 msgid "Promo codes"
 msgstr "프로모션 코드"
 
-#: src/components/layouts/Event/index.tsx:146
+#: src/components/layouts/Event/index.tsx:147
 #: src/components/routes/event/promo-codes.tsx:34
 msgid "Promo Codes"
 msgstr "프로모션 코드"
@@ -18521,6 +18630,10 @@ msgstr "주소 항목을 최소 하나 입력하세요 (장소, 도로명, 도�
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:440
 msgid "Provide the following before Stripe's next review to keep payouts flowing."
 msgstr "정산이 계속 진행되도록 Stripe의 다음 검토 전에 다음 항목을 제공하세요."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:106
+msgid "Psst. Secret tickets."
+msgstr "쉿. 비밀 티켓."
 
 #: src/components/forms/ProductForm/ledgerSummaries.ts:184
 msgid "Public"
@@ -18858,7 +18971,7 @@ msgstr "사유"
 
 #: src/components/routes/auth/AcceptInvitation/index.tsx:282
 #: src/components/routes/auth/Register/index.tsx:183
-#: src/components/routes/settings/Profile/index.tsx:252
+#: src/components/routes/settings/Profile/index.tsx:256
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:197
 msgid "Receive product updates from {0}."
 msgstr "{0}의 상품 업데이트를 받아보세요."
@@ -19126,7 +19239,7 @@ msgstr "ComReg에 발신자 이름을 등록하세요. 등록하지 않으면 �
 msgid "Register your sender name with the ACMA (needs an ABN), or texts show as \"Unverified\". Texts end with an opt-out link."
 msgstr "ACMA에 발신자 이름을 등록하세요(ABN 필요). 등록하지 않으면 문자가 \"Unverified\"로 표시됩니다. 문자는 수신 거부 링크로 끝납니다."
 
-#: src/components/layouts/Event/index.tsx:140
+#: src/components/layouts/Event/index.tsx:141
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:194
 msgid "Registration Questions"
 msgstr "등록 질문"
@@ -19151,7 +19264,7 @@ msgstr "좌석 {0}개 해제"
 msgid "Release {0} seats on {dateCount} dates"
 msgstr "{dateCount}개 날짜에서 좌석 {0}개 해제"
 
-#: src/components/forms/ProductForm/index.tsx:391
+#: src/components/forms/ProductForm/index.tsx:392
 msgid "Release tiers in order"
 msgstr "등급 순차 공개"
 
@@ -19466,7 +19579,7 @@ msgstr "보고 기간: {currentLabel}"
 
 #: src/components/common/ReportWorkspace/index.tsx:73
 #: src/components/common/ReportWorkspace/index.tsx:79
-#: src/components/layouts/Event/index.tsx:121
+#: src/components/layouts/Event/index.tsx:122
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/routes/event/Reports/index.tsx:25
 #: src/components/routes/organizer/Reports/index.tsx:33
@@ -19585,13 +19698,13 @@ msgstr "확인 재발송"
 msgid "Resend Confirmation Email"
 msgstr "확인 이메일 재발송"
 
-#: src/components/layouts/Event/index.tsx:342
+#: src/components/layouts/Event/index.tsx:343
 #: src/components/modals/PublishEventModal/index.tsx:94
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:169
 msgid "Resend email"
 msgstr "이메일 재발송"
 
-#: src/components/routes/settings/Profile/index.tsx:162
+#: src/components/routes/settings/Profile/index.tsx:166
 msgid "Resend email confirmation"
 msgstr "이메일 확인 재발송"
 
@@ -19999,7 +20112,7 @@ msgstr "판매"
 msgid "Sale complete"
 msgstr "판매 완료"
 
-#: src/components/forms/ProductForm/index.tsx:438
+#: src/components/forms/ProductForm/index.tsx:439
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:196
 msgid "Sale End Date"
 msgstr "판매 종료일"
@@ -20025,11 +20138,11 @@ msgstr "판매가 만료되었습니다"
 msgid "Sale Period"
 msgstr "판매 기간"
 
-#: src/components/forms/ProductForm/index.tsx:429
+#: src/components/forms/ProductForm/index.tsx:430
 msgid "Sale period dates apply across all dates in your schedule. To adjust prices, per-date quantities or availability for individual dates, use the overrides on the <0>Occurrence Schedule page</0>."
 msgstr "판매 기간은 일정의 모든 날짜에 적용됩니다. 개별 날짜의 가격, 날짜별 수량 또는 판매 여부를 조정하려면 <0>회차 일정 페이지</0>의 재정의 기능을 사용하세요."
 
-#: src/components/forms/ProductForm/index.tsx:436
+#: src/components/forms/ProductForm/index.tsx:437
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:192
 msgid "Sale Start Date"
 msgstr "판매 시작일"
@@ -20038,7 +20151,7 @@ msgstr "판매 시작일"
 msgid "Sale starts {0}"
 msgstr "판매 시작: {0}"
 
-#: src/components/forms/ProductForm/index.tsx:422
+#: src/components/forms/ProductForm/index.tsx:423
 msgid "Sale window"
 msgstr "판매 기간"
 
@@ -20412,6 +20525,10 @@ msgstr "\"{campaignTitle}\" 예약"
 msgid "Schedule ({slotRowCount})"
 msgstr "일정({slotRowCount})"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:64
+msgid "Schedule a reminder"
+msgstr "리마인더 예약"
+
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:112
 msgid "Schedule added"
 msgstr "일정이 추가되었습니다"
@@ -20651,7 +20768,7 @@ msgstr "주최자 검색"
 msgid "Search organizers and events"
 msgstr "주최자 및 이벤트 검색"
 
-#: src/components/routes/event/products.tsx:74
+#: src/components/routes/event/products.tsx:79
 msgid "Search products"
 msgstr "상품 검색"
 
@@ -20781,7 +20898,7 @@ msgstr "좌석 판매 현황 및 보류된 좌석"
 msgid "Seat spacing"
 msgstr "좌석 간격"
 
-#: src/components/layouts/Event/index.tsx:139
+#: src/components/layouts/Event/index.tsx:140
 #: src/components/routes/event/Reports/index.tsx:62
 #: src/ee/seating/components/routes/event/Seating/AttachSeatMap.tsx:40
 #: src/ee/seating/components/routes/event/Seating/index.tsx:62
@@ -20991,7 +21108,7 @@ msgstr "참가자 그룹 선택"
 msgid "Select camera"
 msgstr "카메라 선택"
 
-#: src/components/forms/ProductForm/index.tsx:281
+#: src/components/forms/ProductForm/index.tsx:282
 msgid "Select category..."
 msgstr "카테고리 선택..."
 
@@ -21028,7 +21145,7 @@ msgstr "상품 등급 선택"
 msgid "Select products"
 msgstr "상품 선택"
 
-#: src/components/forms/ProductForm/index.tsx:567
+#: src/components/forms/ProductForm/index.tsx:568
 msgid "Select products..."
 msgstr "상품 선택..."
 
@@ -21059,7 +21176,7 @@ msgstr "이 메시지를 받을 참가자를 선택하세요"
 msgid "Select which events will trigger this webhook"
 msgstr "이 웹훅을 트리거할 이벤트를 선택하세요"
 
-#: src/components/forms/ProductForm/index.tsx:497
+#: src/components/forms/ProductForm/index.tsx:498
 msgid "Select..."
 msgstr "선택..."
 
@@ -21108,6 +21225,10 @@ msgstr "현장 판매"
 msgid "Sell cash only"
 msgstr "현금으로만 판매"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:126
+msgid "Sell more than the ticket"
+msgstr "티켓 그 이상을 판매하세요"
+
 #: src/components/layouts/AuthLayout/AuthShell.tsx:55
 #: src/components/routes/auth/Register/index.tsx:103
 msgid "Sell out your event."
@@ -21122,6 +21243,10 @@ msgstr "이 티켓 판매"
 #: src/ee/box-office/components/routes/event/BoxOffices/index.tsx:48
 msgid "Sell tickets at the door with cash, comps, or a card reader."
 msgstr "현장에서 현금, 초대권 또는 카드 리더기로 티켓을 판매하세요."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:90
+msgid "Sell tickets on your own website"
+msgstr "내 웹사이트에서 티켓 판매"
 
 #: src/components/common/WidgetEditor/index.tsx:232
 msgid "Sell tickets on your own website. Pick a widget, then paste its code into your site."
@@ -21147,7 +21272,7 @@ msgstr "판매자"
 msgid "Selling as {signedInName}"
 msgstr "{signedInName}(으)로 판매 중"
 
-#: src/components/forms/ProductForm/index.tsx:601
+#: src/components/forms/ProductForm/index.tsx:602
 msgid "Selling fast 🔥"
 msgstr "빠르게 판매 중 🔥"
 
@@ -21521,6 +21646,10 @@ msgstr "무제한으로 설정 (제한 제거)"
 msgid "Set up"
 msgstr "설정하기"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:108
+msgid "Set up a hidden ticket"
+msgstr "숨겨진 티켓 설정"
+
 #: src/components/routes/event/OccurrencesTab/index.tsx:608
 msgid "Set up a recurring schedule to automatically create dates, or add them one at a time."
 msgstr "반복 일정을 설정하여 날짜를 자동으로 생성하거나, 하나씩 추가하세요."
@@ -21555,6 +21684,10 @@ msgstr "문자 설정"
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:99
 msgid "Set up the tickets you'll sell and their prices"
 msgstr "판매할 티켓과 가격을 설정하세요"
+
+#: src/components/common/FeatureTip/featureTipContent.ts:73
+msgid "Set up transfers"
+msgstr "양도 설정"
 
 #: src/components/routes/settings/Security/EnableTwoFactorModal.tsx:15
 msgid "Set up two-factor authentication"
@@ -21594,7 +21727,7 @@ msgstr "설정"
 msgid "Settings section"
 msgstr "설정 섹션"
 
-#: src/components/layouts/Event/index.tsx:128
+#: src/components/layouts/Event/index.tsx:129
 msgid "Setup & Design"
 msgstr "설정 및 디자인"
 
@@ -21639,13 +21772,17 @@ msgstr "공유"
 msgid "Share \"{name}\""
 msgstr "\"{name}\" 공유"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:53
+msgid "Share a check-in list with your door team. They scan tickets with their phone camera, no account needed."
+msgstr "입장 담당 팀과 체크인 목록을 공유하세요. 계정 없이 휴대폰 카메라로 티켓을 스캔할 수 있어요."
+
 #: src/components/common/AffiliateTable/index.tsx:161
 #: src/components/common/AffiliateTable/index.tsx:227
 msgid "Share Affiliate Link"
 msgstr "제휴 링크 공유"
 
-#: src/components/layouts/Event/index.tsx:279
-#: src/components/layouts/Event/index.tsx:285
+#: src/components/layouts/Event/index.tsx:280
+#: src/components/layouts/Event/index.tsx:286
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:101
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:130
 msgid "Share Event"
@@ -21737,7 +21874,7 @@ msgstr "결제 시 표시"
 msgid "Show attendee notes to non-logged-in staff"
 msgstr "로그인하지 않은 스태프에게 참가자 메모 표시"
 
-#: src/components/forms/ProductForm/index.tsx:459
+#: src/components/forms/ProductForm/index.tsx:460
 msgid "Show available product quantity"
 msgstr "이용 가능한 상품 수량 표시"
 
@@ -21851,6 +21988,10 @@ msgstr "문자 메시지 동의 체크박스 표시"
 #: src/components/routes/organizer/Settings/Sections/EventDefaults/index.tsx:136
 msgid "Show text message opt-in checkbox by default"
 msgstr "기본으로 문자 메시지 동의 체크박스 표시"
+
+#: src/components/routes/settings/Profile/index.tsx:268
+msgid "Show the occasional tip in the event sidebar about features that fit what you're working on"
+msgstr "작업 중인 내용에 맞는 기능 팁을 이벤트 사이드바에 가끔 표시합니다"
 
 #: src/components/forms/QuestionForm/index.tsx:254
 msgid "Show this question"
@@ -22511,7 +22652,7 @@ msgstr "문제가 발생했습니다. 나중에 다시 시도해 주세요."
 
 #: src/components/common/StatusToggle/index.tsx:75
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
-#: src/components/layouts/Event/index.tsx:103
+#: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:197
 #: src/components/routes/admin/DeletionRequests/index.tsx:69
 #: src/components/routes/admin/Users/index.tsx:33
@@ -22528,8 +22669,8 @@ msgstr "문제가 발생했습니다. 나중에 다시 시도해 주세요."
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:123
 #: src/components/routes/settings/ApiKeys/index.tsx:81
-#: src/components/routes/settings/Profile/index.tsx:129
-#: src/components/routes/settings/Profile/index.tsx:139
+#: src/components/routes/settings/Profile/index.tsx:133
+#: src/components/routes/settings/Profile/index.tsx:143
 #: src/components/routes/settings/Security/DisableTwoFactorModal.tsx:46
 #: src/components/routes/settings/Security/index.tsx:52
 #: src/components/routes/settings/Security/index.tsx:100
@@ -23337,7 +23478,7 @@ msgstr "플랫폼 수수료 기본값이 성공적으로 수정되었습니다"
 msgid "Successfully Updated Platform Fee Settings"
 msgstr "플랫폼 수수료 설정이 성공적으로 수정되었습니다"
 
-#: src/components/modals/EditProductModal/index.tsx:106
+#: src/components/modals/EditProductModal/index.tsx:110
 msgid "Successfully updated product"
 msgstr "상품이 성공적으로 수정되었습니다"
 
@@ -23481,7 +23622,7 @@ msgid "System Default"
 msgstr "시스템 기본값"
 
 #: src/components/common/CapacityHelp/index.tsx:65
-#: src/components/forms/ProductForm/index.tsx:209
+#: src/components/forms/ProductForm/index.tsx:210
 msgid "T-shirt"
 msgstr "티셔츠"
 
@@ -23490,7 +23631,7 @@ msgstr "티셔츠"
 msgid "T-shirt size"
 msgstr "티셔츠 사이즈"
 
-#: src/components/forms/ProductForm/index.tsx:240
+#: src/components/forms/ProductForm/index.tsx:241
 msgid "T-shirts, mugs and more"
 msgstr "티셔츠, 머그컵 등"
 
@@ -23636,12 +23777,12 @@ msgid "Tax updated"
 msgstr "세금이 업데이트되었습니다"
 
 #: src/components/common/InlineOrderSummary/index.tsx:195
-#: src/components/forms/ProductForm/index.tsx:499
+#: src/components/forms/ProductForm/index.tsx:500
 #: src/components/routes/settings/TaxesAndFees/index.tsx:123
 msgid "Taxes"
 msgstr "세금"
 
-#: src/components/forms/ProductForm/index.tsx:489
+#: src/components/forms/ProductForm/index.tsx:490
 msgid "Taxes & fees"
 msgstr "세금 및 수수료"
 
@@ -23654,11 +23795,11 @@ msgstr "세금 및 수수료 적용됨"
 msgid "Taxes and fees"
 msgstr "세금 및 수수료"
 
-#: src/components/forms/ProductForm/index.tsx:496
+#: src/components/forms/ProductForm/index.tsx:497
 msgid "Taxes and Fees"
 msgstr "세금 및 수수료"
 
-#: src/components/layouts/Event/index.tsx:168
+#: src/components/layouts/Event/index.tsx:169
 #: src/components/layouts/OrganizerLayout/index.tsx:184
 #: src/components/layouts/SettingsLayout/index.tsx:67
 #: src/components/routes/event/Team/index.tsx:13
@@ -23667,7 +23808,7 @@ msgstr "세금 및 수수료"
 msgid "Team"
 msgstr "팀"
 
-#: src/components/layouts/Event/index.tsx:169
+#: src/components/layouts/Event/index.tsx:170
 #: src/components/layouts/OrganizerLayout/index.tsx:185
 msgid "Team Access"
 msgstr "팀 접근 권한"
@@ -24512,7 +24653,7 @@ msgstr "이 수치는 참고용입니다. 전체 결제 내역은 Stripe 대시�
 msgid "These people opted in to marketing emails from us"
 msgstr "이 사람들은 저희의 마케팅 이메일 수신에 동의했습니다"
 
-#: src/components/forms/ProductForm/index.tsx:360
+#: src/components/forms/ProductForm/index.tsx:361
 msgid "These prices apply across all dates in your schedule, and each tier's quantity can be per date or a total across all dates. Sale dates on tiers apply globally. You can override prices and per-date quantities for individual dates on the <0>Occurrence Schedule page</0>."
 msgstr "이 가격은 일정의 모든 날짜에 적용되며, 각 등급의 수량은 날짜별 또는 전체 날짜 합계로 설정할 수 있습니다. 등급의 판매 기간은 전체에 적용됩니다. <0>회차 일정 페이지</0>에서 개별 날짜의 가격과 날짜별 수량을 재정의할 수 있습니다."
 
@@ -24889,7 +25030,7 @@ msgstr "이 이벤트는 게시되지 않았습니다. 판매는 계속 기록�
 msgid "This event is open to healthcare professionals only."
 msgstr "이 이벤트는 의료 전문가만 참여할 수 있습니다."
 
-#: src/components/layouts/Event/index.tsx:203
+#: src/components/layouts/Event/index.tsx:204
 msgid "This event is pending manual review and cannot be published until the review is complete."
 msgstr "이 이벤트는 수동 검토 대기 중이며 검토가 완료될 때까지 게시할 수 없습니다."
 
@@ -25117,7 +25258,7 @@ msgstr "이 주최자"
 msgid "This organizer profile is not published yet"
 msgstr "이 주최자 프로필은 아직 게시되지 않았습니다"
 
-#: src/components/forms/ProductForm/index.tsx:625
+#: src/components/forms/ProductForm/index.tsx:626
 msgid "This overrides all visibility settings and will hide the product from all customers."
 msgstr "이 설정은 모든 노출 설정을 재정의하며 모든 고객에게 상품을 숨깁니다."
 
@@ -25145,7 +25286,7 @@ msgstr "이 상품은 이벤트 페이지에서 강조 표시됩니다"
 msgid "This product is sold out"
 msgstr "이 상품은 매진되었습니다"
 
-#: src/components/forms/ProductForm/index.tsx:561
+#: src/components/forms/ProductForm/index.tsx:562
 msgid "This product won't appear on the event page on its own — buyers only see it as an add-on to the products it's attached to."
 msgstr "이 상품은 이벤트 페이지에 단독으로 표시되지 않습니다. 구매자는 연결된 상품의 추가 옵션으로만 볼 수 있습니다."
 
@@ -25347,7 +25488,7 @@ msgstr "티켓"
 #: src/components/common/AttendeeTicket/index.tsx:149
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:442
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:580
-#: src/components/forms/ProductForm/index.tsx:232
+#: src/components/forms/ProductForm/index.tsx:233
 #: src/components/modals/CreateAttendeeModal/index.tsx:247
 #: src/components/modals/ManageAttendeeModal/index.tsx:150
 #: src/components/modals/ManageAttendeeModal/index.tsx:294
@@ -25388,7 +25529,7 @@ msgstr "티켓 디자인"
 msgid "Ticket design saved successfully"
 msgstr "티켓 디자인이 성공적으로 저장되었습니다"
 
-#: src/components/layouts/Event/index.tsx:138
+#: src/components/layouts/Event/index.tsx:139
 msgid "Ticket Designer"
 msgstr "티켓 디자이너"
 
@@ -25454,7 +25595,7 @@ msgstr "티켓 로고"
 msgid "Ticket Not Found"
 msgstr "티켓을 찾을 수 없습니다"
 
-#: src/components/routes/event/products.tsx:136
+#: src/components/routes/event/products.tsx:141
 msgid "Ticket or Product"
 msgstr "티켓 또는 상품"
 
@@ -25466,7 +25607,7 @@ msgstr "티켓 미리보기:"
 msgid "Ticket price"
 msgstr "티켓 가격"
 
-#: src/components/layouts/Event/index.tsx:156
+#: src/components/layouts/Event/index.tsx:157
 #: src/components/routes/event/Resale/index.tsx:72
 #: src/components/routes/event/Settings/Sections/HomepageAndCheckoutSettings/index.tsx:260
 msgid "Ticket resale"
@@ -25533,7 +25674,7 @@ msgstr "티켓이 취소됨"
 msgid "Ticket was used"
 msgstr "티켓이 사용됨"
 
-#: src/components/layouts/Event/index.tsx:143
+#: src/components/layouts/Event/index.tsx:144
 msgid "Ticketing & Sales"
 msgstr "티케팅 및 판매"
 
@@ -25555,8 +25696,8 @@ msgstr "티켓"
 msgid "Tickets"
 msgstr "티켓"
 
-#: src/components/layouts/Event/index.tsx:144
-#: src/components/routes/event/products.tsx:68
+#: src/components/layouts/Event/index.tsx:145
+#: src/components/routes/event/products.tsx:73
 msgid "Tickets & Products"
 msgstr "티켓 및 상품"
 
@@ -25658,11 +25799,11 @@ msgstr "티켓: {ticketsLabel}. 평소 참석률: {usualRate}."
 msgid "Tier {0}"
 msgstr "등급 {0}"
 
-#: src/components/forms/ProductForm/index.tsx:351
+#: src/components/forms/ProductForm/index.tsx:352
 msgid "Tiered products allow you to offer multiple price options for the same product. This is perfect for early bird products, or offering different price options for different groups of people."
 msgstr "등급별 상품을 사용하면 동일한 상품에 대해 여러 가격 옵션을 제공할 수 있습니다. 얼리버드 상품이나 그룹별로 다른 가격 옵션을 제공하는 데 적합합니다."
 
-#: src/components/forms/ProductForm/index.tsx:303
+#: src/components/forms/ProductForm/index.tsx:304
 msgid "Tiers"
 msgstr "티어"
 
@@ -25747,7 +25888,7 @@ msgstr "타임테이블"
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:171
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:491
 #: src/components/routes/settings/Account/index.tsx:96
-#: src/components/routes/settings/Profile/index.tsx:239
+#: src/components/routes/settings/Profile/index.tsx:243
 #: src/components/routes/welcome/FirstEventStep.tsx:276
 msgid "Timezone"
 msgstr "시간대"
@@ -25759,6 +25900,14 @@ msgstr "시간대는 필수입니다"
 #: src/components/common/ThemeColorControls/index.tsx:111
 msgid "Tints the blurred cover image behind your page"
 msgstr "페이지 뒤의 흐린 커버 이미지에 색조를 입힙니다"
+
+#: src/components/common/FeatureTip/index.tsx:121
+msgid "Tip"
+msgstr "팁"
+
+#: src/components/common/FeatureTip/index.tsx:108
+msgid "Tips are off. You can turn them back on in your <0>profile</0>."
+msgstr "팁이 꺼져 있습니다. <0>프로필</0>에서 다시 켤 수 있어요."
 
 #: src/components/routes/admin/Announcements/index.tsx:119
 #: src/components/routes/admin/Announcements/index.tsx:391
@@ -25784,7 +25933,7 @@ msgstr "~"
 msgid "To"
 msgstr "받는 사람"
 
-#: src/components/routes/settings/Profile/index.tsx:287
+#: src/components/routes/settings/Profile/index.tsx:305
 msgid "To change the email you sign in with, confirm it's you. We'll send a confirmation link to {0}."
 msgstr "로그인에 사용하는 이메일을 변경하려면 본인 확인이 필요합니다. {0}(으)로 확인 링크를 보내 드립니다."
 
@@ -26123,6 +26272,10 @@ msgstr "재판매 끄기"
 msgid "Turn off ticket resale?"
 msgstr "티켓 재판매를 끌까요?"
 
+#: src/components/common/FeatureTip/index.tsx:98
+msgid "Turn off tips"
+msgstr "팁 끄기"
+
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:53
 msgid "Turn off to set the height yourself: give the widget element a height on your page and the widget fills it."
 msgstr "높이를 직접 설정하려면 끄세요. 페이지에서 위젯 요소에 높이를 지정하면 위젯이 그 높이를 채웁니다."
@@ -26161,6 +26314,10 @@ msgstr "재판매 켜기"
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:106
 msgid "Turn on sign-in with {providerName} and verify a domain first."
 msgstr "먼저 {providerName} 로그인을 켜고 도메인을 인증하세요."
+
+#: src/components/common/FeatureTip/featureTipContent.ts:46
+msgid "Turn on the waitlist"
+msgstr "대기자 명단 켜기"
 
 #: src/components/routes/event/Resale/ResaleSettings.tsx:47
 msgid "Turn on ticket resale?"
@@ -26972,7 +27129,7 @@ msgstr "사전 예매 링크를 사용했거나, 클릭한 후 주문함"
 msgid "Used to measure and personalise ads."
 msgstr "광고 측정 및 맞춤 설정에 사용됩니다."
 
-#: src/components/routes/settings/Profile/index.tsx:216
+#: src/components/routes/settings/Profile/index.tsx:220
 msgid "Used to sign in. Changing it sends a confirmation link to the new address."
 msgstr "로그인에 사용됩니다. 변경하면 새 주소로 확인 링크가 전송됩니다."
 
@@ -27194,7 +27351,7 @@ msgstr "이메일 인증"
 msgid "Verify recovery code"
 msgstr "복구 코드 확인"
 
-#: src/components/layouts/Event/index.tsx:339
+#: src/components/layouts/Event/index.tsx:340
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:163
 msgid "Verify your email"
 msgstr "이메일을 인증하세요"
@@ -27335,7 +27492,7 @@ msgstr "메시지 보기"
 msgid "View on event page"
 msgstr "이벤트 페이지에서 보기"
 
-#: src/components/layouts/Event/index.tsx:249
+#: src/components/layouts/Event/index.tsx:250
 #: src/components/layouts/OrganizerLayout/index.tsx:288
 msgid "View only"
 msgstr "보기 전용"
@@ -27418,7 +27575,7 @@ msgstr "Vimeo"
 msgid "VIP check-in list"
 msgstr "VIP 체크인 목록"
 
-#: src/components/forms/ProductForm/index.tsx:209
+#: src/components/forms/ProductForm/index.tsx:210
 msgid "VIP Ticket"
 msgstr "VIP 티켓"
 
@@ -27491,9 +27648,9 @@ msgstr "확인 대기 중"
 msgid "Waiting to send"
 msgstr "발송 대기 중"
 
-#: src/components/forms/ProductForm/index.tsx:471
+#: src/components/forms/ProductForm/index.tsx:472
 #: src/components/layouts/AuthLayout/AuthShell.tsx:16
-#: src/components/layouts/Event/index.tsx:155
+#: src/components/layouts/Event/index.tsx:156
 #: src/components/routes/event/Settings/index.tsx:90
 #: src/components/routes/event/Settings/Sections/WaitlistSettings/index.tsx:56
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:73
@@ -28157,7 +28314,7 @@ msgstr "웹훅이 알림을 보내지 않습니다"
 msgid "Webhook will send notifications"
 msgstr "웹훅이 알림을 보냅니다"
 
-#: src/components/layouts/Event/index.tsx:167
+#: src/components/layouts/Event/index.tsx:168
 #: src/components/layouts/OrganizerLayout/index.tsx:182
 #: src/components/modals/DuplicateEventModal/index.tsx:167
 #: src/components/routes/event/Webhooks/index.tsx:74
@@ -28226,7 +28383,7 @@ msgstr "웰니스"
 msgid "What"
 msgstr "내용"
 
-#: src/components/forms/ProductForm/index.tsx:350
+#: src/components/forms/ProductForm/index.tsx:351
 msgid "What are Tiered Products?"
 msgstr "등급별 상품이란?"
 
@@ -28535,6 +28692,10 @@ msgstr "받는 사람"
 msgid "Who's on?"
 msgstr "출연자"
 
+#: src/components/common/FeatureTip/featureTipContent.ts:98
+msgid "Who's selling your tickets?"
+msgstr "누가 티켓을 팔고 있나요?"
+
 #: src/components/common/TeamAccessFields/index.tsx:112
 #: src/components/common/TeamAccessPanel/index.tsx:90
 #: src/components/routes/settings/Team/MemberRow.tsx:45
@@ -28557,7 +28718,7 @@ msgstr "위젯이 생성되었습니다"
 msgid "Widget deleted"
 msgstr "위젯이 삭제되었습니다"
 
-#: src/components/layouts/Event/index.tsx:166
+#: src/components/layouts/Event/index.tsx:167
 #: src/components/layouts/OrganizerLayout/index.tsx:174
 msgid "Widget Embed"
 msgstr "위젯 임베드"
@@ -28729,7 +28890,7 @@ msgstr "예 - 유효한 EU 부가가치세 등록 번호가 있습니다"
 msgid "Yes, cancel my order"
 msgstr "예, 주문을 취소합니다"
 
-#: src/components/forms/ProductForm/index.tsx:523
+#: src/components/forms/ProductForm/index.tsx:524
 msgid "Yes, remove them"
 msgstr "예, 제거합니다"
 
@@ -28816,7 +28977,7 @@ msgstr "주문당 최대 {max}개의 좌석을 선택할 수 있습니다"
 msgid "You can configure additional service fees and taxes in your account settings."
 msgstr "계정 설정에서 추가 서비스 수수료와 세금을 설정할 수 있습니다."
 
-#: src/components/forms/ProductForm/index.tsx:617
+#: src/components/forms/ProductForm/index.tsx:618
 msgid "You can create a promo code which targets this product on the"
 msgstr "다음에서 이 상품을 대상으로 하는 프로모션 코드를 생성할 수 있습니다"
 
@@ -28880,7 +29041,7 @@ msgstr "재판매 등록 중에는 이 티켓을 사용할 수 없습니다."
 msgid "You cannot archive the last active organizer on your account."
 msgstr "계정의 마지막 활성 주최자는 보관할 수 없습니다."
 
-#: src/components/forms/ProductForm/index.tsx:218
+#: src/components/forms/ProductForm/index.tsx:219
 msgid "You cannot change the product type as there are attendees associated with this product."
 msgstr "이 상품에 연결된 참가자가 있어 상품 유형을 변경할 수 없습니다."
 
@@ -28905,7 +29066,7 @@ msgstr "공급자 정보를 변경했으므로 클라이언트 시크릿을 다�
 msgid "You confirmed it's you. Continue within a few minutes."
 msgstr "본인 확인이 완료되었습니다. 몇 분 안에 계속 진행하세요."
 
-#: src/components/layouts/Event/index.tsx:232
+#: src/components/layouts/Event/index.tsx:233
 msgid "You don't have access to this event"
 msgstr "이 이벤트에 대한 접근 권한이 없습니다"
 
@@ -28937,7 +29098,7 @@ msgstr "메시지 한도에 도달했습니다."
 msgid "You have run out of time to complete your order."
 msgstr "주문을 완료할 시간이 초과되었습니다."
 
-#: src/components/forms/ProductForm/index.tsx:521
+#: src/components/forms/ProductForm/index.tsx:522
 msgid "You have taxes and fees added to a Free Product. Would you like to remove them?"
 msgstr "무료 상품에 세금과 수수료가 추가되어 있습니다. 제거하시겠습니까?"
 
@@ -29276,7 +29437,7 @@ msgstr "회원님의 정보"
 msgid "Your Email"
 msgstr "회원님의 이메일"
 
-#: src/components/routes/settings/Profile/index.tsx:176
+#: src/components/routes/settings/Profile/index.tsx:180
 msgid "Your email request change to <0>{0}</0> is pending. Please check your email to confirm"
 msgstr "<0>{0}</0>(으)로의 이메일 변경 요청이 대기 중입니다. 이메일을 확인하여 승인해 주세요"
 
@@ -29369,7 +29530,7 @@ msgstr "이름"
 msgid "Your Name"
 msgstr "이름"
 
-#: src/components/routes/settings/Profile/index.tsx:171
+#: src/components/routes/settings/Profile/index.tsx:175
 msgid "Your name, sign-in email and preferences."
 msgstr "이름, 로그인 이메일 및 환경설정."
 

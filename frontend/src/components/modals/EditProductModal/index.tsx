@@ -4,6 +4,7 @@ import {useParams} from "react-router";
 import {useEffect} from "react";
 import {ProductForm} from "../../forms/ProductForm";
 import {ProductDrawer} from "../../forms/ProductForm/ProductDrawer.tsx";
+import {LedgerRowId} from "../../forms/ProductForm/LedgerRow.tsx";
 import {useUpdateProduct} from "../../../mutations/useUpdateProduct.ts";
 import {showSuccess} from "../../../utilites/notifications.tsx";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler.tsx";
@@ -12,7 +13,10 @@ import {useGetProduct} from "../../../queries/useGetProduct.ts";
 import {utcToTz} from "../../../utilites/dates.ts";
 import {useGetEvent} from "../../../queries/useGetEvent.ts";
 
-export const EditProductModal = ({onClose, productId}: GenericModalProps & { productId: IdParam }) => {
+export const EditProductModal = ({onClose, productId, initialOpenRow}: GenericModalProps & {
+    productId: IdParam,
+    initialOpenRow?: LedgerRowId,
+}) => {
     const {eventId} = useParams();
     const {data: product} = useGetProduct(eventId, productId);
     const {data: event} = useGetEvent(eventId);
@@ -123,7 +127,7 @@ export const EditProductModal = ({onClose, productId}: GenericModalProps & { pro
             submitTestId="product-edit-submit-button"
             onSubmit={handleEditProduct}
         >
-            <ProductForm product={product} form={form}/>
+            <ProductForm product={product} form={form} initialOpenRow={initialOpenRow}/>
         </ProductDrawer>
     )
 };

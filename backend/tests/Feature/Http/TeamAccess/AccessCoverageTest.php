@@ -34,6 +34,7 @@ use HiEvents\Http\Actions\EmailTemplates\PreviewOrganizerEmailTemplateAction;
 use HiEvents\Http\Actions\Events\CreateEventAction;
 use HiEvents\Http\Actions\Events\GetEventsAction;
 use HiEvents\Http\Actions\EventSettings\GetPlatformFeePreviewAction;
+use HiEvents\Http\Actions\FeatureTips\DismissFeatureTipAction;
 use HiEvents\Http\Actions\Locations\GetGeoStatusAction;
 use HiEvents\Http\Actions\Messages\PreviewMessageAction;
 use HiEvents\Http\Actions\OAuth\ApproveOAuthAuthorizationRequestAction;
@@ -113,6 +114,7 @@ class AccessCoverageTest extends TestCase
         RefreshTokenAction::class,
         GetActiveAnnouncementsAction::class,
         DismissAnnouncementAction::class,
+        DismissFeatureTipAction::class,
         GetDefaultEmailTemplateAction::class,
         GetAvailableTokensAction::class,
         GetGeoStatusAction::class,
