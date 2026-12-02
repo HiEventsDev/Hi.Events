@@ -17,6 +17,7 @@ interface ProductDrawerProps {
     submitLoading: boolean;
     submitTestId?: string;
     onSubmit: (values: Product) => void;
+    hint?: React.ReactNode;
     children: React.ReactNode;
 }
 
@@ -39,6 +40,7 @@ export const ProductDrawer = ({
                                   submitLoading,
                                   submitTestId,
                                   onSubmit,
+                                  hint,
                                   children,
                               }: ProductDrawerProps) => {
     const headingId = useId();
@@ -116,12 +118,14 @@ export const ProductDrawer = ({
                                 </form>
                                 <div className={classes.statusBelowForm}>
                                     <ProductVisibilityStatusLine form={form} event={event}/>
+                                    {hint && <div className={classes.hint}>{hint}</div>}
                                 </div>
                             </>
                         )}
                 </div>
                 <aside className={classes.previewColumn}>
                     <ProductPreview form={form} event={event}/>
+                    {hint && <div className={classes.hint}>{hint}</div>}
                 </aside>
             </div>
 

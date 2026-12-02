@@ -265,7 +265,7 @@ const Profile = () => {
                         {account?.is_saas_mode_enabled && (
                             <SettingsRow
                                 label={t`Feature tips`}
-                                description={t`Show the occasional tip in the event sidebar about features that fit what you're working on`}
+                                description={t`Show the occasional tip about features and AI assistants that fit what you're working on`}
                                 htmlFor="profile-show-feature-tips"
                                 inlineControl
                             >
