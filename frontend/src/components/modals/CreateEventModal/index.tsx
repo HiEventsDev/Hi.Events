@@ -21,6 +21,7 @@ import {htmlToText} from "../../../utilites/helpers.ts";
 import {Editor} from "../../common/Editor";
 import {ChipSelect, ChipSelectOption} from "./ChipSelect.tsx";
 import {DateTimeChip} from "./DateTimeChip.tsx";
+import {AgentHint} from "../../common/AgentHint";
 import {PropertyChip} from "./PropertyChip.tsx";
 import {SelectedOrganizerDates} from "./SelectedOrganizerDates.tsx";
 import {
@@ -468,6 +469,13 @@ export const CreateEventModal = ({onClose, organizerId}: CreateEventModalProps) 
                                     ))}
                                 </div>
                             )}
+
+                            <AgentHint
+                                placement="create-event"
+                                className={classes.agentHint}
+                                title={t`Faster with an AI assistant`}
+                                description={t`Describe your event to Claude or ChatGPT and it sets it up for you, tickets and all.`}
+                            />
                         </div>
 
                         <div className={classes.footer}>

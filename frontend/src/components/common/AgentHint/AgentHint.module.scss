@@ -1,0 +1,128 @@
+.root {
+  container-type: inline-size;
+}
+
+.hint {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "icon text actions close";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 10px;
+  padding: 10px 8px 10px 12px;
+  border: 1px solid var(--hi-color-border);
+  border-radius: 10px;
+  background: var(--hi-color-gray);
+  animation: agentHintIn 0.24s ease-out both;
+}
+
+.icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--mantine-color-body);
+  border: 1px solid var(--hi-color-border);
+  color: var(--mantine-color-primary-6);
+}
+
+.text {
+  grid-area: text;
+  min-width: 0;
+}
+
+.actions {
+  grid-area: actions;
+}
+
+.title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--mantine-color-text);
+}
+
+.description {
+  margin: 1px 0 0;
+  font-size: 0.78125rem;
+  line-height: 1.45;
+  color: var(--hi-color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.close {
+  grid-area: close;
+  color: var(--hi-color-text-tertiary);
+
+  &:hover {
+    color: var(--mantine-color-text);
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.button {
+  font-weight: 500;
+}
+
+@container (max-width: 559px) {
+  .hint {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon text close"
+      ". actions actions";
+    align-items: start;
+    padding: 10px 6px 12px 12px;
+  }
+
+  .icon {
+    margin-top: 1px;
+  }
+
+  .actions {
+    padding-right: 6px;
+  }
+
+  .close {
+    margin-top: -2px;
+  }
+}
+
+@container (max-width: 359px) {
+  .hint {
+    grid-template-areas:
+      "icon text close"
+      "actions actions actions";
+  }
+
+  .actions {
+    .button {
+      flex: 1 1 0;
+    }
+  }
+}
+
+@keyframes agentHintIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+}

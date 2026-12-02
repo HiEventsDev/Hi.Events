@@ -3,6 +3,7 @@
 namespace HiEvents\Resources\Account;
 
 use HiEvents\DomainObjects\AccountDomainObject;
+use HiEvents\Enterprise\Licensing\LicenceService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -23,6 +24,7 @@ class AccountResource extends JsonResource
 
             'is_account_email_confirmed' => $this->getAccountVerifiedAt() !== null,
             'is_saas_mode_enabled' => config('app.saas_mode_enabled'),
+            'is_hi_events_cloud' => app(LicenceService::class)->isCloud(),
             'requires_manual_verification' => config('app.saas_mode_enabled') && ! $this->getIsManuallyVerified(),
 
             'deletion_request' => $this->getActiveDeletionRequest()
