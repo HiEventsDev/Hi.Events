@@ -490,6 +490,7 @@ export interface Account {
     password?: string;
     is_account_email_confirmed?: boolean;
     is_saas_mode_enabled?: boolean;
+    is_hi_events_cloud?: boolean;
     requires_manual_verification?: boolean;
     require_two_factor_authentication?: boolean;
     deletion_request?: AccountDeletionRequest | null;

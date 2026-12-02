@@ -8,6 +8,8 @@ import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
 import {formatDateWithLocale, relativeDate} from "../../../../utilites/dates.ts";
 import {OAuthConnection} from "../../../../types.ts";
 import {CodeSnippet} from "./CodeSnippet.tsx";
+import {AgentPluginButtons} from "../../../common/AgentHint/AgentPluginButtons.tsx";
+import {useIsHiEventsCloud} from "../../../common/AgentHint/useAgentHint.ts";
 import classes from "./ApiKeys.module.scss";
 
 interface ConnectedAppsProps {
@@ -19,6 +21,7 @@ interface ConnectedAppsProps {
 export const ConnectedApps = ({mcpUrl, timezone, locale}: ConnectedAppsProps) => {
     const {data: connections, isLoading, isError, refetch} = useGetOAuthConnections();
     const disconnect = useDisconnectOAuthConnection();
+    const isCloud = useIsHiEventsCloud();
 
     const confirmDisconnect = (connection: OAuthConnection) => {
         const name = connection.app_name ?? t`this app`;
@@ -39,9 +42,21 @@ export const ConnectedApps = ({mcpUrl, timezone, locale}: ConnectedAppsProps) =>
         <section className={classes.connectedApps} data-testid="connected-apps">
             <div className={classes.sectionHeader}>
                 <h2 className={classes.sectionTitle}>{t`Connected apps`}</h2>
-                <p className={classes.sectionText}>
-                    {t`AI assistants such as Claude and ChatGPT connect by signing in, without a key. Add this MCP server URL to your assistant to connect it.`}
-                </p>
+                {isCloud ? (
+                    <>
+                        <p className={classes.sectionText}>
+                            {t`Add the Hi.Events app to Claude or ChatGPT and sign in. No key needed.`}
+                        </p>
+                        <AgentPluginButtons size="sm" testIdPrefix="connected-apps-install"/>
+                        <p className={classes.sectionText}>
+                            {t`Using another assistant? Add this MCP server URL to it.`}
+                        </p>
+                    </>
+                ) : (
+                    <p className={classes.sectionText}>
+                        {t`AI assistants such as Claude and ChatGPT connect by signing in, without a key. Add this MCP server URL to your assistant to connect it.`}
+                    </p>
+                )}
                 <CodeSnippet code={mcpUrl}/>
             </div>
 

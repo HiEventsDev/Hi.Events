@@ -1176,15 +1176,15 @@ msgstr "+ {formattedAmount} 费用及税费"
 msgid "+ {formattedAmount} tax"
 msgstr "+ {formattedAmount} 税费"
 
-#: src/components/modals/CreateEventModal/index.tsx:448
+#: src/components/modals/CreateEventModal/index.tsx:449
 msgid "+ Category"
 msgstr "+ 类别"
 
-#: src/components/modals/CreateEventModal/index.tsx:459
+#: src/components/modals/CreateEventModal/index.tsx:460
 msgid "+ Description"
 msgstr "+ 描述"
 
-#: src/components/modals/CreateEventModal/index.tsx:400
+#: src/components/modals/CreateEventModal/index.tsx:401
 msgid "+ End time"
 msgstr "+ 结束时间"
 
@@ -2236,6 +2236,14 @@ msgstr "添加活动详情"
 msgid "Add follow-up question"
 msgstr "添加后续问题"
 
+#: src/components/common/AgentHint/AgentPluginButtons.tsx:39
+msgid "Add Hi.Events to ChatGPT (opens in a new tab)"
+msgstr "将 Hi.Events 添加到 ChatGPT（在新标签页中打开）"
+
+#: src/components/common/AgentHint/AgentPluginButtons.tsx:25
+msgid "Add Hi.Events to Claude (opens in a new tab)"
+msgstr "将 Hi.Events 添加到 Claude（在新标签页中打开）"
+
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:63
 msgid "Add link"
 msgstr "添加链接"
@@ -2339,6 +2347,10 @@ msgstr "添加标签"
 #: src/components/routes/settings/TaxesAndFees/index.tsx:138
 msgid "Add tax or fee"
 msgstr "添加税费"
+
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:48
+msgid "Add the Hi.Events app to Claude or ChatGPT and sign in. No key needed."
+msgstr "将 Hi.Events 应用添加到 Claude 或 ChatGPT 并登录即可，无需密钥。"
 
 #: src/ee/sso/components/SingleSignOn/providers.tsx:65
 msgid "Add the redirect URI below and allow the openid, email and profile scopes."
@@ -2641,7 +2653,11 @@ msgstr "年龄确认（18+）"
 msgid "Agenda"
 msgstr "议程"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:43
+#: src/components/common/AgentHint/index.tsx:25
+msgid "AI assistant tip"
+msgstr "AI 助手提示"
+
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:57
 msgid "AI assistants such as Claude and ChatGPT connect by signing in, without a key. Add this MCP server URL to your assistant to connect it."
 msgstr "Claude 和 ChatGPT 等 AI 助手通过登录连接，无需密钥。将此 MCP 服务器 URL 添加到您的助手即可连接。"
 
@@ -3224,11 +3240,11 @@ msgstr "模拟其他用户时无法创建 API 密钥。"
 msgid "API reference"
 msgstr "API 参考"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:29
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:32
 msgid "App disconnected"
 msgstr "已断开应用"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:79
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:94
 msgid "App on your computer"
 msgstr "您电脑上的应用"
 
@@ -3607,6 +3623,14 @@ msgstr "请联系账户管理员更新您的权限。"
 #: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:215
 msgid "Ask buyers to use their order reference when paying"
 msgstr "要求买家付款时使用订单编号"
+
+#: src/components/common/ReportWorkspace/index.tsx:111
+msgid "Ask Claude or ChatGPT things like \"Which tickets sold best last month?\""
+msgstr "向 Claude 或 ChatGPT 提问，例如“上个月哪些门票卖得最好？”"
+
+#: src/components/modals/CreateProductModal/index.tsx:102
+msgid "Ask Claude or ChatGPT to create them all in one go, with prices, quantities and sale dates."
+msgstr "让 Claude 或 ChatGPT 一次性全部创建，包括价格、数量和销售日期。"
 
 #: src/components/forms/QuestionForm/index.tsx:224
 msgid "Ask for"
@@ -4082,7 +4106,7 @@ msgstr "Awesome Organizer Ltd."
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:52
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:82
 #: src/components/layouts/SettingsLayout/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:251
+#: src/components/modals/CreateEventModal/index.tsx:252
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:151
 #: src/ee/box-office/components/layouts/BoxOffice/AttendeeQuestionsStage.tsx:118
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:55
@@ -4845,13 +4869,13 @@ msgstr "无法使用验证器应用或恢复码?"
 #: src/components/common/WaitlistTable/index.tsx:124
 #: src/components/common/WaitlistTable/index.tsx:145
 #: src/components/common/WidgetEditor/NameModal.tsx:43
-#: src/components/forms/ProductForm/ProductDrawer.tsx:134
+#: src/components/forms/ProductForm/ProductDrawer.tsx:138
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:76
 #: src/components/modals/CreateAffiliateModal/index.tsx:88
 #: src/components/modals/CreateAttendeeModal/index.tsx:335
 #: src/components/modals/CreateCapacityAssignmentModal/index.tsx:75
 #: src/components/modals/CreateCheckInListModal/index.tsx:104
-#: src/components/modals/CreateEventModal/index.tsx:478
+#: src/components/modals/CreateEventModal/index.tsx:486
 #: src/components/modals/CreateOrganizerModal/index.tsx:66
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:89
 #: src/components/modals/CreateProductCategoryModal/index.tsx:56
@@ -5167,7 +5191,7 @@ msgid "Categories reordered successfully."
 msgstr "类别重新排序成功。"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
-#: src/components/modals/CreateEventModal/index.tsx:449
+#: src/components/modals/CreateEventModal/index.tsx:450
 #: src/components/routes/event/products.tsx:151
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
 #: src/components/routes/welcome/FirstEventStep.tsx:245
@@ -5715,7 +5739,7 @@ msgstr "选择账户"
 msgid "Choose an area"
 msgstr "选择区域"
 
-#: src/components/modals/CreateEventModal/index.tsx:135
+#: src/components/modals/CreateEventModal/index.tsx:136
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:198
 msgid "Choose an organizer"
 msgstr "选择主办方"
@@ -5765,7 +5789,7 @@ msgstr "选择“Code”，粘贴下方代码，然后点击“Update”。"
 msgid "Choose dates"
 msgstr "选择日期"
 
-#: src/components/modals/CreateEventModal/index.tsx:269
+#: src/components/modals/CreateEventModal/index.tsx:270
 msgid "Choose organizer"
 msgstr "选择主办方"
 
@@ -5801,7 +5825,7 @@ msgstr "选择结账时向购买者和参与者询问的内容。"
 msgid "Choose what to filter by"
 msgstr "选择筛选条件"
 
-#: src/components/modals/CreateEventModal/index.tsx:122
+#: src/components/modals/CreateEventModal/index.tsx:123
 msgid "Choose when your event starts"
 msgstr "选择活动开始时间"
 
@@ -5967,12 +5991,12 @@ msgstr "关闭"
 #: src/components/common/SideDrawer/index.tsx:117
 #: src/components/common/TicketResale/SellTicketModal.tsx:122
 #: src/components/common/WidgetEditor/WidgetPreview.tsx:128
-#: src/components/forms/ProductForm/ProductDrawer.tsx:100
+#: src/components/forms/ProductForm/ProductDrawer.tsx:102
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:208
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:56
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:86
 #: src/components/layouts/EventHomepage/Sections/GallerySection.tsx:122
-#: src/components/modals/CreateEventModal/index.tsx:288
+#: src/components/modals/CreateEventModal/index.tsx:289
 #: src/components/modals/JoinWaitlistModal/index.tsx:117
 #: src/components/modals/JoinWaitlistModal/index.tsx:144
 #: src/components/modals/RefundOrderModal/index.tsx:172
@@ -6469,11 +6493,11 @@ msgid "Connect your Twilio account before sending text messages."
 msgstr "发送短信前请先连接您的 Twilio 账户。"
 
 #: src/components/routes/admin/Dashboard/index.tsx:317
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:88
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:103
 msgid "Connected"
 msgstr "已连接"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:41
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:44
 msgid "Connected apps"
 msgstr "已连接的应用"
 
@@ -6977,7 +7001,7 @@ msgstr "无法加载此报告"
 msgid "Couldn't load your API keys"
 msgstr "无法加载您的 API 密钥"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:53
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:68
 msgid "Couldn't load your connected apps"
 msgstr "无法加载已连接的应用"
 
@@ -7257,7 +7281,7 @@ msgstr "创建日期"
 msgid "Create discounts, access codes for hidden tickets, and special offers."
 msgstr "创建折扣、隐藏门票的访问码和特别优惠。"
 
-#: src/components/modals/CreateEventModal/index.tsx:492
+#: src/components/modals/CreateEventModal/index.tsx:500
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:412
 #: src/components/routes/welcome/FirstEventStep.tsx:300
 msgid "Create event"
@@ -7308,7 +7332,7 @@ msgstr "创建组织器"
 msgid "Create payment link"
 msgstr "创建付款链接"
 
-#: src/components/modals/CreateProductModal/index.tsx:93
+#: src/components/modals/CreateProductModal/index.tsx:94
 msgid "Create Product"
 msgstr "创建产品"
 
@@ -7351,7 +7375,7 @@ msgstr "创建模板"
 msgid "Create the profile first, then add photos here."
 msgstr "请先创建简介，然后在此添加照片。"
 
-#: src/components/modals/CreateProductModal/index.tsx:90
+#: src/components/modals/CreateProductModal/index.tsx:91
 msgid "Create Ticket or Product"
 msgstr "创建门票或产品"
 
@@ -7441,8 +7465,8 @@ msgid "CTA label is required"
 msgstr "CTA标签是必需的"
 
 #: src/components/forms/OrganizerForm/index.tsx:51
-#: src/components/modals/CreateEventModal/index.tsx:437
 #: src/components/modals/CreateEventModal/index.tsx:438
+#: src/components/modals/CreateEventModal/index.tsx:439
 #: src/components/modals/CreateOrganizerModal/index.tsx:50
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:194
 #: src/components/routes/admin/Dashboard/index.tsx:200
@@ -8252,13 +8276,17 @@ msgstr "每个人的送达状态"
 msgid "Depth"
 msgstr "深度"
 
+#: src/components/modals/CreateEventModal/index.tsx:477
+msgid "Describe your event to Claude or ChatGPT and it sets it up for you, tickets and all."
+msgstr "向 Claude 或 ChatGPT 描述你的活动，它会帮你设置好，包括门票。"
+
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:32
 #: src/components/forms/ProductCategoryForm/index.tsx:29
 #: src/components/forms/ProductForm/index.tsx:407
 #: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
-#: src/components/modals/CreateEventModal/index.tsx:351
+#: src/components/modals/CreateEventModal/index.tsx:352
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:321
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
@@ -8361,13 +8389,13 @@ msgstr "禁用此容量将跟踪销售情况，但不会在达到限制时停止
 #: src/components/common/DesignerShell/index.tsx:160
 #: src/components/common/SettingsPage/index.tsx:161
 #: src/components/common/WidgetEditor/index.tsx:94
-#: src/components/forms/ProductForm/ProductDrawer.tsx:60
+#: src/components/forms/ProductForm/ProductDrawer.tsx:62
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:46
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:751
 msgid "Discard"
 msgstr "放弃"
 
-#: src/components/forms/ProductForm/ProductDrawer.tsx:54
+#: src/components/forms/ProductForm/ProductDrawer.tsx:56
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:40
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:745
 msgid "Discard changes?"
@@ -8386,8 +8414,8 @@ msgid "Disclaimers, contact info or a thank-you note, on a single line"
 msgstr "免责声明、联系方式或感谢语，仅限一行"
 
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:118
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:32
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:99
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:35
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:114
 #: src/components/routes/settings/Security/SignInMethods.tsx:217
 #: src/components/routes/settings/Security/SignInMethods.tsx:251
 #: src/ee/crm/components/SmsSettings/index.tsx:216
@@ -8395,12 +8423,12 @@ msgstr "免责声明、联系方式或感谢语，仅限一行"
 msgid "Disconnect"
 msgstr "断开连接"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:103
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:118
 #: src/components/routes/settings/Security/SignInMethods.tsx:247
 msgid "Disconnect {0}"
 msgstr "断开 {0}"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:27
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
 msgid "Disconnect {name}? It stops working with your account straight away."
 msgstr "要断开 {name} 吗？它将立即停止使用您的账户。"
 
@@ -8461,6 +8489,7 @@ msgstr "隐藏设置清单"
 msgid "Dismiss this message"
 msgstr "关闭此消息"
 
+#: src/components/common/AgentHint/index.tsx:39
 #: src/components/common/FeatureTip/index.tsx:127
 msgid "Dismiss tip"
 msgstr "关闭此提示"
@@ -8489,8 +8518,8 @@ msgstr "您有任何无障碍需求吗？"
 msgid "Document Label"
 msgstr "文档标签"
 
-#: src/components/modals/CreateEventModal/index.tsx:225
-#: src/components/modals/CreateEventModal/index.tsx:418
+#: src/components/modals/CreateEventModal/index.tsx:226
+#: src/components/modals/CreateEventModal/index.tsx:419
 msgid "Doesn't repeat"
 msgstr "不重复"
 
@@ -9483,11 +9512,11 @@ msgstr "结束时间可以晚于午夜。多人之间请用分号分隔。"
 msgid "End Date"
 msgstr "结束日期"
 
-#: src/components/modals/CreateEventModal/index.tsx:408
+#: src/components/modals/CreateEventModal/index.tsx:409
 msgid "End date and time"
 msgstr "结束日期和时间"
 
-#: src/components/modals/CreateEventModal/index.tsx:130
+#: src/components/modals/CreateEventModal/index.tsx:131
 #: src/components/modals/DuplicateEventModal/index.tsx:88
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:112
 msgid "End date must be after start date"
@@ -9512,7 +9541,7 @@ msgstr "已于 {0} 结束"
 msgid "Ends"
 msgstr "结束"
 
-#: src/components/modals/CreateEventModal/index.tsx:399
+#: src/components/modals/CreateEventModal/index.tsx:400
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:46
 msgid "Ends {0}"
 msgstr "{0} 结束"
@@ -9758,7 +9787,7 @@ msgstr "确认更改电子邮件时出错"
 msgid "Error loading logs"
 msgstr "加载日志时出错"
 
-#: src/components/forms/ProductForm/ProductDrawer.tsx:98
+#: src/components/forms/ProductForm/ProductDrawer.tsx:100
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:890
 msgid "Esc to close"
 msgstr "按 Esc 关闭"
@@ -9903,8 +9932,8 @@ msgstr "活动全周期"
 msgid "Event location & venue details"
 msgstr "活动地点和场地详情"
 
-#: src/components/modals/CreateEventModal/index.tsx:329
 #: src/components/modals/CreateEventModal/index.tsx:330
+#: src/components/modals/CreateEventModal/index.tsx:331
 #: src/components/routes/welcome/FirstEventStep.tsx:214
 msgid "Event name"
 msgstr "活动名称"
@@ -9913,7 +9942,7 @@ msgstr "活动名称"
 msgid "Event name is required"
 msgstr "活动名称为必填项"
 
-#: src/components/modals/CreateEventModal/index.tsx:117
+#: src/components/modals/CreateEventModal/index.tsx:118
 msgid "Event name should be less than 150 characters"
 msgstr "活动名称应少于150个字符"
 
@@ -10709,6 +10738,10 @@ msgstr "常见问题"
 msgid "Fast payouts to your bank"
 msgstr "快速打款到你的银行账户"
 
+#: src/components/modals/CreateEventModal/index.tsx:476
+msgid "Faster with an AI assistant"
+msgstr "用 AI 助手更快完成"
+
 #: src/components/routes/admin/Accounts/AccountDetail/AccountFeatureFlags.tsx:39
 msgid "Feature flag updated"
 msgstr "功能开关已更新"
@@ -11501,7 +11534,7 @@ msgstr "为此短信命名，方便日后查找"
 msgid "Give this ticket to someone else. They get their own ticket and this one stops working."
 msgstr "把这张门票转让给别人。对方会获得自己的门票，这张将失效。"
 
-#: src/components/modals/CreateEventModal/index.tsx:114
+#: src/components/modals/CreateEventModal/index.tsx:115
 msgid "Give your event a name"
 msgstr "为您的活动命名"
 
@@ -12929,7 +12962,7 @@ msgstr "刚刚结束"
 msgid "Keep connection"
 msgstr "保留连接"
 
-#: src/components/forms/ProductForm/ProductDrawer.tsx:60
+#: src/components/forms/ProductForm/ProductDrawer.tsx:62
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:46
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:751
 msgid "Keep editing"
@@ -13093,7 +13126,7 @@ msgstr "过去 7 天"
 msgid "Last 90 days"
 msgstr "过去 90 天"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:92
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:107
 #: src/components/routes/settings/Team/index.tsx:220
 #: src/components/routes/settings/Team/MemberRow.tsx:165
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:59
@@ -13726,6 +13759,10 @@ msgstr "无法访问?"
 #: src/components/routes/settings/Security/index.tsx:200
 msgid "Lost your phone or switching apps? Turn it off, then on again to connect a new authenticator."
 msgstr "丢失手机或更换应用?请先关闭再重新开启,以连接新的验证器。"
+
+#: src/components/modals/CreateProductModal/index.tsx:101
+msgid "Lots of tickets to add?"
+msgstr "有很多门票要添加？"
 
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:66
 msgid "Main auditorium"
@@ -14564,7 +14601,7 @@ msgstr "从未"
 #: src/components/common/PromoCodeTable/index.tsx:119
 #: src/components/common/WebhookTable/index.tsx:160
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:22
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:93
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:108
 #: src/components/routes/settings/Team/MemberRow.tsx:166
 msgid "Never"
 msgstr "从不"
@@ -14621,7 +14658,7 @@ msgstr "新联系人已作为屏蔽联系人添加"
 msgid "New email campaign"
 msgstr "新建邮件营销活动"
 
-#: src/components/modals/CreateEventModal/index.tsx:281
+#: src/components/modals/CreateEventModal/index.tsx:282
 msgid "New event"
 msgstr "新活动"
 
@@ -14672,8 +14709,8 @@ msgstr "新订单会自动进入您的受众。如果有内容看起来已过时
 msgid "New orders won't overwrite a name you set here."
 msgstr "新订单不会覆盖您在此处设置的姓名。"
 
-#: src/components/modals/CreateEventModal/index.tsx:254
-#: src/components/modals/CreateEventModal/index.tsx:274
+#: src/components/modals/CreateEventModal/index.tsx:255
+#: src/components/modals/CreateEventModal/index.tsx:275
 msgid "New organizer"
 msgstr "新主办方"
 
@@ -14804,7 +14841,7 @@ msgstr "下次发送：{at}，在 {date} 的 {title} 结束后。"
 msgid "Next send: {at}, before {title} on {date}."
 msgstr "下次发送：{at}，在 {date} 的 {title} 之前。"
 
-#: src/components/modals/CreateEventModal/index.tsx:475
+#: src/components/modals/CreateEventModal/index.tsx:483
 msgid "Next, you'll add tickets and set up your event page."
 msgstr "接下来，您将添加门票并设置活动页面。"
 
@@ -15005,7 +15042,7 @@ msgstr "此期间没有已完成的订单"
 msgid "No configurations found"
 msgstr "未找到配置"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:61
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:76
 msgid "No connected apps"
 msgstr "没有已连接的应用"
 
@@ -16283,7 +16320,7 @@ msgstr "单栏，自上而下"
 
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
-#: src/components/modals/CreateEventModal/index.tsx:225
+#: src/components/modals/CreateEventModal/index.tsx:226
 msgid "One date"
 msgstr "单一日期"
 
@@ -16374,7 +16411,7 @@ msgstr "仅剩 {capacity} 个"
 msgid "Only {keptEmail} decides marketing consent, and it isn't subscribed, so the merged contact won't receive campaigns. Keep the other contact to keep them subscribed."
 msgstr "只有 {keptEmail} 决定营销同意状态,而该地址未订阅,因此合并后的联系人将不会收到营销活动。保留另一个联系人可保持订阅。"
 
-#: src/components/forms/ProductForm/ProductDrawer.tsx:130
+#: src/components/forms/ProductForm/ProductDrawer.tsx:134
 msgid "Only a name is required — everything else has sensible defaults"
 msgstr "只有名称是必填的 — 其余都有合理的默认值"
 
@@ -17107,7 +17144,7 @@ msgstr "组织名称"
 #: src/components/common/TeamAccessFields/index.tsx:96
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:36
 #: src/components/layouts/EventHomepage/index.tsx:219
-#: src/components/modals/CreateEventModal/index.tsx:270
+#: src/components/modals/CreateEventModal/index.tsx:271
 #: src/components/routes/admin/SpamEvents/index.tsx:147
 #: src/components/routes/admin/SpamEvents/index.tsx:331
 #: src/components/routes/events/Dashboard/index.tsx:116
@@ -18780,6 +18817,10 @@ msgstr "问题"
 msgid "Questions & Answers"
 msgstr "问与答"
 
+#: src/components/common/ReportWorkspace/index.tsx:110
+msgid "Questions about your numbers?"
+msgstr "对你的数据有疑问？"
+
 #: src/utilites/homepageSections.ts:58
 msgid "Questions and answers people can expand."
 msgstr "可展开查看的问答。"
@@ -18880,7 +18921,7 @@ msgstr "为无法看到图片的人朗读，并在图片被屏蔽时显示。"
 
 #: src/components/routes/oauth/Connect/index.tsx:123
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:52
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:73
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:88
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:250
 msgid "Read and write"
 msgstr "读写"
@@ -18895,7 +18936,7 @@ msgid "Read only"
 msgstr "只读"
 
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:52
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:73
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:88
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:261
 msgid "Read-only"
 msgstr "只读"
@@ -19341,7 +19382,7 @@ msgstr "全部移除"
 msgid "Remove card reader"
 msgstr "移除刷卡机"
 
-#: src/components/modals/CreateEventModal/index.tsx:365
+#: src/components/modals/CreateEventModal/index.tsx:366
 msgid "Remove description"
 msgstr "移除描述"
 
@@ -19518,7 +19559,7 @@ msgstr "重新排序{label}"
 msgid "Reorder option {position}"
 msgstr "重新排序选项 {position}"
 
-#: src/components/modals/CreateEventModal/index.tsx:419
+#: src/components/modals/CreateEventModal/index.tsx:420
 msgid "Repeat"
 msgstr "重复"
 
@@ -19534,7 +19575,7 @@ msgstr "复购率、渐渐流失的常客，以及从不到场的人。"
 msgid "Repeated"
 msgstr "重复"
 
-#: src/components/modals/CreateEventModal/index.tsx:226
+#: src/components/modals/CreateEventModal/index.tsx:227
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:905
 msgid "Repeats"
 msgstr "重复"
@@ -19577,8 +19618,8 @@ msgstr "将您的某封邮件举报为垃圾邮件。营销活动将永久跳过
 msgid "Reporting period: {currentLabel}"
 msgstr "报表期间:{currentLabel}"
 
-#: src/components/common/ReportWorkspace/index.tsx:73
-#: src/components/common/ReportWorkspace/index.tsx:79
+#: src/components/common/ReportWorkspace/index.tsx:74
+#: src/components/common/ReportWorkspace/index.tsx:80
 #: src/components/layouts/Event/index.tsx:122
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/routes/event/Reports/index.tsx:25
@@ -20563,7 +20604,7 @@ msgstr "定时发送消息"
 msgid "Schedule preview"
 msgstr "日程预览"
 
-#: src/components/modals/CreateEventModal/index.tsx:226
+#: src/components/modals/CreateEventModal/index.tsx:227
 msgid "Schedule set up next"
 msgstr "下一步设置日程"
 
@@ -21990,8 +22031,8 @@ msgid "Show text message opt-in checkbox by default"
 msgstr "默认显示短信同意复选框"
 
 #: src/components/routes/settings/Profile/index.tsx:268
-msgid "Show the occasional tip in the event sidebar about features that fit what you're working on"
-msgstr "在活动侧边栏中偶尔显示与您当前工作相关的功能提示"
+msgid "Show the occasional tip about features and AI assistants that fit what you're working on"
+msgstr "偶尔显示与你当前工作相关的功能和 AI 助手提示"
 
 #: src/components/forms/QuestionForm/index.tsx:254
 msgid "Show this question"
@@ -22666,7 +22707,7 @@ msgstr "出了点问题。请稍后再试。"
 #: src/components/routes/oauth/Connect/index.tsx:72
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:30
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:33
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:123
 #: src/components/routes/settings/ApiKeys/index.tsx:81
 #: src/components/routes/settings/Profile/index.tsx:133
@@ -22937,7 +22978,7 @@ msgstr "开始"
 msgid "Start check-in"
 msgstr "开始签到"
 
-#: src/components/modals/CreateEventModal/index.tsx:387
+#: src/components/modals/CreateEventModal/index.tsx:388
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:35
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:55
 msgid "Start date"
@@ -22954,7 +22995,7 @@ msgstr "开始日期"
 msgid "Start date & time"
 msgstr "开始日期和时间"
 
-#: src/components/modals/CreateEventModal/index.tsx:392
+#: src/components/modals/CreateEventModal/index.tsx:393
 msgid "Start date and time"
 msgstr "开始日期和时间"
 
@@ -23389,7 +23430,7 @@ msgstr "成功确认电子邮件更改"
 msgid "Successfully created attendee"
 msgstr "成功创建与会者"
 
-#: src/components/modals/CreateProductModal/index.tsx:63
+#: src/components/modals/CreateProductModal/index.tsx:64
 msgid "Successfully Created Product"
 msgstr "产品创建成功"
 
@@ -24757,7 +24798,7 @@ msgstr "此回答过长。请缩短后再保存。"
 msgid "This answer means you can't register for this event."
 msgstr "选择此答案将无法报名参加此活动。"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:24
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:27
 msgid "this app"
 msgstr "此应用"
 
@@ -25879,8 +25920,8 @@ msgid "Timetable"
 msgstr "时间表"
 
 #: src/components/forms/OrganizerForm/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:427
 #: src/components/modals/CreateEventModal/index.tsx:428
+#: src/components/modals/CreateEventModal/index.tsx:429
 #: src/components/modals/CreateOrganizerModal/index.tsx:59
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
@@ -26201,7 +26242,7 @@ msgstr "调整筛选条件即可查看更多日期。"
 
 #: src/components/common/ReportView/index.tsx:248
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1121
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:54
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:69
 #: src/components/routes/settings/ApiKeys/index.tsx:189
 #: src/components/routes/settings/ApiReference/index.tsx:83
 #: src/components/routes/settings/Organizers/index.tsx:41
@@ -26510,7 +26551,7 @@ msgstr "无法签退参与者"
 msgid "Unable to complete sale"
 msgstr "无法完成销售"
 
-#: src/components/modals/CreateProductModal/index.tsx:72
+#: src/components/modals/CreateProductModal/index.tsx:73
 msgid "Unable to create product. Please check the your details"
 msgstr "无法创建产品。请检查您的详细信息"
 
@@ -26697,7 +26738,7 @@ msgstr "允许无限次使用"
 msgid "Unnamed"
 msgstr "未命名"
 
-#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:71
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:86
 msgid "Unnamed app"
 msgstr "未命名应用"
 
@@ -27161,6 +27202,10 @@ msgstr "使用你主页设计中的颜色和字体，并会在你修改时同步
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:68
 msgid "Uses the colours and font from your homepage design. If you change the design, copy the code again to update the button."
 msgstr "使用您主页设计中的颜色和字体。如果更改设计，请重新复制代码以更新按钮。"
+
+#: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:52
+msgid "Using another assistant? Add this MCP server URL to it."
+msgstr "在用其他助手？将此 MCP 服务器 URL 添加到其中。"
 
 #: src/ee/licensing/components/LicenceModal/index.tsx:157
 msgid "Using them for real events? Get an Enterprise licence and put its key in <0>APP_LICENCE_KEY</0>."
@@ -28407,7 +28452,7 @@ msgstr "此代码适用于哪些产品？（默认适用于所有产品）"
 msgid "What products should this capacity apply to?"
 msgstr "此容量应适用于哪些产品？"
 
-#: src/components/modals/CreateEventModal/index.tsx:350
+#: src/components/modals/CreateEventModal/index.tsx:351
 msgid "What should people expect?"
 msgstr "参与者可以期待什么？"
 
@@ -28783,7 +28828,7 @@ msgstr "工作邮箱"
 msgid "Working"
 msgstr "工作"
 
-#: src/components/forms/ProductForm/ProductDrawer.tsx:142
+#: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84
 #: src/components/modals/CreateProductCategoryModal/index.tsx:58
 #: src/components/modals/CreatePromoCodeModal/index.tsx:59
@@ -29102,7 +29147,7 @@ msgstr "您已超时，未能完成订单。"
 msgid "You have taxes and fees added to a Free Product. Would you like to remove them?"
 msgstr "您已向免费产品添加了税费。您想要删除它们吗？"
 
-#: src/components/forms/ProductForm/ProductDrawer.tsx:57
+#: src/components/forms/ProductForm/ProductDrawer.tsx:59
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:43
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:748
 msgid "You have unsaved changes. Are you sure you want to discard them?"
@@ -29236,7 +29281,7 @@ msgstr "下一屏会显示付款方式和应付金额,我们也会通过邮件�
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "下一屏会显示付款方式和应付金额。"
 
-#: src/components/modals/CreateEventModal/index.tsx:374
+#: src/components/modals/CreateEventModal/index.tsx:375
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "创建活动后，您将设置日期和日程。"
 

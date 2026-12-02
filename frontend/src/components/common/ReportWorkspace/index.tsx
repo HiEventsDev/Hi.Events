@@ -5,6 +5,7 @@ import {t} from "@lingui/macro";
 import classNames from "classnames";
 import {PageBody} from "../PageBody";
 import {PageTitle} from "../PageTitle";
+import {AgentHint} from "../AgentHint";
 import {SHARED_REPORT_PARAMS} from "../../../hooks/useReportFilters.ts";
 import classes from "./ReportWorkspace.module.scss";
 
@@ -103,6 +104,12 @@ export const ReportWorkspace = ({basePath, reports, isReady}: ReportWorkspacePro
                     </>
                 )}
             </div>
+
+            <AgentHint
+                placement="reports"
+                title={t`Questions about your numbers?`}
+                description={t`Ask Claude or ChatGPT things like "Which tickets sold best last month?"`}
+            />
         </PageBody>
     );
 };

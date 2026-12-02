@@ -10,6 +10,7 @@ import {useGetEvent} from "../../../queries/useGetEvent.ts";
 import {t} from "@lingui/macro";
 import {useCreateProduct} from "../../../mutations/useCreateProduct.ts";
 import {showError, showSuccess} from "../../../utilites/notifications.tsx";
+import {AgentHint} from "../../common/AgentHint";
 
 interface CreateProductModalProps extends GenericModalProps {
     selectedCategoryId?: IdParam;
@@ -94,6 +95,13 @@ export const CreateProductModal = ({onClose, selectedCategoryId = undefined}: Cr
             submitLoading={createProductMutation.isPending}
             submitTestId="product-create-submit-button"
             onSubmit={handleCreateProduct}
+            hint={(
+                <AgentHint
+                    placement="create-ticket"
+                    title={t`Lots of tickets to add?`}
+                    description={t`Ask Claude or ChatGPT to create them all in one go, with prices, quantities and sale dates.`}
+                />
+            )}
         >
             <ProductForm form={form}/>
         </ProductDrawer>
