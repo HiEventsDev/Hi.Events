@@ -27,7 +27,7 @@ const VALUE = 'b_value';
 const defaultBands = (): SeatMapBand[] => [
     {key: PREMIUM, name: t`Premium`, color: '#40296c'},
     {key: STANDARD, name: t`Standard`, color: '#755fb1'},
-    {key: VALUE, name: t`Value`, color: '#b9a9d8'},
+    {key: VALUE, name: t({message: 'Value', context: 'Seat price band'}), color: '#b9a9d8'},
 ];
 
 type WithoutGenerated<T> = Omit<T, 'id' | 'type' | 'seats'>;

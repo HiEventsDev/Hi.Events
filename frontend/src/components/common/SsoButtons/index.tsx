@@ -123,7 +123,7 @@ export const SsoButtons = ({providers, variant = 'signIn', onStart, disabled = f
                             {isPending && <span className={classes.spinner}><Loader size={16} color="gray"/></span>}
                         </button>
                         {isLastUsed && (
-                            <span id={lastUsedId} className={classes.lastUsed}>{t`Last used`}</span>
+                            <span id={lastUsedId} className={classes.lastUsed}>{t({message: 'Last used', context: 'Sign-in method badge'})}</span>
                         )}
                     </div>
                 );

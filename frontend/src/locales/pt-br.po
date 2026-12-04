@@ -1486,7 +1486,7 @@ msgstr "2FA ativada"
 
 #: src/components/routes/admin/LifecycleEmails/lifecycleEmailLabels.ts:20
 msgid "3 days after a draft event is created, if nothing on the account is live."
-msgstr "3 dias depois da criação de um evento em rascunho, se nada na conta estiver ao vivo."
+msgstr "3 dias depois da criação de um evento em rascunho, se nada na conta estiver publicado."
 
 #: src/components/routes/admin/LifecycleEmails/lifecycleEmailLabels.ts:8
 msgid "3 days after signup, if the account owner has confirmed their email but hasn't created an event."
@@ -1957,7 +1957,7 @@ msgstr "Ações para {0}"
 msgid "Actions for {name}"
 msgstr "Ações para {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Ativar"
 
@@ -3417,7 +3417,7 @@ msgstr "Você tem 18 anos ou mais?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Tem certeza de que este evento não é spam? Ele será publicado imediatamente."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Tem certeza de que deseja ativar esse participante?"
 
@@ -3437,11 +3437,11 @@ msgstr "Tem certeza que deseja arquivar este organizador? Isso também arquivar�
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Tem certeza de que quer cancelar {count} data(s)? Os participantes afetados serão avisados por e-mail."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Tem certeza de que deseja cancelar esse participante? Isso anulará seu ingresso"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Tem certeza de que deseja cancelar esse participante? Isso anulará seu ingresso e liberará o assento {seatLabel}, que poderá então ser ocupado por outra pessoa."
 
@@ -3762,9 +3762,17 @@ msgstr "Participante"
 msgid "Attendee {current} of {total}"
 msgstr "Participante {current} de {total}"
 
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee activated"
+msgstr "Participante ativado"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Respostas dos participantes"
+
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee cancelled"
+msgstr "Participante cancelado"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Não consegue usar seu app autenticador ou os códigos de recuperação?
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -6198,12 +6206,12 @@ msgstr "concluído"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:859
 msgid "Complete Order"
-msgstr "Pedido completo"
+msgstr "Concluir pedido"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:441
 #: src/components/routes/product-widget/Payment/index.tsx:190
 msgid "Complete Payment"
-msgstr "Pagamento completo"
+msgstr "Concluir pagamento"
 
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:66
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:110
@@ -8934,7 +8942,7 @@ msgstr "Acesso antecipado: {titles}"
 #: src/components/common/CapacityHelp/index.tsx:41
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:178
 msgid "Early bird"
-msgstr "Pássaro madrugador"
+msgstr "Early bird"
 
 #: src/components/common/DesignerShell/index.tsx:90
 #: src/components/common/LocationPicker/index.tsx:197
@@ -8951,7 +8959,7 @@ msgstr "Pássaro madrugador"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Editar"
@@ -10386,7 +10394,7 @@ msgstr "Trabalhos com falha"
 msgid "Failed to abandon order. Please try again."
 msgstr "Falha ao abandonar o pedido. Por favor, tente novamente."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Não foi possível ativar o participante"
 
@@ -10402,7 +10410,7 @@ msgstr "Falha ao atribuir configuração"
 msgid "Failed to cancel account deletion"
 msgstr "Falha ao cancelar a exclusão da conta"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Falha ao cancelar o participante"
 
@@ -10588,7 +10596,7 @@ msgstr "Falha ao reenviar confirmação do pedido"
 msgid "Failed to resend ticket"
 msgstr "Falha ao reenviar ingresso"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Falha ao reenviar o e-mail do tíquete"
 
@@ -13200,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Última ativação"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Usado por último"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13599,9 +13611,13 @@ msgstr "Anúncio retirado. Seu ingresso voltou a funcionar."
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
-msgstr "Ao vivo"
+msgstr "Publicado"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Acontecendo agora"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13617,7 +13633,7 @@ msgstr "eventos ao vivo"
 
 #: src/components/routes/admin/Attribution/index.tsx:116
 msgid "Live Events"
-msgstr "Eventos ao Vivo"
+msgstr "Eventos publicados"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:42
 msgid "Live events are unpublished straight away. Accounts with completed orders are anonymised to keep financial records; all others are permanently deleted. The account owner is emailed."
@@ -13845,7 +13861,7 @@ msgstr "Gerenciar"
 msgid "Manage {0}"
 msgstr "Gerenciar {0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Gerenciar participante"
 
@@ -13914,7 +13930,7 @@ msgstr "Gerenciar tags"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:176
 msgid "Manage tickets"
-msgstr "Gerenciar tíquetes"
+msgstr "Gerenciar ingressos"
 
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:72
 msgid "Manage your event's waitlist, view stats, and offer tickets to attendees."
@@ -14076,13 +14092,13 @@ msgstr "Mensagem após a confirmação"
 msgid "Message approved successfully"
 msgstr "Mensagem aprovada com sucesso"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
-msgstr "Participante da mensagem"
+msgstr "Enviar mensagem ao participante"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:571
 msgid "Message Attendees"
-msgstr "Participantes da mensagem"
+msgstr "Enviar mensagem aos participantes"
 
 #: src/components/modals/SendMessageModal/index.tsx:459
 msgid "Message attendees with specific tickets"
@@ -14090,7 +14106,7 @@ msgstr "Enviar mensagens aos participantes com ingressos específicos"
 
 #: src/hooks/useOrderActions.tsx:116
 msgid "Message buyer"
-msgstr "Comprador de mensagens"
+msgstr "Enviar mensagem ao comprador"
 
 #: src/components/routes/event/messages.tsx:45
 msgid "Message cancelled"
@@ -15385,7 +15401,7 @@ msgstr "Não há produtos configurados para este evento."
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:143
 msgid "No products have waiting entries"
-msgstr "Nenhum produto tem entradas na lista de espera"
+msgstr "Nenhum produto tem inscrições na lista de espera"
 
 #: src/components/forms/ProductCategoryForm/index.tsx:23
 msgid "No products message"
@@ -19051,7 +19067,7 @@ msgstr "destinatário"
 
 #: src/components/modals/SendMessageModal/index.tsx:69
 msgid "Recipient"
-msgstr "Beneficiário"
+msgstr "Destinatário"
 
 #: src/components/modals/MessageRecipientsModal/index.tsx:67
 msgid "recipients"
@@ -19206,7 +19222,7 @@ msgstr "Reembolso falhou"
 
 #: src/hooks/useOrderActions.tsx:137
 msgid "Refund order"
-msgstr "Pedido de reembolso"
+msgstr "Reembolsar pedido"
 
 #: src/components/modals/RefundOrderModal/index.tsx:197
 msgid "Refund Order {0}"
@@ -19773,7 +19789,7 @@ msgstr "Reenviar e-mail de pedido"
 msgid "Resend Ticket"
 msgstr "Reenviar ingresso"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Reenviar e-mail do ingresso"
 
@@ -21196,7 +21212,7 @@ msgstr "Selecione o nível de mensagens para esta conta. Isso controla os limite
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:246
 msgid "Select Ticket"
-msgstr "Selecionar bilhete"
+msgstr "Selecionar ingresso"
 
 #: src/components/forms/CheckInListForm/index.tsx:121
 #: src/components/modals/SendMessageModal/index.tsx:460
@@ -23414,10 +23430,6 @@ msgstr "Sucesso"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Sucesso! {0} receberá um e-mail em breve."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Participante com sucesso {0}"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "Endereço de e-mail confirmado com sucesso"
@@ -25520,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Marcou a caixa de SMS no checkout"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "ingresso"
 
@@ -25582,7 +25594,7 @@ msgstr "Detalhes do ingresso alterados por um organizador"
 msgid "Ticket details changed by the buyer"
 msgstr "Detalhes do ingresso alterados pelo comprador"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "O e-mail do ingresso foi reenviado ao participante"
 
@@ -25842,7 +25854,7 @@ msgstr "Nível {0}"
 
 #: src/components/forms/ProductForm/index.tsx:352
 msgid "Tiered products allow you to offer multiple price options for the same product. This is perfect for early bird products, or offering different price options for different groups of people."
-msgstr "Os produtos escalonados permitem que você ofereça múltiplas opções de preço para o mesmo produto. Isso é perfeito para produtos antecipados ou para oferecer diferentes opções de preço para diferentes grupos de pessoas.\" # pt"
+msgstr "Os produtos escalonados permitem que você ofereça múltiplas opções de preço para o mesmo produto. Isso é perfeito para produtos antecipados ou para oferecer diferentes opções de preço para diferentes grupos de pessoas."
 
 #: src/components/forms/ProductForm/index.tsx:304
 msgid "Tiers"
@@ -25913,7 +25925,7 @@ msgstr "Horários em {timezoneAbbr}"
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:47
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:67
 msgid "Times used"
-msgstr "Tempos usados"
+msgstr "Vezes usado"
 
 #: src/utilites/lineup.ts:24
 msgid "Timetable"
@@ -27234,8 +27246,12 @@ msgid "Validating your VAT number..."
 msgstr "Validando seu número de IVA..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Valor"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Econômico"
 
@@ -28225,7 +28241,7 @@ msgstr "Pausamos esta campanha porque o Twilio foi desconectado durante o envio.
 #: src/components/routes/event/HomepageDesigner/index.tsx:179
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:152
 msgid "We recommend dimensions of 1950px by 650px, a ratio of 3:1, and a maximum file size of 5MB"
-msgstr "Recomendamos dimensões de 2160px por 1080px e um tamanho máximo de arquivo de 5 MB"
+msgstr "Recomendamos dimensões de 1950px por 650px, proporção de 3:1 e tamanho máximo de arquivo de 5 MB"
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:173
 msgid "We recommend dimensions of 400px by 400px, and a maximum file size of 5MB"
@@ -28826,7 +28842,7 @@ msgstr "E-mail de trabalho"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "Trabalho"
+msgstr "Processando"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84
@@ -28837,7 +28853,7 @@ msgstr "Trabalho"
 #: src/components/modals/JoinWaitlistModal/index.tsx:207
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
-msgstr "Trabalhando..."
+msgstr "Processando..."
 
 #: src/ee/crm/components/BulkActionBar/index.tsx:59
 #: src/ee/crm/components/BulkActionBar/index.tsx:69
@@ -28903,7 +28919,7 @@ msgstr "ano"
 #: src/components/common/PeriodSelector/index.tsx:38
 #: src/components/common/ReportView/ReportPeriodPicker.tsx:19
 msgid "Year to date"
-msgstr "Ano até agora"
+msgstr "Acumulado no ano"
 
 #: src/components/common/BrandingUpsell/PlanIntervalPicker.tsx:51
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:66

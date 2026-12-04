@@ -1957,7 +1957,7 @@ msgstr "Akce pro {0}"
 msgid "Actions for {name}"
 msgstr "Akce pro {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Aktivovat"
 
@@ -3417,7 +3417,7 @@ msgstr "Je vám 18 let nebo více?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Opravdu tato událost není spam? Bude okamžitě publikována."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Opravdu chcete tohoto účastníka aktivovat?"
 
@@ -3437,11 +3437,11 @@ msgstr "Opravdu chcete tohoto organizátora archivovat? Tím se archivují také
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Opravdu chcete zrušit vybrané termíny ({count})? Dotčení účastníci budou upozorněni e-mailem."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Opravdu chcete tohoto účastníka zrušit? Tím se jeho vstupenka stane neplatnou."
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Opravdu chcete zrušit tohoto účastníka? Jeho vstupenka bude zneplatněna a místo {seatLabel} se uvolní, takže ho pak může obsadit někdo jiný."
 
@@ -3762,9 +3762,17 @@ msgstr "Účastník"
 msgid "Attendee {current} of {total}"
 msgstr "Účastník {current} z {total}"
 
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee activated"
+msgstr "Účastník aktivován"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Odpovědi účastníků"
+
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee cancelled"
+msgstr "Účastník zrušen"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Nemůžete použít ověřovací aplikaci ani záložní kódy?"
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8951,7 +8959,7 @@ msgstr "Zvýhodněná cena"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Upravit"
@@ -10386,7 +10394,7 @@ msgstr "Neúspěšné úlohy"
 msgid "Failed to abandon order. Please try again."
 msgstr "Objednávku se nepodařilo zrušit. Zkuste to prosím znovu."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Účastníka se nepodařilo aktivovat"
 
@@ -10402,7 +10410,7 @@ msgstr "Konfiguraci se nepodařilo přiřadit"
 msgid "Failed to cancel account deletion"
 msgstr "Smazání účtu se nepodařilo zrušit"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Účastníka se nepodařilo zrušit"
 
@@ -10588,7 +10596,7 @@ msgstr "Potvrzení objednávky se nepodařilo znovu odeslat"
 msgid "Failed to resend ticket"
 msgstr "Vstupenku se nepodařilo znovu odeslat"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "E-mail se vstupenkou se nepodařilo znovu odeslat"
 
@@ -13200,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Naposledy spuštěno"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Naposledy použito"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13599,9 +13611,13 @@ msgstr "Nabídka stažena. Vaše vstupenka opět platí."
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Aktivní"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Probíhá"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13845,7 +13861,7 @@ msgstr "Spravovat"
 msgid "Manage {0}"
 msgstr "Spravovat {0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Spravovat účastníka"
 
@@ -14076,7 +14092,7 @@ msgstr "Zpráva po potvrzení"
 msgid "Message approved successfully"
 msgstr "Zpráva byla úspěšně schválena"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Napsat účastníkovi"
 
@@ -19773,7 +19789,7 @@ msgstr "Odeslat e-mail s objednávkou znovu"
 msgid "Resend Ticket"
 msgstr "Odeslat vstupenku znovu"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Odeslat e-mail se vstupenkou znovu"
 
@@ -23414,10 +23430,6 @@ msgstr "Hotovo"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Hotovo! {0} brzy obdrží e-mail."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Účastník byl úspěšně {0}"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "E-mailová adresa byla úspěšně potvrzena"
@@ -25520,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Při placení zaškrtl(a) políčko SMS"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "vstupenka"
 
@@ -25582,7 +25594,7 @@ msgstr "Údaje vstupenky změnil organizátor"
 msgid "Ticket details changed by the buyer"
 msgstr "Údaje vstupenky změnil kupující"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "E-mail se vstupenkou byl znovu odeslán účastníkovi"
 
@@ -27234,8 +27246,12 @@ msgid "Validating your VAT number..."
 msgstr "Ověřování vašeho DIČ..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Hodnota"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Zvýhodněné"
 

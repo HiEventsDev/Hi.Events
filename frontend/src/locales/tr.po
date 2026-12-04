@@ -1957,7 +1957,7 @@ msgstr "{0} için işlemler"
 msgid "Actions for {name}"
 msgstr "{name} için işlemler"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Etkinleştir"
 
@@ -3417,7 +3417,7 @@ msgstr "18 yaşında veya daha büyük müsünüz?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Bu etkinliğin spam olmadığından emin misiniz? Hemen yayınlanacak."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Bu katılımcıyı etkinleştirmek istediğinizden emin misiniz?"
 
@@ -3437,11 +3437,11 @@ msgstr "Bu organizatörü arşivlemek istediğinizden emin misiniz? Bu, bu organ
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "{count} tarihi iptal etmek istediğinize emin misiniz? Etkilenen katılımcılara e-posta ile bildirilecek."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Bu katılımcıyı iptal etmek istediğinizden emin misiniz? Bu işlem biletini geçersiz kılacaktır"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Bu katılımcıyı iptal etmek istediğinizden emin misiniz? Bu işlem biletini geçersiz kılacak ve {seatLabel} koltuğunu serbest bırakacaktır; koltuk daha sonra başka biri tarafından alınabilir."
 
@@ -3762,9 +3762,17 @@ msgstr "Katılımcı"
 msgid "Attendee {current} of {total}"
 msgstr "Katılımcı {current} / {total}"
 
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee activated"
+msgstr "Katılımcı etkinleştirildi"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Katılımcı yanıtları"
+
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee cancelled"
+msgstr "Katılımcı iptal edildi"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Kimlik doğrulama uygulamanızı veya kurtarma kodlarınızı kullanamı
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -5343,7 +5351,7 @@ msgstr "Tahsilatlar"
 
 #: src/constants/eventCategories.ts:24
 msgid "Charity"
-msgstr "Hayır Kurumu"
+msgstr "Hayır işleri"
 
 #: src/ee/crm/components/CheckAddressesModal/index.tsx:107
 msgid "Check"
@@ -8934,7 +8942,7 @@ msgstr "Erken erişim: {titles}"
 #: src/components/common/CapacityHelp/index.tsx:41
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:178
 msgid "Early bird"
-msgstr "Erken kuş"
+msgstr "Erken kayıt"
 
 #: src/components/common/DesignerShell/index.tsx:90
 #: src/components/common/LocationPicker/index.tsx:197
@@ -8951,7 +8959,7 @@ msgstr "Erken kuş"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Düzenle"
@@ -10386,7 +10394,7 @@ msgstr "Başarısız işler"
 msgid "Failed to abandon order. Please try again."
 msgstr "Sipariş terk edilemedi. Lütfen tekrar deneyin."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Katılımcı etkinleştirilemedi"
 
@@ -10402,7 +10410,7 @@ msgstr "Yapılandırma atanamadı"
 msgid "Failed to cancel account deletion"
 msgstr "Hesap silme iptal edilemedi"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Katılımcı iptal edilemedi"
 
@@ -10588,7 +10596,7 @@ msgstr "Sipariş onayı yeniden gönderilemedi"
 msgid "Failed to resend ticket"
 msgstr "Bilet yeniden gönderilemedi"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Bilet e-postası yeniden gönderilemedi"
 
@@ -13200,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Son Tetiklenme"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Son kullanılan"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13599,13 +13611,17 @@ msgstr "İlan geri çekildi. Biletiniz yeniden geçerli."
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
-msgstr "Canlı"
+msgstr "Yayında"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Devam ediyor"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
-msgstr "Önümüzdeki 7 gün içinde başlayan canlı tarihler, en büyükler önce. Bunların çevresinde giriş işlemleri ve sayfa trafiği bekleyin."
+msgstr "Önümüzdeki 7 gün içinde başlayan yayındaki tarihler, en büyükler önce. Bunların çevresinde giriş işlemleri ve sayfa trafiği bekleyin."
 
 #: src/components/routes/admin/LifecycleEmails/lifecycleEmailLabels.ts:25
 msgid "Live event with no sales"
@@ -13613,15 +13629,15 @@ msgstr "Satışı olmayan yayındaki etkinlik"
 
 #: src/components/routes/admin/Dashboard/index.tsx:337
 msgid "live events"
-msgstr "canlı etkinlik"
+msgstr "yayındaki etkinlik"
 
 #: src/components/routes/admin/Attribution/index.tsx:116
 msgid "Live Events"
-msgstr "Canlı Etkinlikler"
+msgstr "Yayındaki etkinlikler"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:42
 msgid "Live events are unpublished straight away. Accounts with completed orders are anonymised to keep financial records; all others are permanently deleted. The account owner is emailed."
-msgstr "Canlı etkinliklerin yayını hemen kaldırılır. Tamamlanmış siparişi olan hesaplar mali kayıtları korumak için anonimleştirilir; diğerleri kalıcı olarak silinir. Hesap sahibine e-posta gönderilir."
+msgstr "Yayındaki etkinliklerin yayını hemen kaldırılır. Tamamlanmış siparişi olan hesaplar mali kayıtları korumak için anonimleştirilir; diğerleri kalıcı olarak silinir. Hesap sahibine e-posta gönderilir."
 
 #: src/ee/crm/components/routes/AudienceOverview/index.tsx:207
 msgid "Live events that aren't asking buyers to opt in: {notCollectingLabel} of {liveCountLabel}"
@@ -13845,7 +13861,7 @@ msgstr "Yönet"
 msgid "Manage {0}"
 msgstr "{0} yönet"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Katılımcıyı yönet"
 
@@ -14076,7 +14092,7 @@ msgstr "Onay sonrası mesaj"
 msgid "Message approved successfully"
 msgstr "Mesaj başarıyla onaylandı"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Katılımcıya mesaj gönder"
 
@@ -15224,7 +15240,7 @@ msgstr "Bu filtreyle eşleşen ilan yok."
 
 #: src/components/routes/admin/Dashboard/index.tsx:464
 msgid "No live events starting in the next 7 days"
-msgstr "Önümüzdeki 7 gün içinde başlayan canlı etkinlik yok"
+msgstr "Önümüzdeki 7 gün içinde başlayan yayındaki etkinlik yok"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:163
 #: src/components/modals/WebhookLogsModal/index.tsx:177
@@ -19773,7 +19789,7 @@ msgstr "Sipariş e-postasını tekrar gönder"
 msgid "Resend Ticket"
 msgstr "Bileti Yeniden Gönder"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Bilet e-postasını tekrar gönder"
 
@@ -23414,10 +23430,6 @@ msgstr "Başarılı"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Başarılı! {0} kısa süre içinde bir e-posta alacak."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Katılımcı başarıyla {0}"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "E-posta adresi başarıyla onaylandı"
@@ -25520,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Ödemede SMS kutusunu işaretledi"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "bilet"
 
@@ -25582,7 +25594,7 @@ msgstr "Bilet bilgileri organizatör tarafından değiştirildi"
 msgid "Ticket details changed by the buyer"
 msgstr "Bilet bilgileri alıcı tarafından değiştirildi"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "Bilet e-postası katılımcıya yeniden gönderildi"
 
@@ -25842,7 +25854,7 @@ msgstr "Seviye {0}"
 
 #: src/components/forms/ProductForm/index.tsx:352
 msgid "Tiered products allow you to offer multiple price options for the same product. This is perfect for early bird products, or offering different price options for different groups of people."
-msgstr "Kademeli ürünler aynı ürün için birden fazla fiyat seçeneği sunmanıza olanak tanır. Bu erken rezervasyon ürünleri veya farklı insan grupları için farklı fiyat seçenekleri sunmak için mükemmeldir."
+msgstr "Kademeli ürünler aynı ürün için birden fazla fiyat seçeneği sunmanıza olanak tanır. Bu erken kayıt ürünleri veya farklı insan grupları için farklı fiyat seçenekleri sunmak için mükemmeldir."
 
 #: src/components/forms/ProductForm/index.tsx:304
 msgid "Tiers"
@@ -27234,8 +27246,12 @@ msgid "Validating your VAT number..."
 msgstr "KDV numaranız doğrulanıyor..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Değer"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Ekonomik"
 
@@ -28826,7 +28842,7 @@ msgstr "İş e-postası"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "Çalışıyor"
+msgstr "İşleniyor"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84
@@ -28837,7 +28853,7 @@ msgstr "Çalışıyor"
 #: src/components/modals/JoinWaitlistModal/index.tsx:207
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
-msgstr "Çalışıyor..."
+msgstr "İşleniyor..."
 
 #: src/ee/crm/components/BulkActionBar/index.tsx:59
 #: src/ee/crm/components/BulkActionBar/index.tsx:69

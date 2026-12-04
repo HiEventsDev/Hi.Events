@@ -1957,7 +1957,7 @@ msgstr "Ενέργειες για {0}"
 msgid "Actions for {name}"
 msgstr "Ενέργειες για {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Ενεργοποίηση"
 
@@ -3417,7 +3417,7 @@ msgstr "Είστε 18 ετών ή μεγαλύτεροι;"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Είστε βέβαιοι ότι αυτή η εκδήλωση δεν είναι spam; Θα δημοσιευτεί αμέσως."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Είστε σίγουροι ότι θέλετε να ενεργοποιήσετε αυτόν τον συμμετέχοντα;"
 
@@ -3437,11 +3437,11 @@ msgstr "Είστε σίγουροι ότι θέλετε να αρχειοθετ�
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Σίγουρα θέλετε να ακυρώσετε {count} ημερομηνία/ες; Οι συμμετέχοντες που επηρεάζονται θα ειδοποιηθούν με email."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Είστε σίγουροι ότι θέλετε να ακυρώσετε αυτόν τον συμμετέχοντα; Αυτό θα ακυρώσει το εισιτήριό του"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Είστε σίγουροι ότι θέλετε να ακυρώσετε αυτόν τον συμμετέχοντα; Αυτό θα ακυρώσει το εισιτήριό του και θα αποδεσμεύσει τη θέση {seatLabel}, την οποία μπορεί στη συνέχεια να πάρει κάποιος άλλος."
 
@@ -3762,9 +3762,17 @@ msgstr "Συμμετέχων"
 msgid "Attendee {current} of {total}"
 msgstr "Συμμετέχων {current} από {total}"
 
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee activated"
+msgstr "Ο συμμετέχων ενεργοποιήθηκε"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Απαντήσεις συμμετεχόντων"
+
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee cancelled"
+msgstr "Ο συμμετέχων ακυρώθηκε"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4288,7 +4296,7 @@ msgstr "Πριν από την επιστροφή: ανακάλεσε τη συ�
 
 #: src/ee/licensing/components/LicenceModal/index.tsx:153
 msgid "Before you go live"
-msgstr "Πριν βγείτε ζωντανά"
+msgstr "Πριν από τη μετάβαση σε παραγωγή"
 
 #: src/ee/box-office/components/layouts/BoxOffice/BoxOfficeSeatMap.tsx:250
 msgid "Best available"
@@ -4952,7 +4960,7 @@ msgstr "Δεν μπορείτε να χρησιμοποιήσετε την εφ�
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8951,7 +8959,7 @@ msgstr "Πρώιμη αγορά"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Επεξεργασία"
@@ -10386,7 +10394,7 @@ msgstr "Αποτυχημένες Εργασίες"
 msgid "Failed to abandon order. Please try again."
 msgstr "Αποτυχία εγκατάλειψης παραγγελίας. Παρακαλώ δοκιμάστε ξανά."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Αποτυχία ενεργοποίησης συμμετέχοντα"
 
@@ -10402,7 +10410,7 @@ msgstr "Αποτυχία ανάθεσης ρύθμισης"
 msgid "Failed to cancel account deletion"
 msgstr "Αποτυχία ακύρωσης της διαγραφής λογαριασμού"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Αποτυχία ακύρωσης συμμετέχοντα"
 
@@ -10588,7 +10596,7 @@ msgstr "Αποτυχία επαναποστολής επιβεβαίωσης π�
 msgid "Failed to resend ticket"
 msgstr "Αποτυχία επαναποστολής εισιτηρίου"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Αποτυχία επαναποστολής email εισιτηρίου"
 
@@ -13200,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Τελευταία Ενεργοποίηση"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Χρησιμοποιήθηκε τελευταία"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13599,9 +13611,13 @@ msgstr "Η καταχώριση αποσύρθηκε. Το εισιτήριό σ
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Δημοσιευμένο"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Σε εξέλιξη"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13845,7 +13861,7 @@ msgstr "Διαχείριση"
 msgid "Manage {0}"
 msgstr "Διαχείριση: {0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Διαχείριση συμμετέχοντα"
 
@@ -14076,7 +14092,7 @@ msgstr "Μήνυμα μετά την επιβεβαίωση"
 msgid "Message approved successfully"
 msgstr "Το μήνυμα εγκρίθηκε επιτυχώς"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Αποστολή μηνύματος σε συμμετέχοντα"
 
@@ -19773,7 +19789,7 @@ msgstr "Επαναποστολή email παραγγελίας"
 msgid "Resend Ticket"
 msgstr "Επαναποστολή Εισιτηρίου"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Επαναποστολή email εισιτηρίου"
 
@@ -23414,10 +23430,6 @@ msgstr "Επιτυχία"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Επιτυχία! Το {0} θα λάβει email σύντομα."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Επιτυχής {0} συμμετέχοντα"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "Επιτυχής επιβεβαίωση διεύθυνσης email"
@@ -25520,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Επέλεξε το πλαίσιο SMS στην ολοκλήρωση αγοράς"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "εισιτήριο"
 
@@ -25582,7 +25594,7 @@ msgstr "Τα στοιχεία του εισιτηρίου άλλαξαν από 
 msgid "Ticket details changed by the buyer"
 msgstr "Τα στοιχεία του εισιτηρίου άλλαξαν από τον αγοραστή"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "Το email εισιτηρίου εστάλη ξανά στον συμμετέχοντα"
 
@@ -27234,8 +27246,12 @@ msgid "Validating your VAT number..."
 msgstr "Επαλήθευση αριθμού ΦΠΑ..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Τιμή"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Οικονομική"
 
@@ -27310,7 +27326,7 @@ msgstr "Αντιμετώπιση ΦΠΑ για Τέλη Πλατφόρμας"
 
 #: src/components/routes/organizer/Payments/Vat/VatSettings.tsx:43
 msgid "VAT treatment for platform fees: EU VAT-registered businesses can use the reverse charge mechanism (0% - Article 196 of VAT Directive 2006/112/EC). Non-VAT registered businesses are charged Irish VAT at 23%."
-msgstr "Αντιμετώπιση ΦΠΑ για τέλη πλατφόρμας: Επιχειρήσεις εγγεγραμμένες για ΦΠΑ στην ΕΕ μπορούν να χρησιμοποιήσουν τον μηχανισμό αντίστροφης χρέωσης (0%). Μη εγγεγραμμένες χρεώνονται με ιρλανδικό ΦΠΑ 23%."
+msgstr "Αντιμετώπιση ΦΠΑ για τέλη πλατφόρμας: Επιχειρήσεις εγγεγραμμένες για ΦΠΑ στην ΕΕ μπορούν να χρησιμοποιήσουν τον μηχανισμό αντίστροφης χρέωσης (0% - Άρθρο 196 της Οδηγίας ΦΠΑ 2006/112/ΕΚ). Οι μη εγγεγραμμένες επιχειρήσεις χρεώνονται με ιρλανδικό ΦΠΑ 23%."
 
 #: src/components/routes/organizer/Payments/Vat/VatSettingsForm.tsx:92
 msgid "VAT validation service temporarily unavailable"
@@ -28826,7 +28842,7 @@ msgstr "Επαγγελματικό email"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "Εργασία"
+msgstr "Επεξεργασία"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84

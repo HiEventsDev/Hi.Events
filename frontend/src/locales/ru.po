@@ -1957,7 +1957,7 @@ msgstr ""
 msgid "Actions for {name}"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr ""
 
@@ -3417,7 +3417,7 @@ msgstr "Вам есть 18 лет?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Вы уверены, что это событие не спам? Оно будет опубликовано немедленно."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr ""
 
@@ -3437,11 +3437,11 @@ msgstr ""
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Вы уверены, что хотите отменить этого участника? Его билет будет аннулирован, а место {seatLabel} освобождено и может быть занято кем-то другим."
 
@@ -3762,9 +3762,17 @@ msgstr "Участник"
 msgid "Attendee {current} of {total}"
 msgstr "Участник {current} из {total}"
 
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee activated"
+msgstr "Участник активирован"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Ответы участников"
+
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee cancelled"
+msgstr "Участник отменён"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Не можете воспользоваться приложением-
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8949,7 +8957,7 @@ msgstr ""
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Изменить"
@@ -10384,7 +10392,7 @@ msgstr "Невыполненные задания"
 msgid "Failed to abandon order. Please try again."
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Не удалось активировать участника"
 
@@ -10400,7 +10408,7 @@ msgstr ""
 msgid "Failed to cancel account deletion"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr ""
 
@@ -10586,7 +10594,7 @@ msgstr "Не удалось повторно отправить подтверж
 msgid "Failed to resend ticket"
 msgstr "Не удалось повторно отправить билет"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr ""
 
@@ -13198,11 +13206,15 @@ msgid "Last Triggered"
 msgstr ""
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Последний вход"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
 msgid "Last used"
-msgstr "Последний вход"
+msgstr "Последнее использование"
 
 #: src/components/routes/settings/Security/index.tsx:41
 #: src/components/routes/settings/Security/SignInMethods.tsx:205
@@ -13597,9 +13609,13 @@ msgstr "Объявление снято. Ваш билет снова дейст
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Опубликовано"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Идёт"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13843,7 +13859,7 @@ msgstr "Управление"
 msgid "Manage {0}"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr ""
 
@@ -14074,7 +14090,7 @@ msgstr "Сообщение после подтверждения"
 msgid "Message approved successfully"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr ""
 
@@ -19771,7 +19787,7 @@ msgstr ""
 msgid "Resend Ticket"
 msgstr "Отправить билет повторно"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr ""
 
@@ -23412,10 +23428,6 @@ msgstr ""
 msgid "Success! {0} will receive an email shortly."
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr ""
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr ""
@@ -25518,7 +25530,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Отметил(а) флажок SMS при оформлении заказа"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr ""
 
@@ -25580,7 +25592,7 @@ msgstr "Данные билета изменены организатором"
 msgid "Ticket details changed by the buyer"
 msgstr "Данные билета изменены покупателем"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr ""
 
@@ -27232,10 +27244,14 @@ msgid "Validating your VAT number..."
 msgstr ""
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
 msgid "Value"
 msgstr "Значение"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
+msgid "Value"
+msgstr "Эконом"
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:63
 #: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:105

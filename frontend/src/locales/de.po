@@ -1957,7 +1957,7 @@ msgstr "Aktionen für {0}"
 msgid "Actions for {name}"
 msgstr "Aktionen für {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Aktivieren"
 
@@ -2497,14 +2497,14 @@ msgstr "Adresse"
 
 #: src/components/common/CheckoutQuestion/index.tsx:199
 msgid "Address line 1"
-msgstr "Anschrift Zeile 1"
+msgstr "Adresszeile 1"
 
 #: src/components/common/LocationPicker/index.tsx:237
 #: src/components/modals/LocationEditModal/index.tsx:144
 #: src/components/routes/product-widget/CollectInformation/index.tsx:645
 #: src/components/routes/product-widget/CollectInformation/index.tsx:646
 msgid "Address Line 1"
-msgstr "Anschrift Zeile 1"
+msgstr "Adresszeile 1"
 
 #: src/components/common/CheckoutQuestion/index.tsx:202
 msgid "Address line 2"
@@ -3417,7 +3417,7 @@ msgstr "Bist du 18 Jahre oder älter?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Sind Sie sicher, dass diese Veranstaltung kein Spam ist? Sie wird sofort veröffentlicht."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Möchten Sie diesen Teilnehmer wirklich aktivieren?"
 
@@ -3437,11 +3437,11 @@ msgstr "Sind Sie sicher, dass Sie diesen Veranstalter archivieren möchten? Dadu
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Möchten Sie {count} Termin(e) wirklich absagen? Betroffene Teilnehmer werden per E-Mail benachrichtigt."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Möchten Sie diesen Teilnehmer wirklich stornieren? Dadurch wird sein Ticket ungültig."
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Möchten Sie diesen Teilnehmer wirklich stornieren? Dadurch wird sein Ticket ungültig und Platz {seatLabel} wird freigegeben, sodass ihn jemand anderes buchen kann."
 
@@ -3762,9 +3762,17 @@ msgstr "Teilnehmer"
 msgid "Attendee {current} of {total}"
 msgstr "Teilnehmer {current} von {total}"
 
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee activated"
+msgstr "Teilnehmer aktiviert"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Teilnehmerantworten"
+
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee cancelled"
+msgstr "Teilnehmer storniert"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Du kannst deine Authentifizierungs-App oder Wiederherstellungscodes nich
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8934,7 +8942,7 @@ msgstr "Vorabzugang: {titles}"
 #: src/components/common/CapacityHelp/index.tsx:41
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:178
 msgid "Early bird"
-msgstr "Früher Vogel"
+msgstr "Frühbucher"
 
 #: src/components/common/DesignerShell/index.tsx:90
 #: src/components/common/LocationPicker/index.tsx:197
@@ -8951,7 +8959,7 @@ msgstr "Früher Vogel"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -10386,7 +10394,7 @@ msgstr "Fehlgeschlagene Jobs"
 msgid "Failed to abandon order. Please try again."
 msgstr "Bestellung konnte nicht abgebrochen werden. Bitte versuchen Sie es erneut."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Teilnehmer konnte nicht aktiviert werden"
 
@@ -10402,7 +10410,7 @@ msgstr "Konfiguration konnte nicht zugewiesen werden"
 msgid "Failed to cancel account deletion"
 msgstr "Kontolöschung konnte nicht abgebrochen werden"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Teilnehmer konnte nicht abgesagt werden"
 
@@ -10588,7 +10596,7 @@ msgstr "Bestellbestätigung konnte nicht erneut gesendet werden"
 msgid "Failed to resend ticket"
 msgstr "Ticket konnte nicht erneut gesendet werden"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Ticket-E-Mail konnte nicht erneut gesendet werden"
 
@@ -13200,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Zuletzt ausgelöst"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Zuletzt verwendet"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13599,9 +13611,13 @@ msgstr "Angebot zurückgezogen. Dein Ticket funktioniert wieder."
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Live"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Läuft"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13845,7 +13861,7 @@ msgstr "Verwalten"
 msgid "Manage {0}"
 msgstr "{0} verwalten"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Teilnehmer verwalten"
 
@@ -14076,7 +14092,7 @@ msgstr "Nachricht nach der Bestätigung"
 msgid "Message approved successfully"
 msgstr "Nachricht erfolgreich genehmigt"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Nachricht an Teilnehmer"
 
@@ -16232,7 +16248,7 @@ msgstr "Jetzt live"
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:37
 #: src/utilites/eventSummary.ts:36
 msgid "On Sale"
-msgstr "Im Angebot"
+msgstr "Im Verkauf"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:146
 msgid "On sale {0}"
@@ -16874,7 +16890,7 @@ msgstr "Bestellung"
 #: src/components/routes/my-tickets/index.tsx:73
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:68
 msgid "Order"
-msgstr "Befehl"
+msgstr "Bestellung"
 
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:190
 msgid "Order {0}"
@@ -16935,7 +16951,7 @@ msgstr "Bestellung erstellt"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:414
 msgid "Order Date"
-msgstr "Auftragsdatum"
+msgstr "Bestelldatum"
 
 #: src/components/forms/CheckInListForm/index.tsx:222
 msgid "Order details"
@@ -17104,7 +17120,7 @@ msgstr "Bestellungen"
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:62
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:142
 msgid "Orders"
-msgstr "Aufträge"
+msgstr "Bestellungen"
 
 #: src/components/routes/admin/Dashboard/index.tsx:293
 msgid "Orders (24h)"
@@ -19206,7 +19222,7 @@ msgstr "Rückerstattung fehlgeschlagen"
 
 #: src/hooks/useOrderActions.tsx:137
 msgid "Refund order"
-msgstr "Rückerstattungsauftrag"
+msgstr "Bestellung erstatten"
 
 #: src/components/modals/RefundOrderModal/index.tsx:197
 msgid "Refund Order {0}"
@@ -19773,7 +19789,7 @@ msgstr "Bestell-E-Mail erneut senden"
 msgid "Resend Ticket"
 msgstr "Ticket erneut senden"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Ticket-E-Mail erneut senden"
 
@@ -23342,7 +23358,7 @@ msgstr "Studio"
 #: src/ee/crm/components/routes/AudienceAutomations/ConfirmAutomationModal.tsx:125
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:482
 msgid "Subject"
-msgstr "Thema"
+msgstr "Betreff"
 
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:46
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:55
@@ -23413,10 +23429,6 @@ msgstr "Erfolg"
 #: src/components/modals/InviteUserModal/index.tsx:43
 msgid "Success! {0} will receive an email shortly."
 msgstr "Erfolgreich! {0} erhält in Kürze eine E-Mail."
-
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Erfolgreich {0} Teilnehmer"
 
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
@@ -25520,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Hat beim Checkout das SMS-Kästchen angekreuzt"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "Ticket"
 
@@ -25582,7 +25594,7 @@ msgstr "Ticketdetails von einem Veranstalter geändert"
 msgid "Ticket details changed by the buyer"
 msgstr "Ticketdetails vom Käufer geändert"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "Die Ticket-E-Mail wurde erneut an den Teilnehmer gesendet."
 
@@ -25842,7 +25854,7 @@ msgstr "Stufe {0}"
 
 #: src/components/forms/ProductForm/index.tsx:352
 msgid "Tiered products allow you to offer multiple price options for the same product. This is perfect for early bird products, or offering different price options for different groups of people."
-msgstr "Gestufte Produkte ermöglichen es Ihnen, mehrere Preisoptionen für dasselbe Produkt anzubieten. Dies ist ideal für Frühbucherprodukte oder um unterschiedliche Preisoptionen für verschiedene Personengruppen anzubieten.\" # de"
+msgstr "Gestufte Produkte ermöglichen es Ihnen, mehrere Preisoptionen für dasselbe Produkt anzubieten. Dies ist ideal für Frühbucherprodukte oder um unterschiedliche Preisoptionen für verschiedene Personengruppen anzubieten."
 
 #: src/components/forms/ProductForm/index.tsx:304
 msgid "Tiers"
@@ -27234,8 +27246,12 @@ msgid "Validating your VAT number..."
 msgstr "Ihre Umsatzsteuer-Identifikationsnummer wird validiert..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Wert"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Spar"
 
@@ -28225,7 +28241,7 @@ msgstr "Wir haben diese Kampagne pausiert, weil Twilio während des Versands get
 #: src/components/routes/event/HomepageDesigner/index.tsx:179
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:152
 msgid "We recommend dimensions of 1950px by 650px, a ratio of 3:1, and a maximum file size of 5MB"
-msgstr "Wir empfehlen Abmessungen von 2160 x 1080 Pixel und eine maximale Dateigröße von 5 MB."
+msgstr "Wir empfehlen Abmessungen von 1950 × 650 Pixel, ein Seitenverhältnis von 3:1 und eine maximale Dateigröße von 5 MB"
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:173
 msgid "We recommend dimensions of 400px by 400px, and a maximum file size of 5MB"
@@ -28826,7 +28842,7 @@ msgstr "Geschäftliche E-Mail-Adresse"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "Arbeiten"
+msgstr "Wird verarbeitet"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84
@@ -28837,7 +28853,7 @@ msgstr "Arbeiten"
 #: src/components/modals/JoinWaitlistModal/index.tsx:207
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
-msgstr "Arbeiten..."
+msgstr "Wird verarbeitet..."
 
 #: src/ee/crm/components/BulkActionBar/index.tsx:59
 #: src/ee/crm/components/BulkActionBar/index.tsx:69

@@ -41,7 +41,7 @@ test.describe('an organizer changing the seller\'s order while a buyer is checki
     const attendees = new AttendeePage(page);
     await attendees.goto(event.eventId);
     await attendees.cancelTicket(sellerLastName);
-    await expect(page.getByText('Successfully cancelled attendee')).toBeVisible();
+    await expect(page.getByText('Attendee cancelled', { exact: true })).toBeVisible();
     await expect(attendees.rowByText(sellerLastName)).toContainText('Cancelled');
 
     expect(listingFor(sellerTicket.shortId)).toMatchObject({ status: 'CLOSED', closedReason: 'TICKET_CANCELLED' });

@@ -1957,7 +1957,7 @@ msgstr "{0} 的操作"
 msgid "Actions for {name}"
 msgstr "{name} 的操作"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "激活"
 
@@ -2380,7 +2380,7 @@ msgstr "在你的 DNS 供應商處新增此 TXT 記錄，然後進行驗證。�
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:98
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:104
 msgid "Add tickets"
-msgstr "添加機票"
+msgstr "添加門票"
 
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:38
 msgid "Add tickets or products to this event to see their sales here."
@@ -2504,7 +2504,7 @@ msgstr "地址第 1 行"
 #: src/components/routes/product-widget/CollectInformation/index.tsx:645
 #: src/components/routes/product-widget/CollectInformation/index.tsx:646
 msgid "Address Line 1"
-msgstr "地址 1"
+msgstr "地址第 1 行"
 
 #: src/components/common/CheckoutQuestion/index.tsx:202
 msgid "Address line 2"
@@ -3417,7 +3417,7 @@ msgstr "您是否已滿 18 歲？"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "確定此活動不是垃圾內容嗎？它將立即發佈。"
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "您確定要激活該與會者嗎？"
 
@@ -3437,11 +3437,11 @@ msgstr "您確定要封存此主辦方嗎？這也將封存屬於此主辦方的
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "確定要取消 {count} 個日期嗎？受影響的參加者會收到電郵通知。"
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "您確定要取消該與會者嗎？這將使其門票作廢"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "您確定要取消該與會者嗎？這將使其門票作廢並釋放座位 {seatLabel}，該座位其後可能被其他人選走。"
 
@@ -3762,9 +3762,17 @@ msgstr "參加者"
 msgid "Attendee {current} of {total}"
 msgstr "參加者 {current} / {total}"
 
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee activated"
+msgstr "與會者已啟用"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "參與者答案"
+
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee cancelled"
+msgstr "與會者已取消"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "無法使用驗證器應用程式或復原碼?"
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -6450,7 +6458,7 @@ msgstr "將其他工具和您自己的程式碼連接到此帳戶。金鑰擁有
 #: src/components/modals/PublishEventModal/index.tsx:107
 #: src/components/modals/SendMessageModal/index.tsx:334
 msgid "Connect Stripe"
-msgstr "連接條紋"
+msgstr "連接 Stripe"
 
 #: src/components/modals/PublishEventModal/index.tsx:105
 msgid "Connect Stripe to accept payments"
@@ -8934,7 +8942,7 @@ msgstr "優先購票：{titles}"
 #: src/components/common/CapacityHelp/index.tsx:41
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:178
 msgid "Early bird"
-msgstr "早起的鳥兒"
+msgstr "早鳥票"
 
 #: src/components/common/DesignerShell/index.tsx:90
 #: src/components/common/LocationPicker/index.tsx:197
@@ -8951,7 +8959,7 @@ msgstr "早起的鳥兒"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "編輯"
@@ -9531,7 +9539,7 @@ msgstr "結束時間"
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:134
 #: src/utilites/eventSummary.ts:25
 msgid "Ended"
-msgstr "完工"
+msgstr "已結束"
 
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:55
 msgid "Ended {0}"
@@ -10386,7 +10394,7 @@ msgstr "失敗任務"
 msgid "Failed to abandon order. Please try again."
 msgstr "放棄訂單失敗。請重試。"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "無法啟用參加者"
 
@@ -10402,7 +10410,7 @@ msgstr "分配配置失敗"
 msgid "Failed to cancel account deletion"
 msgstr "取消賬戶刪除失敗"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "取消與會者失敗"
 
@@ -10588,7 +10596,7 @@ msgstr "重新發送訂單確認失敗"
 msgid "Failed to resend ticket"
 msgstr "重新發送門票失敗"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "重新發送票據電子郵件失敗"
 
@@ -11014,7 +11022,7 @@ msgstr "第一張發票號碼"
 #: src/ee/crm/components/SignupFormCard/index.tsx:87
 #: src/ee/crm/components/SignupFormCard/index.tsx:88
 msgid "First name"
-msgstr "姓名"
+msgstr "名字"
 
 #: src/components/modals/EditUserModal/index.tsx:87
 #: src/components/modals/InviteUserModal/index.tsx:54
@@ -11026,7 +11034,7 @@ msgstr "姓名"
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:55
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:67
 msgid "First Name"
-msgstr "姓名"
+msgstr "名字"
 
 #: src/components/modals/JoinWaitlistModal/index.tsx:56
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:31
@@ -13200,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "最近觸發"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "上次使用"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13599,9 +13611,13 @@ msgstr "掛牌已撤回。你的門票恢復可用。"
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "已上線"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "進行中"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13617,7 +13633,7 @@ msgstr "個上線活動"
 
 #: src/components/routes/admin/Attribution/index.tsx:116
 msgid "Live Events"
-msgstr "直播活動"
+msgstr "已上線活動"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:42
 msgid "Live events are unpublished straight away. Accounts with completed orders are anonymised to keep financial records; all others are permanently deleted. The account owner is emailed."
@@ -13845,7 +13861,7 @@ msgstr "管理"
 msgid "Manage {0}"
 msgstr "管理{0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "管理與會者"
 
@@ -13914,7 +13930,7 @@ msgstr "管理標籤"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:176
 msgid "Manage tickets"
-msgstr "管理機票"
+msgstr "管理門票"
 
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:72
 msgid "Manage your event's waitlist, view stats, and offer tickets to attendees."
@@ -14076,13 +14092,13 @@ msgstr "確認後顯示的訊息"
 msgid "Message approved successfully"
 msgstr "訊息批准成功"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
-msgstr "與會者留言"
+msgstr "向與會者發送訊息"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:571
 msgid "Message Attendees"
-msgstr "留言參與者"
+msgstr "向與會者發送訊息"
 
 #: src/components/modals/SendMessageModal/index.tsx:459
 msgid "Message attendees with specific tickets"
@@ -14090,7 +14106,7 @@ msgstr "向與會者發送特定門票的信息"
 
 #: src/hooks/useOrderActions.tsx:116
 msgid "Message buyer"
-msgstr "留言買家"
+msgstr "向買家發送訊息"
 
 #: src/components/routes/event/messages.tsx:45
 msgid "Message cancelled"
@@ -14134,7 +14150,7 @@ msgstr "訊息已排程"
 
 #: src/components/modals/SendMessageModal/index.tsx:268
 msgid "Message Sent"
-msgstr "發送的信息"
+msgstr "訊息已發送"
 
 #: src/components/layouts/Admin/index.tsx:30
 #: src/components/layouts/Event/index.tsx:155
@@ -16874,7 +16890,7 @@ msgstr "張訂單"
 #: src/components/routes/my-tickets/index.tsx:73
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:68
 msgid "Order"
-msgstr "訂購"
+msgstr "訂單"
 
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:190
 msgid "Order {0}"
@@ -16935,7 +16951,7 @@ msgstr "訂單已創建"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:414
 msgid "Order Date"
-msgstr "訂購日期"
+msgstr "訂單日期"
 
 #: src/components/forms/CheckInListForm/index.tsx:222
 msgid "Order details"
@@ -16943,7 +16959,7 @@ msgstr "訂單詳情"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:807
 msgid "Order Details"
-msgstr "訂購詳情"
+msgstr "訂單詳情"
 
 #: src/components/common/TicketHistory/index.tsx:18
 msgid "Order details changed by the buyer"
@@ -17012,7 +17028,7 @@ msgstr "只限訂單問題。參加者問題需要產品。"
 
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:384
 msgid "Order Reference"
-msgstr "訂購參考"
+msgstr "訂單編號"
 
 #: src/components/forms/WebhookForm/index.tsx:91
 msgid "Order Refunded"
@@ -18259,7 +18275,7 @@ msgstr "建立主辦方時預先填寫。"
 
 #: src/ee/seating/components/lib/templates.ts:28
 msgid "Premium"
-msgstr "高級票"
+msgstr "高級"
 
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:174
 msgid "Present card on reader"
@@ -19051,7 +19067,7 @@ msgstr "位收件人"
 
 #: src/components/modals/SendMessageModal/index.tsx:69
 msgid "Recipient"
-msgstr "受援國"
+msgstr "收件人"
 
 #: src/components/modals/MessageRecipientsModal/index.tsx:67
 msgid "recipients"
@@ -19773,7 +19789,7 @@ msgstr "重新發送訂單電子郵件"
 msgid "Resend Ticket"
 msgstr "重新發送門票"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "重新發送門票電郵"
 
@@ -21196,7 +21212,7 @@ msgstr "為此帳戶選擇訊息級別。這控制訊息限制和連結權限。
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:246
 msgid "Select Ticket"
-msgstr "選擇機票"
+msgstr "選擇門票"
 
 #: src/components/forms/CheckInListForm/index.tsx:121
 #: src/components/modals/SendMessageModal/index.tsx:460
@@ -22945,7 +22961,7 @@ msgstr "池座 E–K"
 #: src/ee/seating/components/lib/templates.ts:29
 #: src/utilites/lineup.ts:49
 msgid "Standard"
-msgstr "標準票"
+msgstr "標準"
 
 #: src/ee/seating/components/SeatMapDesigner/newElements.ts:92
 #: src/ee/seating/components/SeatMapRenderer/index.tsx:200
@@ -23414,10 +23430,6 @@ msgstr "成功"
 msgid "Success! {0} will receive an email shortly."
 msgstr "成功！{0} 將很快收到一封電子郵件。"
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "成功 {0} 參會者"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "成功確認電子郵件地址"
@@ -23838,7 +23850,7 @@ msgstr "稅項及費用"
 
 #: src/components/forms/ProductForm/index.tsx:497
 msgid "Taxes and Fees"
-msgstr "税費"
+msgstr "稅費"
 
 #: src/components/layouts/Event/index.tsx:169
 #: src/components/layouts/OrganizerLayout/index.tsx:184
@@ -25520,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "結帳時剔選了短訊方格"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "入場券"
 
@@ -25582,7 +25594,7 @@ msgstr "主辦方更改了門票詳情"
 msgid "Ticket details changed by the buyer"
 msgstr "購買者更改了門票詳情"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "門票電子郵件已重新發送給與會者"
 
@@ -25842,7 +25854,7 @@ msgstr "{0}級"
 
 #: src/components/forms/ProductForm/index.tsx:352
 msgid "Tiered products allow you to offer multiple price options for the same product. This is perfect for early bird products, or offering different price options for different groups of people."
-msgstr "分層產品允許您為同一產品提供多種價格選項。這非常適合早鳥產品，或為不同人羣提供不同的價格選項。\" # zh-cn"
+msgstr "分層產品允許您為同一產品提供多種價格選項。這非常適合早鳥產品，或為不同人羣提供不同的價格選項。"
 
 #: src/components/forms/ProductForm/index.tsx:304
 msgid "Tiers"
@@ -27234,10 +27246,14 @@ msgid "Validating your VAT number..."
 msgstr "正在驗證您的增值稅號碼..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
 msgid "Value"
-msgstr "經濟票"
+msgstr "值"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
+msgid "Value"
+msgstr "經濟"
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:63
 #: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:105
@@ -28225,7 +28241,7 @@ msgstr "由於發送期間 Twilio 連接被中斷，我們已暫停此推廣活�
 #: src/components/routes/event/HomepageDesigner/index.tsx:179
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:152
 msgid "We recommend dimensions of 1950px by 650px, a ratio of 3:1, and a maximum file size of 5MB"
-msgstr "我們建議尺寸為 2160px x 1080px，文件大小不超過 5MB"
+msgstr "我們建議尺寸為 1950px x 650px，比例 3:1，文件大小不超過 5MB"
 
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:173
 msgid "We recommend dimensions of 400px by 400px, and a maximum file size of 5MB"
@@ -28826,7 +28842,7 @@ msgstr "工作電郵"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "工作"
+msgstr "處理中"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84
@@ -28837,7 +28853,7 @@ msgstr "工作"
 #: src/components/modals/JoinWaitlistModal/index.tsx:207
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
-msgstr "工作..."
+msgstr "處理中..."
 
 #: src/ee/crm/components/BulkActionBar/index.tsx:59
 #: src/ee/crm/components/BulkActionBar/index.tsx:69
@@ -29179,7 +29195,7 @@ msgstr "您必須年滿 18 歲才能參加此活動。"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:168
 msgid "You must create a ticket before you can manually add an attendee."
-msgstr "必須先創建機票，然後才能手動添加與會者。"
+msgstr "必須先創建門票，然後才能手動添加與會者。"
 
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:159
 msgid "You must have at least one price tier"

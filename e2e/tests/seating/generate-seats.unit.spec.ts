@@ -15,7 +15,7 @@ const fixture = (name: string): string =>
   readFileSync(fileURLToPath(new URL(`../../../backend/tests/Fixtures/seating/${name}.json`, import.meta.url)), 'utf8');
 
 const linguiMacroStub = `data:text/javascript,${encodeURIComponent(
-  'export const t = (strings, ...values) => strings.reduce((text, part, i) => text + part + (i < values.length ? values[i] : ""), "");',
+  'export const t = (strings, ...values) => Array.isArray(strings) ? strings.reduce((text, part, i) => text + part + (i < values.length ? values[i] : ""), "") : strings.message;',
 )}`;
 
 register(`data:text/javascript,${encodeURIComponent(
