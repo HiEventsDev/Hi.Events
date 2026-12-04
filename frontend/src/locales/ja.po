@@ -1957,7 +1957,7 @@ msgstr "{0} の操作"
 msgid "Actions for {name}"
 msgstr "{name} の操作"
 
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "有効化"
 
@@ -3417,7 +3417,7 @@ msgstr "18歳以上ですか？"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "このイベントは本当にスパムではありませんか？すぐに公開されます。"
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "この参加者を有効化してもよろしいですか？"
 
@@ -3437,11 +3437,11 @@ msgstr "この主催者をアーカイブしてもよろしいですか？この
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "{count}件の日付をキャンセルしてもよろしいですか？影響を受ける参加者にはメールで通知されます。"
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "この参加者をキャンセルしてもよろしいですか？チケットは無効になります"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "この参加者をキャンセルしてもよろしいですか？チケットは無効になり、座席{seatLabel}が解放されるため、他の人が取得する可能性があります。"
 
@@ -3762,7 +3762,7 @@ msgstr "参加者"
 msgid "Attendee {current} of {total}"
 msgstr "参加者{current}/{total}"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee activated"
 msgstr "参加者を有効にしました"
 
@@ -3770,7 +3770,7 @@ msgstr "参加者を有効にしました"
 msgid "Attendee answers"
 msgstr "参加者の回答"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee cancelled"
 msgstr "参加者をキャンセルしました"
 
@@ -4960,7 +4960,7 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8959,7 +8959,7 @@ msgstr "早割"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:91
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "編集"
@@ -10394,7 +10394,7 @@ msgstr "失敗したジョブ"
 msgid "Failed to abandon order. Please try again."
 msgstr "注文の中止に失敗しました。もう一度お試しください。"
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "参加者の有効化に失敗しました"
 
@@ -10410,7 +10410,7 @@ msgstr "設定の割り当てに失敗しました"
 msgid "Failed to cancel account deletion"
 msgstr "アカウント削除のキャンセルに失敗しました"
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "参加者のキャンセルに失敗しました"
 
@@ -10596,7 +10596,7 @@ msgstr "注文確認メールの再送信に失敗しました"
 msgid "Failed to resend ticket"
 msgstr "チケットの再送信に失敗しました"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "チケットメールの再送信に失敗しました"
 
@@ -13208,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "最終実行"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "前回使用"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13607,9 +13611,13 @@ msgstr "出品を取り下げました。チケットは再び使えます。"
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "公開中"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "開催中"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13853,7 +13861,7 @@ msgstr "管理"
 msgid "Manage {0}"
 msgstr "{0}を管理"
 
-#: src/hooks/useAttendeeActions.tsx:84
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "参加者を管理"
 
@@ -14084,7 +14092,7 @@ msgstr "確認後のメッセージ"
 msgid "Message approved successfully"
 msgstr "メッセージを承認しました"
 
-#: src/hooks/useAttendeeActions.tsx:99
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "参加者にメッセージを送信"
 
@@ -19781,7 +19789,7 @@ msgstr "注文メールを再送信"
 msgid "Resend Ticket"
 msgstr "チケットを再送信"
 
-#: src/hooks/useAttendeeActions.tsx:106
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "チケットメールを再送信"
 
@@ -25524,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "購入手続きでSMSのボックスにチェック"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "チケット"
 
@@ -25586,7 +25594,7 @@ msgstr "主催者がチケット詳細を変更"
 msgid "Ticket details changed by the buyer"
 msgstr "購入者がチケット詳細を変更"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "チケットメールを参加者に再送信しました"
 

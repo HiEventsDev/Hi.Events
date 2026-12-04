@@ -1957,7 +1957,7 @@ msgstr "Toiminnot: {0}"
 msgid "Actions for {name}"
 msgstr "Toiminnot: {name}"
 
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Aktivoi"
 
@@ -3417,7 +3417,7 @@ msgstr "Oletko vähintään 18-vuotias?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Oletko varma, ettei tämä tapahtuma ole roskapostia? Se julkaistaan välittömästi."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Haluatko varmasti aktivoida tämän osallistujan?"
 
@@ -3437,11 +3437,11 @@ msgstr "Haluatko varmasti arkistoida tämän järjestäjän? Tämä arkistoi my�
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Haluatko varmasti peruuttaa {count} päivämäärän? Asiasta ilmoitetaan sähköpostitse kyseisille osallistujille."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Haluatko varmasti peruuttaa tämän osallistujan? Tämä mitätöi heidän lippunsa"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Haluatko varmasti peruuttaa tämän osallistujan? Tämä mitätöi hänen lippunsa ja vapauttaa paikan {seatLabel}, jonka joku muu voi sen jälkeen varata."
 
@@ -3762,7 +3762,7 @@ msgstr "Osallistuja"
 msgid "Attendee {current} of {total}"
 msgstr "Osallistuja {current}/{total}"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee activated"
 msgstr "Osallistuja aktivoitu"
 
@@ -3770,7 +3770,7 @@ msgstr "Osallistuja aktivoitu"
 msgid "Attendee answers"
 msgstr "Osallistujan vastaukset"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee cancelled"
 msgstr "Osallistuja peruutettu"
 
@@ -4960,7 +4960,7 @@ msgstr "Etkö voi käyttää todennussovellusta tai palautuskoodeja?"
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8959,7 +8959,7 @@ msgstr "Varhaisen oston etu"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:91
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Muokkaa"
@@ -10394,7 +10394,7 @@ msgstr "Epäonnistuneet tehtävät"
 msgid "Failed to abandon order. Please try again."
 msgstr "Tilauksen hylkääminen epäonnistui. Yritä uudelleen."
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Osallistujan aktivointi epäonnistui"
 
@@ -10410,7 +10410,7 @@ msgstr "Määrityksen kohdistaminen epäonnistui"
 msgid "Failed to cancel account deletion"
 msgstr "Tilin poiston peruminen epäonnistui"
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Osallistujan peruutus epäonnistui"
 
@@ -10596,7 +10596,7 @@ msgstr "Tilausvahvistuksen uudelleenlähetys epäonnistui"
 msgid "Failed to resend ticket"
 msgstr "Liput uudelleenlähetys epäonnistui"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Lippusähköpostin uudelleenlähetys epäonnistui"
 
@@ -13208,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Viimeisin käynnistys"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Viimeksi käytetty"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13607,9 +13611,13 @@ msgstr "Ilmoitus peruttu. Lippusi toimii taas."
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Live"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Käynnissä"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13853,7 +13861,7 @@ msgstr "Hallinnoi"
 msgid "Manage {0}"
 msgstr "Hallinnoi {0}"
 
-#: src/hooks/useAttendeeActions.tsx:84
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Hallinnoi osallistujaa"
 
@@ -14084,7 +14092,7 @@ msgstr "Viesti vahvistuksen jälkeen"
 msgid "Message approved successfully"
 msgstr "Viestin hyväksyntä onnistui"
 
-#: src/hooks/useAttendeeActions.tsx:99
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Lähetä viesti osallistujalle"
 
@@ -16882,7 +16890,7 @@ msgstr "tilaus"
 #: src/components/routes/my-tickets/index.tsx:73
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:68
 msgid "Order"
-msgstr "Tila"
+msgstr "Tilaus"
 
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:190
 msgid "Order {0}"
@@ -19781,7 +19789,7 @@ msgstr "Lähetä tilausviesti uudelleen"
 msgid "Resend Ticket"
 msgstr "Lähetä lippu uudelleen"
 
-#: src/hooks/useAttendeeActions.tsx:106
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Lähetä lippusähköposti uudelleen"
 
@@ -25524,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Valitsi tekstiviestiruudun kassalla"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "lippu"
 
@@ -25586,7 +25594,7 @@ msgstr "Järjestäjä muutti lipun tietoja"
 msgid "Ticket details changed by the buyer"
 msgstr "Ostaja muutti lipun tietoja"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "Lippu on lähetetty uudelleen osallistujalle sähköpostitse"
 

@@ -1957,7 +1957,7 @@ msgstr "Åtgärder för {0}"
 msgid "Actions for {name}"
 msgstr "Åtgärder för {name}"
 
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Aktivera"
 
@@ -3417,7 +3417,7 @@ msgstr "Är du 18 år eller äldre?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Är du säker på att det här evenemanget inte är spam? Det publiceras omedelbart."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Är du säker på att du vill aktivera denna deltagare?"
 
@@ -3437,11 +3437,11 @@ msgstr "Är du säker på att du vill arkivera denna arrangör? Detta kommer ock
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Är du säker på att du vill ställa in {count} datum? Berörda deltagare meddelas via e-post."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Är du säker på att du vill avboka denna deltagare? Detta ogiltigförklarar deras biljett"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Är du säker på att du vill avboka denna deltagare? Detta ogiltigförklarar deras biljett och frigör plats {seatLabel}, som sedan kan tas av någon annan."
 
@@ -3762,7 +3762,7 @@ msgstr "Deltagare"
 msgid "Attendee {current} of {total}"
 msgstr "Deltagare {current} av {total}"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee activated"
 msgstr "Deltagare aktiverad"
 
@@ -3770,7 +3770,7 @@ msgstr "Deltagare aktiverad"
 msgid "Attendee answers"
 msgstr "Deltagarsvar"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee cancelled"
 msgstr "Deltagare avbokad"
 
@@ -4960,7 +4960,7 @@ msgstr "Kan du inte använda din autentiseringsapp eller dina återställningsko
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8959,7 +8959,7 @@ msgstr "Early bird"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:91
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Redigera"
@@ -10394,7 +10394,7 @@ msgstr "Misslyckade jobb"
 msgid "Failed to abandon order. Please try again."
 msgstr "Misslyckades med att avbryta ordern. Försök igen."
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Det gick inte att aktivera deltagaren"
 
@@ -10410,7 +10410,7 @@ msgstr "Misslyckades med att tilldela konfiguration"
 msgid "Failed to cancel account deletion"
 msgstr "Det gick inte att avbryta kontoraderingen"
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Misslyckades med att avbryta deltagare"
 
@@ -10596,7 +10596,7 @@ msgstr "Misslyckades med att skicka orderbekräftelsen igen"
 msgid "Failed to resend ticket"
 msgstr "Misslyckades med att skicka biljetten igen"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Misslyckades med att skicka biljettmejl igen"
 
@@ -13208,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Senast utlöst"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Senast använd"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13607,9 +13611,13 @@ msgstr "Annonsen har dragits tillbaka. Din biljett fungerar igen."
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Live"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Pågår"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13853,7 +13861,7 @@ msgstr "Hantera"
 msgid "Manage {0}"
 msgstr "Hantera {0}"
 
-#: src/hooks/useAttendeeActions.tsx:84
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Hantera deltagare"
 
@@ -14084,7 +14092,7 @@ msgstr "Meddelande efter bekräftelse"
 msgid "Message approved successfully"
 msgstr "Meddelande godkänt"
 
-#: src/hooks/useAttendeeActions.tsx:99
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Meddela deltagare"
 
@@ -19781,7 +19789,7 @@ msgstr "Skicka ordermail igen"
 msgid "Resend Ticket"
 msgstr "Skicka biljett igen"
 
-#: src/hooks/useAttendeeActions.tsx:106
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Skicka biljettmail igen"
 
@@ -25524,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Kryssade i sms-rutan i kassan"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "biljett"
 
@@ -25586,7 +25594,7 @@ msgstr "Biljettuppgifter ändrade av en arrangör"
 msgid "Ticket details changed by the buyer"
 msgstr "Biljettuppgifter ändrade av köparen"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "Biljettmejlet har skickats igen till deltagaren"
 

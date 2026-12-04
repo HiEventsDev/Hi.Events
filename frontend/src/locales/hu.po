@@ -1957,7 +1957,7 @@ msgstr "{0} műveletei"
 msgid "Actions for {name}"
 msgstr "Műveletek: {name}"
 
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Aktiválás"
 
@@ -3417,7 +3417,7 @@ msgstr "Elmúlt 18 éves?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Biztos, hogy ez az esemény nem spam? Azonnal közzé lesz téve."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Biztosan aktiválni szeretné ezt a résztvevőt?"
 
@@ -3437,11 +3437,11 @@ msgstr "Biztosan archiválja ezt a szervezőt? Ez a szervező összes eseményé
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Biztosan lemond {count} időpontot? Az érintett résztvevők e-mailben értesítést kapnak."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Biztosan törölni szeretné ezt a résztvevőt? Ez érvényteleníti a jegyét."
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Biztosan törölni szeretné ezt a résztvevőt? Ez érvényteleníti a jegyét, és felszabadítja a(z) {seatLabel} széket, amelyet ezután más is megszerezhet."
 
@@ -3762,7 +3762,7 @@ msgstr "Résztvevő"
 msgid "Attendee {current} of {total}"
 msgstr "{current}. résztvevő / {total}"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee activated"
 msgstr "Résztvevő aktiválva"
 
@@ -3770,7 +3770,7 @@ msgstr "Résztvevő aktiválva"
 msgid "Attendee answers"
 msgstr "Résztvevői válaszok"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee cancelled"
 msgstr "Résztvevő törölve"
 
@@ -4960,7 +4960,7 @@ msgstr "Nem tudja használni a hitelesítő alkalmazást vagy a helyreállítás
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8959,7 +8959,7 @@ msgstr "Korai jegy"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:91
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Szerkesztés"
@@ -10394,7 +10394,7 @@ msgstr "Sikertelen feladatok"
 msgid "Failed to abandon order. Please try again."
 msgstr "A rendelés feladása sikertelen. Kérjük, próbálja újra."
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Nem sikerült aktiválni a résztvevőt"
 
@@ -10410,7 +10410,7 @@ msgstr "A konfiguráció hozzárendelése sikertelen"
 msgid "Failed to cancel account deletion"
 msgstr "Nem sikerült visszavonni a fiók törlését"
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Nem sikerült törölni a résztvevőt."
 
@@ -10596,7 +10596,7 @@ msgstr "A rendelés visszaigazolásának újraküldése sikertelen"
 msgid "Failed to resend ticket"
 msgstr "A jegy újraküldése sikertelen"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Jegy e-mail újraküldése sikertelen"
 
@@ -13208,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Utoljára aktiválva"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Legutóbb használt"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13607,9 +13611,13 @@ msgstr "Hirdetés visszavonva. A jegyed újra érvényes."
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Közzétéve"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Folyamatban"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13853,7 +13861,7 @@ msgstr "Kezelés"
 msgid "Manage {0}"
 msgstr "{0} kezelése"
 
-#: src/hooks/useAttendeeActions.tsx:84
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Résztvevő kezelése"
 
@@ -14084,7 +14092,7 @@ msgstr "Üzenet a megerősítés után"
 msgid "Message approved successfully"
 msgstr "Üzenet sikeresen jóváhagyva"
 
-#: src/hooks/useAttendeeActions.tsx:99
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Üzenet a résztvevőnek"
 
@@ -19781,7 +19789,7 @@ msgstr "Megrendelés e-mail újraküldése"
 msgid "Resend Ticket"
 msgstr "Jegy újraküldése"
 
-#: src/hooks/useAttendeeActions.tsx:106
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Jegy e-mail újraküldése"
 
@@ -25524,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Fizetéskor bejelölte az SMS négyzetet"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "jegy"
 
@@ -25586,7 +25594,7 @@ msgstr "Szervező módosította a jegy adatait"
 msgid "Ticket details changed by the buyer"
 msgstr "A vásárló módosította a jegy adatait"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "Jegy e-mailt újraküldték a résztvevőnek."
 

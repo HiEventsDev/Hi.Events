@@ -1957,7 +1957,7 @@ msgstr "Ações para {0}"
 msgid "Actions for {name}"
 msgstr "Ações para {name}"
 
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Ativar"
 
@@ -2380,7 +2380,7 @@ msgstr "Adicione este registo TXT no seu fornecedor de DNS e depois verifique. O
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:98
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:104
 msgid "Add tickets"
-msgstr "Adicionar ingressos"
+msgstr "Adicionar bilhetes"
 
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:38
 msgid "Add tickets or products to this event to see their sales here."
@@ -3417,7 +3417,7 @@ msgstr "Tem 18 anos ou mais?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Tem a certeza de que este evento não é spam? Será publicado imediatamente."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Tem certeza de que deseja ativar este participante?"
 
@@ -3437,11 +3437,11 @@ msgstr "Tem a certeza de que pretende arquivar este organizador? Isso também ar
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Tem a certeza de que quer cancelar {count} data(s)? Os participantes afetados serão notificados por e-mail."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Tem certeza de que deseja cancelar este participante? Isso anulará o ingresso"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Tem certeza de que deseja cancelar este participante? Isso anulará o ingresso e libertará o lugar {seatLabel}, que poderá então ser ocupado por outra pessoa."
 
@@ -3762,7 +3762,7 @@ msgstr "Participante"
 msgid "Attendee {current} of {total}"
 msgstr "Participante {current} de {total}"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee activated"
 msgstr "Participante ativado"
 
@@ -3770,7 +3770,7 @@ msgstr "Participante ativado"
 msgid "Attendee answers"
 msgstr "Respostas dos participantes"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee cancelled"
 msgstr "Participante cancelado"
 
@@ -4960,7 +4960,7 @@ msgstr "Não consegue usar a sua aplicação de autenticação nem os códigos d
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8959,7 +8959,7 @@ msgstr "Early bird"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:91
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Editar"
@@ -10394,7 +10394,7 @@ msgstr "Trabalhos falhados"
 msgid "Failed to abandon order. Please try again."
 msgstr "Falha ao abandonar o pedido. Por favor, tente novamente."
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Não foi possível ativar o participante"
 
@@ -10410,7 +10410,7 @@ msgstr "Falha ao atribuir configuração"
 msgid "Failed to cancel account deletion"
 msgstr "Falha ao cancelar a eliminação da conta"
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Falha ao cancelar participante"
 
@@ -10596,7 +10596,7 @@ msgstr "Falha ao reenviar confirmação do pedido"
 msgid "Failed to resend ticket"
 msgstr "Falha ao reenviar bilhete"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Falha ao reenviar e-mail do ticket"
 
@@ -13208,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Última ativação"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Usado da última vez"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13607,9 +13611,13 @@ msgstr "Anúncio retirado. O seu bilhete volta a funcionar."
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Publicado"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "A decorrer"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13853,7 +13861,7 @@ msgstr "Gerenciar"
 msgid "Manage {0}"
 msgstr "Gerir {0}"
 
-#: src/hooks/useAttendeeActions.tsx:84
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Gerenciar participante"
 
@@ -13922,7 +13930,7 @@ msgstr "Gerir etiquetas"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:176
 msgid "Manage tickets"
-msgstr "Gerenciar ingressos"
+msgstr "Gerir bilhetes"
 
 #: src/components/routes/event/SoldOutWaitlist/index.tsx:72
 msgid "Manage your event's waitlist, view stats, and offer tickets to attendees."
@@ -14084,7 +14092,7 @@ msgstr "Mensagem após confirmação"
 msgid "Message approved successfully"
 msgstr "Mensagem aprovada com sucesso"
 
-#: src/hooks/useAttendeeActions.tsx:99
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Enviar mensagem ao participante"
 
@@ -19781,7 +19789,7 @@ msgstr "Reenviar e-mail do pedido"
 msgid "Resend Ticket"
 msgstr "Reenviar bilhete"
 
-#: src/hooks/useAttendeeActions.tsx:106
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Reenviar e-mail do bilhete"
 
@@ -21204,7 +21212,7 @@ msgstr "Selecione o nível de mensagens para esta conta. Isto controla os limite
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:246
 msgid "Select Ticket"
-msgstr "Selecione o ingresso"
+msgstr "Selecionar bilhete"
 
 #: src/components/forms/CheckInListForm/index.tsx:121
 #: src/components/modals/SendMessageModal/index.tsx:460
@@ -25524,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Assinalou a caixa de SMS no checkout"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "bilhete"
 
@@ -25586,7 +25594,7 @@ msgstr "Detalhes do bilhete alterados por um organizador"
 msgid "Ticket details changed by the buyer"
 msgstr "Detalhes do bilhete alterados pelo comprador"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "O e-mail do ticket foi reenviado ao participante"
 

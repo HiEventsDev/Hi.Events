@@ -1957,7 +1957,7 @@ msgstr "Thao tác cho {0}"
 msgid "Actions for {name}"
 msgstr "Thao tác cho {name}"
 
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Kích hoạt"
 
@@ -3417,7 +3417,7 @@ msgstr "Bạn đã đủ 18 tuổi chưa?"
 msgid "Are you sure this event is not spam? It will be published immediately."
 msgstr "Bạn có chắc sự kiện này không phải spam? Nó sẽ được xuất bản ngay lập tức."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Bạn có chắc mình muốn kích hoạt người tham dự này không?"
 
@@ -3437,11 +3437,11 @@ msgstr "Bạn có chắc chắn muốn lưu trữ ban tổ chức này không? �
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Bạn có chắc muốn hủy {count} ngày không? Những người tham dự bị ảnh hưởng sẽ được thông báo qua email."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Bạn có chắc mình muốn hủy người tham dự này không? Điều này sẽ làm mất hiệu lực vé của họ"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Bạn có chắc mình muốn hủy người tham dự này không? Điều này sẽ làm mất hiệu lực vé của họ và giải phóng ghế {seatLabel}, ghế này sau đó có thể bị người khác chọn."
 
@@ -3762,7 +3762,7 @@ msgstr "Người tham dự"
 msgid "Attendee {current} of {total}"
 msgstr "Người tham dự {current} / {total}"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee activated"
 msgstr "Đã kích hoạt người tham dự"
 
@@ -3770,7 +3770,7 @@ msgstr "Đã kích hoạt người tham dự"
 msgid "Attendee answers"
 msgstr "Câu trả lời của người tham dự"
 
-#: src/hooks/useAttendeeActions.tsx:64
+#: src/hooks/useAttendeeActions.tsx:62
 msgid "Attendee cancelled"
 msgstr "Đã hủy người tham dự"
 
@@ -4960,7 +4960,7 @@ msgstr "Không dùng được ứng dụng xác thực hoặc mã khôi phục?"
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8959,7 +8959,7 @@ msgstr "Ưu đãi sớm"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:91
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Chỉnh sửa"
@@ -10394,7 +10394,7 @@ msgstr "Công việc thất bại"
 msgid "Failed to abandon order. Please try again."
 msgstr "Không thể hủy đơn hàng. Vui lòng thử lại."
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Không thể kích hoạt người tham dự"
 
@@ -10410,7 +10410,7 @@ msgstr "Không thể chỉ định cấu hình"
 msgid "Failed to cancel account deletion"
 msgstr "Không thể hủy việc xóa tài khoản"
 
-#: src/hooks/useAttendeeActions.tsx:71
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Không thể hủy người tham dự"
 
@@ -10596,7 +10596,7 @@ msgstr "Không thể gửi lại xác nhận đơn hàng"
 msgid "Failed to resend ticket"
 msgstr "Không thể gửi lại vé"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Không thể gửi lại email vé"
 
@@ -13208,6 +13208,10 @@ msgid "Last Triggered"
 msgstr "Trình kích hoạt cuối cùng"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Dùng lần trước"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13607,9 +13611,13 @@ msgstr "Đã gỡ tin đăng. Vé của bạn dùng lại được."
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Đã xuất bản"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Đang diễn ra"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13853,7 +13861,7 @@ msgstr "Quản lý"
 msgid "Manage {0}"
 msgstr "Quản lý {0}"
 
-#: src/hooks/useAttendeeActions.tsx:84
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Quản lý người tham dự"
 
@@ -14084,7 +14092,7 @@ msgstr "Thông báo sau khi xác nhận"
 msgid "Message approved successfully"
 msgstr "Tin nhắn được phê duyệt thành công"
 
-#: src/hooks/useAttendeeActions.tsx:99
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Tin nhắn cho người tham dự"
 
@@ -19781,7 +19789,7 @@ msgstr "Gửi lại email đơn hàng"
 msgid "Resend Ticket"
 msgstr "Gửi lại vé"
 
-#: src/hooks/useAttendeeActions.tsx:106
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Gửi lại email vé"
 
@@ -25524,7 +25532,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Đã đánh dấu ô tin nhắn khi thanh toán"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:113
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "vé"
 
@@ -25586,7 +25594,7 @@ msgstr "Người tổ chức đã thay đổi chi tiết vé"
 msgid "Ticket details changed by the buyer"
 msgstr "Người mua đã thay đổi chi tiết vé"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "Email vé đã được gửi lại với người tham dự"
 
