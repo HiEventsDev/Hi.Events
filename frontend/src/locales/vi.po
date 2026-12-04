@@ -1957,7 +1957,7 @@ msgstr "Thao tác cho {0}"
 msgid "Actions for {name}"
 msgstr "Thao tác cho {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "Activate"
 msgstr "Kích hoạt"
 
@@ -3762,9 +3762,17 @@ msgstr "Người tham dự"
 msgid "Attendee {current} of {total}"
 msgstr "Người tham dự {current} / {total}"
 
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee activated"
+msgstr "Đã kích hoạt người tham dự"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Câu trả lời của người tham dự"
+
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee cancelled"
+msgstr "Đã hủy người tham dự"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Không dùng được ứng dụng xác thực hoặc mã khôi phục?"
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8951,7 +8959,7 @@ msgstr "Ưu đãi sớm"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:91
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Chỉnh sửa"
@@ -10386,7 +10394,7 @@ msgstr "Công việc thất bại"
 msgid "Failed to abandon order. Please try again."
 msgstr "Không thể hủy đơn hàng. Vui lòng thử lại."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to activate attendee"
 msgstr "Không thể kích hoạt người tham dự"
 
@@ -10402,7 +10410,7 @@ msgstr "Không thể chỉ định cấu hình"
 msgid "Failed to cancel account deletion"
 msgstr "Không thể hủy việc xóa tài khoản"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to cancel attendee"
 msgstr "Không thể hủy người tham dự"
 
@@ -13601,7 +13609,7 @@ msgstr "Đã gỡ tin đăng. Vé của bạn dùng lại được."
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
 #: src/utilites/eventSummary.ts:34
 msgid "Live"
-msgstr "Trực tiếp"
+msgstr "Đã xuất bản"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13617,7 +13625,7 @@ msgstr "sự kiện đang diễn ra"
 
 #: src/components/routes/admin/Attribution/index.tsx:116
 msgid "Live Events"
-msgstr "Sự Kiện Trực Tiếp"
+msgstr "Sự kiện đã xuất bản"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:42
 msgid "Live events are unpublished straight away. Accounts with completed orders are anonymised to keep financial records; all others are permanently deleted. The account owner is emailed."
@@ -13845,7 +13853,7 @@ msgstr "Quản lý"
 msgid "Manage {0}"
 msgstr "Quản lý {0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:84
 msgid "Manage attendee"
 msgstr "Quản lý người tham dự"
 
@@ -14076,7 +14084,7 @@ msgstr "Thông báo sau khi xác nhận"
 msgid "Message approved successfully"
 msgstr "Tin nhắn được phê duyệt thành công"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:99
 msgid "Message attendee"
 msgstr "Tin nhắn cho người tham dự"
 
@@ -19206,7 +19214,7 @@ msgstr "Hoàn tiền không thành công"
 
 #: src/hooks/useOrderActions.tsx:137
 msgid "Refund order"
-msgstr "Lệnh hoàn trả"
+msgstr "Hoàn tiền đơn hàng"
 
 #: src/components/modals/RefundOrderModal/index.tsx:197
 msgid "Refund Order {0}"
@@ -19773,7 +19781,7 @@ msgstr "Gửi lại email đơn hàng"
 msgid "Resend Ticket"
 msgstr "Gửi lại vé"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:106
 msgid "Resend ticket email"
 msgstr "Gửi lại email vé"
 
@@ -23414,10 +23422,6 @@ msgstr "Thành công"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Thành công! {0} sẽ nhận một email trong chốc lát."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "{0} Người tham dự thành công"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "Địa chỉ email được xác nhận thành công"
@@ -25520,7 +25524,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Đã đánh dấu ô tin nhắn khi thanh toán"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "ticket"
 msgstr "vé"
 
@@ -25913,7 +25917,7 @@ msgstr "Giờ theo {timezoneAbbr}"
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:47
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:67
 msgid "Times used"
-msgstr "Thời gian được sử dụng"
+msgstr "Số lần sử dụng"
 
 #: src/utilites/lineup.ts:24
 msgid "Timetable"
@@ -27234,8 +27238,12 @@ msgid "Validating your VAT number..."
 msgstr "Đang xác thực số VAT của bạn..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Giá trị"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Tiết kiệm"
 
@@ -28826,7 +28834,7 @@ msgstr "Email công việc"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "Làm việc"
+msgstr "Đang xử lý"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84
@@ -28837,7 +28845,7 @@ msgstr "Làm việc"
 #: src/components/modals/JoinWaitlistModal/index.tsx:207
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
-msgstr "Làm việc ..."
+msgstr "Đang xử lý..."
 
 #: src/ee/crm/components/BulkActionBar/index.tsx:59
 #: src/ee/crm/components/BulkActionBar/index.tsx:69

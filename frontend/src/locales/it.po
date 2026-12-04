@@ -1957,7 +1957,7 @@ msgstr "Azioni per {0}"
 msgid "Actions for {name}"
 msgstr "Azioni per {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "Activate"
 msgstr "Attiva"
 
@@ -3762,9 +3762,17 @@ msgstr "Partecipante"
 msgid "Attendee {current} of {total}"
 msgstr "Partecipante {current} di {total}"
 
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee activated"
+msgstr "Partecipante attivato"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Risposte dei partecipanti"
+
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee cancelled"
+msgstr "Partecipante cancellato"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Non puoi usare l'app di autenticazione o i codici di recupero?"
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -6450,7 +6458,7 @@ msgstr "Collega altri strumenti e il tuo codice a questo account. Una chiave pu√
 #: src/components/modals/PublishEventModal/index.tsx:107
 #: src/components/modals/SendMessageModal/index.tsx:334
 msgid "Connect Stripe"
-msgstr "Connect Stripe"
+msgstr "Connetti Stripe"
 
 #: src/components/modals/PublishEventModal/index.tsx:105
 msgid "Connect Stripe to accept payments"
@@ -8951,7 +8959,7 @@ msgstr "Prevendita"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:91
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Modifica"
@@ -10386,7 +10394,7 @@ msgstr "Lavori non riusciti"
 msgid "Failed to abandon order. Please try again."
 msgstr "Impossibile abbandonare l'ordine. Riprova."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to activate attendee"
 msgstr "Impossibile attivare il partecipante"
 
@@ -10402,7 +10410,7 @@ msgstr "Impossibile assegnare la configurazione"
 msgid "Failed to cancel account deletion"
 msgstr "Impossibile annullare l'eliminazione dell'account"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to cancel attendee"
 msgstr "Impossibile annullare il partecipante"
 
@@ -13204,7 +13212,7 @@ msgstr "Ultimo Attivato"
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
 msgid "Last used"
-msgstr "Usato di recente"
+msgstr "Ultimo utilizzo"
 
 #: src/components/routes/settings/Security/index.tsx:41
 #: src/components/routes/settings/Security/SignInMethods.tsx:205
@@ -13617,7 +13625,7 @@ msgstr "eventi live"
 
 #: src/components/routes/admin/Attribution/index.tsx:116
 msgid "Live Events"
-msgstr "Eventi in Diretta"
+msgstr "Eventi pubblicati"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:42
 msgid "Live events are unpublished straight away. Accounts with completed orders are anonymised to keep financial records; all others are permanently deleted. The account owner is emailed."
@@ -13845,7 +13853,7 @@ msgstr "Gestisci"
 msgid "Manage {0}"
 msgstr "Gestisci {0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:84
 msgid "Manage attendee"
 msgstr "Gestisci partecipante"
 
@@ -14076,7 +14084,7 @@ msgstr "Messaggio dopo la conferma"
 msgid "Message approved successfully"
 msgstr "Messaggio approvato con successo"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:99
 msgid "Message attendee"
 msgstr "Messaggio al partecipante"
 
@@ -19145,7 +19153,7 @@ msgstr "Riferimento"
 
 #: src/components/routes/admin/Attribution/index.tsx:89
 msgid "Referral Accounts"
-msgstr "Account di riferimento"
+msgstr "Account da referral"
 
 #: src/ee/crm/hooks/useResyncAudience.ts:20
 msgid "Refresh"
@@ -19773,7 +19781,7 @@ msgstr "Reinvia email ordine"
 msgid "Resend Ticket"
 msgstr "Reinvia biglietto"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:106
 msgid "Resend ticket email"
 msgstr "Reinvia e-mail del biglietto"
 
@@ -23414,10 +23422,6 @@ msgstr "Successo"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Successo! {0} ricever√† un'email a breve."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Partecipante {0} con successo"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "Indirizzo email confermato con successo"
@@ -25520,7 +25524,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Ha spuntato la casella SMS al checkout"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "ticket"
 msgstr "biglietto"
 
@@ -27234,8 +27238,12 @@ msgid "Validating your VAT number..."
 msgstr "Convalida della tua partita IVA..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Valore"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Economico"
 

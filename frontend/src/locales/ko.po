@@ -1957,7 +1957,7 @@ msgstr "{0} 작업"
 msgid "Actions for {name}"
 msgstr "{name} 작업"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "Activate"
 msgstr "활성화"
 
@@ -3762,9 +3762,17 @@ msgstr "참가자"
 msgid "Attendee {current} of {total}"
 msgstr "참가자 {current}/{total}"
 
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee activated"
+msgstr "참가자가 활성화되었습니다"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "참가자 답변"
+
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee cancelled"
+msgstr "참가자가 취소되었습니다"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "인증 앱이나 복구 코드를 사용할 수 없나요?"
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8951,7 +8959,7 @@ msgstr "얼리버드"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:91
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "수정"
@@ -10386,7 +10394,7 @@ msgstr "실패한 작업"
 msgid "Failed to abandon order. Please try again."
 msgstr "주문 중단 처리에 실패했습니다. 다시 시도해 주세요."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to activate attendee"
 msgstr "참석자를 활성화하지 못했습니다"
 
@@ -10402,7 +10410,7 @@ msgstr "설정 적용에 실패했습니다"
 msgid "Failed to cancel account deletion"
 msgstr "계정 삭제를 취소하지 못했습니다"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to cancel attendee"
 msgstr "참가자 취소에 실패했습니다"
 
@@ -13617,7 +13625,7 @@ msgstr "개 라이브 이벤트"
 
 #: src/components/routes/admin/Attribution/index.tsx:116
 msgid "Live Events"
-msgstr "진행 중인 이벤트"
+msgstr "공개된 이벤트"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:42
 msgid "Live events are unpublished straight away. Accounts with completed orders are anonymised to keep financial records; all others are permanently deleted. The account owner is emailed."
@@ -13845,7 +13853,7 @@ msgstr "관리"
 msgid "Manage {0}"
 msgstr "{0} 관리"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:84
 msgid "Manage attendee"
 msgstr "참가자 관리"
 
@@ -14076,7 +14084,7 @@ msgstr "확인 후 메시지"
 msgid "Message approved successfully"
 msgstr "메시지가 성공적으로 승인되었습니다"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:99
 msgid "Message attendee"
 msgstr "참가자에게 메시지"
 
@@ -19773,7 +19781,7 @@ msgstr "주문 이메일 재발송"
 msgid "Resend Ticket"
 msgstr "티켓 재발송"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:106
 msgid "Resend ticket email"
 msgstr "티켓 이메일 재발송"
 
@@ -23414,10 +23422,6 @@ msgstr "성공"
 msgid "Success! {0} will receive an email shortly."
 msgstr "성공! {0}에게 곧 이메일이 발송됩니다."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "참가자를 성공적으로 {0}했습니다"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "이메일 주소가 성공적으로 확인되었습니다"
@@ -25520,7 +25524,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "결제 시 문자 메시지 상자를 체크함"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "ticket"
 msgstr "티켓"
 
@@ -27234,10 +27238,14 @@ msgid "Validating your VAT number..."
 msgstr "부가가치세 번호 검증 중..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
 msgid "Value"
-msgstr "일반"
+msgstr "값"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
+msgid "Value"
+msgstr "이코노미"
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:63
 #: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:105
@@ -28826,7 +28834,7 @@ msgstr "회사 이메일"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "작동 중"
+msgstr "처리 중"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84
@@ -28837,7 +28845,7 @@ msgstr "작동 중"
 #: src/components/modals/JoinWaitlistModal/index.tsx:207
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
-msgstr "작동 중..."
+msgstr "처리 중..."
 
 #: src/ee/crm/components/BulkActionBar/index.tsx:59
 #: src/ee/crm/components/BulkActionBar/index.tsx:69

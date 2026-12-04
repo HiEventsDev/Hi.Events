@@ -1957,7 +1957,7 @@ msgstr "{0} műveletei"
 msgid "Actions for {name}"
 msgstr "Műveletek: {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "Activate"
 msgstr "Aktiválás"
 
@@ -3762,9 +3762,17 @@ msgstr "Résztvevő"
 msgid "Attendee {current} of {total}"
 msgstr "{current}. résztvevő / {total}"
 
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee activated"
+msgstr "Résztvevő aktiválva"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Résztvevői válaszok"
+
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee cancelled"
+msgstr "Résztvevő törölve"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Nem tudja használni a hitelesítő alkalmazást vagy a helyreállítás
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8934,7 +8942,7 @@ msgstr "Elővásárlás: {titles}"
 #: src/components/common/CapacityHelp/index.tsx:41
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:178
 msgid "Early bird"
-msgstr "Korai madár"
+msgstr "Korai jegy"
 
 #: src/components/common/DesignerShell/index.tsx:90
 #: src/components/common/LocationPicker/index.tsx:197
@@ -8951,7 +8959,7 @@ msgstr "Korai madár"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:91
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Szerkesztés"
@@ -10386,7 +10394,7 @@ msgstr "Sikertelen feladatok"
 msgid "Failed to abandon order. Please try again."
 msgstr "A rendelés feladása sikertelen. Kérjük, próbálja újra."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to activate attendee"
 msgstr "Nem sikerült aktiválni a résztvevőt"
 
@@ -10402,7 +10410,7 @@ msgstr "A konfiguráció hozzárendelése sikertelen"
 msgid "Failed to cancel account deletion"
 msgstr "Nem sikerült visszavonni a fiók törlését"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to cancel attendee"
 msgstr "Nem sikerült törölni a résztvevőt."
 
@@ -13601,7 +13609,7 @@ msgstr "Hirdetés visszavonva. A jegyed újra érvényes."
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
 #: src/utilites/eventSummary.ts:34
 msgid "Live"
-msgstr "Élő"
+msgstr "Közzétéve"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13617,7 +13625,7 @@ msgstr "élő esemény"
 
 #: src/components/routes/admin/Attribution/index.tsx:116
 msgid "Live Events"
-msgstr "Élő események"
+msgstr "Közzétett események"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:42
 msgid "Live events are unpublished straight away. Accounts with completed orders are anonymised to keep financial records; all others are permanently deleted. The account owner is emailed."
@@ -13845,7 +13853,7 @@ msgstr "Kezelés"
 msgid "Manage {0}"
 msgstr "{0} kezelése"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:84
 msgid "Manage attendee"
 msgstr "Résztvevő kezelése"
 
@@ -14076,7 +14084,7 @@ msgstr "Üzenet a megerősítés után"
 msgid "Message approved successfully"
 msgstr "Üzenet sikeresen jóváhagyva"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:99
 msgid "Message attendee"
 msgstr "Üzenet a résztvevőnek"
 
@@ -19773,7 +19781,7 @@ msgstr "Megrendelés e-mail újraküldése"
 msgid "Resend Ticket"
 msgstr "Jegy újraküldése"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:106
 msgid "Resend ticket email"
 msgstr "Jegy e-mail újraküldése"
 
@@ -23414,10 +23422,6 @@ msgstr "Sikeres"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Sikeres! {0} hamarosan e-mailt kap."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Sikeresen {0} résztvevő"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "E-mail cím sikeresen megerősítve"
@@ -25520,7 +25524,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Fizetéskor bejelölte az SMS négyzetet"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "ticket"
 msgstr "jegy"
 
@@ -27234,8 +27238,12 @@ msgid "Validating your VAT number..."
 msgstr "ÁFA szám érvényesítése..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Érték"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Kedvezményes"
 
@@ -28826,7 +28834,7 @@ msgstr "Munkahelyi e-mail-cím"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "Dolgozik"
+msgstr "Folyamatban"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84
@@ -28837,7 +28845,7 @@ msgstr "Dolgozik"
 #: src/components/modals/JoinWaitlistModal/index.tsx:207
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
-msgstr "Dolgozik..."
+msgstr "Folyamatban..."
 
 #: src/ee/crm/components/BulkActionBar/index.tsx:59
 #: src/ee/crm/components/BulkActionBar/index.tsx:69

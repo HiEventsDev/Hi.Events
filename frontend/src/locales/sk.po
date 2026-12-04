@@ -1957,7 +1957,7 @@ msgstr "Akcie pre {0}"
 msgid "Actions for {name}"
 msgstr "Akcie pre {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "Activate"
 msgstr "Aktivovať"
 
@@ -3762,9 +3762,17 @@ msgstr "Účastník"
 msgid "Attendee {current} of {total}"
 msgstr "Účastník {current} z {total}"
 
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee activated"
+msgstr "Účastník aktivovaný"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Odpovede účastníkov"
+
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee cancelled"
+msgstr "Účastník zrušený"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Nemôžete použiť overovaciu aplikáciu ani záložné kódy?"
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -5343,7 +5351,7 @@ msgstr "Platby"
 
 #: src/constants/eventCategories.ts:24
 msgid "Charity"
-msgstr "Charitatívna organizácia"
+msgstr "Charita"
 
 #: src/ee/crm/components/CheckAddressesModal/index.tsx:107
 msgid "Check"
@@ -8934,7 +8942,7 @@ msgstr "Prednostný prístup: {titles}"
 #: src/components/common/CapacityHelp/index.tsx:41
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:178
 msgid "Early bird"
-msgstr "Skorý vtáčik"
+msgstr "Early bird"
 
 #: src/components/common/DesignerShell/index.tsx:90
 #: src/components/common/LocationPicker/index.tsx:197
@@ -8951,7 +8959,7 @@ msgstr "Skorý vtáčik"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:91
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Upraviť"
@@ -10386,7 +10394,7 @@ msgstr "Neúspešné úlohy"
 msgid "Failed to abandon order. Please try again."
 msgstr "Nepodarilo sa opustiť objednávku. Skúste to znovu."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to activate attendee"
 msgstr "Účastníka sa nepodarilo aktivovať"
 
@@ -10402,7 +10410,7 @@ msgstr "Nepodarilo sa priradiť konfiguráciu"
 msgid "Failed to cancel account deletion"
 msgstr "Zrušenie odstránenia účtu zlyhalo"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to cancel attendee"
 msgstr "Nepodarilo sa zrušiť účastníka"
 
@@ -13617,7 +13625,7 @@ msgstr "aktívnych udalostí"
 
 #: src/components/routes/admin/Attribution/index.tsx:116
 msgid "Live Events"
-msgstr "Živé udalosti"
+msgstr "Aktívne udalosti"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:42
 msgid "Live events are unpublished straight away. Accounts with completed orders are anonymised to keep financial records; all others are permanently deleted. The account owner is emailed."
@@ -13845,7 +13853,7 @@ msgstr "Spravovať"
 msgid "Manage {0}"
 msgstr "Spravovať {0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:84
 msgid "Manage attendee"
 msgstr "Spravovať účastníka"
 
@@ -14076,7 +14084,7 @@ msgstr "Správa po potvrdení"
 msgid "Message approved successfully"
 msgstr "Správa bola úspešne schválená"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:99
 msgid "Message attendee"
 msgstr "Správa účastníkovi"
 
@@ -19145,7 +19153,7 @@ msgstr "Referencia"
 
 #: src/components/routes/admin/Attribution/index.tsx:89
 msgid "Referral Accounts"
-msgstr "Referenčné účty"
+msgstr "Účty z odporúčaní"
 
 #: src/ee/crm/hooks/useResyncAudience.ts:20
 msgid "Refresh"
@@ -19773,7 +19781,7 @@ msgstr "Znovu odoslať e-mail objednávky"
 msgid "Resend Ticket"
 msgstr "Znovu odoslať lístok"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:106
 msgid "Resend ticket email"
 msgstr "Znovu odoslať e-mail s lístkom"
 
@@ -23414,10 +23422,6 @@ msgstr "Úspech"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Úspech! {0} čoskoro dostane e-mail."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Účastník bol úspešne {0}"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "E-mailová adresa bola úspešne potvrdená"
@@ -25520,7 +25524,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Pri platbe zaškrtol(a) políčko SMS"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "ticket"
 msgstr "lístok"
 
@@ -27234,8 +27238,12 @@ msgid "Validating your VAT number..."
 msgstr "Overovanie čísla DPH..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Hodnota"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Úsporné"
 
@@ -28826,7 +28834,7 @@ msgstr "Pracovný e-mail"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "Pracuje"
+msgstr "Spracúva sa"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84
@@ -28837,7 +28845,7 @@ msgstr "Pracuje"
 #: src/components/modals/JoinWaitlistModal/index.tsx:207
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
-msgstr "Pracuje..."
+msgstr "Spracúva sa..."
 
 #: src/ee/crm/components/BulkActionBar/index.tsx:59
 #: src/ee/crm/components/BulkActionBar/index.tsx:69

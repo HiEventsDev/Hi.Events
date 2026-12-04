@@ -1957,7 +1957,7 @@ msgstr "Ενέργειες για {0}"
 msgid "Actions for {name}"
 msgstr "Ενέργειες για {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "Activate"
 msgstr "Ενεργοποίηση"
 
@@ -3762,9 +3762,17 @@ msgstr "Συμμετέχων"
 msgid "Attendee {current} of {total}"
 msgstr "Συμμετέχων {current} από {total}"
 
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee activated"
+msgstr "Ο συμμετέχων ενεργοποιήθηκε"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Απαντήσεις συμμετεχόντων"
+
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee cancelled"
+msgstr "Ο συμμετέχων ακυρώθηκε"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Δεν μπορείτε να χρησιμοποιήσετε την εφ�
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8951,7 +8959,7 @@ msgstr "Πρώιμη αγορά"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:91
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Επεξεργασία"
@@ -10386,7 +10394,7 @@ msgstr "Αποτυχημένες Εργασίες"
 msgid "Failed to abandon order. Please try again."
 msgstr "Αποτυχία εγκατάλειψης παραγγελίας. Παρακαλώ δοκιμάστε ξανά."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to activate attendee"
 msgstr "Αποτυχία ενεργοποίησης συμμετέχοντα"
 
@@ -10402,7 +10410,7 @@ msgstr "Αποτυχία ανάθεσης ρύθμισης"
 msgid "Failed to cancel account deletion"
 msgstr "Αποτυχία ακύρωσης της διαγραφής λογαριασμού"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to cancel attendee"
 msgstr "Αποτυχία ακύρωσης συμμετέχοντα"
 
@@ -13845,7 +13853,7 @@ msgstr "Διαχείριση"
 msgid "Manage {0}"
 msgstr "Διαχείριση: {0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:84
 msgid "Manage attendee"
 msgstr "Διαχείριση συμμετέχοντα"
 
@@ -14076,7 +14084,7 @@ msgstr "Μήνυμα μετά την επιβεβαίωση"
 msgid "Message approved successfully"
 msgstr "Το μήνυμα εγκρίθηκε επιτυχώς"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:99
 msgid "Message attendee"
 msgstr "Αποστολή μηνύματος σε συμμετέχοντα"
 
@@ -19773,7 +19781,7 @@ msgstr "Επαναποστολή email παραγγελίας"
 msgid "Resend Ticket"
 msgstr "Επαναποστολή Εισιτηρίου"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:106
 msgid "Resend ticket email"
 msgstr "Επαναποστολή email εισιτηρίου"
 
@@ -23414,10 +23422,6 @@ msgstr "Επιτυχία"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Επιτυχία! Το {0} θα λάβει email σύντομα."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Επιτυχής {0} συμμετέχοντα"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "Επιτυχής επιβεβαίωση διεύθυνσης email"
@@ -25520,7 +25524,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Επέλεξε το πλαίσιο SMS στην ολοκλήρωση αγοράς"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "ticket"
 msgstr "εισιτήριο"
 
@@ -27234,8 +27238,12 @@ msgid "Validating your VAT number..."
 msgstr "Επαλήθευση αριθμού ΦΠΑ..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Τιμή"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Οικονομική"
 
@@ -28826,7 +28834,7 @@ msgstr "Επαγγελματικό email"
 
 #: src/components/modals/CreateAttendeeModal/index.tsx:337
 msgid "Working"
-msgstr "Εργασία"
+msgstr "Επεξεργασία"
 
 #: src/components/forms/ProductForm/ProductDrawer.tsx:146
 #: src/components/forms/QuestionForm/QuestionDrawer.tsx:84

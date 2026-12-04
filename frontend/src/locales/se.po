@@ -1957,7 +1957,7 @@ msgstr "Åtgärder för {0}"
 msgid "Actions for {name}"
 msgstr "Åtgärder för {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "Activate"
 msgstr "Aktivera"
 
@@ -3762,9 +3762,17 @@ msgstr "Deltagare"
 msgid "Attendee {current} of {total}"
 msgstr "Deltagare {current} av {total}"
 
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee activated"
+msgstr "Deltagare aktiverad"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Deltagarsvar"
+
+#: src/hooks/useAttendeeActions.tsx:64
+msgid "Attendee cancelled"
+msgstr "Deltagare avbokad"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -4952,7 +4960,7 @@ msgstr "Kan du inte använda din autentiseringsapp eller dina återställningsko
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
 #: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -8951,7 +8959,7 @@ msgstr "Early bird"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:91
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Redigera"
@@ -10386,7 +10394,7 @@ msgstr "Misslyckade jobb"
 msgid "Failed to abandon order. Please try again."
 msgstr "Misslyckades med att avbryta ordern. Försök igen."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to activate attendee"
 msgstr "Det gick inte att aktivera deltagaren"
 
@@ -10402,7 +10410,7 @@ msgstr "Misslyckades med att tilldela konfiguration"
 msgid "Failed to cancel account deletion"
 msgstr "Det gick inte att avbryta kontoraderingen"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:71
 msgid "Failed to cancel attendee"
 msgstr "Misslyckades med att avbryta deltagare"
 
@@ -13845,7 +13853,7 @@ msgstr "Hantera"
 msgid "Manage {0}"
 msgstr "Hantera {0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:84
 msgid "Manage attendee"
 msgstr "Hantera deltagare"
 
@@ -14076,7 +14084,7 @@ msgstr "Meddelande efter bekräftelse"
 msgid "Message approved successfully"
 msgstr "Meddelande godkänt"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:99
 msgid "Message attendee"
 msgstr "Meddela deltagare"
 
@@ -19773,7 +19781,7 @@ msgstr "Skicka ordermail igen"
 msgid "Resend Ticket"
 msgstr "Skicka biljett igen"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:106
 msgid "Resend ticket email"
 msgstr "Skicka biljettmail igen"
 
@@ -23414,10 +23422,6 @@ msgstr "Lyckades"
 msgid "Success! {0} will receive an email shortly."
 msgstr "Klart! {0} kommer snart att få ett e-postmeddelande."
 
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Lyckades {0} deltagare"
-
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
 msgstr "E-postadressen bekräftades"
@@ -25520,7 +25524,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Kryssade i sms-rutan i kassan"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:113
 msgid "ticket"
 msgstr "biljett"
 
@@ -27234,8 +27238,12 @@ msgid "Validating your VAT number..."
 msgstr "Validerar ditt momsregistreringsnummer..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Värde"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Budget"
 

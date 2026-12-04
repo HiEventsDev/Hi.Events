@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {useAccess} from "./useAccess.ts";
-import {t, Trans} from "@lingui/macro";
+import {t} from "@lingui/macro";
 import {useDisclosure} from "@mantine/hooks";
 import {notifications} from "@mantine/notifications";
 import {IconMailForward, IconPencil, IconSend, IconTrash, IconUserCog} from "@tabler/icons-react";
@@ -61,11 +61,7 @@ export const useAttendeeActions = ({eventId, onManage, onEdit}: UseAttendeeActio
             }, {
                 onSuccess: () => {
                     notifications.show({
-                        message: (
-                            <Trans>
-                                Successfully {isReactivating ? 'activated' : 'cancelled'} attendee
-                            </Trans>
-                        ),
+                        message: isReactivating ? t`Attendee activated` : t`Attendee cancelled`,
                         color: 'green',
                     });
                 },
