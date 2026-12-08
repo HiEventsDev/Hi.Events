@@ -4,7 +4,7 @@ import {NavLink} from "react-router";
 import {OccurrenceSelect} from "../OccurrenceSelect";
 import {IconEyeOff} from "@tabler/icons-react";
 import {Event, EventOccurrence} from '../../../types.ts';
-import {getEventCategories} from "../../../constants/eventCategories.ts";
+import {useEventCategories} from "../../../constants/eventCategories.ts";
 import {WidgetEventsLayout, WidgetOpenIn, WidgetSettings, WidgetType} from "../../../utilites/widgetConfig.ts";
 import {SectionsPicker} from "./SectionsPicker.tsx";
 import {useAccess} from "../../../hooks/useAccess.ts";
@@ -171,7 +171,10 @@ export const LayoutPicker = ({settings, update, disabled}: FieldsProps & { disab
     </div>
 );
 
-export const EventListFields = ({settings, update}: FieldsProps) => (
+export const EventListFields = ({settings, update}: FieldsProps) => {
+    const eventCategories = useEventCategories();
+
+    return (
     <>
         <div className={classes.inputRow}>
             <Select
@@ -179,7 +182,7 @@ export const EventListFields = ({settings, update}: FieldsProps) => (
                 size="sm"
                 placeholder={t`All events`}
                 clearable
-                data={getEventCategories().map(category => ({value: category.id, label: category.name}))}
+                data={eventCategories.map(category => ({value: category.id, label: category.name}))}
                 value={settings.event_category ?? null}
                 onChange={(value) => update({event_category: value ?? undefined})}
             />
@@ -212,7 +215,8 @@ export const EventListFields = ({settings, update}: FieldsProps) => (
             onChange={(event) => update({show_past: event.currentTarget.checked})}
         />
     </>
-);
+    );
+};
 
 interface LineupNoticeProps {
     type: WidgetType;

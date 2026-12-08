@@ -74,6 +74,7 @@ use HiEvents\Repository\Eloquent\CapacityAssignmentRepository;
 use HiEvents\Repository\Eloquent\CheckInListRepository;
 use HiEvents\Repository\Eloquent\EmailDeliveryRepository;
 use HiEvents\Repository\Eloquent\EmailTemplateRepository;
+use HiEvents\Repository\Eloquent\EventCategoryRepository;
 use HiEvents\Repository\Eloquent\EventDailyStatisticRepository;
 use HiEvents\Repository\Eloquent\EventLineupEntryRepository;
 use HiEvents\Repository\Eloquent\EventLocationRepository;
@@ -158,6 +159,7 @@ use HiEvents\Repository\Interfaces\CapacityAssignmentRepositoryInterface;
 use HiEvents\Repository\Interfaces\CheckInListRepositoryInterface;
 use HiEvents\Repository\Interfaces\EmailDeliveryRepositoryInterface;
 use HiEvents\Repository\Interfaces\EmailTemplateRepositoryInterface;
+use HiEvents\Repository\Interfaces\EventCategoryRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventDailyStatisticRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventLineupEntryRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventLocationRepositoryInterface;
@@ -318,6 +320,7 @@ class RepositoryServiceProvider extends ServiceProvider
         AccountMessagingTierRepositoryInterface::class => AccountMessagingTierRepository::class,
         AccountSubscriptionRepositoryInterface::class => AccountSubscriptionRepository::class,
         AnnouncementRepositoryInterface::class => AnnouncementRepository::class,
+        EventCategoryRepositoryInterface::class => EventCategoryRepository::class,
         AnnouncementUserRepositoryInterface::class => AnnouncementUserRepository::class,
         FeatureTipDismissalRepositoryInterface::class => FeatureTipDismissalRepository::class,
         WaitlistEntryRepositoryInterface::class => WaitlistEntryRepository::class,

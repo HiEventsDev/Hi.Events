@@ -286,6 +286,13 @@ const routes: RouteObject[] = [
                 }
             },
             {
+                path: "event-categories",
+                async lazy() {
+                    const EventCategories = await import("./components/routes/admin/EventCategories");
+                    return { Component: EventCategories.default };
+                }
+            },
+            {
                 path: "announcements",
                 async lazy() {
                     const Announcements = await import("./components/routes/admin/Announcements");

@@ -11,7 +11,7 @@ import {useCreateEvent} from "../../../mutations/useCreateEvent.ts";
 import {useCreateOrganizer} from "../../../mutations/useCreateOrganizer.ts";
 import {useGetAccount} from "../../../queries/useGetAccount.ts";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler.tsx";
-import {getEventCategories} from "../../../constants/eventCategories.ts";
+import {useEventCategories} from "../../../constants/eventCategories.ts";
 import {organizerCurrencyOptions} from "../../forms/OrganizerForm";
 import {timezones} from "../../../../data/timezones.ts";
 import {getDateTimePickerFormat, getTimePickerFormat} from "../../../utilites/dates.ts";
@@ -58,6 +58,7 @@ const formatPreviewDate = (value: string | Date | null): string => {
 };
 
 export const FirstEventStep = ({user, organizer, stepLabel, onPreviewChange}: FirstEventStepProps) => {
+    const eventCategories = useEventCategories();
     const navigate = useNavigate();
     const organizerMutation = useCreateOrganizer();
     const eventMutation = useCreateEvent();
@@ -244,7 +245,7 @@ export const FirstEventStep = ({user, organizer, stepLabel, onPreviewChange}: Fi
                     {...form.getInputProps('category')}
                     label={t`Category`}
                     placeholder={t`Optional`}
-                    data={getEventCategories().map((category) => ({value: category.id, label: category.name}))}
+                    data={eventCategories.map((category) => ({value: category.id, label: category.name}))}
                     searchable
                     clearable
                     disabled={isPending}

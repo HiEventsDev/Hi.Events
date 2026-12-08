@@ -4248,6 +4248,39 @@
         "security": []
       }
     },
+    "/public/event-categories": {
+      "get": {
+        "operationId": "common.getEventCategoriesPublicAction",
+        "summary": "Get Event Categories (public)",
+        "tags": [
+          "Common"
+        ],
+        "responses": {
+          "200": {
+            "description": "Array of `EventCategoryResourcePublic`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EventCategoryResourcePublic"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
     "/public/color-themes": {
       "get": {
         "operationId": "common.getColorThemesAction",
@@ -31749,33 +31782,6 @@
             "type": [
               "string",
               "null"
-            ],
-            "enum": [
-              "SOCIAL",
-              "FAMILY",
-              "HOBBIES",
-              "FOOD_DRINK",
-              "WELLNESS",
-              "SPIRITUALITY",
-              "OUTDOORS",
-              "TOURS",
-              "CHARITY",
-              "MUSIC",
-              "ART",
-              "COMEDY",
-              "THEATER",
-              "FILM",
-              "DANCE",
-              "BUSINESS",
-              "TECH",
-              "EDUCATION",
-              "WORKSHOP",
-              "SPORTS",
-              "FESTIVAL",
-              "SEASONAL",
-              "NIGHTLIFE",
-              "OTHER",
-              null
             ]
           },
           "attributes": {
@@ -32476,6 +32482,33 @@
           "occurrence_cancellation"
         ],
         "title": "EmailTemplateType"
+      },
+      "EventCategoryResourcePublic": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "emoji": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "terminology": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name",
+          "emoji",
+          "terminology"
+        ],
+        "title": "EventCategoryResourcePublic"
       },
       "EventLineupResource": {
         "type": "object",
@@ -40872,33 +40905,6 @@
             "type": [
               "string",
               "null"
-            ],
-            "enum": [
-              "SOCIAL",
-              "FAMILY",
-              "HOBBIES",
-              "FOOD_DRINK",
-              "WELLNESS",
-              "SPIRITUALITY",
-              "OUTDOORS",
-              "TOURS",
-              "CHARITY",
-              "MUSIC",
-              "ART",
-              "COMEDY",
-              "THEATER",
-              "FILM",
-              "DANCE",
-              "BUSINESS",
-              "TECH",
-              "EDUCATION",
-              "WORKSHOP",
-              "SPORTS",
-              "FESTIVAL",
-              "SEASONAL",
-              "NIGHTLIFE",
-              "OTHER",
-              null
             ]
           },
           "attributes": {
@@ -42273,33 +42279,6 @@
                 "type": [
                   "string",
                   "null"
-                ],
-                "enum": [
-                  "SOCIAL",
-                  "FAMILY",
-                  "HOBBIES",
-                  "FOOD_DRINK",
-                  "WELLNESS",
-                  "SPIRITUALITY",
-                  "OUTDOORS",
-                  "TOURS",
-                  "CHARITY",
-                  "MUSIC",
-                  "ART",
-                  "COMEDY",
-                  "THEATER",
-                  "FILM",
-                  "DANCE",
-                  "BUSINESS",
-                  "TECH",
-                  "EDUCATION",
-                  "WORKSHOP",
-                  "SPORTS",
-                  "FESTIVAL",
-                  "SEASONAL",
-                  "NIGHTLIFE",
-                  "OTHER",
-                  null
                 ]
               },
               "show_past": {
@@ -42913,33 +42892,6 @@
                 "type": [
                   "string",
                   "null"
-                ],
-                "enum": [
-                  "SOCIAL",
-                  "FAMILY",
-                  "HOBBIES",
-                  "FOOD_DRINK",
-                  "WELLNESS",
-                  "SPIRITUALITY",
-                  "OUTDOORS",
-                  "TOURS",
-                  "CHARITY",
-                  "MUSIC",
-                  "ART",
-                  "COMEDY",
-                  "THEATER",
-                  "FILM",
-                  "DANCE",
-                  "BUSINESS",
-                  "TECH",
-                  "EDUCATION",
-                  "WORKSHOP",
-                  "SPORTS",
-                  "FESTIVAL",
-                  "SEASONAL",
-                  "NIGHTLIFE",
-                  "OTHER",
-                  null
                 ]
               },
               "show_past": {

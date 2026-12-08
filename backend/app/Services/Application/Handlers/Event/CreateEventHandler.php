@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace HiEvents\Services\Application\Handlers\Event;
 
-use HiEvents\DomainObjects\Enums\EventCategory;
+use HiEvents\DomainObjects\EventCategoryDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\Generated\EventDomainObjectAbstract;
@@ -60,7 +60,7 @@ class CreateEventHandler
             ->setAttributes($eventData->attributes?->toArray())
             ->setTimezone($eventData->timezone ?? $organizer->getTimezone())
             ->setCurrency($eventData->currency ?? $organizer->getCurrency())
-            ->setCategory($eventData->category?->value ?? EventCategory::OTHER->value)
+            ->setCategory($eventData->category ?? EventCategoryDomainObject::FALLBACK_KEY)
             ->setStatus($eventData->status)
             ->setType($eventData->type?->name)
             ->setEventSettings($eventData->event_settings);

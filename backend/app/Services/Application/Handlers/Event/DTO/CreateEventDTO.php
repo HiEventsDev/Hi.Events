@@ -5,7 +5,6 @@ namespace HiEvents\Services\Application\Handlers\Event\DTO;
 use HiEvents\DataTransferObjects\Attributes\CollectionOf;
 use HiEvents\DataTransferObjects\AttributesDTO;
 use HiEvents\DataTransferObjects\BaseDTO;
-use HiEvents\DomainObjects\Enums\EventCategory;
 use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Services\Application\Handlers\EventSettings\DTO\UpdateEventSettingsDTO;
@@ -27,7 +26,7 @@ class CreateEventDTO extends BaseDTO
         public readonly ?Collection $attributes = null,
         public readonly ?string $timezone = null,
         public readonly ?string $currency = null,
-        public readonly ?EventCategory $category = null,
+        public readonly ?string $category = null,
         public readonly ?EventLocationData $event_location = null,
         public readonly ?string $status = EventStatus::DRAFT->name,
         public readonly ?EventType $type = EventType::SINGLE,

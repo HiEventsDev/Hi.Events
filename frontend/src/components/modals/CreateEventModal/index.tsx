@@ -14,7 +14,7 @@ import {IconArrowLeft, IconCalendarEvent, IconRepeat, IconWorld, IconX} from "@t
 import classes from "./CreateEventModal.module.scss";
 import {OrganizerCreateForm} from "../../forms/OrganizerForm";
 import dayjs from "dayjs";
-import {getEventCategories} from "../../../constants/eventCategories.ts";
+import {useEventCategories} from "../../../constants/eventCategories.ts";
 import {currencies} from "../../../../data/currencies.ts";
 import {timezones} from "../../../../data/timezones.ts";
 import {htmlToText} from "../../../utilites/helpers.ts";
@@ -64,6 +64,7 @@ const currencyOptions: ChipSelectOption[] = Object.entries(currencies).map(([nam
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 export const CreateEventModal = ({onClose, organizerId}: CreateEventModalProps) => {
+    const eventCategories = useEventCategories();
     const errorHandler = useFormErrorResponseHandler();
     const navigate = useNavigate();
     const isMobile = useMediaQuery('(max-width: 600px)');
@@ -217,7 +218,7 @@ export const CreateEventModal = ({onClose, organizerId}: CreateEventModalProps) 
     const isRecurring = form.values.type === EventType.RECURRING;
     const selectedOrganizer = organizers.find((organizer) => String(organizer.id) === form.values.organizer_id);
 
-    const categoryOptions: ChipSelectOption[] = getEventCategories().map((category) => ({
+    const categoryOptions: ChipSelectOption[] = eventCategories.map((category) => ({
         value: category.id,
         label: `${category.emoji} ${category.name}`,
     }));

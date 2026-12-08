@@ -12,6 +12,7 @@ use HiEvents\DomainObjects\OrganizerSettingDomainObject;
 use HiEvents\Enterprise\BoxOffice\Repository\Interfaces\BoxOfficeRepositoryInterface;
 use HiEvents\Exceptions\OrganizerNotFoundException;
 use HiEvents\Repository\Interfaces\CheckInListRepositoryInterface;
+use HiEvents\Repository\Interfaces\EventCategoryRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventOccurrenceRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
@@ -54,6 +55,8 @@ class CreateEventServiceTest extends TestCase
 
     private BoxOfficeRepositoryInterface $boxOfficeRepository;
 
+    private EventCategoryRepositoryInterface $eventCategoryRepository;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -70,6 +73,8 @@ class CreateEventServiceTest extends TestCase
         $this->occurrenceRepository = Mockery::mock(EventOccurrenceRepositoryInterface::class);
         $this->checkInListRepository = Mockery::mock(CheckInListRepositoryInterface::class);
         $this->boxOfficeRepository = Mockery::mock(BoxOfficeRepositoryInterface::class);
+        $this->eventCategoryRepository = Mockery::mock(EventCategoryRepositoryInterface::class);
+        $this->eventCategoryRepository->shouldReceive('findFirstWhere')->andReturnNull();
 
         $this->createEventService = new CreateEventService(
             $this->eventRepository,
@@ -84,6 +89,7 @@ class CreateEventServiceTest extends TestCase
             $this->occurrenceRepository,
             $this->checkInListRepository,
             $this->boxOfficeRepository,
+            $this->eventCategoryRepository,
         );
     }
 

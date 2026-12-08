@@ -1,6 +1,5 @@
 <?php
 
-use HiEvents\DomainObjects\Enums\EventCategory;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
@@ -8,7 +7,32 @@ return new class extends Migration
 {
     public function up(): void
     {
-        $values = EventCategory::valuesArray();
+        $values = [
+            'SOCIAL',
+            'FAMILY',
+            'HOBBIES',
+            'FOOD_DRINK',
+            'WELLNESS',
+            'SPIRITUALITY',
+            'OUTDOORS',
+            'TOURS',
+            'CHARITY',
+            'MUSIC',
+            'ART',
+            'COMEDY',
+            'THEATER',
+            'FILM',
+            'DANCE',
+            'BUSINESS',
+            'TECH',
+            'EDUCATION',
+            'WORKSHOP',
+            'SPORTS',
+            'FESTIVAL',
+            'SEASONAL',
+            'NIGHTLIFE',
+            'OTHER',
+        ];
         $quoted = implode(', ', array_map(fn ($v) => "'".$v."'", $values));
 
         DB::statement('ALTER TABLE events DROP CONSTRAINT IF EXISTS events_category_check');
