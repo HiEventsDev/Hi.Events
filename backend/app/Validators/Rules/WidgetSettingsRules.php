@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace HiEvents\Validators\Rules;
 
-use HiEvents\DomainObjects\Enums\EventCategory;
 use HiEvents\DomainObjects\Enums\HomepageFontFamily;
 use HiEvents\DomainObjects\Enums\WidgetType;
 use HiEvents\Locale;
@@ -83,7 +82,7 @@ class WidgetSettingsRules
             'settings.occurrence_id' => ['nullable', 'integer', 'min:1'],
             'settings.layout' => ['nullable', Rule::in(['list', 'grid', 'compact'])],
             'settings.limit' => ['nullable', 'integer', 'min:1', 'max:50'],
-            'settings.event_category' => ['nullable', Rule::in(EventCategory::valuesArray())],
+            'settings.event_category' => ['nullable', Rule::exists('event_categories', 'key')],
             'settings.show_past' => ['nullable', 'boolean'],
             'settings.open_in' => ['nullable', Rule::in(['popup', 'page'])],
         ];

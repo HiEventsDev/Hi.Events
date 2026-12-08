@@ -7,7 +7,6 @@ namespace HiEvents\Console\Commands\Demo;
 use Carbon\CarbonImmutable;
 use HiEvents\DataTransferObjects\AddressDTO;
 use HiEvents\DataTransferObjects\AttributesDTO;
-use HiEvents\DomainObjects\Enums\EventCategory;
 use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\DomainObjects\Enums\LocationType;
 use HiEvents\DomainObjects\Enums\ProductPriceType;
@@ -83,7 +82,7 @@ class ConferenceDemoEvent
             ]),
             timezone: $this->timezone,
             currency: $this->currency,
-            category: EventCategory::TECH,
+            category: 'TECH',
             event_location: new EventLocationData(type: LocationType::IN_PERSON, location_id: $location->getId()),
             status: EventStatus::LIVE->name,
             type: EventType::SINGLE,

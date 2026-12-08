@@ -16,10 +16,11 @@ import {showSuccess} from "../../../../../../utilites/notifications.tsx";
 import {useFormErrorResponseHandler} from "../../../../../../hooks/useFormErrorResponseHandler.tsx";
 import {currenciesMap} from "../../../../../../../data/currencies.ts";
 import {timezones} from "../../../../../../../data/timezones.ts";
-import {getEventCategories} from "../../../../../../constants/eventCategories.ts";
+import {useEventCategories} from "../../../../../../constants/eventCategories.ts";
 import {DateTimeField} from "../../../../../common/DateTimeField";
 
 export const EventDetailsForm = () => {
+    const eventCategories = useEventCategories();
     const {eventId} = useParams();
     const eventQuery = useGetEvent(eventId);
     const updateMutation = useUpdateEvent();
@@ -92,7 +93,7 @@ export const EventDetailsForm = () => {
                                 id="event-details-category"
                                 {...form.getInputProps('category')}
                                 placeholder={t`Select a category`}
-                                data={getEventCategories().map((category) => ({
+                                data={eventCategories.map((category) => ({
                                     value: category.id,
                                     label: `${category.emoji} ${category.name}`,
                                 }))}

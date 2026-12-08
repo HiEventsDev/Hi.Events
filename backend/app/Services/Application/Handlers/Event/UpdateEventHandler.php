@@ -79,7 +79,7 @@ readonly class UpdateEventHandler
 
         $attributes = [
             'title' => StringHelper::stripControlCharacters($eventData->title),
-            'category' => $eventData->category?->value ?? $existingEvent->getCategory(),
+            'category' => $eventData->category ?? $existingEvent->getCategory(),
             'description' => $eventData->description_provided
                 ? $this->purifier->purify($eventData->description)
                 : $existingEvent->getDescription(),

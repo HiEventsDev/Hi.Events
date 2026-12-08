@@ -2,7 +2,6 @@
 
 namespace HiEvents\Mcp\Tools;
 
-use HiEvents\DomainObjects\Enums\EventCategory;
 use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\Http\Actions\Events\UpdateEventAction;
 use HiEvents\Mcp\Tools\Support\McpPresenter;
@@ -27,7 +26,7 @@ class UpdateEventTool extends WriteApiTool
             'event_id' => $schema->integer()->description('The event id.')->required(),
             'title' => $schema->string()->description('Event title, up to 150 characters.'),
             'description' => $schema->string()->description('Event description as HTML (p, h3, ul, li, strong, em, a).'),
-            'category' => $schema->string()->enum(EventCategory::valuesArray())->description('Event category.'),
+            'category' => $schema->string()->description('Event category key. The accepted keys are listed in the reference values resource.'),
             'timezone' => $schema->string()->description('IANA timezone. On a SINGLE event the local start and end times stay the same.'),
             'currency' => $schema->string()->description('ISO 4217 currency code. Cannot change once the event has paid orders.'),
             'start_date' => $schema->string()->description('SINGLE events only. '.McpPresenter::LOCAL_DATE_DESCRIPTION),

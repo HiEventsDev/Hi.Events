@@ -189,6 +189,10 @@ use HiEvents\Http\Actions\Admin\DeletionRequests\AdminExecuteAccountDeletionActi
 use HiEvents\Http\Actions\Admin\DeletionRequests\AdminRequestAccountDeletionAction;
 use HiEvents\Http\Actions\Admin\DeletionRequests\GetAllAccountDeletionRequestsAction;
 use HiEvents\Http\Actions\Admin\EmailDeliveries\GetEmailDeliveryStatsAction;
+use HiEvents\Http\Actions\Admin\EventCategories\CreateEventCategoryAction;
+use HiEvents\Http\Actions\Admin\EventCategories\DeleteEventCategoryAction;
+use HiEvents\Http\Actions\Admin\EventCategories\GetAllEventCategoriesAdminAction;
+use HiEvents\Http\Actions\Admin\EventCategories\UpdateEventCategoryAction;
 use HiEvents\Http\Actions\Admin\Events\GetAllEventsAction as GetAllAdminEventsAction;
 use HiEvents\Http\Actions\Admin\FailedJobs\DeleteAllFailedJobsAction;
 use HiEvents\Http\Actions\Admin\FailedJobs\DeleteFailedJobAction;
@@ -283,6 +287,7 @@ use HiEvents\Http\Actions\CheckInLists\Public\GetCheckInListPublicAction;
 use HiEvents\Http\Actions\CheckInLists\Public\GetCheckInListStatsPublicAction;
 use HiEvents\Http\Actions\CheckInLists\UpdateCheckInListAction;
 use HiEvents\Http\Actions\Common\GetColorThemesAction;
+use HiEvents\Http\Actions\Common\GetEventCategoriesPublicAction;
 use HiEvents\Http\Actions\Common\Webhooks\HandleEmailDeliveryWebhookPublicAction;
 use HiEvents\Http\Actions\Common\Webhooks\StripeIncomingWebhookAction;
 use HiEvents\Http\Actions\EmailTemplates\CreateEventEmailTemplateAction;
@@ -1101,6 +1106,12 @@ $router->prefix('/admin')->middleware(['auth:api'])->group(
         $router->post('/spam-events/{event_id}/confirm-spam', ConfirmSpamEventAction::class);
         $router->post('/spam-events/{event_id}/delete', DeleteSpamEventAction::class)->whereNumber('event_id');
 
+        // Event categories
+        $router->get('/event-categories', GetAllEventCategoriesAdminAction::class);
+        $router->post('/event-categories', CreateEventCategoryAction::class);
+        $router->put('/event-categories/{eventCategoryId}', UpdateEventCategoryAction::class)->whereNumber('eventCategoryId');
+        $router->delete('/event-categories/{eventCategoryId}', DeleteEventCategoryAction::class)->whereNumber('eventCategoryId');
+
         // Announcements
         $router->get('/announcements', GetAllAnnouncementsAction::class);
         $router->post('/announcements', CreateAnnouncementAction::class);
@@ -1162,6 +1173,8 @@ $router->prefix('/public')->group(
     function (Router $router): void {
         $router->get('/instance', GetInstanceInfoPublicAction::class)
             ->middleware('cache.headers:public;max_age=300');
+        $router->get('/event-categories', GetEventCategoriesPublicAction::class)
+            ->middleware('cache.headers:public;max_age=60');
         $router->get('/compliance', GetCompliancePublicAction::class)
             ->middleware(['cache.headers:public;max_age=300', 'throttle:60,1,public-compliance']);
 

@@ -2,8 +2,10 @@
 
 namespace Tests\Unit\Services\Domain\ProductCategory;
 
+use HiEvents\DomainObjects\EventCategoryDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\ProductCategoryDomainObject;
+use HiEvents\Repository\Interfaces\EventCategoryRepositoryInterface;
 use HiEvents\Repository\Interfaces\ProductCategoryRepositoryInterface;
 use HiEvents\Services\Domain\ProductCategory\CreateProductCategoryService;
 use Mockery;
@@ -13,6 +15,8 @@ class CreateProductCategoryServiceTest extends TestCase
 {
     private ProductCategoryRepositoryInterface $productCategoryRepository;
 
+    private EventCategoryRepositoryInterface $eventCategoryRepository;
+
     private CreateProductCategoryService $service;
 
     protected function setUp(): void
@@ -20,13 +24,15 @@ class CreateProductCategoryServiceTest extends TestCase
         parent::setUp();
 
         $this->productCategoryRepository = Mockery::mock(ProductCategoryRepositoryInterface::class);
-        $this->service = new CreateProductCategoryService($this->productCategoryRepository);
+        $this->eventCategoryRepository = Mockery::mock(EventCategoryRepositoryInterface::class);
+        $this->service = new CreateProductCategoryService($this->productCategoryRepository, $this->eventCategoryRepository);
     }
 
     public function test_default_category_uses_ticket_wording_for_ticket_categories(): void
     {
         $this->assertDefaultCategoryCreated(
             eventCategory: 'MUSIC',
+            terminology: 'TICKETS',
             expectedName: 'Tickets',
             expectedNoProductsMessage: 'There are no tickets available for this event',
         );
@@ -36,6 +42,7 @@ class CreateProductCategoryServiceTest extends TestCase
     {
         $this->assertDefaultCategoryCreated(
             eventCategory: 'WELLNESS',
+            terminology: 'CLASSES',
             expectedName: 'Classes',
             expectedNoProductsMessage: 'There are no classes available for this event',
         );
@@ -45,6 +52,7 @@ class CreateProductCategoryServiceTest extends TestCase
     {
         $this->assertDefaultCategoryCreated(
             eventCategory: 'WORKSHOP',
+            terminology: 'REGISTRATIONS',
             expectedName: 'Registration',
             expectedNoProductsMessage: 'Registration is not open for this event',
         );
@@ -52,12 +60,18 @@ class CreateProductCategoryServiceTest extends TestCase
 
     private function assertDefaultCategoryCreated(
         string $eventCategory,
+        string $terminology,
         string $expectedName,
         string $expectedNoProductsMessage,
     ): void {
         $event = (new EventDomainObject)
             ->setId(100)
             ->setCategory($eventCategory);
+
+        $this->eventCategoryRepository
+            ->shouldReceive('findFirstWhere')
+            ->with(['key' => $eventCategory])
+            ->andReturn((new EventCategoryDomainObject)->setTerminology($terminology));
 
         $this->productCategoryRepository
             ->shouldReceive('create')

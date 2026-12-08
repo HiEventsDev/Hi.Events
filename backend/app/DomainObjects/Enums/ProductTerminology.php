@@ -10,13 +10,15 @@ enum ProductTerminology
     case BOOKINGS;
     case PASSES;
 
-    public static function forCategory(?string $category): self
+    public static function fromName(?string $name): self
     {
-        if ($category === null) {
-            return self::TICKETS;
+        foreach (self::cases() as $case) {
+            if ($case->name === $name) {
+                return $case;
+            }
         }
 
-        return EventCategory::tryFrom($category)?->terminology() ?? self::TICKETS;
+        return self::TICKETS;
     }
 
     public function defaultProductCategoryName(): string

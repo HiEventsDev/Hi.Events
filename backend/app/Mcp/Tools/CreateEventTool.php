@@ -2,7 +2,6 @@
 
 namespace HiEvents\Mcp\Tools;
 
-use HiEvents\DomainObjects\Enums\EventCategory;
 use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\Http\Actions\Events\CreateEventAction;
 use HiEvents\Mcp\Tools\Support\McpPresenter;
@@ -32,7 +31,7 @@ class CreateEventTool extends WriteApiTool
             'end_date' => $schema->string()->description(McpPresenter::LOCAL_DATE_DESCRIPTION),
             'timezone' => $schema->string()->description('IANA timezone. Defaults to the organizer timezone.'),
             'currency' => $schema->string()->description('ISO 4217 currency code. Defaults to the organizer currency.'),
-            'category' => $schema->string()->enum(EventCategory::valuesArray())->description('Event category.'),
+            'category' => $schema->string()->description('Event category key. The accepted keys are listed in the reference values resource.'),
         ];
     }
 

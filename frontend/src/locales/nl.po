@@ -1177,15 +1177,15 @@ msgstr "+ {formattedAmount} kosten en belasting"
 msgid "+ {formattedAmount} tax"
 msgstr "+ {formattedAmount} belasting"
 
-#: src/components/modals/CreateEventModal/index.tsx:449
+#: src/components/modals/CreateEventModal/index.tsx:450
 msgid "+ Category"
 msgstr "+ Categorie"
 
-#: src/components/modals/CreateEventModal/index.tsx:460
+#: src/components/modals/CreateEventModal/index.tsx:461
 msgid "+ Description"
 msgstr "+ Beschrijving"
 
-#: src/components/modals/CreateEventModal/index.tsx:401
+#: src/components/modals/CreateEventModal/index.tsx:402
 msgid "+ End time"
 msgstr "+ Eindtijd"
 
@@ -1977,6 +1977,8 @@ msgstr "Activeringsdatum"
 #: src/components/forms/AffiliateForm/index.tsx:21
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:19
 #: src/components/modals/ProductPurchasesModal/index.tsx:246
+#: src/components/routes/admin/EventCategories/index.tsx:96
+#: src/components/routes/admin/EventCategories/index.tsx:157
 #: src/components/routes/event/attendees.tsx:29
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:217
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:32
@@ -2182,6 +2184,10 @@ msgstr "Kopergegevens toevoegen"
 #: src/ee/box-office/components/modals/AddTerminalReaderModal/index.tsx:42
 msgid "Add card reader"
 msgstr "Kaartlezer toevoegen"
+
+#: src/components/routes/admin/EventCategories/index.tsx:135
+msgid "Add Category"
+msgstr "Categorie toevoegen"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:151
 msgid "Add connection details for the online event."
@@ -2555,7 +2561,7 @@ msgid "Admin Access Required"
 msgstr "Beheerderstoegang vereist"
 
 #: src/components/common/GlobalMenu/index.tsx:71
-#: src/components/layouts/Admin/index.tsx:47
+#: src/components/layouts/Admin/index.tsx:48
 msgid "Admin Dashboard"
 msgstr "Beheerders Dashboard"
 
@@ -2642,7 +2648,7 @@ msgstr "Na aankoop"
 msgid "After refunds"
 msgstr "Na terugbetalingen"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:238
+#: src/components/routes/welcome/FirstEventStep.tsx:239
 msgid "After your event is created, you can choose how often it repeats from the dashboard."
 msgstr "Nadat je evenement is aangemaakt, kies je in het dashboard hoe vaak het zich herhaalt."
 
@@ -2745,7 +2751,7 @@ msgid "all dates"
 msgstr "alle datums"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:83
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:119
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:68
 #: src/components/layouts/CheckIn/OccurrenceFilterPill.tsx:48
 #: src/components/layouts/CheckIn/OccurrenceFilterPill.tsx:101
@@ -2768,8 +2774,8 @@ msgstr "Alle datums · gedeeld"
 msgid "All days"
 msgstr "Alle dagen"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:180
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
+#: src/components/common/WidgetEditor/ContentFields.tsx:183
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:129
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:128
 msgid "All events"
 msgstr "Alle evenementen"
@@ -2832,7 +2838,7 @@ msgid "All Statuses"
 msgstr "Alle statussen"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:116
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:98
 #: src/components/forms/QuestionForm/index.tsx:229
 #: src/components/routes/event/Questions/QuestionRow.tsx:59
 msgid "All tickets"
@@ -3124,7 +3130,7 @@ msgstr "Titel van de aankondiging"
 msgid "Announcement updated"
 msgstr "Aankondiging bijgewerkt"
 
-#: src/components/layouts/Admin/index.tsx:33
+#: src/components/layouts/Admin/index.tsx:34
 #: src/components/routes/admin/Announcements/index.tsx:214
 msgid "Announcements"
 msgstr "Aankondigingen"
@@ -3249,7 +3255,7 @@ msgstr "App ontkoppeld"
 msgid "App on your computer"
 msgstr "App op je computer"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:136
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:137
 msgid "Appearance"
 msgstr "Uiterlijk"
 
@@ -3599,10 +3605,6 @@ msgstr "Gebiedsopties"
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:317
 msgid "Areas"
 msgstr "Gebieden"
-
-#: src/constants/eventCategories.ts:14
-msgid "Art"
-msgstr "Kunst"
 
 #: src/ee/crm/components/routes/AudienceCampaign/PreviewPane.tsx:51
 msgid "As"
@@ -4107,7 +4109,7 @@ msgstr "Awesome Organizer Ltd."
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:52
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:82
 #: src/components/layouts/SettingsLayout/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:252
+#: src/components/modals/CreateEventModal/index.tsx:253
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:151
 #: src/ee/box-office/components/layouts/BoxOffice/AttendeeQuestionsStage.tsx:118
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:55
@@ -4406,6 +4408,10 @@ msgstr "Boekingslimiet voor deze datum"
 msgid "Booking or service fee"
 msgstr "Boekings- of servicekosten"
 
+#: src/components/routes/admin/EventCategories/index.tsx:19
+msgid "Bookings"
+msgstr "Boekingen"
+
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:339
 msgid "Bookmark this page to manage your order anytime."
 msgstr "Voeg deze pagina toe aan je bladwijzers om je bestelling op elk moment te beheren."
@@ -4568,10 +4574,6 @@ msgstr "Datums in bulk bewerken"
 msgid "Bulk update failed."
 msgstr "Bulkupdate mislukt."
 
-#: src/constants/eventCategories.ts:26
-msgid "Business"
-msgstr "Zakelijk"
-
 #: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:194
 msgid "Business address"
 msgstr "Bedrijfsadres"
@@ -4580,7 +4582,7 @@ msgstr "Bedrijfsadres"
 msgid "Business name"
 msgstr "Bedrijfsnaam"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:73
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:74
 #: src/components/common/WidgetEditor/TypePicker.tsx:8
 msgid "Button"
 msgstr "Knop"
@@ -4876,7 +4878,7 @@ msgstr "Kun je je authenticator-app of herstelcodes niet gebruiken?"
 #: src/components/modals/CreateAttendeeModal/index.tsx:335
 #: src/components/modals/CreateCapacityAssignmentModal/index.tsx:75
 #: src/components/modals/CreateCheckInListModal/index.tsx:104
-#: src/components/modals/CreateEventModal/index.tsx:486
+#: src/components/modals/CreateEventModal/index.tsx:487
 #: src/components/modals/CreateOrganizerModal/index.tsx:66
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:89
 #: src/components/modals/CreateProductCategoryModal/index.tsx:56
@@ -4904,6 +4906,7 @@ msgstr "Kun je je authenticator-app of herstelcodes niet gebruiken?"
 #: src/components/routes/admin/Announcements/index.tsx:510
 #: src/components/routes/admin/Configurations/index.tsx:269
 #: src/components/routes/admin/DeletionRequests/index.tsx:150
+#: src/components/routes/admin/EventCategories/index.tsx:102
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -5191,21 +5194,34 @@ msgstr "Categorieën helpen je om je producten te organiseren. Deze titel wordt 
 msgid "Categories reordered successfully."
 msgstr "Categorieën opnieuw gerangschikt."
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:178
-#: src/components/modals/CreateEventModal/index.tsx:450
+#: src/components/common/WidgetEditor/ContentFields.tsx:181
+#: src/components/modals/CreateEventModal/index.tsx:451
+#: src/components/routes/admin/EventCategories/index.tsx:142
 #: src/components/routes/event/products.tsx:151
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
-#: src/components/routes/welcome/FirstEventStep.tsx:245
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:91
+#: src/components/routes/welcome/FirstEventStep.tsx:246
 msgid "Category"
 msgstr "Categorie"
+
+#: src/components/routes/admin/EventCategories/index.tsx:60
+msgid "Category created"
+msgstr "Categorie aangemaakt"
 
 #: src/components/modals/CreateProductCategoryModal/index.tsx:37
 msgid "Category Created Successfully"
 msgstr "Categorie succesvol aangemaakt"
 
+#: src/components/routes/admin/EventCategories/index.tsx:125
+msgid "Category deleted"
+msgstr "Categorie verwijderd"
+
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:58
 msgid "Category deleted successfully"
 msgstr "Categorie verwijderd"
+
+#: src/components/routes/admin/EventCategories/index.tsx:60
+msgid "Category updated"
+msgstr "Categorie bijgewerkt"
 
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:79
 msgid "Chairs"
@@ -5222,7 +5238,7 @@ msgstr "Wijzigen"
 msgid "change {0}"
 msgstr "wisselgeld {0}"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:292
+#: src/components/routes/welcome/FirstEventStep.tsx:293
 msgid "Change currency or timezone"
 msgstr "Valuta of tijdzone wijzigen"
 
@@ -5341,10 +5357,6 @@ msgstr "Berekend per product, in de valuta van het evenement."
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:401
 msgid "Charges"
 msgstr "Betalingen"
-
-#: src/constants/eventCategories.ts:24
-msgid "Charity"
-msgstr "Liefdadigheid"
 
 #: src/ee/crm/components/CheckAddressesModal/index.tsx:107
 msgid "Check"
@@ -5622,7 +5634,7 @@ msgstr "Afrekenen · stap {stepNumber} van {stepCount}"
 msgid "Checkout & entry"
 msgstr "Afrekenen & toegang"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:154
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:155
 msgid "Checkout & language"
 msgstr "Afrekenen en taal"
 
@@ -5740,7 +5752,7 @@ msgstr "Kies een account"
 msgid "Choose an area"
 msgstr "Kies een gebied"
 
-#: src/components/modals/CreateEventModal/index.tsx:136
+#: src/components/modals/CreateEventModal/index.tsx:137
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:198
 msgid "Choose an organizer"
 msgstr "Kies een organisator"
@@ -5790,7 +5802,7 @@ msgstr "Kies 'Code', plak de onderstaande code en klik op 'Update'."
 msgid "Choose dates"
 msgstr "Datums kiezen"
 
-#: src/components/modals/CreateEventModal/index.tsx:270
+#: src/components/modals/CreateEventModal/index.tsx:271
 msgid "Choose organizer"
 msgstr "Kies organisator"
 
@@ -5826,7 +5838,7 @@ msgstr "Kies wat kopers en deelnemers bij het afrekenen wordt gevraagd."
 msgid "Choose what to filter by"
 msgstr "Kies waarop je wilt filteren"
 
-#: src/components/modals/CreateEventModal/index.tsx:123
+#: src/components/modals/CreateEventModal/index.tsx:124
 msgid "Choose when your event starts"
 msgstr "Kies wanneer je evenement begint"
 
@@ -5874,6 +5886,10 @@ msgstr "Stad"
 #: src/components/common/CapacityHelp/index.tsx:60
 msgid "Class with a T-shirt add-on"
 msgstr "Les met T-shirt als extra"
+
+#: src/components/routes/admin/EventCategories/index.tsx:17
+msgid "Classes"
+msgstr "Lessen"
 
 #: src/components/common/DateField/index.tsx:23
 #: src/components/common/OccurrenceSelect/index.tsx:136
@@ -5997,7 +6013,7 @@ msgstr "sluiten"
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:56
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:86
 #: src/components/layouts/EventHomepage/Sections/GallerySection.tsx:122
-#: src/components/modals/CreateEventModal/index.tsx:289
+#: src/components/modals/CreateEventModal/index.tsx:290
 #: src/components/modals/JoinWaitlistModal/index.tsx:117
 #: src/components/modals/JoinWaitlistModal/index.tsx:144
 #: src/components/modals/RefundOrderModal/index.tsx:172
@@ -6128,10 +6144,6 @@ msgstr "Kleuren en lettertype"
 #: src/components/common/ColumnVisibilityToggle/index.tsx:25
 msgid "Columns"
 msgstr "Kolommen"
-
-#: src/constants/eventCategories.ts:10
-msgid "Comedy"
-msgstr "Comedy"
 
 #: src/components/layouts/EventContentWidget/index.tsx:64
 msgid "Coming soon"
@@ -6288,7 +6300,7 @@ msgstr "Configuratienamen zijn zichtbaar voor eindgebruikers. Vaste kosten worde
 msgid "Configuration updated successfully"
 msgstr "Configuratie succesvol bijgewerkt"
 
-#: src/components/layouts/Admin/index.tsx:39
+#: src/components/layouts/Admin/index.tsx:40
 #: src/components/routes/admin/Configurations/index.tsx:60
 msgid "Configurations"
 msgstr "Configuraties"
@@ -6689,6 +6701,10 @@ msgstr "Bepaal wie er binnenkomt op deze datum"
 #: src/components/forms/CheckInListForm/index.tsx:85
 msgid "Control who gets in, and when"
 msgstr "Bepaal wie er binnenkomt, en wanneer"
+
+#: src/components/routes/admin/EventCategories/index.tsx:89
+msgid "Controls the default wording (tickets, classes, registrations...) for events in this category."
+msgstr "Bepaalt de standaardbewoording (tickets, lessen, inschrijvingen...) voor evenementen in deze categorie."
 
 #: src/components/common/WidgetEditor/WidgetStats.tsx:17
 #: src/components/routes/admin/Dashboard/index.tsx:252
@@ -7253,6 +7269,8 @@ msgstr "Categorie maken"
 
 #: src/components/modals/CreateProductCategoryModal/index.tsx:45
 #: src/components/modals/CreateProductCategoryModal/index.tsx:58
+#: src/components/routes/admin/EventCategories/index.tsx:74
+#: src/components/routes/admin/EventCategories/index.tsx:104
 msgid "Create Category"
 msgstr "Categorie maken"
 
@@ -7282,9 +7300,9 @@ msgstr "Datum aanmaken"
 msgid "Create discounts, access codes for hidden tickets, and special offers."
 msgstr "Maak kortingen, toegangscodes voor verborgen tickets en speciale aanbiedingen."
 
-#: src/components/modals/CreateEventModal/index.tsx:500
+#: src/components/modals/CreateEventModal/index.tsx:501
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:412
-#: src/components/routes/welcome/FirstEventStep.tsx:300
+#: src/components/routes/welcome/FirstEventStep.tsx:301
 msgid "Create event"
 msgstr "Evenement aanmaken"
 
@@ -7399,7 +7417,7 @@ msgstr "Maak je account aan"
 msgid "Create your event"
 msgstr "Maak je evenement aan"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:200
+#: src/components/routes/welcome/FirstEventStep.tsx:201
 msgid "Create your first event"
 msgstr "Maak je eerste evenement"
 
@@ -7440,7 +7458,7 @@ msgstr "Aangemaakt {0}"
 msgid "Creating {0} dates. This may take a moment."
 msgstr "{0} data worden aangemaakt. Dit kan even duren."
 
-#: src/components/routes/welcome/FirstEventStep.tsx:300
+#: src/components/routes/welcome/FirstEventStep.tsx:301
 msgid "Creating Event..."
 msgstr "Evenement aanmaken..."
 
@@ -7466,24 +7484,24 @@ msgid "CTA label is required"
 msgstr "CTA label is verplicht"
 
 #: src/components/forms/OrganizerForm/index.tsx:51
-#: src/components/modals/CreateEventModal/index.tsx:438
 #: src/components/modals/CreateEventModal/index.tsx:439
+#: src/components/modals/CreateEventModal/index.tsx:440
 #: src/components/modals/CreateOrganizerModal/index.tsx:50
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:194
 #: src/components/routes/admin/Dashboard/index.tsx:200
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:145
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:146
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:63
 #: src/components/routes/organizer/Reports/OrganizerReport.tsx:113
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:76
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:33
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:153
 #: src/components/routes/settings/Account/index.tsx:83
-#: src/components/routes/welcome/FirstEventStep.tsx:268
+#: src/components/routes/welcome/FirstEventStep.tsx:269
 #: src/ee/crm/components/SegmentBuilder/index.tsx:198
 msgid "Currency"
 msgstr "Valuta"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:86
+#: src/components/routes/welcome/FirstEventStep.tsx:87
 msgid "Currency is required"
 msgstr "Valuta is verplicht"
 
@@ -7524,7 +7542,7 @@ msgstr "Aangepast"
 msgid "Custom branding"
 msgstr "Eigen huisstijl"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:139
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:140
 msgid "Custom colours"
 msgstr "Aangepaste kleuren"
 
@@ -7636,10 +7654,6 @@ msgstr "Dagelijks"
 msgid "Daily sales"
 msgstr "Dagelijkse verkoop"
 
-#: src/constants/eventCategories.ts:13
-msgid "Dance"
-msgstr "Dans"
-
 #: src/ee/seating/components/lib/templates.ts:127
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:91
 #: src/ee/seating/components/SeatMapDesigner/newElements.ts:100
@@ -7693,7 +7707,7 @@ msgstr "Dashboard"
 #: src/components/common/OrdersTable/index.tsx:271
 #: src/components/common/WaitlistTable/index.tsx:178
 #: src/components/common/WidgetEditor/ContentFields.tsx:77
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:117
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
 #: src/components/forms/QuestionForm/questionTypes.ts:29
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:175
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:33
@@ -7794,7 +7808,7 @@ msgstr "Datums"
 msgid "Dates & lineup"
 msgstr "Data & line-up"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:115
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:116
 msgid "Dates are managed per occurrence"
 msgstr "Datums worden per stuk beheerd"
 
@@ -7929,6 +7943,8 @@ msgstr "verwijderen"
 #: src/components/common/WidgetEditor/index.tsx:150
 #: src/components/common/WidgetEditor/index.tsx:262
 #: src/components/routes/admin/Announcements/index.tsx:201
+#: src/components/routes/admin/EventCategories/index.tsx:168
+#: src/components/routes/admin/EventCategories/index.tsx:169
 #: src/components/routes/admin/FailedJobs/index.tsx:165
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:64
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:93
@@ -8012,6 +8028,10 @@ msgstr "Capaciteit verwijderen"
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:210
 msgid "Delete category"
 msgstr "Categorie verwijderen"
+
+#: src/components/routes/admin/EventCategories/index.tsx:121
+msgid "Delete category \"{0}\"?"
+msgstr "Categorie \"{0}\" verwijderen?"
 
 #: src/components/common/CheckInListList/index.tsx:179
 #: src/components/common/CheckInListTable/index.tsx:179
@@ -8249,7 +8269,7 @@ msgstr "Verwijdering in wachtrij voor uitvoering"
 msgid "Deletion request cancelled"
 msgstr "Verwijderingsverzoek geannuleerd"
 
-#: src/components/layouts/Admin/index.tsx:36
+#: src/components/layouts/Admin/index.tsx:37
 #: src/components/routes/admin/DeletionRequests/index.tsx:169
 msgid "Deletion Requests"
 msgstr "Verwijderingsverzoeken"
@@ -8277,7 +8297,7 @@ msgstr "Afleverstatus per persoon"
 msgid "Depth"
 msgstr "Diepte"
 
-#: src/components/modals/CreateEventModal/index.tsx:477
+#: src/components/modals/CreateEventModal/index.tsx:478
 msgid "Describe your event to Claude or ChatGPT and it sets it up for you, tickets and all."
 msgstr "Beschrijf je evenement aan Claude of ChatGPT en het wordt voor je ingericht, inclusief tickets."
 
@@ -8287,12 +8307,12 @@ msgstr "Beschrijf je evenement aan Claude of ChatGPT en het wordt voor je ingeri
 #: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
-#: src/components/modals/CreateEventModal/index.tsx:352
+#: src/components/modals/CreateEventModal/index.tsx:353
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:321
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:106
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:107
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:129
 #: src/ee/crm/components/routes/AudienceForms/SignupFormModal.tsx:108
 #: src/ee/crm/components/SegmentModal/index.tsx:79
@@ -8519,8 +8539,8 @@ msgstr "Heeft u toegankelijkheidsbehoeften?"
 msgid "Document Label"
 msgstr "Documentlabel"
 
-#: src/components/modals/CreateEventModal/index.tsx:226
-#: src/components/modals/CreateEventModal/index.tsx:419
+#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:420
 msgid "Doesn't repeat"
 msgstr "Herhaalt niet"
 
@@ -8940,6 +8960,8 @@ msgstr "Vroege vogel"
 #: src/components/common/DesignerShell/index.tsx:90
 #: src/components/common/LocationPicker/index.tsx:197
 #: src/components/routes/admin/Announcements/index.tsx:186
+#: src/components/routes/admin/EventCategories/index.tsx:162
+#: src/components/routes/admin/EventCategories/index.tsx:163
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:57
 #: src/components/routes/event/Questions/QuestionRow.tsx:165
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:373
@@ -9017,6 +9039,10 @@ msgstr "Capaciteitstoewijzing bewerken"
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:152
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:188
 msgid "Edit category"
+msgstr "Categorie bewerken"
+
+#: src/components/routes/admin/EventCategories/index.tsx:74
+msgid "Edit Category"
 msgstr "Categorie bewerken"
 
 #: src/components/common/CheckInListList/index.tsx:147
@@ -9181,10 +9207,6 @@ msgstr "Bewerkt {updated}"
 msgid "Editor"
 msgstr "Editor"
 
-#: src/constants/eventCategories.ts:28
-msgid "Education"
-msgstr "Educatie"
-
 #: src/components/forms/QuestionForm/index.tsx:150
 msgid "Eligibility"
 msgstr "Toelating"
@@ -9285,7 +9307,7 @@ msgstr "E-mailwijziging in behandeling"
 msgid "Email confirmation resent successfully"
 msgstr "Bericht voettekst e-mail"
 
-#: src/components/layouts/Admin/index.tsx:37
+#: src/components/layouts/Admin/index.tsx:38
 #: src/components/routes/admin/EmailDelivery/index.tsx:107
 msgid "Email Delivery"
 msgstr "E-mailbezorging"
@@ -9442,6 +9464,7 @@ msgid "Embedded code only runs on the published site, not in the Designer."
 msgstr "Ingesloten code werkt alleen op de gepubliceerde site, niet in de Designer."
 
 #: src/components/routes/admin/Announcements/index.tsx:419
+#: src/components/routes/admin/EventCategories/index.tsx:86
 msgid "Emoji"
 msgstr "Emoji"
 
@@ -9509,15 +9532,15 @@ msgstr "Het einde mag na middernacht liggen. Scheid meerdere personen met een pu
 #: src/components/common/AdminEventsTable/index.tsx:63
 #: src/components/modals/DuplicateEventModal/index.tsx:243
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:137
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:138
 msgid "End Date"
 msgstr "Einddatum"
 
-#: src/components/modals/CreateEventModal/index.tsx:409
+#: src/components/modals/CreateEventModal/index.tsx:410
 msgid "End date and time"
 msgstr "Einddatum en -tijd"
 
-#: src/components/modals/CreateEventModal/index.tsx:131
+#: src/components/modals/CreateEventModal/index.tsx:132
 #: src/components/modals/DuplicateEventModal/index.tsx:88
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:112
 msgid "End date must be after start date"
@@ -9542,7 +9565,7 @@ msgstr "Afgelopen {0}"
 msgid "Ends"
 msgstr "Einde"
 
-#: src/components/modals/CreateEventModal/index.tsx:400
+#: src/components/modals/CreateEventModal/index.tsx:401
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:46
 msgid "Ends {0}"
 msgstr "Eindigt {0}"
@@ -9806,7 +9829,7 @@ msgstr "Geschatte kosten van de nieuwe verkoop"
 msgid "Estimated total"
 msgstr "Geschat totaal"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:155
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:167
 msgid "EUR"
 msgstr "EUR"
@@ -9849,6 +9872,11 @@ msgstr "Evenement gearchiveerd"
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:55
 msgid "Event archived successfully"
 msgstr "Evenement succesvol gearchiveerd"
+
+#: src/components/layouts/Admin/index.tsx:33
+#: src/components/routes/admin/EventCategories/index.tsx:133
+msgid "Event Categories"
+msgstr "Evenementcategorieën"
 
 #: src/components/routes/event/Settings/Sections/EventTypeSettings/index.tsx:42
 msgid "Event changed to a recurring event"
@@ -9912,7 +9940,7 @@ msgid "Event deleted successfully"
 msgstr "Evenement succesvol verwijderd"
 
 #: src/components/routes/event/Settings/index.tsx:50
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:73
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:74
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:821
 msgid "Event Details"
 msgstr "Evenement Details"
@@ -9933,17 +9961,17 @@ msgstr "Volledige looptijd"
 msgid "Event location & venue details"
 msgstr "Locatie en details evenement"
 
-#: src/components/modals/CreateEventModal/index.tsx:330
 #: src/components/modals/CreateEventModal/index.tsx:331
-#: src/components/routes/welcome/FirstEventStep.tsx:214
+#: src/components/modals/CreateEventModal/index.tsx:332
+#: src/components/routes/welcome/FirstEventStep.tsx:215
 msgid "Event name"
 msgstr "Evenementnaam"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:83
+#: src/components/routes/welcome/FirstEventStep.tsx:84
 msgid "Event name is required"
 msgstr "Evenementnaam is verplicht"
 
-#: src/components/modals/CreateEventModal/index.tsx:118
+#: src/components/modals/CreateEventModal/index.tsx:119
 msgid "Event name should be less than 150 characters"
 msgstr "Evenementnaam moet minder dan 150 tekens bevatten"
 
@@ -10019,7 +10047,7 @@ msgid "Event Updated"
 msgstr "Evenement bijgewerkt"
 
 #: src/components/common/AdminAccountsTable/index.tsx:85
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:127
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
 #: src/components/layouts/Admin/index.tsx:28
 #: src/components/layouts/OrganizerHomepage/index.tsx:143
 #: src/components/layouts/OrganizerLayout/index.tsx:125
@@ -10378,7 +10406,7 @@ msgstr "Mislukt op"
 msgid "Failed jobs"
 msgstr "Mislukte taken"
 
-#: src/components/layouts/Admin/index.tsx:38
+#: src/components/layouts/Admin/index.tsx:39
 #: src/components/routes/admin/FailedJobs/index.tsx:178
 msgid "Failed Jobs"
 msgstr "Mislukte taken"
@@ -10463,6 +10491,10 @@ msgstr "Account verwijderen mislukt"
 #: src/components/routes/admin/Announcements/index.tsx:111
 msgid "Failed to delete announcement"
 msgstr "Aankondiging verwijderen mislukt"
+
+#: src/components/routes/admin/EventCategories/index.tsx:126
+msgid "Failed to delete category"
+msgstr "Categorie verwijderen mislukt"
 
 #: src/components/routes/admin/Configurations/index.tsx:38
 msgid "Failed to delete configuration"
@@ -10727,10 +10759,6 @@ msgstr "Verifiëren e-mail mislukt"
 msgid "Failing since {0}"
 msgstr "Mislukt sinds {0}"
 
-#: src/constants/eventCategories.ts:17
-msgid "Family"
-msgstr "Familie"
-
 #: src/utilites/homepageSections.ts:43
 msgid "FAQ"
 msgstr "FAQ"
@@ -10739,7 +10767,7 @@ msgstr "FAQ"
 msgid "Fast payouts to your bank"
 msgstr "Snelle uitbetalingen naar je bank"
 
-#: src/components/modals/CreateEventModal/index.tsx:476
+#: src/components/modals/CreateEventModal/index.tsx:477
 msgid "Faster with an AI assistant"
 msgstr "Sneller met een AI-assistent"
 
@@ -10751,7 +10779,7 @@ msgstr "Feature flag bijgewerkt"
 msgid "Feature flags"
 msgstr "Feature flags"
 
-#: src/components/layouts/Admin/index.tsx:40
+#: src/components/layouts/Admin/index.tsx:41
 #: src/components/routes/admin/FeatureFlags/index.tsx:127
 msgid "Feature Flags"
 msgstr "Feature flags"
@@ -10817,10 +10845,6 @@ msgstr "Tarieven"
 msgid "Fees Bypassed"
 msgstr "Kosten omzeild"
 
-#: src/constants/eventCategories.ts:5
-msgid "Festival"
-msgstr "Festival"
-
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:67
 msgid "Fewer places"
 msgstr "Minder plaatsen"
@@ -10839,10 +10863,6 @@ msgstr "Bestand is te groot. Maximale grootte is 5MB."
 #: src/components/routes/product-widget/CollectInformation/index.tsx:615
 msgid "Fill in your details above first"
 msgstr "Vul eerst je gegevens hierboven in"
-
-#: src/constants/eventCategories.ts:12
-msgid "Film"
-msgstr "Film"
 
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:237
 msgid "Filter"
@@ -11104,7 +11124,7 @@ msgstr "Vaste kosten per transactie"
 msgid "Fixed fee must be 0 or greater"
 msgstr "Vaste vergoeding moet 0 of hoger zijn"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:158
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:159
 msgid "Fixed height"
 msgstr "Vaste hoogte"
 
@@ -11144,10 +11164,6 @@ msgstr "Flyer"
 #: src/components/common/ThemeFontControl/index.tsx:64
 msgid "Font Family"
 msgstr "Lettertype"
-
-#: src/constants/eventCategories.ts:19
-msgid "Food & Drink"
-msgstr "Eten & Drinken"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:180
 msgid "Footer"
@@ -11456,7 +11472,7 @@ msgid "Get paid with Stripe"
 msgstr "Betaald worden via Stripe"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:24
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:74
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:75
 #: src/components/common/WidgetEditor/editorSettings.ts:15
 #: src/components/common/WidgetEditor/WidgetPreview.tsx:175
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:57
@@ -11535,7 +11551,7 @@ msgstr "Geef deze sms een naam zodat je hem later terugvindt"
 msgid "Give this ticket to someone else. They get their own ticket and this one stops working."
 msgstr "Geef dit ticket aan iemand anders. Diegene krijgt een eigen ticket en dit ticket werkt niet meer."
 
-#: src/components/modals/CreateEventModal/index.tsx:115
+#: src/components/modals/CreateEventModal/index.tsx:116
 msgid "Give your event a name"
 msgstr "Geef je evenement een naam"
 
@@ -11859,7 +11875,7 @@ msgstr "Hi.Events-platformkosten en de btw die daarover is berekend, betaling vo
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:137
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:109
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
@@ -12057,10 +12073,6 @@ msgstr "Gemarkeerde producten krijgen een andere achtergrondkleur om op te valle
 #: src/components/modals/ManageOrderModal/index.tsx:376
 msgid "History"
 msgstr "Geschiedenis"
-
-#: src/constants/eventCategories.ts:18
-msgid "Hobbies"
-msgstr "Hobby's"
 
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:209
 msgid "Hold back {0} seats"
@@ -12494,12 +12506,17 @@ msgstr "Maak in je identity provider een vertrouwelijke OpenID Connect-client aa
 #: src/components/forms/AffiliateForm/index.tsx:27
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:25
 #: src/components/modals/EditUserModal/index.tsx:68
+#: src/components/routes/admin/EventCategories/index.tsx:157
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:62
 #: src/components/routes/settings/TaxesAndFees/index.tsx:54
 #: src/components/routes/settings/Team/MemberRow.tsx:26
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:147
 msgid "Inactive"
 msgstr "Inactief"
+
+#: src/components/routes/admin/EventCategories/index.tsx:97
+msgid "Inactive categories are hidden from event forms."
+msgstr "Inactieve categorieën worden verborgen in evenementformulieren."
 
 #: src/components/common/Currency/index.tsx:52
 msgid "incl. fees"
@@ -12517,7 +12534,7 @@ msgstr "incl. belasting"
 msgid "Include"
 msgstr "Opnemen"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:210
+#: src/components/common/WidgetEditor/ContentFields.tsx:213
 msgid "Include a Past events tab"
 msgstr "Tabblad Afgelopen evenementen tonen"
 
@@ -12789,7 +12806,7 @@ msgstr "Hij gaat de deur uit nadat de volgende datum van een van je evenementen 
 msgid "It goes out before the next date of one of your events. Dates that are too close to send in time are skipped."
 msgstr "Deze wordt verstuurd vóór de volgende datum van een van je evenementen. Datums die te dichtbij zijn om op tijd te versturen, worden overgeslagen."
 
-#: src/components/routes/welcome/FirstEventStep.tsx:239
+#: src/components/routes/welcome/FirstEventStep.tsx:240
 msgid "It happens on more than one date"
 msgstr "Het vindt op meerdere datums plaats"
 
@@ -13002,6 +13019,8 @@ msgstr "Houd ze buiten de openbare line-up en het programma tot je klaar bent om
 msgid "Keeps signing in with a password. {providerName} can't be used to sign this member in."
 msgstr "Blijft inloggen met een wachtwoord. {providerName} kan niet worden gebruikt om dit lid in te loggen."
 
+#: src/components/routes/admin/EventCategories/index.tsx:78
+#: src/components/routes/admin/EventCategories/index.tsx:143
 #: src/components/routes/settings/ApiKeys/index.tsx:174
 msgid "Key"
 msgstr "Sleutel"
@@ -13071,7 +13090,7 @@ msgstr "Liggend"
 msgid "Language"
 msgstr "Taal"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:154
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:155
 msgid "Language & sizing"
 msgstr "Taal en formaat"
 
@@ -13418,7 +13437,7 @@ msgid "Library"
 msgstr "Bibliotheek"
 
 #: src/components/common/GlobalMenu/index.tsx:79
-#: src/components/layouts/Admin/index.tsx:41
+#: src/components/layouts/Admin/index.tsx:42
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:138
 msgid "Licence"
 msgstr "Licentie"
@@ -13435,7 +13454,7 @@ msgstr "Licentie-ID"
 msgid "Licence key not recognised"
 msgstr "Licentiesleutel niet herkend"
 
-#: src/components/layouts/Admin/index.tsx:34
+#: src/components/layouts/Admin/index.tsx:35
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:341
 #: src/components/routes/admin/LifecycleEmails/index.tsx:39
 msgid "Lifecycle Emails"
@@ -13867,7 +13886,7 @@ msgstr "Standaarden beheren"
 msgid "Manage event"
 msgstr "Evenement beheren"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:248
+#: src/components/common/WidgetEditor/ContentFields.tsx:252
 msgid "Manage lineup & schedule"
 msgstr "Line-up & planning beheren"
 
@@ -13888,7 +13907,7 @@ msgid "Manage people, stages and times on the"
 msgstr "Beheer personen, podia en tijden op de"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:114
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:124
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:125
 msgid "Manage schedule"
 msgstr "Planning beheren"
 
@@ -13983,11 +14002,11 @@ msgstr "Zelfde als evenementpagina"
 msgid "Match my page"
 msgstr "Zelfde als mijn pagina"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:138
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:139
 msgid "Matches event page"
 msgstr "Zoals de evenementpagina"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:138
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:139
 msgid "Matches your page"
 msgstr "Zoals je pagina"
 
@@ -14455,10 +14474,6 @@ msgstr "Meerdere locaties"
 msgid "Multiple ticket types"
 msgstr "Meerdere tickettypes"
 
-#: src/constants/eventCategories.ts:8
-msgid "Music"
-msgstr "Muziek"
-
 #: src/components/routes/event/Settings/Sections/SeoSettings/index.tsx:82
 msgid "My amazing event description..."
 msgstr "Mijn verbazingwekkende evenementbeschrijving..."
@@ -14498,9 +14513,10 @@ msgstr "Mijn Tickets"
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
 #: src/components/modals/DuplicateEventModal/index.tsx:223
 #: src/components/routes/admin/Configurations/index.tsx:224
+#: src/components/routes/admin/EventCategories/index.tsx:85
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:279
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:81
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:82
 #: src/components/routes/organizer/People/index.tsx:119
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
@@ -14659,7 +14675,7 @@ msgstr "Nieuwe contacten toegevoegd als geblokkeerd"
 msgid "New email campaign"
 msgstr "Nieuwe e-mailcampagne"
 
-#: src/components/modals/CreateEventModal/index.tsx:282
+#: src/components/modals/CreateEventModal/index.tsx:283
 msgid "New event"
 msgstr "Nieuw evenement"
 
@@ -14710,8 +14726,8 @@ msgstr "Nieuwe bestellingen komen al vanzelf in je doelgroep terecht. Gebruik di
 msgid "New orders won't overwrite a name you set here."
 msgstr "Nieuwe bestellingen overschrijven een naam die je hier instelt niet."
 
-#: src/components/modals/CreateEventModal/index.tsx:255
-#: src/components/modals/CreateEventModal/index.tsx:275
+#: src/components/modals/CreateEventModal/index.tsx:256
+#: src/components/modals/CreateEventModal/index.tsx:276
 msgid "New organizer"
 msgstr "Nieuwe organisator"
 
@@ -14754,7 +14770,7 @@ msgid "new stages or rooms"
 msgstr "nieuwe podia of zalen"
 
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:26
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:156
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:157
 msgid "New tab"
 msgstr "Nieuw tabblad"
 
@@ -14842,7 +14858,7 @@ msgstr "Volgende verzending: {at}, na afloop van {title} op {date}."
 msgid "Next send: {at}, before {title} on {date}."
 msgstr "Volgende verzending: {at}, vóór {title} op {date}."
 
-#: src/components/modals/CreateEventModal/index.tsx:483
+#: src/components/modals/CreateEventModal/index.tsx:484
 msgid "Next, you'll add tickets and set up your event page."
 msgstr "Hierna voeg je tickets toe en richt je je evenementpagina in."
 
@@ -14866,10 +14882,6 @@ msgstr "Volgende: bestelling controleren"
 #: src/components/common/FeatureTip/featureTipContent.ts:45
 msgid "Nice problem to have. Turn on the waitlist so people can queue for a spot instead of leaving empty-handed."
 msgstr "Mooi probleem. Zet de wachtlijst aan, zodat mensen in de rij kunnen gaan staan voor een plek in plaats van met lege handen te vertrekken."
-
-#: src/constants/eventCategories.ts:4
-msgid "Nightlife"
-msgstr "Nachtleven"
 
 #: src/ee/crm/utilites/labels.ts:137
 msgid "no"
@@ -14999,6 +15011,10 @@ msgstr "Nog geen kaartlezers. Koppel een Stripe Reader S700, S710 of WisePOS E o
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:48
 msgid "No card was presented in time"
 msgstr "Er is niet op tijd een kaart aangeboden"
+
+#: src/components/routes/admin/EventCategories/index.tsx:179
+msgid "No categories yet"
+msgstr "Nog geen categorieën"
 
 #: src/components/common/KpiGrid/index.tsx:58
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:215
@@ -15714,7 +15730,7 @@ msgid "non-edited"
 msgstr "niet bewerkt"
 
 #: src/components/common/PromoCodeTable/index.tsx:53
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:109
 #: src/components/forms/ProductForm/ledgerSummaries.ts:92
 #: src/components/forms/ProductForm/ledgerSummaries.ts:132
 #: src/components/routes/event/Questions/questionTemplates.ts:17
@@ -16319,9 +16335,9 @@ msgstr "Laat de organisator weten dat je de betaling hebt verstuurd, zodat ze er
 msgid "One column, top to bottom"
 msgstr "Eén kolom, van boven naar beneden"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
-#: src/components/modals/CreateEventModal/index.tsx:226
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:98
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:119
+#: src/components/modals/CreateEventModal/index.tsx:227
 msgid "One date"
 msgstr "Eén datum"
 
@@ -16625,7 +16641,7 @@ msgstr "Open Check-In Pagina"
 msgid "Open event defaults"
 msgstr "Evenementstandaarden openen"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:205
+#: src/components/common/WidgetEditor/ContentFields.tsx:208
 #: src/components/routes/admin/SpamEvents/index.tsx:242
 #: src/components/routes/admin/SpamEvents/index.tsx:369
 #: src/components/routes/event/Lineup/index.tsx:359
@@ -16633,7 +16649,7 @@ msgid "Open event page"
 msgstr "Evenementpagina openen"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:52
-#: src/components/common/WidgetEditor/ContentFields.tsx:240
+#: src/components/common/WidgetEditor/ContentFields.tsx:244
 msgid "Open homepage designer"
 msgstr "Homepage-ontwerper openen"
 
@@ -16697,7 +16713,7 @@ msgstr "Geopend · {0}"
 msgid "Opens and clicks aren't shown because this installation's mail service doesn't send delivery reports."
 msgstr "Opens en kliks worden niet getoond omdat de e-maildienst van deze installatie geen afleverrapporten verstuurt."
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:129
 msgid "Opens event page"
 msgstr "Opent evenementpagina"
 
@@ -16764,7 +16780,7 @@ msgid "Option {position}"
 msgstr "Optie {position}"
 
 #: src/components/routes/event/Lineup/LineupStats.tsx:57
-#: src/components/routes/welcome/FirstEventStep.tsx:246
+#: src/components/routes/welcome/FirstEventStep.tsx:247
 #: src/utilites/phoneCollection.tsx:12
 msgid "Optional"
 msgstr "Optioneel"
@@ -17145,7 +17161,7 @@ msgstr "Naam organisatie"
 #: src/components/common/TeamAccessFields/index.tsx:96
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:36
 #: src/components/layouts/EventHomepage/index.tsx:219
-#: src/components/modals/CreateEventModal/index.tsx:271
+#: src/components/modals/CreateEventModal/index.tsx:272
 #: src/components/routes/admin/SpamEvents/index.tsx:147
 #: src/components/routes/admin/SpamEvents/index.tsx:331
 #: src/components/routes/events/Dashboard/index.tsx:116
@@ -17176,7 +17192,7 @@ msgid "Organizer Homepage Preview"
 msgstr "Voorbeeld van organisatorpagina"
 
 #: src/components/modals/CreateOrganizerModal/index.tsx:30
-#: src/components/routes/welcome/FirstEventStep.tsx:257
+#: src/components/routes/welcome/FirstEventStep.tsx:258
 msgid "Organizer name"
 msgstr "Naam organisator"
 
@@ -17184,7 +17200,7 @@ msgstr "Naam organisator"
 msgid "Organizer Name"
 msgstr "Naam organisator"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:85
+#: src/components/routes/welcome/FirstEventStep.tsx:86
 msgid "Organizer name is required"
 msgstr "Naam van de organisator is verplicht"
 
@@ -17246,7 +17262,6 @@ msgstr "Organisatoren en evenementen"
 #: src/components/routes/admin/EmailDelivery/index.tsx:32
 #: src/components/routes/event/Questions/questionTemplates.ts:17
 #: src/components/routes/event/Questions/questionTemplates.ts:55
-#: src/constants/eventCategories.ts:31
 msgid "Other"
 msgstr "Overig"
 
@@ -17273,10 +17288,6 @@ msgstr "Andere bestellingen van ontvangers"
 #: src/components/routes/admin/DeletionRequests/index.tsx:126
 msgid "Outcome"
 msgstr "Resultaat"
-
-#: src/constants/eventCategories.ts:22
-msgid "Outdoors"
-msgstr "Buiten"
 
 #: src/components/routes/admin/Messages/index.tsx:248
 msgid "Outgoing Messages"
@@ -17419,6 +17430,10 @@ msgstr "Kosten doorberekenen aan koper"
 #: src/components/common/PlatformFeesSettings/index.tsx:196
 msgid "Pass to Buyer"
 msgstr "Doorberekenen aan koper"
+
+#: src/components/routes/admin/EventCategories/index.tsx:20
+msgid "Passes"
+msgstr "Passen"
 
 #: src/components/routes/auth/AcceptInvitation/index.tsx:250
 #: src/components/routes/auth/Login/index.tsx:194
@@ -17825,7 +17840,7 @@ msgstr "per bestelling"
 msgid "Per order"
 msgstr "Per bestelling"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:187
+#: src/components/common/WidgetEditor/ContentFields.tsx:190
 msgid "Per page"
 msgstr "Per pagina"
 
@@ -18213,11 +18228,11 @@ msgstr "Even geduld alstublieft terwijl we uw bestellingen klaarmaken voor expor
 msgid "Polish"
 msgstr "Pools"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:156
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:157
 msgid "Pop-up"
 msgstr "Pop-up"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:83
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:84
 msgid "Pop-up content"
 msgstr "Inhoud van de pop-up"
 
@@ -18611,7 +18626,7 @@ msgstr "Promo {promo_code} code toegepast"
 
 #: src/components/common/OrderDetails/index.tsx:112
 #: src/components/common/WidgetEditor/ContentFields.tsx:139
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:107
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/modals/ManageOrderModal/index.tsx:215
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:45
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1233
@@ -19286,6 +19301,10 @@ msgstr "Registreer je afzendernaam bij de ACMA (ABN nodig), anders worden sms'je
 msgid "Registration Questions"
 msgstr "Registratievragen"
 
+#: src/components/routes/admin/EventCategories/index.tsx:18
+msgid "Registrations"
+msgstr "Inschrijvingen"
+
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:281
 msgid "Reject"
 msgstr "Afwijzen"
@@ -19383,7 +19402,7 @@ msgstr "Alles verwijderen"
 msgid "Remove card reader"
 msgstr "Kaartlezer verwijderen"
 
-#: src/components/modals/CreateEventModal/index.tsx:366
+#: src/components/modals/CreateEventModal/index.tsx:367
 msgid "Remove description"
 msgstr "Beschrijving verwijderen"
 
@@ -19560,7 +19579,7 @@ msgstr "{label} herschikken"
 msgid "Reorder option {position}"
 msgstr "Optie {position} verplaatsen"
 
-#: src/components/modals/CreateEventModal/index.tsx:420
+#: src/components/modals/CreateEventModal/index.tsx:421
 msgid "Repeat"
 msgstr "Herhalen"
 
@@ -19576,7 +19595,7 @@ msgstr "Herhaalpercentage, vaste gasten die zijn afgehaakt en wie nooit komt opd
 msgid "Repeated"
 msgstr "Herhaald"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:905
 msgid "Repeats"
 msgstr "Herhaling"
@@ -20374,6 +20393,7 @@ msgstr "Wijzigingen opslaan"
 #: src/components/modals/ManageOrderModal/index.tsx:276
 #: src/components/routes/admin/Announcements/index.tsx:516
 #: src/components/routes/admin/Configurations/index.tsx:274
+#: src/components/routes/admin/EventCategories/index.tsx:104
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:564
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:362
 #: src/ee/box-office/components/modals/EditBoxOfficeModal/index.tsx:106
@@ -20605,7 +20625,7 @@ msgstr "Bericht plannen"
 msgid "Schedule preview"
 msgstr "Voorbeeld van schema"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 msgid "Schedule set up next"
 msgstr "Schema stel je hierna in"
 
@@ -20853,10 +20873,6 @@ msgstr "Zoeken..."
 msgid "Searching…"
 msgstr "Zoeken…"
 
-#: src/constants/eventCategories.ts:6
-msgid "Seasonal"
-msgstr "Seizoensgebonden"
-
 #: src/components/common/AttendeeTable/index.tsx:222
 #: src/components/common/AttendeeTicket/index.tsx:152
 #: src/components/modals/ManageAttendeeModal/index.tsx:175
@@ -21005,7 +21021,7 @@ msgstr "Naam van sectie"
 msgid "Section settings for {label}"
 msgstr "Sectie-instellingen voor {label}"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:83
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:84
 #: src/components/layouts/EventHomepage/SectionNav.tsx:139
 #: src/components/routes/event/HomepageDesigner/index.tsx:162
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:134
@@ -21095,7 +21111,7 @@ msgstr "{email} selecteren"
 msgid "Select {name}"
 msgstr "{name} selecteren"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:94
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:95
 msgid "Select a category"
 msgstr "Selecteer een categorie"
 
@@ -21235,7 +21251,7 @@ msgstr "Geselecteerde contacten"
 msgid "Selected item"
 msgstr "Geselecteerd item"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:98
 msgid "Selected tickets"
 msgstr "Geselecteerde tickets"
 
@@ -22039,7 +22055,7 @@ msgstr "Af en toe een tip tonen over functies en AI-assistenten die passen bij w
 msgid "Show this question"
 msgstr "Deze vraag tonen"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:204
+#: src/components/common/WidgetEditor/ContentFields.tsx:207
 msgid "Show tickets"
 msgstr "Tickets tonen"
 
@@ -22089,7 +22105,7 @@ msgstr "Verschijnt bij scrollen en springt naar de ticketsectie"
 msgid "Shown on the orders you sell"
 msgstr "Wordt getoond op de bestellingen die je verkoopt"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:258
+#: src/components/routes/welcome/FirstEventStep.tsx:259
 msgid "Shown on your event page"
 msgstr "Wordt getoond op je evenementpagina"
 
@@ -22141,7 +22157,7 @@ msgstr "Toont resterend"
 msgid "Shows the venue and a map. Hidden automatically for online events."
 msgstr "Toont de locatie en een kaart. Automatisch verborgen bij online evenementen."
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:129
 msgid "Shows tickets"
 msgstr "Toont tickets"
 
@@ -22413,7 +22429,7 @@ msgstr "Single sign-on-instellingen bijgewerkt"
 msgid "Size"
 msgstr "Grootte"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:312
+#: src/components/routes/welcome/FirstEventStep.tsx:313
 msgid "Skip for now"
 msgstr "Voorlopig overslaan"
 
@@ -22466,10 +22482,6 @@ msgstr "Jansen"
 #: src/constants/socialMediaConfig.ts:35
 msgid "Snapchat"
 msgstr "Snapchat"
-
-#: src/constants/eventCategories.ts:16
-msgid "Social"
-msgstr "Sociaal"
 
 #: src/components/routes/organizer/Settings/index.tsx:56
 #: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:184
@@ -22721,7 +22733,7 @@ msgstr "Er is iets misgegaan. Probeer het later opnieuw."
 #: src/components/routes/settings/TaxesAndFees/index.tsx:35
 #: src/components/routes/settings/Team/TwoFactorPolicy.tsx:37
 #: src/components/routes/ticket-transfer/Claim/index.tsx:130
-#: src/components/routes/welcome/FirstEventStep.tsx:142
+#: src/components/routes/welcome/FirstEventStep.tsx:143
 #: src/ee/seating/components/ChangeSeatButton/index.tsx:46
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:27
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:61
@@ -22753,6 +22765,10 @@ msgstr "Sorteren"
 #: src/ee/crm/components/routes/AudienceContacts/ContactStack.tsx:98
 msgid "Sort by"
 msgstr "Sorteren op"
+
+#: src/components/routes/admin/EventCategories/index.tsx:94
+msgid "Sort order"
+msgstr "Sorteervolgorde"
 
 #: src/components/common/TanStackTable/sorting.tsx:37
 msgid "Sorted ascending"
@@ -22811,10 +22827,6 @@ msgstr "Specifieke gebruikers"
 msgid "Spend"
 msgstr "Besteding"
 
-#: src/constants/eventCategories.ts:21
-msgid "Spirituality"
-msgstr "Spiritualiteit"
-
 #: src/components/forms/CheckInListForm/index.tsx:91
 msgid "Split check-in across days, areas, or ticket types. Share the link with staff — no account needed on their end."
 msgstr "Verdeel de check-in over dagen, zones of tickettypes. Deel de link met je personeel — zij hebben geen account nodig."
@@ -22831,10 +22843,6 @@ msgstr "Sponsornaam"
 #: src/utilites/homepageSections.ts:47
 msgid "Sponsors"
 msgstr "Sponsors"
-
-#: src/constants/eventCategories.ts:9
-msgid "Sports"
-msgstr "Sport"
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:23
 msgid "Spotify, YouTube, SoundCloud, Instagram, LinkedIn, a website and more. Each link gets the right icon automatically."
@@ -22979,7 +22987,7 @@ msgstr "Starten"
 msgid "Start check-in"
 msgstr "Check-in starten"
 
-#: src/components/modals/CreateEventModal/index.tsx:388
+#: src/components/modals/CreateEventModal/index.tsx:389
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:35
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:55
 msgid "Start date"
@@ -22988,20 +22996,20 @@ msgstr "Startdatum"
 #: src/components/common/AdminEventsTable/index.tsx:58
 #: src/components/modals/DuplicateEventModal/index.tsx:238
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:132
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:133
 msgid "Start Date"
 msgstr "Startdatum"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:224
+#: src/components/routes/welcome/FirstEventStep.tsx:225
 msgid "Start date & time"
 msgstr "Startdatum & tijd"
 
-#: src/components/modals/CreateEventModal/index.tsx:393
+#: src/components/modals/CreateEventModal/index.tsx:394
 msgid "Start date and time"
 msgstr "Startdatum en -tijd"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:109
-#: src/components/routes/welcome/FirstEventStep.tsx:84
+#: src/components/routes/welcome/FirstEventStep.tsx:85
 msgid "Start date is required"
 msgstr "Startdatum is verplicht"
 
@@ -23122,6 +23130,7 @@ msgstr "Statistieken"
 #: src/components/routes/admin/Announcements/index.tsx:132
 #: src/components/routes/admin/Announcements/index.tsx:479
 #: src/components/routes/admin/DeletionRequests/index.tsx:133
+#: src/components/routes/admin/EventCategories/index.tsx:145
 #: src/components/routes/admin/Messages/index.tsx:177
 #: src/components/routes/admin/Messages/index.tsx:266
 #: src/components/routes/admin/Messages/index.tsx:341
@@ -23479,7 +23488,7 @@ msgstr "Check-in lijst succesvol bijgewerkt"
 msgid "Successfully Updated Email Settings"
 msgstr "E-mailinstellingen met succes bijgewerkt"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:63
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:64
 msgid "Successfully Updated Event"
 msgstr "Evenement succesvol bijgewerkt"
 
@@ -23579,11 +23588,11 @@ msgstr "Samenvatting"
 msgid "Summer festival regulars"
 msgstr "Vaste gasten zomerfestival"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:85
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:86
 msgid "Summer Music Festival {0}"
 msgstr "Zomer Muziekfestival {0}"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:215
+#: src/components/routes/welcome/FirstEventStep.tsx:216
 msgid "Summer Music Festival 2025"
 msgstr "Zomer Muziekfestival 2025"
 
@@ -23858,10 +23867,6 @@ msgstr "Teamtoegang"
 #: src/components/layouts/AuthLayout/AuthShell.tsx:22
 msgid "Team collaboration"
 msgstr "Samenwerken in teamverband"
-
-#: src/constants/eventCategories.ts:27
-msgid "Tech"
-msgstr "Technologie"
 
 #: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:94
 #: src/constants/socialMediaConfig.ts:40
@@ -24175,7 +24180,7 @@ msgstr "De telling omvat je organisatornaam en de afmeldregel. Twilio brengt elk
 msgid "The currency in which the fixed fee is defined. It will be converted to the order currency at checkout."
 msgstr "De valuta waarin de vaste kosten zijn gedefinieerd. Deze wordt bij het afrekenen omgerekend naar de valuta van de bestelling."
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:146
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:147
 msgid "The currency used for this event's ticket prices."
 msgstr "De valuta voor de ticketprijzen van dit evenement."
 
@@ -24561,7 +24566,7 @@ msgstr "Het ticket blijft bij degene die het heeft gestuurd."
 msgid "The tickets could not be linked"
 msgstr "De tickets konden niet worden gekoppeld"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:160
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:161
 msgid "The timezone used for this event's dates and times."
 msgstr "De tijdzone voor de datums en tijden van dit evenement."
 
@@ -24593,10 +24598,6 @@ msgstr "Het zaalplan van de locatie kon niet worden vergeleken"
 #: src/ee/seating/components/routes/event/Seating/index.tsx:89
 msgid "The venue seat map has changed"
 msgstr "Het zaalplan van de locatie is gewijzigd"
-
-#: src/constants/eventCategories.ts:11
-msgid "Theater"
-msgstr "Theater"
 
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:31
 msgid "Theatre"
@@ -25100,7 +25101,7 @@ msgstr "Dit evenement houdt zijn eigen kopie van het zaalplan bij."
 msgid "This event only"
 msgstr "Alleen dit evenement"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:116
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:117
 msgid "This event's dates and times are set on the occurrence schedule."
 msgstr "De datums en tijden van dit evenement worden in de datumplanning ingesteld."
 
@@ -25153,7 +25154,7 @@ msgstr "Dit is een begeleidersstoel voor iemand die een rolstoelgebruiker begele
 msgid "This is a companion seat for someone accompanying a wheelchair user. Choose a wheelchair space first, then add this seat."
 msgstr "Dit is een begeleidersstoel voor iemand die een rolstoelgebruiker begeleidt. Kies eerst een rolstoelplaats en voeg daarna deze stoel toe."
 
-#: src/components/routes/welcome/FirstEventStep.tsx:236
+#: src/components/routes/welcome/FirstEventStep.tsx:237
 msgid "This is a recurring event"
 msgstr "Dit is een terugkerend evenement"
 
@@ -25725,12 +25726,13 @@ msgid "tickets"
 msgstr "tickets"
 
 #: src/components/common/EventsTable/index.tsx:154
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:96
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:28
 #: src/components/common/WidgetEditor/TypePicker.tsx:7
 #: src/components/forms/ProductForm/buildPreviewEvent.ts:139
 #: src/components/layouts/EventHomepage/index.tsx:173
 #: src/components/routes/admin/Dashboard/index.tsx:218
+#: src/components/routes/admin/EventCategories/index.tsx:16
 #: src/components/routes/my-tickets/index.tsx:104
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:111
 #: src/ee/crm/components/ContactDrawer/index.tsx:176
@@ -25747,7 +25749,7 @@ msgstr "Tickets en producten"
 msgid "Tickets & sales"
 msgstr "Tickets & verkoop"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:84
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:85
 msgid "Tickets and {extraSections} more"
 msgstr "Tickets en {extraSections} meer"
 
@@ -25784,7 +25786,7 @@ msgstr "Tickets per categorie"
 msgid "Tickets linked"
 msgstr "Tickets gekoppeld"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:84
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:85
 msgid "Tickets only"
 msgstr "Alleen tickets"
 
@@ -25921,21 +25923,21 @@ msgid "Timetable"
 msgstr "Tijdschema"
 
 #: src/components/forms/OrganizerForm/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:428
 #: src/components/modals/CreateEventModal/index.tsx:429
+#: src/components/modals/CreateEventModal/index.tsx:430
 #: src/components/modals/CreateOrganizerModal/index.tsx:59
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:160
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:171
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:491
 #: src/components/routes/settings/Account/index.tsx:96
 #: src/components/routes/settings/Profile/index.tsx:243
-#: src/components/routes/welcome/FirstEventStep.tsx:276
+#: src/components/routes/welcome/FirstEventStep.tsx:277
 msgid "Timezone"
 msgstr "Tijdzone"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:87
+#: src/components/routes/welcome/FirstEventStep.tsx:88
 msgid "Timezone is required"
 msgstr "Tijdzone is verplicht"
 
@@ -26133,10 +26135,6 @@ msgstr "Totale belasting"
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:37
 msgid "Total to pay"
 msgstr "Te betalen"
-
-#: src/constants/eventCategories.ts:23
-msgid "Tours"
-msgstr "Rondleidingen"
 
 #: src/components/routes/admin/Attribution/index.tsx:155
 msgid "Track account growth and performance by attribution source"
@@ -26672,6 +26670,10 @@ msgstr "Unieke kopers: {0}"
 msgid "Unique customers"
 msgstr "Unieke klanten"
 
+#: src/components/routes/admin/EventCategories/index.tsx:79
+msgid "Unique identifier (A-Z, 0-9, _). Cannot be changed later."
+msgstr "Unieke identificatie (A-Z, 0-9, _). Kan later niet worden gewijzigd."
+
 #: src/ee/crm/utilites/smsCountries.ts:8
 msgid "United Kingdom"
 msgstr "Verenigd Koninkrijk"
@@ -26917,11 +26919,11 @@ msgstr "Bijwerken"
 msgid "Update capacity"
 msgstr "Capaciteit bijwerken"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:75
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:76
 msgid "Update event name and description"
 msgstr "Naam en beschrijving van het evenement bijwerken"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:76
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:77
 msgid "Update event name, description and dates"
 msgstr "Naam, beschrijving en data van evenement bijwerken"
 
@@ -27216,12 +27218,12 @@ msgstr "Gebruik je ze voor echte evenementen? Haal een Enterprise-licentie en ze
 msgid "Using your key"
 msgstr "Je sleutel gebruiken"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:168
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:169
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:182
 msgid "UTC"
 msgstr "UTC"
 
-#: src/components/layouts/Admin/index.tsx:35
+#: src/components/layouts/Admin/index.tsx:36
 msgid "UTM Analytics"
 msgstr "UTM-analyse"
 
@@ -27634,7 +27636,7 @@ msgid "Visible to everyone on the event page."
 msgstr "Voor iedereen zichtbaar op de evenementpagina."
 
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:44
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:66
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:67
 msgid "Visitor's language"
 msgstr "Taal van de bezoeker"
 
@@ -28421,10 +28423,6 @@ msgstr "Welkom terug{0} 👋"
 msgid "Welcome first-timers"
 msgstr "Nieuwkomers verwelkomen"
 
-#: src/constants/eventCategories.ts:20
-msgid "Wellness"
-msgstr "Welzijn"
-
 #: src/components/routes/event/Lineup/RunSheetPrint.tsx:140
 msgid "What"
 msgstr "Wat"
@@ -28453,7 +28451,7 @@ msgstr "Op welke producten is deze code van toepassing? (Geldt standaard voor al
 msgid "What products should this capacity apply to?"
 msgstr "Op welke producten moet deze capaciteit van toepassing zijn?"
 
-#: src/components/modals/CreateEventModal/index.tsx:351
+#: src/components/modals/CreateEventModal/index.tsx:352
 msgid "What should people expect?"
 msgstr "Wat kunnen mensen verwachten?"
 
@@ -28650,7 +28648,7 @@ msgstr "Stuur iemand een e-mail wanneer die lid wordt van een segment, zoals je 
 msgid "When someone joins the segment · {audience}"
 msgstr "Wanneer iemand in het segment komt · {audience}"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:197
+#: src/components/common/WidgetEditor/ContentFields.tsx:200
 msgid "When someone picks an event"
 msgstr "Wanneer iemand een evenement kiest"
 
@@ -28821,6 +28819,11 @@ msgstr "Ingetrokken door de verkoper"
 msgid "Wix shows embedded code inside a fixed-size box. Set Checkout opens in to New tab for the best experience."
 msgstr "Wix toont ingesloten code in een vak met een vaste grootte. Zet 'Afrekenen opent in' op 'Nieuw tabblad' voor de beste ervaring."
 
+#: src/components/routes/admin/EventCategories/index.tsx:88
+#: src/components/routes/admin/EventCategories/index.tsx:144
+msgid "Wording"
+msgstr "Bewoording"
+
 #: src/ee/sso/components/SsoDiscovery/index.tsx:65
 msgid "Work email"
 msgstr "Werk-e-mailadres"
@@ -28844,10 +28847,6 @@ msgstr "Werken..."
 #: src/ee/crm/components/BulkActionBar/index.tsx:69
 msgid "Working…"
 msgstr "Bezig…"
-
-#: src/constants/eventCategories.ts:29
-msgid "Workshop"
-msgstr "Workshop"
 
 #: src/components/common/CapacityHelp/index.tsx:37
 msgid "Workshop with early bird"
@@ -28999,7 +28998,7 @@ msgstr "Je kunt maximaal {MAX_SPONSORS} sponsors toevoegen."
 msgid "You can add up to {maxQuantity}"
 msgstr "Je kunt er maximaal {maxQuantity} toevoegen"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:201
+#: src/components/routes/welcome/FirstEventStep.tsx:202
 msgid "You can change all of this later."
 msgstr "Je kunt dit later allemaal wijzigen."
 
@@ -29282,7 +29281,7 @@ msgstr "Op het volgende scherm zie je hoe je betaalt en het te betalen bedrag, e
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "Op het volgende scherm zie je hoe je betaalt en het te betalen bedrag."
 
-#: src/components/modals/CreateEventModal/index.tsx:375
+#: src/components/modals/CreateEventModal/index.tsx:376
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "Je stelt de data en het schema in nadat het evenement is aangemaakt."
 
@@ -29540,7 +29539,7 @@ msgstr "Je licentie omvat Doelgroep niet, dus tags kunnen niet worden gewijzigd"
 msgid "Your licence has expired"
 msgstr "Je licentie is verlopen"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:235
+#: src/components/common/WidgetEditor/ContentFields.tsx:239
 msgid "Your lineup is hidden on your event page, so this widget will be empty."
 msgstr "Je line-up is verborgen op je evenementpagina, dus deze widget blijft leeg."
 
@@ -29732,7 +29731,7 @@ msgstr "Je rol kan geen contacten bewerken"
 msgid "Your saved date filter is no longer available — showing all dates."
 msgstr "Je opgeslagen datumfilter is niet meer beschikbaar — alle datums worden getoond."
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:236
+#: src/components/common/WidgetEditor/ContentFields.tsx:240
 msgid "Your schedule is hidden on your event page, so this widget will be empty."
 msgstr "Je planning is verborgen op je evenementpagina, dus deze widget blijft leeg."
 

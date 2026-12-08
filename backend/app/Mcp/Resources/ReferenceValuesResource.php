@@ -3,7 +3,8 @@
 namespace HiEvents\Mcp\Resources;
 
 use DateTimeZone;
-use HiEvents\DomainObjects\Enums\EventCategory;
+use HiEvents\DomainObjects\EventCategoryDomainObject;
+use HiEvents\Repository\Interfaces\EventCategoryRepositoryInterface;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
@@ -20,6 +21,10 @@ use Laravel\Mcp\Server\Resource;
 #[MimeType('application/json')]
 class ReferenceValuesResource extends Resource
 {
+    public function __construct(
+        private readonly EventCategoryRepositoryInterface $eventCategoryRepository,
+    ) {}
+
     public function handle(Request $request): Response
     {
         $currencies = include base_path('data/currencies.php');
@@ -27,7 +32,9 @@ class ReferenceValuesResource extends Resource
         return Response::json([
             'currencies' => array_values($currencies),
             'timezones' => DateTimeZone::listIdentifiers(),
-            'event_categories' => EventCategory::valuesArray(),
+            'event_categories' => $this->eventCategoryRepository->getAllOrdered(onlyActive: true)
+                ->map(fn (EventCategoryDomainObject $category) => $category->getKey())
+                ->all(),
         ]);
     }
 }

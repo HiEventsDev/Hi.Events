@@ -2,7 +2,7 @@ import {ReactNode} from "react";
 import {Accordion, Stack} from "@mantine/core";
 import {t} from "@lingui/macro";
 import {Event, EventOccurrence, EventType, HomepageThemeSettings} from '../../../types.ts';
-import {getEventCategories} from "../../../constants/eventCategories.ts";
+import {useEventCategories} from "../../../constants/eventCategories.ts";
 import {getLocaleName, SupportedLocales} from "../../../locales.ts";
 import {WidgetSettings, WidgetType} from "../../../utilites/widgetConfig.ts";
 import {WidgetColors} from "../../../utilites/widgetTheme.ts";
@@ -55,6 +55,7 @@ export const CustomiseGroups = ({
     lineupAvailability,
     locked,
 }: CustomiseGroupsProps) => {
+    const eventCategories = useEventCategories();
     const sellsTickets = type === 'TICKETS' || type === 'BUTTON';
     const canPinDate = !isOrganizer && event?.type === EventType.RECURRING && !!occurrences?.length && !!event.timezone;
     const occurrenceField = canPinDate && <OccurrenceField settings={settings} update={update} event={event} occurrences={occurrences}/>;
@@ -121,7 +122,7 @@ export const CustomiseGroups = ({
     }
 
     if (type === 'EVENTS') {
-        const category = getEventCategories().find(candidate => candidate.id === settings.event_category)?.name;
+        const category = eventCategories.find(candidate => candidate.id === settings.event_category)?.name;
         groups.push({
             key: 'events',
             label: t`Events`,

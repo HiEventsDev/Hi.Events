@@ -1,4 +1,4 @@
-import {IconUsers, IconBuildingBank, IconLayoutDashboard, IconCalendar, IconReceipt, IconSettings, IconChartBar, IconAlertTriangle, IconFlag, IconMail, IconMailHeart, IconSpeakerphone, IconTrash, IconToggleRight, IconLicense, IconMailCheck, IconMailForward} from "@tabler/icons-react";
+import {IconUsers, IconBuildingBank, IconLayoutDashboard, IconCalendar, IconReceipt, IconSettings, IconChartBar, IconAlertTriangle, IconFlag, IconMail, IconMailHeart, IconSpeakerphone, IconTrash, IconToggleRight, IconLicense, IconMailCheck, IconMailForward, IconCategory} from "@tabler/icons-react";
 import {t} from "@lingui/macro";
 import {NavItem, BreadcrumbItem} from "../AppLayout/types";
 import AppLayout from "../AppLayout";
@@ -30,6 +30,7 @@ const AdminLayout = () => {
         {link: 'messages', label: t`Messages`, icon: IconMail},
         {link: 'audience-campaigns', label: t`Audience Campaigns`, icon: IconMailHeart, showWhen: () => !!account?.is_saas_mode_enabled && (!audience.isUnlicensed || audience.isLocked)},
         {link: 'spam-events', label: t`Flagged Events`, icon: IconFlag},
+        {link: 'event-categories', label: t`Event Categories`, icon: IconCategory},
         {link: 'announcements', label: t`Announcements`, icon: IconSpeakerphone},
         {link: 'lifecycle-emails', label: t`Lifecycle Emails`, icon: IconMailForward, showWhen: () => lifecycleEmailsAvailable},
         {link: 'attribution', label: t`UTM Analytics`, icon: IconChartBar},

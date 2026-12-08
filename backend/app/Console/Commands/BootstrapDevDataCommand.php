@@ -2,7 +2,6 @@
 
 namespace HiEvents\Console\Commands;
 
-use HiEvents\DomainObjects\Enums\EventCategory;
 use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Enums\ProductType;
@@ -95,7 +94,7 @@ class BootstrapDevDataCommand extends Command
             end_date: now()->addDays(30)->setTime(22, 0)->toDateTimeString(),
             timezone: 'UTC',
             currency: 'USD',
-            category: EventCategory::MUSIC,
+            category: 'MUSIC',
             status: EventStatus::LIVE->name,
         ));
 
@@ -106,7 +105,7 @@ class BootstrapDevDataCommand extends Command
             user_id: $user->id,
             timezone: 'UTC',
             currency: 'USD',
-            category: EventCategory::MUSIC,
+            category: 'MUSIC',
             status: EventStatus::LIVE->name,
             type: EventType::RECURRING,
         ));

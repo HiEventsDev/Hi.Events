@@ -18,6 +18,7 @@ use HiEvents\Helper\DateHelper;
 use HiEvents\Helper\IdHelper;
 use HiEvents\Helper\StringHelper;
 use HiEvents\Repository\Interfaces\CheckInListRepositoryInterface;
+use HiEvents\Repository\Interfaces\EventCategoryRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventOccurrenceRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
@@ -45,6 +46,7 @@ class CreateEventService
         private readonly EventOccurrenceRepositoryInterface $occurrenceRepository,
         private readonly CheckInListRepositoryInterface $checkInListRepository,
         private readonly BoxOfficeRepositoryInterface $boxOfficeRepository,
+        private readonly EventCategoryRepositoryInterface $eventCategoryRepository,
     ) {}
 
     /**
@@ -221,7 +223,9 @@ class CreateEventService
 
         $organizerSettings = $organizer->getOrganizerSettings();
         $organizerThemeSettings = $organizerSettings->getHomepageThemeSettings() ?? [];
-        $terminology = ProductTerminology::forCategory($event->getCategory());
+        $terminology = ProductTerminology::fromName(
+            $this->eventCategoryRepository->findFirstWhere(['key' => $event->getCategory()])?->getTerminology()
+        );
 
         $homepageThemeSettings = [
             'accent' => $organizerThemeSettings['accent'] ?? '#7c3aed',

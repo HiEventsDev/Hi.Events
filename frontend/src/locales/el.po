@@ -1176,15 +1176,15 @@ msgstr "+ {formattedAmount} χρεώσεις και φόροι"
 msgid "+ {formattedAmount} tax"
 msgstr "+ {formattedAmount} φόρος"
 
-#: src/components/modals/CreateEventModal/index.tsx:449
+#: src/components/modals/CreateEventModal/index.tsx:450
 msgid "+ Category"
 msgstr "+ Κατηγορία"
 
-#: src/components/modals/CreateEventModal/index.tsx:460
+#: src/components/modals/CreateEventModal/index.tsx:461
 msgid "+ Description"
 msgstr "+ Περιγραφή"
 
-#: src/components/modals/CreateEventModal/index.tsx:401
+#: src/components/modals/CreateEventModal/index.tsx:402
 msgid "+ End time"
 msgstr "+ Ώρα λήξης"
 
@@ -1976,6 +1976,8 @@ msgstr "Ημερομηνία ενεργοποίησης"
 #: src/components/forms/AffiliateForm/index.tsx:21
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:19
 #: src/components/modals/ProductPurchasesModal/index.tsx:246
+#: src/components/routes/admin/EventCategories/index.tsx:96
+#: src/components/routes/admin/EventCategories/index.tsx:157
 #: src/components/routes/event/attendees.tsx:29
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:217
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:32
@@ -2181,6 +2183,10 @@ msgstr "Προσθήκη στοιχείων αγοραστή"
 #: src/ee/box-office/components/modals/AddTerminalReaderModal/index.tsx:42
 msgid "Add card reader"
 msgstr "Προσθήκη αναγνώστη καρτών"
+
+#: src/components/routes/admin/EventCategories/index.tsx:135
+msgid "Add Category"
+msgstr "Προσθήκη κατηγορίας"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:151
 msgid "Add connection details for the online event."
@@ -2554,7 +2560,7 @@ msgid "Admin Access Required"
 msgstr "Απαιτείται Πρόσβαση Διαχειριστή"
 
 #: src/components/common/GlobalMenu/index.tsx:71
-#: src/components/layouts/Admin/index.tsx:47
+#: src/components/layouts/Admin/index.tsx:48
 msgid "Admin Dashboard"
 msgstr "Πίνακας Διαχείρισης"
 
@@ -2641,7 +2647,7 @@ msgstr "Μετά την αγορά"
 msgid "After refunds"
 msgstr "Μετά τις επιστροφές"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:238
+#: src/components/routes/welcome/FirstEventStep.tsx:239
 msgid "After your event is created, you can choose how often it repeats from the dashboard."
 msgstr "Αφού δημιουργηθεί η εκδήλωσή σας, μπορείτε να επιλέξετε από τον πίνακα ελέγχου πόσο συχνά επαναλαμβάνεται."
 
@@ -2744,7 +2750,7 @@ msgid "all dates"
 msgstr "όλες οι ημερομηνίες"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:83
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:119
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:68
 #: src/components/layouts/CheckIn/OccurrenceFilterPill.tsx:48
 #: src/components/layouts/CheckIn/OccurrenceFilterPill.tsx:101
@@ -2767,8 +2773,8 @@ msgstr "Όλες οι ημερομηνίες · κοινόχρηστο"
 msgid "All days"
 msgstr "Όλες οι ημέρες"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:180
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
+#: src/components/common/WidgetEditor/ContentFields.tsx:183
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:129
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:128
 msgid "All events"
 msgstr "Όλες οι εκδηλώσεις"
@@ -2831,7 +2837,7 @@ msgid "All Statuses"
 msgstr "Όλες οι Καταστάσεις"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:116
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:98
 #: src/components/forms/QuestionForm/index.tsx:229
 #: src/components/routes/event/Questions/QuestionRow.tsx:59
 msgid "All tickets"
@@ -3123,7 +3129,7 @@ msgstr "Τίτλος ανακοίνωσης"
 msgid "Announcement updated"
 msgstr "Η ανακοίνωση ενημερώθηκε"
 
-#: src/components/layouts/Admin/index.tsx:33
+#: src/components/layouts/Admin/index.tsx:34
 #: src/components/routes/admin/Announcements/index.tsx:214
 msgid "Announcements"
 msgstr "Ανακοινώσεις"
@@ -3248,7 +3254,7 @@ msgstr "Η εφαρμογή αποσυνδέθηκε"
 msgid "App on your computer"
 msgstr "Εφαρμογή στον υπολογιστή σας"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:136
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:137
 msgid "Appearance"
 msgstr "Εμφάνιση"
 
@@ -3598,10 +3604,6 @@ msgstr "Επιλογές περιοχής"
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:317
 msgid "Areas"
 msgstr "Περιοχές"
-
-#: src/constants/eventCategories.ts:14
-msgid "Art"
-msgstr "Τέχνη"
 
 #: src/ee/crm/components/routes/AudienceCampaign/PreviewPane.tsx:51
 msgid "As"
@@ -4106,7 +4108,7 @@ msgstr "Διοργανωτής Α.Ε."
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:52
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:82
 #: src/components/layouts/SettingsLayout/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:252
+#: src/components/modals/CreateEventModal/index.tsx:253
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:151
 #: src/ee/box-office/components/layouts/BoxOffice/AttendeeQuestionsStage.tsx:118
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:55
@@ -4405,6 +4407,10 @@ msgstr "Όριο κρατήσεων για αυτήν την ημερομηνί�
 msgid "Booking or service fee"
 msgstr "Τέλος κράτησης ή υπηρεσίας"
 
+#: src/components/routes/admin/EventCategories/index.tsx:19
+msgid "Bookings"
+msgstr "Κρατήσεις"
+
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:339
 msgid "Bookmark this page to manage your order anytime."
 msgstr "Αποθηκεύστε αυτή τη σελίδα για να διαχειρίζεστε την παραγγελία σας ανά πάσα στιγμή."
@@ -4567,10 +4573,6 @@ msgstr "Μαζική επεξεργασία ημερομηνιών"
 msgid "Bulk update failed."
 msgstr "Η μαζική ενημέρωση απέτυχε."
 
-#: src/constants/eventCategories.ts:26
-msgid "Business"
-msgstr "Επιχείρηση"
-
 #: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:194
 msgid "Business address"
 msgstr "Διεύθυνση επιχείρησης"
@@ -4579,7 +4581,7 @@ msgstr "Διεύθυνση επιχείρησης"
 msgid "Business name"
 msgstr "Επωνυμία επιχείρησης"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:73
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:74
 #: src/components/common/WidgetEditor/TypePicker.tsx:8
 msgid "Button"
 msgstr "Κουμπί"
@@ -4875,7 +4877,7 @@ msgstr "Δεν μπορείτε να χρησιμοποιήσετε την εφ�
 #: src/components/modals/CreateAttendeeModal/index.tsx:335
 #: src/components/modals/CreateCapacityAssignmentModal/index.tsx:75
 #: src/components/modals/CreateCheckInListModal/index.tsx:104
-#: src/components/modals/CreateEventModal/index.tsx:486
+#: src/components/modals/CreateEventModal/index.tsx:487
 #: src/components/modals/CreateOrganizerModal/index.tsx:66
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:89
 #: src/components/modals/CreateProductCategoryModal/index.tsx:56
@@ -4903,6 +4905,7 @@ msgstr "Δεν μπορείτε να χρησιμοποιήσετε την εφ�
 #: src/components/routes/admin/Announcements/index.tsx:510
 #: src/components/routes/admin/Configurations/index.tsx:269
 #: src/components/routes/admin/DeletionRequests/index.tsx:150
+#: src/components/routes/admin/EventCategories/index.tsx:102
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -5190,21 +5193,34 @@ msgstr "Οι κατηγορίες σας βοηθούν να οργανώσετ�
 msgid "Categories reordered successfully."
 msgstr "Οι κατηγορίες αναδιατάχθηκαν επιτυχώς."
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:178
-#: src/components/modals/CreateEventModal/index.tsx:450
+#: src/components/common/WidgetEditor/ContentFields.tsx:181
+#: src/components/modals/CreateEventModal/index.tsx:451
+#: src/components/routes/admin/EventCategories/index.tsx:142
 #: src/components/routes/event/products.tsx:151
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
-#: src/components/routes/welcome/FirstEventStep.tsx:245
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:91
+#: src/components/routes/welcome/FirstEventStep.tsx:246
 msgid "Category"
 msgstr "Κατηγορία"
+
+#: src/components/routes/admin/EventCategories/index.tsx:60
+msgid "Category created"
+msgstr "Η κατηγορία δημιουργήθηκε"
 
 #: src/components/modals/CreateProductCategoryModal/index.tsx:37
 msgid "Category Created Successfully"
 msgstr "Η Κατηγορία Δημιουργήθηκε Επιτυχώς"
 
+#: src/components/routes/admin/EventCategories/index.tsx:125
+msgid "Category deleted"
+msgstr "Η κατηγορία διαγράφηκε"
+
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:58
 msgid "Category deleted successfully"
 msgstr "Η κατηγορία διαγράφηκε"
+
+#: src/components/routes/admin/EventCategories/index.tsx:60
+msgid "Category updated"
+msgstr "Η κατηγορία ενημερώθηκε"
 
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:79
 msgid "Chairs"
@@ -5221,7 +5237,7 @@ msgstr "Αλλαγή"
 msgid "change {0}"
 msgstr "ρέστα {0}"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:292
+#: src/components/routes/welcome/FirstEventStep.tsx:293
 msgid "Change currency or timezone"
 msgstr "Αλλαγή νομίσματος ή ζώνης ώρας"
 
@@ -5340,10 +5356,6 @@ msgstr "Χρεώνεται ανά προϊόν, στο νόμισμα της ε�
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:401
 msgid "Charges"
 msgstr "Χρεώσεις"
-
-#: src/constants/eventCategories.ts:24
-msgid "Charity"
-msgstr "Φιλανθρωπία"
 
 #: src/ee/crm/components/CheckAddressesModal/index.tsx:107
 msgid "Check"
@@ -5621,7 +5633,7 @@ msgstr "Ολοκλήρωση · βήμα {stepNumber} από {stepCount}"
 msgid "Checkout & entry"
 msgstr "Ολοκλήρωση αγοράς & είσοδος"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:154
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:155
 msgid "Checkout & language"
 msgstr "Ολοκλήρωση αγοράς και γλώσσα"
 
@@ -5739,7 +5751,7 @@ msgstr "Επιλέξτε λογαριασμό"
 msgid "Choose an area"
 msgstr "Επιλέξτε περιοχή"
 
-#: src/components/modals/CreateEventModal/index.tsx:136
+#: src/components/modals/CreateEventModal/index.tsx:137
 #: src/components/routes/organizer/Settings/Sections/PayoutsSettings/index.tsx:198
 msgid "Choose an organizer"
 msgstr "Επιλέξτε διοργανωτή"
@@ -5789,7 +5801,7 @@ msgstr "Επιλέξτε «Code», επικολλήστε τον παρακάτ�
 msgid "Choose dates"
 msgstr "Επιλογή ημερομηνιών"
 
-#: src/components/modals/CreateEventModal/index.tsx:270
+#: src/components/modals/CreateEventModal/index.tsx:271
 msgid "Choose organizer"
 msgstr "Επιλογή διοργανωτή"
 
@@ -5825,7 +5837,7 @@ msgstr "Επιλέξτε τι ερωτώνται οι αγοραστές και 
 msgid "Choose what to filter by"
 msgstr "Επιλέξτε κριτήριο φιλτραρίσματος"
 
-#: src/components/modals/CreateEventModal/index.tsx:123
+#: src/components/modals/CreateEventModal/index.tsx:124
 msgid "Choose when your event starts"
 msgstr "Επιλέξτε πότε ξεκινά η εκδήλωσή σας"
 
@@ -5873,6 +5885,10 @@ msgstr "Πόλη"
 #: src/components/common/CapacityHelp/index.tsx:60
 msgid "Class with a T-shirt add-on"
 msgstr "Μάθημα με μπλουζάκι ως πρόσθετο"
+
+#: src/components/routes/admin/EventCategories/index.tsx:17
+msgid "Classes"
+msgstr "Μαθήματα"
 
 #: src/components/common/DateField/index.tsx:23
 #: src/components/common/OccurrenceSelect/index.tsx:136
@@ -5996,7 +6012,7 @@ msgstr "κλείσιμο"
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:56
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:86
 #: src/components/layouts/EventHomepage/Sections/GallerySection.tsx:122
-#: src/components/modals/CreateEventModal/index.tsx:289
+#: src/components/modals/CreateEventModal/index.tsx:290
 #: src/components/modals/JoinWaitlistModal/index.tsx:117
 #: src/components/modals/JoinWaitlistModal/index.tsx:144
 #: src/components/modals/RefundOrderModal/index.tsx:172
@@ -6127,10 +6143,6 @@ msgstr "Χρώματα και γραμματοσειρά"
 #: src/components/common/ColumnVisibilityToggle/index.tsx:25
 msgid "Columns"
 msgstr "Στήλες"
-
-#: src/constants/eventCategories.ts:10
-msgid "Comedy"
-msgstr "Κωμωδία"
 
 #: src/components/layouts/EventContentWidget/index.tsx:64
 msgid "Coming soon"
@@ -6287,7 +6299,7 @@ msgstr "Τα ονόματα ρυθμίσεων είναι ορατά στους 
 msgid "Configuration updated successfully"
 msgstr "Η ρύθμιση ενημερώθηκε επιτυχώς"
 
-#: src/components/layouts/Admin/index.tsx:39
+#: src/components/layouts/Admin/index.tsx:40
 #: src/components/routes/admin/Configurations/index.tsx:60
 msgid "Configurations"
 msgstr "Ρυθμίσεις"
@@ -6688,6 +6700,10 @@ msgstr "Ελέγξτε ποιος μπαίνει σε αυτή την ημερο
 #: src/components/forms/CheckInListForm/index.tsx:85
 msgid "Control who gets in, and when"
 msgstr "Ελέγξτε ποιος μπαίνει και πότε"
+
+#: src/components/routes/admin/EventCategories/index.tsx:89
+msgid "Controls the default wording (tickets, classes, registrations...) for events in this category."
+msgstr "Ελέγχει την προεπιλεγμένη ορολογία (εισιτήρια, μαθήματα, εγγραφές...) για τις εκδηλώσεις αυτής της κατηγορίας."
 
 #: src/components/common/WidgetEditor/WidgetStats.tsx:17
 #: src/components/routes/admin/Dashboard/index.tsx:252
@@ -7252,6 +7268,8 @@ msgstr "Δημιουργία κατηγορίας"
 
 #: src/components/modals/CreateProductCategoryModal/index.tsx:45
 #: src/components/modals/CreateProductCategoryModal/index.tsx:58
+#: src/components/routes/admin/EventCategories/index.tsx:74
+#: src/components/routes/admin/EventCategories/index.tsx:104
 msgid "Create Category"
 msgstr "Δημιουργία Κατηγορίας"
 
@@ -7281,9 +7299,9 @@ msgstr "Δημιουργία ημερομηνίας"
 msgid "Create discounts, access codes for hidden tickets, and special offers."
 msgstr "Δημιουργία εκπτώσεων, κωδικών πρόσβασης για κρυφά εισιτήρια και ειδικές προσφορές."
 
-#: src/components/modals/CreateEventModal/index.tsx:500
+#: src/components/modals/CreateEventModal/index.tsx:501
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:412
-#: src/components/routes/welcome/FirstEventStep.tsx:300
+#: src/components/routes/welcome/FirstEventStep.tsx:301
 msgid "Create event"
 msgstr "Δημιουργία εκδήλωσης"
 
@@ -7398,7 +7416,7 @@ msgstr "Δημιουργήστε τον λογαριασμό σας"
 msgid "Create your event"
 msgstr "Δημιουργήστε την εκδήλωσή σας"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:200
+#: src/components/routes/welcome/FirstEventStep.tsx:201
 msgid "Create your first event"
 msgstr "Δημιουργήστε την πρώτη σας εκδήλωση"
 
@@ -7439,7 +7457,7 @@ msgstr "Δημιουργήθηκε {0}"
 msgid "Creating {0} dates. This may take a moment."
 msgstr "Δημιουργία {0} ημερομηνιών. Μπορεί να διαρκέσει λίγο."
 
-#: src/components/routes/welcome/FirstEventStep.tsx:300
+#: src/components/routes/welcome/FirstEventStep.tsx:301
 msgid "Creating Event..."
 msgstr "Δημιουργία Εκδήλωσης..."
 
@@ -7465,24 +7483,24 @@ msgid "CTA label is required"
 msgstr "Η ετικέτα CTA είναι υποχρεωτική"
 
 #: src/components/forms/OrganizerForm/index.tsx:51
-#: src/components/modals/CreateEventModal/index.tsx:438
 #: src/components/modals/CreateEventModal/index.tsx:439
+#: src/components/modals/CreateEventModal/index.tsx:440
 #: src/components/modals/CreateOrganizerModal/index.tsx:50
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:194
 #: src/components/routes/admin/Dashboard/index.tsx:200
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:145
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:146
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:63
 #: src/components/routes/organizer/Reports/OrganizerReport.tsx:113
 #: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:76
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:33
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:153
 #: src/components/routes/settings/Account/index.tsx:83
-#: src/components/routes/welcome/FirstEventStep.tsx:268
+#: src/components/routes/welcome/FirstEventStep.tsx:269
 #: src/ee/crm/components/SegmentBuilder/index.tsx:198
 msgid "Currency"
 msgstr "Νόμισμα"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:86
+#: src/components/routes/welcome/FirstEventStep.tsx:87
 msgid "Currency is required"
 msgstr "Το νόμισμα είναι υποχρεωτικό"
 
@@ -7523,7 +7541,7 @@ msgstr "Προσαρμοσμένο"
 msgid "Custom branding"
 msgstr "Προσαρμοσμένη ταυτότητα μάρκας"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:139
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:140
 msgid "Custom colours"
 msgstr "Προσαρμοσμένα χρώματα"
 
@@ -7635,10 +7653,6 @@ msgstr "Καθημερινά"
 msgid "Daily sales"
 msgstr "Ημερήσιες πωλήσεις"
 
-#: src/constants/eventCategories.ts:13
-msgid "Dance"
-msgstr "Χορός"
-
 #: src/ee/seating/components/lib/templates.ts:127
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:91
 #: src/ee/seating/components/SeatMapDesigner/newElements.ts:100
@@ -7692,7 +7706,7 @@ msgstr "Πίνακας Ελέγχου"
 #: src/components/common/OrdersTable/index.tsx:271
 #: src/components/common/WaitlistTable/index.tsx:178
 #: src/components/common/WidgetEditor/ContentFields.tsx:77
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:117
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
 #: src/components/forms/QuestionForm/questionTypes.ts:29
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:175
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:33
@@ -7793,7 +7807,7 @@ msgstr "Ημερομηνίες"
 msgid "Dates & lineup"
 msgstr "Ημερομηνίες & line-up"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:115
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:116
 msgid "Dates are managed per occurrence"
 msgstr "Οι ημερομηνίες διαχειρίζονται ξεχωριστά"
 
@@ -7928,6 +7942,8 @@ msgstr "διαγραφή"
 #: src/components/common/WidgetEditor/index.tsx:150
 #: src/components/common/WidgetEditor/index.tsx:262
 #: src/components/routes/admin/Announcements/index.tsx:201
+#: src/components/routes/admin/EventCategories/index.tsx:168
+#: src/components/routes/admin/EventCategories/index.tsx:169
 #: src/components/routes/admin/FailedJobs/index.tsx:165
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:64
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:93
@@ -8011,6 +8027,10 @@ msgstr "Διαγραφή Χωρητικότητας"
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:210
 msgid "Delete category"
 msgstr "Διαγραφή κατηγορίας"
+
+#: src/components/routes/admin/EventCategories/index.tsx:121
+msgid "Delete category \"{0}\"?"
+msgstr "Διαγραφή της κατηγορίας «{0}»;"
 
 #: src/components/common/CheckInListList/index.tsx:179
 #: src/components/common/CheckInListTable/index.tsx:179
@@ -8248,7 +8268,7 @@ msgstr "Η διαγραφή τέθηκε σε ουρά για εκτέλεση"
 msgid "Deletion request cancelled"
 msgstr "Το αίτημα διαγραφής ακυρώθηκε"
 
-#: src/components/layouts/Admin/index.tsx:36
+#: src/components/layouts/Admin/index.tsx:37
 #: src/components/routes/admin/DeletionRequests/index.tsx:169
 msgid "Deletion Requests"
 msgstr "Αιτήματα διαγραφής"
@@ -8276,7 +8296,7 @@ msgstr "Κατάσταση παράδοσης για κάθε άτομο"
 msgid "Depth"
 msgstr "Βάθος"
 
-#: src/components/modals/CreateEventModal/index.tsx:477
+#: src/components/modals/CreateEventModal/index.tsx:478
 msgid "Describe your event to Claude or ChatGPT and it sets it up for you, tickets and all."
 msgstr "Περιγράψτε την εκδήλωσή σας στο Claude ή στο ChatGPT και θα τη ρυθμίσει για εσάς, μαζί με τα εισιτήρια."
 
@@ -8286,12 +8306,12 @@ msgstr "Περιγράψτε την εκδήλωσή σας στο Claude ή σ�
 #: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
-#: src/components/modals/CreateEventModal/index.tsx:352
+#: src/components/modals/CreateEventModal/index.tsx:353
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:321
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:206
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:106
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:107
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:129
 #: src/ee/crm/components/routes/AudienceForms/SignupFormModal.tsx:108
 #: src/ee/crm/components/SegmentModal/index.tsx:79
@@ -8518,8 +8538,8 @@ msgstr "Έχετε ανάγκες προσβασιμότητας;"
 msgid "Document Label"
 msgstr "Ετικέτα Εγγράφου"
 
-#: src/components/modals/CreateEventModal/index.tsx:226
-#: src/components/modals/CreateEventModal/index.tsx:419
+#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:420
 msgid "Doesn't repeat"
 msgstr "Δεν επαναλαμβάνεται"
 
@@ -8939,6 +8959,8 @@ msgstr "Πρώιμη αγορά"
 #: src/components/common/DesignerShell/index.tsx:90
 #: src/components/common/LocationPicker/index.tsx:197
 #: src/components/routes/admin/Announcements/index.tsx:186
+#: src/components/routes/admin/EventCategories/index.tsx:162
+#: src/components/routes/admin/EventCategories/index.tsx:163
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:57
 #: src/components/routes/event/Questions/QuestionRow.tsx:165
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:373
@@ -9016,6 +9038,10 @@ msgstr "Επεξεργασία Ανάθεσης Χωρητικότητας"
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:152
 #: src/components/common/ProductsTable/SortableCategory/index.tsx:188
 msgid "Edit category"
+msgstr "Επεξεργασία κατηγορίας"
+
+#: src/components/routes/admin/EventCategories/index.tsx:74
+msgid "Edit Category"
 msgstr "Επεξεργασία κατηγορίας"
 
 #: src/components/common/CheckInListList/index.tsx:147
@@ -9180,10 +9206,6 @@ msgstr "Επεξεργάστηκε {updated}"
 msgid "Editor"
 msgstr "Επεξεργαστής"
 
-#: src/constants/eventCategories.ts:28
-msgid "Education"
-msgstr "Εκπαίδευση"
-
 #: src/components/forms/QuestionForm/index.tsx:150
 msgid "Eligibility"
 msgstr "Επιλεξιμότητα"
@@ -9284,7 +9306,7 @@ msgstr "Αλλαγή email σε εκκρεμότητα"
 msgid "Email confirmation resent successfully"
 msgstr "Η επιβεβαίωση email εστάλη ξανά επιτυχώς"
 
-#: src/components/layouts/Admin/index.tsx:37
+#: src/components/layouts/Admin/index.tsx:38
 #: src/components/routes/admin/EmailDelivery/index.tsx:107
 msgid "Email Delivery"
 msgstr "Παράδοση email"
@@ -9441,6 +9463,7 @@ msgid "Embedded code only runs on the published site, not in the Designer."
 msgstr "Ο ενσωματωμένος κώδικας εκτελείται μόνο στον δημοσιευμένο ιστότοπο, όχι στο Designer."
 
 #: src/components/routes/admin/Announcements/index.tsx:419
+#: src/components/routes/admin/EventCategories/index.tsx:86
 msgid "Emoji"
 msgstr "Emoji"
 
@@ -9508,15 +9531,15 @@ msgstr "Η λήξη μπορεί να είναι μετά τα μεσάνυχτ�
 #: src/components/common/AdminEventsTable/index.tsx:63
 #: src/components/modals/DuplicateEventModal/index.tsx:243
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:137
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:138
 msgid "End Date"
 msgstr "Ημερομηνία Λήξης"
 
-#: src/components/modals/CreateEventModal/index.tsx:409
+#: src/components/modals/CreateEventModal/index.tsx:410
 msgid "End date and time"
 msgstr "Ημερομηνία και ώρα λήξης"
 
-#: src/components/modals/CreateEventModal/index.tsx:131
+#: src/components/modals/CreateEventModal/index.tsx:132
 #: src/components/modals/DuplicateEventModal/index.tsx:88
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:112
 msgid "End date must be after start date"
@@ -9541,7 +9564,7 @@ msgstr "Έληξε {0}"
 msgid "Ends"
 msgstr "Λήξη"
 
-#: src/components/modals/CreateEventModal/index.tsx:400
+#: src/components/modals/CreateEventModal/index.tsx:401
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:46
 msgid "Ends {0}"
 msgstr "Λήγει {0}"
@@ -9805,7 +9828,7 @@ msgstr "Εκτιμώμενες χρεώσεις για τη νέα πώληση"
 msgid "Estimated total"
 msgstr "Εκτιμώμενο σύνολο"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:155
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:167
 msgid "EUR"
 msgstr "EUR"
@@ -9848,6 +9871,11 @@ msgstr "Εκδήλωση Αρχειοθετήθηκε"
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:55
 msgid "Event archived successfully"
 msgstr "Η εκδήλωση αρχειοθετήθηκε επιτυχώς"
+
+#: src/components/layouts/Admin/index.tsx:33
+#: src/components/routes/admin/EventCategories/index.tsx:133
+msgid "Event Categories"
+msgstr "Κατηγορίες εκδηλώσεων"
 
 #: src/components/routes/event/Settings/Sections/EventTypeSettings/index.tsx:42
 msgid "Event changed to a recurring event"
@@ -9911,7 +9939,7 @@ msgid "Event deleted successfully"
 msgstr "Η εκδήλωση διαγράφηκε επιτυχώς"
 
 #: src/components/routes/event/Settings/index.tsx:50
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:73
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:74
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:821
 msgid "Event Details"
 msgstr "Λεπτομέρειες Εκδήλωσης"
@@ -9932,17 +9960,17 @@ msgstr "Συνολική διάρκεια εκδήλωσης"
 msgid "Event location & venue details"
 msgstr "Τοποθεσία εκδήλωσης & λεπτομέρειες χώρου"
 
-#: src/components/modals/CreateEventModal/index.tsx:330
 #: src/components/modals/CreateEventModal/index.tsx:331
-#: src/components/routes/welcome/FirstEventStep.tsx:214
+#: src/components/modals/CreateEventModal/index.tsx:332
+#: src/components/routes/welcome/FirstEventStep.tsx:215
 msgid "Event name"
 msgstr "Όνομα εκδήλωσης"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:83
+#: src/components/routes/welcome/FirstEventStep.tsx:84
 msgid "Event name is required"
 msgstr "Το όνομα εκδήλωσης είναι υποχρεωτικό"
 
-#: src/components/modals/CreateEventModal/index.tsx:118
+#: src/components/modals/CreateEventModal/index.tsx:119
 msgid "Event name should be less than 150 characters"
 msgstr "Το όνομα εκδήλωσης πρέπει να έχει λιγότερους από 150 χαρακτήρες"
 
@@ -10018,7 +10046,7 @@ msgid "Event Updated"
 msgstr "Εκδήλωση Ενημερώθηκε"
 
 #: src/components/common/AdminAccountsTable/index.tsx:85
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:127
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
 #: src/components/layouts/Admin/index.tsx:28
 #: src/components/layouts/OrganizerHomepage/index.tsx:143
 #: src/components/layouts/OrganizerLayout/index.tsx:125
@@ -10377,7 +10405,7 @@ msgstr "Απέτυχε στο"
 msgid "Failed jobs"
 msgstr "Αποτυχημένες εργασίες"
 
-#: src/components/layouts/Admin/index.tsx:38
+#: src/components/layouts/Admin/index.tsx:39
 #: src/components/routes/admin/FailedJobs/index.tsx:178
 msgid "Failed Jobs"
 msgstr "Αποτυχημένες Εργασίες"
@@ -10462,6 +10490,10 @@ msgstr "Αποτυχία διαγραφής λογαριασμού"
 #: src/components/routes/admin/Announcements/index.tsx:111
 msgid "Failed to delete announcement"
 msgstr "Αποτυχία διαγραφής της ανακοίνωσης"
+
+#: src/components/routes/admin/EventCategories/index.tsx:126
+msgid "Failed to delete category"
+msgstr "Αποτυχία διαγραφής της κατηγορίας"
 
 #: src/components/routes/admin/Configurations/index.tsx:38
 msgid "Failed to delete configuration"
@@ -10726,10 +10758,6 @@ msgstr "Αποτυχία επαλήθευσης email"
 msgid "Failing since {0}"
 msgstr "Αποτυχία από {0}"
 
-#: src/constants/eventCategories.ts:17
-msgid "Family"
-msgstr "Οικογένεια"
-
 #: src/utilites/homepageSections.ts:43
 msgid "FAQ"
 msgstr "Συχνές ερωτήσεις"
@@ -10738,7 +10766,7 @@ msgstr "Συχνές ερωτήσεις"
 msgid "Fast payouts to your bank"
 msgstr "Γρήγορες πληρωμές στην τράπεζά σας"
 
-#: src/components/modals/CreateEventModal/index.tsx:476
+#: src/components/modals/CreateEventModal/index.tsx:477
 msgid "Faster with an AI assistant"
 msgstr "Πιο γρήγορα με έναν βοηθό AI"
 
@@ -10750,7 +10778,7 @@ msgstr "Η σημαία λειτουργίας ενημερώθηκε"
 msgid "Feature flags"
 msgstr "Σημαίες λειτουργιών"
 
-#: src/components/layouts/Admin/index.tsx:40
+#: src/components/layouts/Admin/index.tsx:41
 #: src/components/routes/admin/FeatureFlags/index.tsx:127
 msgid "Feature Flags"
 msgstr "Σημαίες λειτουργιών"
@@ -10816,10 +10844,6 @@ msgstr "Χρεώσεις"
 msgid "Fees Bypassed"
 msgstr "Τέλη Παρακαμφθέντα"
 
-#: src/constants/eventCategories.ts:5
-msgid "Festival"
-msgstr "Φεστιβάλ"
-
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:67
 msgid "Fewer places"
 msgstr "Λιγότερες θέσεις"
@@ -10838,10 +10862,6 @@ msgstr "Το αρχείο είναι πολύ μεγάλο. Μέγιστο μέ�
 #: src/components/routes/product-widget/CollectInformation/index.tsx:615
 msgid "Fill in your details above first"
 msgstr "Συμπληρώστε πρώτα τα στοιχεία σας παραπάνω"
-
-#: src/constants/eventCategories.ts:12
-msgid "Film"
-msgstr "Κινηματογράφος"
 
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:237
 msgid "Filter"
@@ -11103,7 +11123,7 @@ msgstr "Σταθερό τέλος που χρεώνεται ανά συναλλ�
 msgid "Fixed fee must be 0 or greater"
 msgstr "Το σταθερό τέλος πρέπει να είναι 0 ή μεγαλύτερο"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:158
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:159
 msgid "Fixed height"
 msgstr "Σταθερό ύψος"
 
@@ -11143,10 +11163,6 @@ msgstr "Αφίσα"
 #: src/components/common/ThemeFontControl/index.tsx:64
 msgid "Font Family"
 msgstr "Οικογένεια Γραμματοσειράς"
-
-#: src/constants/eventCategories.ts:19
-msgid "Food & Drink"
-msgstr "Φαγητό & Ποτό"
 
 #: src/components/routes/event/TicketDesigner/index.tsx:180
 msgid "Footer"
@@ -11455,7 +11471,7 @@ msgid "Get paid with Stripe"
 msgstr "Πληρωθείτε με το Stripe"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:24
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:74
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:75
 #: src/components/common/WidgetEditor/editorSettings.ts:15
 #: src/components/common/WidgetEditor/WidgetPreview.tsx:175
 #: src/components/layouts/OrganizerEventsWidget/index.tsx:57
@@ -11534,7 +11550,7 @@ msgstr "Δώστε όνομα σε αυτό το SMS για να το βρείτ
 msgid "Give this ticket to someone else. They get their own ticket and this one stops working."
 msgstr "Δώστε αυτό το εισιτήριο σε κάποιον άλλον. Θα πάρει δικό του εισιτήριο και αυτό θα πάψει να ισχύει."
 
-#: src/components/modals/CreateEventModal/index.tsx:115
+#: src/components/modals/CreateEventModal/index.tsx:116
 msgid "Give your event a name"
 msgstr "Δώστε όνομα στην εκδήλωσή σας"
 
@@ -11858,7 +11874,7 @@ msgstr "Τέλη πλατφόρμας Hi.Events και ο ΦΠΑ που τα ε�
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:137
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:109
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:77
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:662
 #: src/components/routes/event/Lineup/LineupPreview.tsx:107
@@ -12056,10 +12072,6 @@ msgstr "Τα αναδειγμένα προϊόντα θα έχουν διαφο�
 #: src/components/modals/ManageOrderModal/index.tsx:376
 msgid "History"
 msgstr "Ιστορικό"
-
-#: src/constants/eventCategories.ts:18
-msgid "Hobbies"
-msgstr "Χόμπι"
 
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:209
 msgid "Hold back {0} seats"
@@ -12493,12 +12505,17 @@ msgstr "Στον πάροχο ταυτότητας, δημιουργήστε έ�
 #: src/components/forms/AffiliateForm/index.tsx:27
 #: src/components/forms/CapaciyAssigmentForm/index.tsx:25
 #: src/components/modals/EditUserModal/index.tsx:68
+#: src/components/routes/admin/EventCategories/index.tsx:157
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:62
 #: src/components/routes/settings/TaxesAndFees/index.tsx:54
 #: src/components/routes/settings/Team/MemberRow.tsx:26
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:147
 msgid "Inactive"
 msgstr "Ανενεργό"
+
+#: src/components/routes/admin/EventCategories/index.tsx:97
+msgid "Inactive categories are hidden from event forms."
+msgstr "Οι ανενεργές κατηγορίες είναι κρυφές στις φόρμες εκδηλώσεων."
 
 #: src/components/common/Currency/index.tsx:52
 msgid "incl. fees"
@@ -12516,7 +12533,7 @@ msgstr "με φόρο"
 msgid "Include"
 msgstr "Συμπερίληψη"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:210
+#: src/components/common/WidgetEditor/ContentFields.tsx:213
 msgid "Include a Past events tab"
 msgstr "Συμπερίληψη καρτέλας παλαιότερων εκδηλώσεων"
 
@@ -12788,7 +12805,7 @@ msgstr "Αποστέλλεται μετά τη λήξη της επόμενης 
 msgid "It goes out before the next date of one of your events. Dates that are too close to send in time are skipped."
 msgstr "Αποστέλλεται πριν από την επόμενη ημερομηνία μιας από τις εκδηλώσεις σας. Οι ημερομηνίες που είναι πολύ κοντά για έγκαιρη αποστολή παραλείπονται."
 
-#: src/components/routes/welcome/FirstEventStep.tsx:239
+#: src/components/routes/welcome/FirstEventStep.tsx:240
 msgid "It happens on more than one date"
 msgstr "Πραγματοποιείται σε περισσότερες από μία ημερομηνίες"
 
@@ -13001,6 +13018,8 @@ msgstr "Κρατήστε τους εκτός του δημόσιου line-up κ�
 msgid "Keeps signing in with a password. {providerName} can't be used to sign this member in."
 msgstr "Συνεχίζει να συνδέεται με κωδικό πρόσβασης. Το {providerName} δεν μπορεί να χρησιμοποιηθεί για τη σύνδεση αυτού του μέλους."
 
+#: src/components/routes/admin/EventCategories/index.tsx:78
+#: src/components/routes/admin/EventCategories/index.tsx:143
 #: src/components/routes/settings/ApiKeys/index.tsx:174
 msgid "Key"
 msgstr "Κλειδί"
@@ -13070,7 +13089,7 @@ msgstr "Οριζόντια"
 msgid "Language"
 msgstr "Γλώσσα"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:154
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:155
 msgid "Language & sizing"
 msgstr "Γλώσσα και μέγεθος"
 
@@ -13417,7 +13436,7 @@ msgid "Library"
 msgstr "Βιβλιοθήκη"
 
 #: src/components/common/GlobalMenu/index.tsx:79
-#: src/components/layouts/Admin/index.tsx:41
+#: src/components/layouts/Admin/index.tsx:42
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:138
 msgid "Licence"
 msgstr "Άδεια"
@@ -13434,7 +13453,7 @@ msgstr "Αναγνωριστικό άδειας"
 msgid "Licence key not recognised"
 msgstr "Το κλειδί άδειας δεν αναγνωρίστηκε"
 
-#: src/components/layouts/Admin/index.tsx:34
+#: src/components/layouts/Admin/index.tsx:35
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:341
 #: src/components/routes/admin/LifecycleEmails/index.tsx:39
 msgid "Lifecycle Emails"
@@ -13866,7 +13885,7 @@ msgstr "Διαχείριση προεπιλογών"
 msgid "Manage event"
 msgstr "Διαχείριση εκδήλωσης"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:248
+#: src/components/common/WidgetEditor/ContentFields.tsx:252
 msgid "Manage lineup & schedule"
 msgstr "Διαχείριση line-up και προγράμματος"
 
@@ -13887,7 +13906,7 @@ msgid "Manage people, stages and times on the"
 msgstr "Διαχειριστείτε άτομα, σκηνές και ώρες στη"
 
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:114
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:124
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:125
 msgid "Manage schedule"
 msgstr "Διαχείριση προγράμματος"
 
@@ -13982,11 +14001,11 @@ msgstr "Όπως η σελίδα της εκδήλωσης"
 msgid "Match my page"
 msgstr "Όπως η σελίδα μου"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:138
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:139
 msgid "Matches event page"
 msgstr "Όπως η σελίδα της εκδήλωσης"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:138
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:139
 msgid "Matches your page"
 msgstr "Όπως η σελίδα σας"
 
@@ -14454,10 +14473,6 @@ msgstr "Πολλές τοποθεσίες"
 msgid "Multiple ticket types"
 msgstr "Πολλοί τύποι εισιτηρίων"
 
-#: src/constants/eventCategories.ts:8
-msgid "Music"
-msgstr "Μουσική"
-
 #: src/components/routes/event/Settings/Sections/SeoSettings/index.tsx:82
 msgid "My amazing event description..."
 msgstr "Η περιγραφή της εκδήλωσής μου..."
@@ -14497,9 +14512,10 @@ msgstr "Τα Εισιτήριά μου"
 #: src/components/forms/TaxAndFeeForm/index.tsx:62
 #: src/components/modals/DuplicateEventModal/index.tsx:223
 #: src/components/routes/admin/Configurations/index.tsx:224
+#: src/components/routes/admin/EventCategories/index.tsx:85
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:279
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:71
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:81
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:82
 #: src/components/routes/organizer/People/index.tsx:119
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:368
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:226
@@ -14658,7 +14674,7 @@ msgstr "Νέες επαφές που προστέθηκαν ως αποκλει�
 msgid "New email campaign"
 msgstr "Νέα καμπάνια email"
 
-#: src/components/modals/CreateEventModal/index.tsx:282
+#: src/components/modals/CreateEventModal/index.tsx:283
 msgid "New event"
 msgstr "Νέα εκδήλωση"
 
@@ -14709,8 +14725,8 @@ msgstr "Οι νέες παραγγελίες φτάνουν ήδη αυτόμα�
 msgid "New orders won't overwrite a name you set here."
 msgstr "Οι νέες παραγγελίες δεν θα αντικαταστήσουν το όνομα που ορίζετε εδώ."
 
-#: src/components/modals/CreateEventModal/index.tsx:255
-#: src/components/modals/CreateEventModal/index.tsx:275
+#: src/components/modals/CreateEventModal/index.tsx:256
+#: src/components/modals/CreateEventModal/index.tsx:276
 msgid "New organizer"
 msgstr "Νέος διοργανωτής"
 
@@ -14753,7 +14769,7 @@ msgid "new stages or rooms"
 msgstr "νέες σκηνές ή αίθουσες"
 
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:26
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:156
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:157
 msgid "New tab"
 msgstr "Νέα καρτέλα"
 
@@ -14841,7 +14857,7 @@ msgstr "Επόμενη αποστολή: {at}, μετά τη λήξη της ε�
 msgid "Next send: {at}, before {title} on {date}."
 msgstr "Επόμενη αποστολή: {at}, πριν από την εκδήλωση {title} ({date})."
 
-#: src/components/modals/CreateEventModal/index.tsx:483
+#: src/components/modals/CreateEventModal/index.tsx:484
 msgid "Next, you'll add tickets and set up your event page."
 msgstr "Στη συνέχεια θα προσθέσετε εισιτήρια και θα ρυθμίσετε τη σελίδα της εκδήλωσης."
 
@@ -14865,10 +14881,6 @@ msgstr "Επόμενο: έλεγχος παραγγελίας"
 #: src/components/common/FeatureTip/featureTipContent.ts:45
 msgid "Nice problem to have. Turn on the waitlist so people can queue for a spot instead of leaving empty-handed."
 msgstr "Ωραίο πρόβλημα. Ενεργοποιήστε τη λίστα αναμονής, ώστε ο κόσμος να μπαίνει στη σειρά για μια θέση αντί να φεύγει με άδεια χέρια."
-
-#: src/constants/eventCategories.ts:4
-msgid "Nightlife"
-msgstr "Νυχτερινή Ζωή"
 
 #: src/ee/crm/utilites/labels.ts:137
 msgid "no"
@@ -14998,6 +15010,10 @@ msgstr "Δεν υπάρχουν αναγνώστες καρτών ακόμα. Σ
 #: src/ee/box-office/components/layouts/BoxOffice/CardTender.tsx:48
 msgid "No card was presented in time"
 msgstr "Δεν παρουσιάστηκε κάρτα εγκαίρως"
+
+#: src/components/routes/admin/EventCategories/index.tsx:179
+msgid "No categories yet"
+msgstr "Δεν υπάρχουν κατηγορίες ακόμη"
 
 #: src/components/common/KpiGrid/index.tsx:58
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:215
@@ -15713,7 +15729,7 @@ msgid "non-edited"
 msgstr "χωρίς επεξεργασία"
 
 #: src/components/common/PromoCodeTable/index.tsx:53
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:109
 #: src/components/forms/ProductForm/ledgerSummaries.ts:92
 #: src/components/forms/ProductForm/ledgerSummaries.ts:132
 #: src/components/routes/event/Questions/questionTemplates.ts:17
@@ -16318,9 +16334,9 @@ msgstr "Μόλις στείλετε την πληρωμή, ενημερώστε 
 msgid "One column, top to bottom"
 msgstr "Μία στήλη, από πάνω προς τα κάτω"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
-#: src/components/modals/CreateEventModal/index.tsx:226
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:98
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:119
+#: src/components/modals/CreateEventModal/index.tsx:227
 msgid "One date"
 msgstr "Μία ημερομηνία"
 
@@ -16624,7 +16640,7 @@ msgstr "Άνοιγμα Σελίδας Check-In"
 msgid "Open event defaults"
 msgstr "Άνοιγμα προεπιλογών εκδήλωσης"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:205
+#: src/components/common/WidgetEditor/ContentFields.tsx:208
 #: src/components/routes/admin/SpamEvents/index.tsx:242
 #: src/components/routes/admin/SpamEvents/index.tsx:369
 #: src/components/routes/event/Lineup/index.tsx:359
@@ -16632,7 +16648,7 @@ msgid "Open event page"
 msgstr "Άνοιγμα σελίδας εκδήλωσης"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:52
-#: src/components/common/WidgetEditor/ContentFields.tsx:240
+#: src/components/common/WidgetEditor/ContentFields.tsx:244
 msgid "Open homepage designer"
 msgstr "Άνοιγμα σχεδιαστή αρχικής σελίδας"
 
@@ -16696,7 +16712,7 @@ msgstr "Ανοίχτηκαν · {0}"
 msgid "Opens and clicks aren't shown because this installation's mail service doesn't send delivery reports."
 msgstr "Τα ανοίγματα και τα κλικ δεν εμφανίζονται επειδή η υπηρεσία email αυτής της εγκατάστασης δεν στέλνει αναφορές παράδοσης."
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:129
 msgid "Opens event page"
 msgstr "Ανοίγει τη σελίδα της εκδήλωσης"
 
@@ -16763,7 +16779,7 @@ msgid "Option {position}"
 msgstr "Επιλογή {position}"
 
 #: src/components/routes/event/Lineup/LineupStats.tsx:57
-#: src/components/routes/welcome/FirstEventStep.tsx:246
+#: src/components/routes/welcome/FirstEventStep.tsx:247
 #: src/utilites/phoneCollection.tsx:12
 msgid "Optional"
 msgstr "Προαιρετικό"
@@ -17144,7 +17160,7 @@ msgstr "Όνομα Οργανισμού"
 #: src/components/common/TeamAccessFields/index.tsx:96
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:36
 #: src/components/layouts/EventHomepage/index.tsx:219
-#: src/components/modals/CreateEventModal/index.tsx:271
+#: src/components/modals/CreateEventModal/index.tsx:272
 #: src/components/routes/admin/SpamEvents/index.tsx:147
 #: src/components/routes/admin/SpamEvents/index.tsx:331
 #: src/components/routes/events/Dashboard/index.tsx:116
@@ -17175,7 +17191,7 @@ msgid "Organizer Homepage Preview"
 msgstr "Προεπισκόπηση αρχικής σελίδας διοργανωτή"
 
 #: src/components/modals/CreateOrganizerModal/index.tsx:30
-#: src/components/routes/welcome/FirstEventStep.tsx:257
+#: src/components/routes/welcome/FirstEventStep.tsx:258
 msgid "Organizer name"
 msgstr "Όνομα διοργανωτή"
 
@@ -17183,7 +17199,7 @@ msgstr "Όνομα διοργανωτή"
 msgid "Organizer Name"
 msgstr "Όνομα Διοργανωτή"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:85
+#: src/components/routes/welcome/FirstEventStep.tsx:86
 msgid "Organizer name is required"
 msgstr "Το όνομα του διοργανωτή είναι υποχρεωτικό"
 
@@ -17245,7 +17261,6 @@ msgstr "Διοργανωτές και εκδηλώσεις"
 #: src/components/routes/admin/EmailDelivery/index.tsx:32
 #: src/components/routes/event/Questions/questionTemplates.ts:17
 #: src/components/routes/event/Questions/questionTemplates.ts:55
-#: src/constants/eventCategories.ts:31
 msgid "Other"
 msgstr "Άλλο"
 
@@ -17272,10 +17287,6 @@ msgstr "Άλλες παραγγελίες από παραλήπτες"
 #: src/components/routes/admin/DeletionRequests/index.tsx:126
 msgid "Outcome"
 msgstr "Αποτέλεσμα"
-
-#: src/constants/eventCategories.ts:22
-msgid "Outdoors"
-msgstr "Υπαίθρια"
 
 #: src/components/routes/admin/Messages/index.tsx:248
 msgid "Outgoing Messages"
@@ -17418,6 +17429,10 @@ msgstr "Μεταβίβαση τέλους στον αγοραστή"
 #: src/components/common/PlatformFeesSettings/index.tsx:196
 msgid "Pass to Buyer"
 msgstr "Μεταβίβαση στον Αγοραστή"
+
+#: src/components/routes/admin/EventCategories/index.tsx:20
+msgid "Passes"
+msgstr "Πάσο"
 
 #: src/components/routes/auth/AcceptInvitation/index.tsx:250
 #: src/components/routes/auth/Login/index.tsx:194
@@ -17824,7 +17839,7 @@ msgstr "ανά παραγγελία"
 msgid "Per order"
 msgstr "Ανά παραγγελία"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:187
+#: src/components/common/WidgetEditor/ContentFields.tsx:190
 msgid "Per page"
 msgstr "Ανά σελίδα"
 
@@ -18212,11 +18227,11 @@ msgstr "Παρακαλώ περιμένετε ενώ προετοιμάζουμ�
 msgid "Polish"
 msgstr "Πολωνικά"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:156
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:157
 msgid "Pop-up"
 msgstr "Αναδυόμενο παράθυρο"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:83
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:84
 msgid "Pop-up content"
 msgstr "Περιεχόμενο αναδυόμενου παραθύρου"
 
@@ -18610,7 +18625,7 @@ msgstr "Εφαρμόστηκε κωδικός προσφοράς {promo_code}"
 
 #: src/components/common/OrderDetails/index.tsx:112
 #: src/components/common/WidgetEditor/ContentFields.tsx:139
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:107
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:108
 #: src/components/modals/ManageOrderModal/index.tsx:215
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:45
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1233
@@ -19285,6 +19300,10 @@ msgstr "Καταχωρίστε το όνομα αποστολέα στην ACMA 
 msgid "Registration Questions"
 msgstr "Ερωτήσεις Εγγραφής"
 
+#: src/components/routes/admin/EventCategories/index.tsx:18
+msgid "Registrations"
+msgstr "Εγγραφές"
+
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:281
 msgid "Reject"
 msgstr "Απόρριψη"
@@ -19382,7 +19401,7 @@ msgstr "Αφαίρεση όλων"
 msgid "Remove card reader"
 msgstr "Αφαίρεση αναγνώστη καρτών"
 
-#: src/components/modals/CreateEventModal/index.tsx:366
+#: src/components/modals/CreateEventModal/index.tsx:367
 msgid "Remove description"
 msgstr "Αφαίρεση περιγραφής"
 
@@ -19559,7 +19578,7 @@ msgstr "Αναδιάταξη: {label}"
 msgid "Reorder option {position}"
 msgstr "Αναδιάταξη επιλογής {position}"
 
-#: src/components/modals/CreateEventModal/index.tsx:420
+#: src/components/modals/CreateEventModal/index.tsx:421
 msgid "Repeat"
 msgstr "Επανάληψη"
 
@@ -19575,7 +19594,7 @@ msgstr "Ποσοστό επανάληψης, θαμώνες που απομακ�
 msgid "Repeated"
 msgstr "Επαναλαμβανόμενο"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:905
 msgid "Repeats"
 msgstr "Επανάληψη"
@@ -20373,6 +20392,7 @@ msgstr "Αποθήκευση αλλαγών"
 #: src/components/modals/ManageOrderModal/index.tsx:276
 #: src/components/routes/admin/Announcements/index.tsx:516
 #: src/components/routes/admin/Configurations/index.tsx:274
+#: src/components/routes/admin/EventCategories/index.tsx:104
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:564
 #: src/components/routes/event/OccurrencesTab/PriceOverrideForm/index.tsx:362
 #: src/ee/box-office/components/modals/EditBoxOfficeModal/index.tsx:106
@@ -20604,7 +20624,7 @@ msgstr "Προγραμματισμός Μηνύματος"
 msgid "Schedule preview"
 msgstr "Προεπισκόπηση προγράμματος"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 msgid "Schedule set up next"
 msgstr "Το πρόγραμμα ρυθμίζεται στη συνέχεια"
 
@@ -20852,10 +20872,6 @@ msgstr "Αναζήτηση..."
 msgid "Searching…"
 msgstr "Αναζήτηση…"
 
-#: src/constants/eventCategories.ts:6
-msgid "Seasonal"
-msgstr "Εποχιακά"
-
 #: src/components/common/AttendeeTable/index.tsx:222
 #: src/components/common/AttendeeTicket/index.tsx:152
 #: src/components/modals/ManageAttendeeModal/index.tsx:175
@@ -21004,7 +21020,7 @@ msgstr "Όνομα τμήματος"
 msgid "Section settings for {label}"
 msgstr "Ρυθμίσεις ενότητας {label}"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:83
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:84
 #: src/components/layouts/EventHomepage/SectionNav.tsx:139
 #: src/components/routes/event/HomepageDesigner/index.tsx:162
 #: src/components/routes/organizer/OrganizerHomepageDesigner/index.tsx:134
@@ -21094,7 +21110,7 @@ msgstr "Επιλογή {email}"
 msgid "Select {name}"
 msgstr "Επιλογή {name}"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:94
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:95
 msgid "Select a category"
 msgstr "Επιλογή κατηγορίας"
 
@@ -21234,7 +21250,7 @@ msgstr "Επιλεγμένες επαφές"
 msgid "Selected item"
 msgstr "Επιλεγμένο στοιχείο"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:98
 msgid "Selected tickets"
 msgstr "Επιλεγμένα εισιτήρια"
 
@@ -22038,7 +22054,7 @@ msgstr "Εμφάνιση περιστασιακών συμβουλών για λ
 msgid "Show this question"
 msgstr "Εμφάνιση αυτής της ερώτησης"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:204
+#: src/components/common/WidgetEditor/ContentFields.tsx:207
 msgid "Show tickets"
 msgstr "Εμφάνιση εισιτηρίων"
 
@@ -22088,7 +22104,7 @@ msgstr "Εμφανίζεται κατά την κύλιση και μεταφέ�
 msgid "Shown on the orders you sell"
 msgstr "Εμφανίζεται στις παραγγελίες που πουλάτε"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:258
+#: src/components/routes/welcome/FirstEventStep.tsx:259
 msgid "Shown on your event page"
 msgstr "Εμφανίζεται στη σελίδα της εκδήλωσής σας"
 
@@ -22140,7 +22156,7 @@ msgstr "Δείχνει τα υπολειπόμενα"
 msgid "Shows the venue and a map. Hidden automatically for online events."
 msgstr "Εμφανίζει τον χώρο και χάρτη. Κρύβεται αυτόματα για διαδικτυακές εκδηλώσεις."
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:129
 msgid "Shows tickets"
 msgstr "Εμφανίζει εισιτήρια"
 
@@ -22412,7 +22428,7 @@ msgstr "Οι ρυθμίσεις ενιαίας σύνδεσης ενημερώθ
 msgid "Size"
 msgstr "Μέγεθος"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:312
+#: src/components/routes/welcome/FirstEventStep.tsx:313
 msgid "Skip for now"
 msgstr "Παράλειψη προς το παρόν"
 
@@ -22465,10 +22481,6 @@ msgstr "Παπαδόπουλος"
 #: src/constants/socialMediaConfig.ts:35
 msgid "Snapchat"
 msgstr "Snapchat"
-
-#: src/constants/eventCategories.ts:16
-msgid "Social"
-msgstr "Κοινωνικά"
 
 #: src/components/routes/organizer/Settings/index.tsx:56
 #: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:184
@@ -22720,7 +22732,7 @@ msgstr "Κάτι πήγε στραβά. Παρακαλώ δοκιμάστε ξα
 #: src/components/routes/settings/TaxesAndFees/index.tsx:35
 #: src/components/routes/settings/Team/TwoFactorPolicy.tsx:37
 #: src/components/routes/ticket-transfer/Claim/index.tsx:130
-#: src/components/routes/welcome/FirstEventStep.tsx:142
+#: src/components/routes/welcome/FirstEventStep.tsx:143
 #: src/ee/seating/components/ChangeSeatButton/index.tsx:46
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:27
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:61
@@ -22752,6 +22764,10 @@ msgstr "Ταξινόμηση"
 #: src/ee/crm/components/routes/AudienceContacts/ContactStack.tsx:98
 msgid "Sort by"
 msgstr "Ταξινόμηση κατά"
+
+#: src/components/routes/admin/EventCategories/index.tsx:94
+msgid "Sort order"
+msgstr "Σειρά ταξινόμησης"
 
 #: src/components/common/TanStackTable/sorting.tsx:37
 msgid "Sorted ascending"
@@ -22810,10 +22826,6 @@ msgstr "Συγκεκριμένοι χρήστες"
 msgid "Spend"
 msgstr "Δαπάνη"
 
-#: src/constants/eventCategories.ts:21
-msgid "Spirituality"
-msgstr "Πνευματικότητα"
-
 #: src/components/forms/CheckInListForm/index.tsx:91
 msgid "Split check-in across days, areas, or ticket types. Share the link with staff — no account needed on their end."
 msgstr "Χωρίστε το check-in ανά ημέρα, ζώνη ή τύπο εισιτηρίου. Μοιραστείτε τον σύνδεσμο με το προσωπικό — δεν χρειάζονται λογαριασμό."
@@ -22830,10 +22842,6 @@ msgstr "Όνομα χορηγού"
 #: src/utilites/homepageSections.ts:47
 msgid "Sponsors"
 msgstr "Χορηγοί"
-
-#: src/constants/eventCategories.ts:9
-msgid "Sports"
-msgstr "Αθλητισμός"
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:23
 msgid "Spotify, YouTube, SoundCloud, Instagram, LinkedIn, a website and more. Each link gets the right icon automatically."
@@ -22978,7 +22986,7 @@ msgstr "Έναρξη"
 msgid "Start check-in"
 msgstr "Έναρξη check-in"
 
-#: src/components/modals/CreateEventModal/index.tsx:388
+#: src/components/modals/CreateEventModal/index.tsx:389
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:35
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:55
 msgid "Start date"
@@ -22987,20 +22995,20 @@ msgstr "Ημερομηνία έναρξης"
 #: src/components/common/AdminEventsTable/index.tsx:58
 #: src/components/modals/DuplicateEventModal/index.tsx:238
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:132
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:133
 msgid "Start Date"
 msgstr "Ημερομηνία Έναρξης"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:224
+#: src/components/routes/welcome/FirstEventStep.tsx:225
 msgid "Start date & time"
 msgstr "Ημερομηνία & ώρα έναρξης"
 
-#: src/components/modals/CreateEventModal/index.tsx:393
+#: src/components/modals/CreateEventModal/index.tsx:394
 msgid "Start date and time"
 msgstr "Ημερομηνία και ώρα έναρξης"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:109
-#: src/components/routes/welcome/FirstEventStep.tsx:84
+#: src/components/routes/welcome/FirstEventStep.tsx:85
 msgid "Start date is required"
 msgstr "Η ημερομηνία έναρξης είναι υποχρεωτική"
 
@@ -23121,6 +23129,7 @@ msgstr "Στατιστικά"
 #: src/components/routes/admin/Announcements/index.tsx:132
 #: src/components/routes/admin/Announcements/index.tsx:479
 #: src/components/routes/admin/DeletionRequests/index.tsx:133
+#: src/components/routes/admin/EventCategories/index.tsx:145
 #: src/components/routes/admin/Messages/index.tsx:177
 #: src/components/routes/admin/Messages/index.tsx:266
 #: src/components/routes/admin/Messages/index.tsx:341
@@ -23478,7 +23487,7 @@ msgstr "Επιτυχής ενημέρωση Λίστας Check-In"
 msgid "Successfully Updated Email Settings"
 msgstr "Επιτυχής Ενημέρωση Ρυθμίσεων Email"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:63
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:64
 msgid "Successfully Updated Event"
 msgstr "Επιτυχής Ενημέρωση Εκδήλωσης"
 
@@ -23578,11 +23587,11 @@ msgstr "Σύνοψη"
 msgid "Summer festival regulars"
 msgstr "Θαμώνες καλοκαιρινού φεστιβάλ"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:85
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:86
 msgid "Summer Music Festival {0}"
 msgstr "Καλοκαιρινό Μουσικό Φεστιβάλ {0}"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:215
+#: src/components/routes/welcome/FirstEventStep.tsx:216
 msgid "Summer Music Festival 2025"
 msgstr "Καλοκαιρινό Μουσικό Φεστιβάλ 2025"
 
@@ -23857,10 +23866,6 @@ msgstr "Πρόσβαση ομάδας"
 #: src/components/layouts/AuthLayout/AuthShell.tsx:22
 msgid "Team collaboration"
 msgstr "Συνεργασία ομάδας"
-
-#: src/constants/eventCategories.ts:27
-msgid "Tech"
-msgstr "Τεχνολογία"
 
 #: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:94
 #: src/constants/socialMediaConfig.ts:40
@@ -24174,7 +24179,7 @@ msgstr "Η μέτρηση περιλαμβάνει το όνομα του διο
 msgid "The currency in which the fixed fee is defined. It will be converted to the order currency at checkout."
 msgstr "Το νόμισμα στο οποίο ορίζεται το σταθερό τέλος. Θα μετατραπεί στο νόμισμα παραγγελίας κατά το checkout."
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:146
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:147
 msgid "The currency used for this event's ticket prices."
 msgstr "Το νόμισμα που χρησιμοποιείται για τις τιμές των εισιτηρίων αυτής της εκδήλωσης."
 
@@ -24560,7 +24565,7 @@ msgstr "Το εισιτήριο παραμένει σε όποιον το έστ
 msgid "The tickets could not be linked"
 msgstr "Τα εισιτήρια δεν ήταν δυνατό να συνδεθούν"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:160
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:161
 msgid "The timezone used for this event's dates and times."
 msgstr "Η ζώνη ώρας που χρησιμοποιείται για τις ημερομηνίες και ώρες αυτής της εκδήλωσης."
 
@@ -24592,10 +24597,6 @@ msgstr "Ο χάρτης θέσεων του χώρου δεν ήταν δυνα�
 #: src/ee/seating/components/routes/event/Seating/index.tsx:89
 msgid "The venue seat map has changed"
 msgstr "Ο χάρτης θέσεων του χώρου έχει αλλάξει"
-
-#: src/constants/eventCategories.ts:11
-msgid "Theater"
-msgstr "Θέατρο"
 
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:31
 msgid "Theatre"
@@ -25099,7 +25100,7 @@ msgstr "Αυτή η εκδήλωση διατηρεί το δικό της αν�
 msgid "This event only"
 msgstr "Μόνο αυτή η εκδήλωση"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:116
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:117
 msgid "This event's dates and times are set on the occurrence schedule."
 msgstr "Οι ημερομηνίες και οι ώρες αυτής της εκδήλωσης ορίζονται στο πρόγραμμα ημερομηνιών."
 
@@ -25152,7 +25153,7 @@ msgstr "Αυτή είναι θέση συνοδού για άτομο που σ�
 msgid "This is a companion seat for someone accompanying a wheelchair user. Choose a wheelchair space first, then add this seat."
 msgstr "Αυτή είναι θέση συνοδού για άτομο που συνοδεύει χρήστη αναπηρικού αμαξιδίου. Επιλέξτε πρώτα μια θέση αναπηρικού αμαξιδίου και μετά προσθέστε αυτή τη θέση."
 
-#: src/components/routes/welcome/FirstEventStep.tsx:236
+#: src/components/routes/welcome/FirstEventStep.tsx:237
 msgid "This is a recurring event"
 msgstr "Πρόκειται για επαναλαμβανόμενη εκδήλωση"
 
@@ -25724,12 +25725,13 @@ msgid "tickets"
 msgstr "εισιτήρια"
 
 #: src/components/common/EventsTable/index.tsx:154
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:96
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:28
 #: src/components/common/WidgetEditor/TypePicker.tsx:7
 #: src/components/forms/ProductForm/buildPreviewEvent.ts:139
 #: src/components/layouts/EventHomepage/index.tsx:173
 #: src/components/routes/admin/Dashboard/index.tsx:218
+#: src/components/routes/admin/EventCategories/index.tsx:16
 #: src/components/routes/my-tickets/index.tsx:104
 #: src/ee/box-office/components/layouts/BoxOffice/SaleComplete.tsx:111
 #: src/ee/crm/components/ContactDrawer/index.tsx:176
@@ -25746,7 +25748,7 @@ msgstr "Εισιτήρια & Προϊόντα"
 msgid "Tickets & sales"
 msgstr "Εισιτήρια & πωλήσεις"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:84
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:85
 msgid "Tickets and {extraSections} more"
 msgstr "Εισιτήρια και {extraSections} ακόμη"
 
@@ -25783,7 +25785,7 @@ msgstr "Εισιτήρια ανά κατηγορία"
 msgid "Tickets linked"
 msgstr "Τα εισιτήρια συνδέθηκαν"
 
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:84
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:85
 msgid "Tickets only"
 msgstr "Μόνο εισιτήρια"
 
@@ -25920,21 +25922,21 @@ msgid "Timetable"
 msgstr "Χρονοδιάγραμμα"
 
 #: src/components/forms/OrganizerForm/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:428
 #: src/components/modals/CreateEventModal/index.tsx:429
+#: src/components/modals/CreateEventModal/index.tsx:430
 #: src/components/modals/CreateOrganizerModal/index.tsx:59
 #: src/components/routes/admin/Accounts/AccountDetail/index.tsx:185
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:160
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:171
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:491
 #: src/components/routes/settings/Account/index.tsx:96
 #: src/components/routes/settings/Profile/index.tsx:243
-#: src/components/routes/welcome/FirstEventStep.tsx:276
+#: src/components/routes/welcome/FirstEventStep.tsx:277
 msgid "Timezone"
 msgstr "Ζώνη Ώρας"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:87
+#: src/components/routes/welcome/FirstEventStep.tsx:88
 msgid "Timezone is required"
 msgstr "Η ζώνη ώρας είναι υποχρεωτική"
 
@@ -26132,10 +26134,6 @@ msgstr "Συνολικός Φόρος"
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:37
 msgid "Total to pay"
 msgstr "Σύνολο πληρωμής"
-
-#: src/constants/eventCategories.ts:23
-msgid "Tours"
-msgstr "Ξεναγήσεις"
 
 #: src/components/routes/admin/Attribution/index.tsx:155
 msgid "Track account growth and performance by attribution source"
@@ -26671,6 +26669,10 @@ msgstr "Μοναδικοί αγοραστές: {0}"
 msgid "Unique customers"
 msgstr "Μοναδικοί πελάτες"
 
+#: src/components/routes/admin/EventCategories/index.tsx:79
+msgid "Unique identifier (A-Z, 0-9, _). Cannot be changed later."
+msgstr "Μοναδικό αναγνωριστικό (A-Z, 0-9, _). Δεν μπορεί να αλλάξει αργότερα."
+
 #: src/ee/crm/utilites/smsCountries.ts:8
 msgid "United Kingdom"
 msgstr "Ηνωμένο Βασίλειο"
@@ -26916,11 +26918,11 @@ msgstr "Ενημέρωση"
 msgid "Update capacity"
 msgstr "Ενημέρωση χωρητικότητας"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:75
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:76
 msgid "Update event name and description"
 msgstr "Ενημέρωση ονόματος και περιγραφής εκδήλωσης"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:76
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:77
 msgid "Update event name, description and dates"
 msgstr "Ενημέρωση ονόματος εκδήλωσης, περιγραφής και ημερομηνιών"
 
@@ -27215,12 +27217,12 @@ msgstr "Τα χρησιμοποιείτε σε πραγματικές εκδηλ
 msgid "Using your key"
 msgstr "Χρήση του κλειδιού σας"
 
-#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:168
+#: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:169
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:182
 msgid "UTC"
 msgstr "UTC"
 
-#: src/components/layouts/Admin/index.tsx:35
+#: src/components/layouts/Admin/index.tsx:36
 msgid "UTM Analytics"
 msgstr "Αναλυτικά UTM"
 
@@ -27633,7 +27635,7 @@ msgid "Visible to everyone on the event page."
 msgstr "Ορατό σε όλους στη σελίδα της εκδήλωσης."
 
 #: src/components/common/WidgetEditor/BehaviourPanel.tsx:44
-#: src/components/common/WidgetEditor/CustomiseGroups.tsx:66
+#: src/components/common/WidgetEditor/CustomiseGroups.tsx:67
 msgid "Visitor's language"
 msgstr "Γλώσσα επισκέπτη"
 
@@ -28420,10 +28422,6 @@ msgstr "Καλώς ήρθατε πίσω{0} 👋"
 msgid "Welcome first-timers"
 msgstr "Καλωσορίστε όσους έρχονται πρώτη φορά"
 
-#: src/constants/eventCategories.ts:20
-msgid "Wellness"
-msgstr "Ευεξία"
-
 #: src/components/routes/event/Lineup/RunSheetPrint.tsx:140
 msgid "What"
 msgstr "Τι"
@@ -28452,7 +28450,7 @@ msgstr "Σε ποια προϊόντα ισχύει; (Ισχύει σε όλα �
 msgid "What products should this capacity apply to?"
 msgstr "Σε ποια προϊόντα πρέπει να ισχύει αυτή η χωρητικότητα;"
 
-#: src/components/modals/CreateEventModal/index.tsx:351
+#: src/components/modals/CreateEventModal/index.tsx:352
 msgid "What should people expect?"
 msgstr "Τι μπορούν να περιμένουν οι συμμετέχοντες;"
 
@@ -28649,7 +28647,7 @@ msgstr "Όταν κάποιος μπαίνει σε ένα τμήμα, όπως 
 msgid "When someone joins the segment · {audience}"
 msgstr "Όταν κάποιος προστίθεται στο τμήμα · {audience}"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:197
+#: src/components/common/WidgetEditor/ContentFields.tsx:200
 msgid "When someone picks an event"
 msgstr "Όταν κάποιος επιλέγει μια εκδήλωση"
 
@@ -28820,6 +28818,11 @@ msgstr "Αποσύρθηκε από τον πωλητή"
 msgid "Wix shows embedded code inside a fixed-size box. Set Checkout opens in to New tab for the best experience."
 msgstr "Το Wix εμφανίζει τον ενσωματωμένο κώδικα μέσα σε πλαίσιο σταθερού μεγέθους. Ορίστε το «Η ολοκλήρωση αγοράς ανοίγει σε» σε «Νέα καρτέλα» για την καλύτερη εμπειρία."
 
+#: src/components/routes/admin/EventCategories/index.tsx:88
+#: src/components/routes/admin/EventCategories/index.tsx:144
+msgid "Wording"
+msgstr "Ορολογία"
+
 #: src/ee/sso/components/SsoDiscovery/index.tsx:65
 msgid "Work email"
 msgstr "Επαγγελματικό email"
@@ -28843,10 +28846,6 @@ msgstr "Επεξεργασία..."
 #: src/ee/crm/components/BulkActionBar/index.tsx:69
 msgid "Working…"
 msgstr "Επεξεργασία…"
-
-#: src/constants/eventCategories.ts:29
-msgid "Workshop"
-msgstr "Εργαστήριο"
 
 #: src/components/common/CapacityHelp/index.tsx:37
 msgid "Workshop with early bird"
@@ -28998,7 +28997,7 @@ msgstr "Μπορείτε να προσθέσετε έως {MAX_SPONSORS} χορ�
 msgid "You can add up to {maxQuantity}"
 msgstr "Μπορείτε να προσθέσετε έως {maxQuantity}"
 
-#: src/components/routes/welcome/FirstEventStep.tsx:201
+#: src/components/routes/welcome/FirstEventStep.tsx:202
 msgid "You can change all of this later."
 msgstr "Μπορείτε να τα αλλάξετε όλα αργότερα."
 
@@ -29281,7 +29280,7 @@ msgstr "Στην επόμενη οθόνη θα δείτε πώς να πληρ�
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "Στην επόμενη οθόνη θα δείτε πώς να πληρώσετε και το ποσό."
 
-#: src/components/modals/CreateEventModal/index.tsx:375
+#: src/components/modals/CreateEventModal/index.tsx:376
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "Θα ορίσετε τις ημερομηνίες και το πρόγραμμα μετά τη δημιουργία της εκδήλωσης."
 
@@ -29539,7 +29538,7 @@ msgstr "Η άδειά σας δεν περιλαμβάνει το Κοινό, ο
 msgid "Your licence has expired"
 msgstr "Η άδειά σας έληξε"
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:235
+#: src/components/common/WidgetEditor/ContentFields.tsx:239
 msgid "Your lineup is hidden on your event page, so this widget will be empty."
 msgstr "Το line-up σας είναι κρυφό στη σελίδα της εκδήλωσης, οπότε αυτό το widget θα είναι κενό."
 
@@ -29731,7 +29730,7 @@ msgstr "Ο ρόλος σας δεν επιτρέπει την επεξεργασ
 msgid "Your saved date filter is no longer available — showing all dates."
 msgstr "Το αποθηκευμένο φίλτρο ημερομηνιών δεν είναι πλέον διαθέσιμο — εμφανίζονται όλες οι ημερομηνίες."
 
-#: src/components/common/WidgetEditor/ContentFields.tsx:236
+#: src/components/common/WidgetEditor/ContentFields.tsx:240
 msgid "Your schedule is hidden on your event page, so this widget will be empty."
 msgstr "Το πρόγραμμά σας είναι κρυφό στη σελίδα της εκδήλωσης, οπότε αυτό το widget θα είναι κενό."
 
