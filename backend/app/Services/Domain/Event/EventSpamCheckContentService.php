@@ -79,7 +79,7 @@ class EventSpamCheckContentService
             supplementaryContent: array_filter([
                 ...$this->withLabelPrefix(self::TICKET_EMAIL_LABEL_PREFIX, $ticketEmailLineup),
                 ...array_diff_key($this->lineupHeadlineContent($event, $lineupEntries, $scheduleItems), $ticketEmailLineup),
-                ...$this->organizerContent($event),
+                ...$this->organizerProfileContent($event->getOrganizer()),
                 ...$this->settingsContent($event),
                 ...$this->productContent($event),
                 ...$this->categoryContent($event),
@@ -260,10 +260,8 @@ class EventSpamCheckContentService
     /**
      * @return array<string, ?string>
      */
-    private function organizerContent(EventDomainObject $event): array
+    public function organizerProfileContent(?OrganizerDomainObject $organizer): array
     {
-        $organizer = $event->getOrganizer();
-
         if ($organizer === null) {
             return [];
         }
