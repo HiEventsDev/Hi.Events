@@ -106,6 +106,7 @@ use HiEvents\Repository\Eloquent\OrderRepository;
 use HiEvents\Repository\Eloquent\OrganizerConfigurationRepository;
 use HiEvents\Repository\Eloquent\OrganizerRepository;
 use HiEvents\Repository\Eloquent\OrganizerSettingsRepository;
+use HiEvents\Repository\Eloquent\OrganizerSpamCheckRepository;
 use HiEvents\Repository\Eloquent\OrganizerStripePlatformRepository;
 use HiEvents\Repository\Eloquent\OrganizerVatSettingRepository;
 use HiEvents\Repository\Eloquent\OutgoingMessageRepository;
@@ -190,6 +191,7 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerConfigurationRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerSettingsRepositoryInterface;
+use HiEvents\Repository\Interfaces\OrganizerSpamCheckRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerStripePlatformRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerVatSettingRepositoryInterface;
 use HiEvents\Repository\Interfaces\OutgoingMessageRepositoryInterface;
@@ -263,6 +265,7 @@ class RepositoryServiceProvider extends ServiceProvider
         ProductPriceRepositoryInterface::class => ProductPriceRepository::class,
         EventStatisticRepositoryInterface::class => EventStatisticRepository::class,
         EventSpamCheckRepositoryInterface::class => EventSpamCheckRepository::class,
+        OrganizerSpamCheckRepositoryInterface::class => OrganizerSpamCheckRepository::class,
         EventDailyStatisticRepositoryInterface::class => EventDailyStatisticRepository::class,
         EventSettingsRepositoryInterface::class => EventSettingsRepository::class,
         OrganizerRepositoryInterface::class => OrganizerRepository::class,

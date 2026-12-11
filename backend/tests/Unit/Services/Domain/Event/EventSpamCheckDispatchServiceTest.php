@@ -7,6 +7,7 @@ namespace Tests\Unit\Services\Domain\Event;
 use HiEvents\DomainObjects\EmailTemplateDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\Jobs\Event\EventSpamCheckJob;
+use HiEvents\Jobs\Organizer\OrganizerSpamCheckJob;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Services\Domain\Event\EventSpamCheckDispatchService;
 use HiEvents\Services\Domain\Event\EventSpamCheckService;
@@ -74,6 +75,17 @@ class EventSpamCheckDispatchServiceTest extends TestCase
         Bus::assertDispatchedTimes(EventSpamCheckJob::class, 2);
     }
 
+    public function test_dispatches_the_organizer_profile_check_even_without_events(): void
+    {
+        $this->eventSpamCheckService->shouldReceive('isEnabled')->andReturnTrue();
+        $this->eventRepository->shouldReceive('findWhere')->once()->andReturn(collect());
+
+        $this->service->dispatchForOrganizer(3);
+
+        Bus::assertDispatchedTimes(OrganizerSpamCheckJob::class, 1);
+        Bus::assertNotDispatched(EventSpamCheckJob::class);
+    }
+
     public function test_dispatches_for_the_event_an_email_template_belongs_to(): void
     {
         $this->eventSpamCheckService->shouldReceive('isEnabled')->andReturnTrue();
@@ -105,5 +117,6 @@ class EventSpamCheckDispatchServiceTest extends TestCase
         $this->service->dispatchForOrganizer(3);
 
         Bus::assertNotDispatched(EventSpamCheckJob::class);
+        Bus::assertNotDispatched(OrganizerSpamCheckJob::class);
     }
 }

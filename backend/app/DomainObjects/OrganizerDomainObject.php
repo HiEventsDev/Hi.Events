@@ -28,6 +28,20 @@ class OrganizerDomainObject extends Generated\OrganizerDomainObjectAbstract
 
     private ?bool $brandingRemoved = null;
 
+    private ?AccountDomainObject $account = null;
+
+    public function getAccount(): ?AccountDomainObject
+    {
+        return $this->account;
+    }
+
+    public function setAccount(?AccountDomainObject $account): self
+    {
+        $this->account = $account;
+
+        return $this;
+    }
+
     public function getBrandingRemoved(): ?bool
     {
         return $this->brandingRemoved;
