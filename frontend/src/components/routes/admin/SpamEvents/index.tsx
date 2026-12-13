@@ -44,6 +44,7 @@ import {StatusBadge} from "../../../common/StatusBadge";
 import {TableCard, TableCardFooter, TableCardSkeleton} from "../../../common/TableCard";
 import {ToolBar} from "../../../common/ToolBar";
 import tableStyles from "../../../../styles/admin-table.module.scss";
+import {FlaggedOrganizers} from "./FlaggedOrganizers";
 
 const SpamEvents = () => {
     const [page, setPage] = useState(1);
@@ -302,6 +303,8 @@ const SpamEvents = () => {
 
                     <TableCardFooter pagination={spamEventsData?.meta} page={page} onPageChange={setPage}/>
                 </TableCard>
+
+                <FlaggedOrganizers/>
             </Stack>
 
             <Modal

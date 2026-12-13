@@ -524,6 +524,17 @@ export interface AdminSpamEvent {
     checked_at: string;
 }
 
+export interface AdminSpamOrganizer {
+    id: IdParam;
+    organizer_id: IdParam;
+    organizer_name: string | null;
+    account_name: string | null;
+    account_email: string | null;
+    account_id: IdParam;
+    verdict: SpamCheckVerdict;
+    checked_at: string;
+}
+
 export interface GetAllAdminSpamEventsParams {
     page?: number;
     per_page?: number;
@@ -789,6 +800,21 @@ export const adminClient = {
 
     deleteSpamEvent: async (eventId: IdParam, deleteAccount: boolean) => {
         const response = await api.post(`admin/spam-events/${eventId}/delete`, {delete_account: deleteAccount});
+        return response.data;
+    },
+
+    getAllAdminSpamOrganizers: async (params: GetAllAdminSpamEventsParams = {}) => {
+        const response = await api.get<GenericPaginatedResponse<AdminSpamOrganizer>>('admin/spam-organizers', {
+            params: {
+                page: params.page || 1,
+                per_page: params.per_page || 20,
+            }
+        });
+        return response.data;
+    },
+
+    approveSpamOrganizer: async (organizerId: IdParam) => {
+        const response = await api.post(`admin/spam-organizers/${encodeURIComponent(String(organizerId))}/approve`);
         return response.data;
     },
 

@@ -11,6 +11,7 @@ use HiEvents\Repository\Interfaces\AccountRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrganizerRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Organizer\DTO\UpdateOrganizerStatusDTO;
+use HiEvents\Services\Domain\Event\EventSpamCheckDispatchService;
 use Illuminate\Database\DatabaseManager;
 use Psr\Log\LoggerInterface;
 use Throwable;
@@ -23,6 +24,7 @@ class UpdateOrganizerStatusHandler
         private readonly EventRepositoryInterface $eventRepository,
         private readonly LoggerInterface $logger,
         private readonly DatabaseManager $databaseManager,
+        private readonly EventSpamCheckDispatchService $eventSpamCheckDispatchService,
     ) {}
 
     /**
@@ -83,6 +85,10 @@ class UpdateOrganizerStatusHandler
             $this->logger->info('All events archived for organizer', [
                 'organizerId' => $updateOrganizerStatusDTO->organizerId,
             ]);
+        }
+
+        if ($updateOrganizerStatusDTO->status === OrganizerStatus::LIVE->name) {
+            $this->eventSpamCheckDispatchService->dispatchForOrganizer($updateOrganizerStatusDTO->organizerId);
         }
 
         $this->logger->info('Organizer status updated', [

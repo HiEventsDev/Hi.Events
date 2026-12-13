@@ -154,6 +154,26 @@ class AccountDeletionExecutionTest extends TestCase
         ]);
     }
 
+    public function test_hard_deletion_removes_organizer_spam_checks(): void
+    {
+        $organizerId = DB::table('organizers')->where('account_id', $this->account->id)->value('id');
+        $checkId = DB::table('organizer_spam_checks')->insertGetId([
+            'organizer_id' => $organizerId,
+            'status' => 'FLAGGED',
+            'content_hash' => str_repeat('a', 64),
+            'checked_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $manifest = $this->app->make(AccountHardDeletionService::class)
+            ->deleteAccount($this->account->id);
+
+        $this->assertSame(1, $manifest['organizer_spam_checks']);
+        $this->assertDatabaseMissing('organizer_spam_checks', ['id' => $checkId]);
+        $this->assertDatabaseMissing('organizers', ['id' => $organizerId]);
+    }
+
     public function test_both_deletion_paths_remove_the_sso_connection_domains_and_connection_identities(): void
     {
         foreach ([AccountAnonymizationService::class => 'anonymizeAccount', AccountHardDeletionService::class => 'deleteAccount'] as $service => $method) {

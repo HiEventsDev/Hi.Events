@@ -2,10 +2,12 @@
 
 namespace HiEvents\Services\Domain\Event;
 
+use ArrayAccess;
 use HiEvents\DomainObjects\Status\EventStatus;
 use HiEvents\Services\Domain\Event\DTO\EventSpamCheckContentDTO;
 use HiEvents\Services\Domain\Event\DTO\EventSpamCheckResultDTO;
 use HiEvents\Services\Infrastructure\Ai\Agents\EventSpamDetectionAgent;
+use HiEvents\Services\Infrastructure\Ai\Agents\OrganizerProfileSpamDetectionAgent;
 use Illuminate\Config\Repository;
 
 class EventSpamCheckService
@@ -54,16 +56,17 @@ class EventSpamCheckService
 
     public function checkContent(EventSpamCheckContentDTO $content): EventSpamCheckResultDTO
     {
-        $response = (new EventSpamDetectionAgent)->prompt($this->buildPrompt($content));
+        return $this->toResult(
+            (new EventSpamDetectionAgent)->prompt($this->buildPrompt($content)),
+            EventSpamDetectionAgent::MODEL,
+        );
+    }
 
-        $confidence = (float) ($response['confidence'] ?? 0.0);
-        $threshold = (float) $this->config->get('app.event_spam_check_confidence_threshold');
-
-        return new EventSpamCheckResultDTO(
-            isSpam: (bool) ($response['is_spam'] ?? false) && $confidence >= $threshold,
-            confidence: $confidence,
-            reasons: array_values(array_map('strval', (array) ($response['reasons'] ?? []))),
-            model: EventSpamDetectionAgent::MODEL,
+    public function checkOrganizerProfile(EventSpamCheckContentDTO $content): EventSpamCheckResultDTO
+    {
+        return $this->toResult(
+            (new OrganizerProfileSpamDetectionAgent)->prompt($this->buildOrganizerProfilePrompt($content)),
+            OrganizerProfileSpamDetectionAgent::MODEL,
         );
     }
 
@@ -109,6 +112,40 @@ class EventSpamCheckService
         </links>
         </event_content>
         PROMPT;
+    }
+
+    private function buildOrganizerProfilePrompt(EventSpamCheckContentDTO $content): string
+    {
+        $name = $this->toPlainText($content->title, self::TITLE_MAX_LENGTH);
+        $description = $this->toPlainText($content->description, self::DESCRIPTION_MAX_LENGTH);
+        $supplementary = $this->buildSupplementary($content);
+        $links = implode("\n", $this->extractLinks($content));
+
+        return <<<PROMPT
+        <organizer_profile>
+        <name>{$name}</name>
+        <description>{$description}</description>
+        <additional_content>
+        {$supplementary}
+        </additional_content>
+        <links>
+        {$links}
+        </links>
+        </organizer_profile>
+        PROMPT;
+    }
+
+    private function toResult(ArrayAccess $response, string $model): EventSpamCheckResultDTO
+    {
+        $confidence = (float) ($response['confidence'] ?? 0.0);
+        $threshold = (float) $this->config->get('app.event_spam_check_confidence_threshold');
+
+        return new EventSpamCheckResultDTO(
+            isSpam: (bool) ($response['is_spam'] ?? false) && $confidence >= $threshold,
+            confidence: $confidence,
+            reasons: array_values(array_map('strval', (array) ($response['reasons'] ?? []))),
+            model: $model,
+        );
     }
 
     private function emailFirst(EventSpamCheckContentDTO $content): EventSpamCheckContentDTO
