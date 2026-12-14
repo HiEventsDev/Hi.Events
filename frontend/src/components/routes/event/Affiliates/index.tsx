@@ -35,7 +35,7 @@ const Affiliates = () => {
         await withLoadingNotification(async () => {
                 setDownloadPending(true);
                 const blob = await affiliateClient.exportAffiliates(eventId);
-                downloadBinary(blob, 'affiliates.xlsx');
+                downloadBinary(blob, `${t({message: "affiliates", context: "Export file name"})}.xlsx`);
             },
             {
                 loading: {

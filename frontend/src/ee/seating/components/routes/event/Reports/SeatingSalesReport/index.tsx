@@ -65,7 +65,7 @@ const SeatingSalesReport = ({description}: { description: string }) => {
         <EventReport<SeatingSalesRow>
             description={description}
             event={event}
-            fileName="seating_sales_report.csv"
+            fileName={`${t({message: "seating_sales_report", context: "Export file name"})}.csv`}
             columns={columns}
             hasPeriod={false}
             allTimeLabel={t`Seats as they are now`}
