@@ -1,0 +1,56 @@
+import {i18n} from "@lingui/core";
+import {toIntlLocale} from "../locales.ts";
+import {currencies} from "../../data/currencies.ts";
+import countries from "../../data/countries.json";
+
+export interface NamedOption {
+    value: string;
+    label: string;
+}
+
+const activeIntlLocale = (): string => toIntlLocale(i18n.locale) ?? 'en';
+
+const displayNames = (type: 'currency' | 'region'): Intl.DisplayNames | null => {
+    try {
+        return new Intl.DisplayNames([activeIntlLocale(), 'en'], {type, fallback: 'none'});
+    } catch {
+        return null;
+    }
+};
+
+const nameOf = (names: Intl.DisplayNames | null, code: string, fallback: string): string => {
+    try {
+        return names?.of(code) ?? fallback;
+    } catch {
+        return fallback;
+    }
+};
+
+const byLabel = (a: NamedOption, b: NamedOption) => a.label.localeCompare(b.label, activeIntlLocale());
+
+/**
+ * Currency names in the active UI language, e.g. "dólar estadounidense" for USD in Spanish.
+ */
+export const getCurrencyOptions = (): NamedOption[] => {
+    const names = displayNames('currency');
+
+    return Object.entries(currencies)
+        .map(([englishName, code]) => ({value: code, label: nameOf(names, code, englishName)}))
+        .sort(byLabel);
+};
+
+/**
+ * Country names in the active UI language. Keeps the leading empty option of the country list.
+ */
+export const getCountryOptions = (): NamedOption[] => {
+    const names = displayNames('region');
+    const list = countries as NamedOption[];
+
+    return [
+        ...list.filter(country => !country.value),
+        ...list
+            .filter(country => country.value)
+            .map(country => ({value: country.value, label: nameOf(names, country.value, country.label)}))
+            .sort(byLabel),
+    ];
+};

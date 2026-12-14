@@ -20,7 +20,7 @@ import {KpiCell, KpiGrid} from "../../../common/KpiGrid";
 import {PeriodSelector, PeriodPreset} from "../../../common/PeriodSelector";
 import {computeDelta, periodPresetToDateRange, previousPeriodRange} from "../../../../utilites/periodPreset.ts";
 import {useGetOrganizer} from "../../../../queries/useGetOrganizer.ts";
-import {currenciesMap} from "../../../../../data/currencies.ts";
+import {getCurrencyOptions} from "../../../../utilites/localizedNames.ts";
 import {CreateEventModal} from "../../../modals/CreateEventModal";
 import {getEventQueryFilters} from "../../../../utilites/eventsPageFiltersHelper.ts";
 import {EventCard} from "../../../common/EventCard";
@@ -78,7 +78,7 @@ export const OrganizerDashboard = () => {
     const stats = organizerStatsQuery.data;
     const previousStats = previousStatsQuery.data;
     const allOrganizersCurrencies = stats?.all_organizers_currencies;
-    const currencies = currenciesMap.filter((currency) =>
+    const currencies = getCurrencyOptions().filter((currency) =>
         allOrganizersCurrencies?.includes(currency.value),
     );
 

@@ -31,7 +31,7 @@ import {InlineOrderSummary} from "../../../common/InlineOrderSummary";
 import {eventCheckoutPath, eventHomepagePath} from "../../../../utilites/urlHelper.ts";
 import {showInfo} from "../../../../utilites/notifications.tsx";
 import {getEmbedMode} from "../../../../utilites/iframeResize.ts";
-import countries from "../../../../../data/countries.json";
+import {getCountryOptions} from "../../../../utilites/localizedNames.ts";
 import classes from "./CollectInformation.module.scss";
 import {trackEvent, AnalyticsEvents} from "../../../../utilites/analytics.ts";
 import {clearWaitlistJoinedForEvent} from "../../../../hooks/useWaitlistJoined.ts";
@@ -677,7 +677,7 @@ export const CollectInformation = () => {
                                 <NativeSelect
                                     withAsterisk
                                     label={t`Country`}
-                                    data={countries}
+                                    data={getCountryOptions()}
                                     {...form.getInputProps("order.address.country")}
                                 />
                             </InputGroup>
