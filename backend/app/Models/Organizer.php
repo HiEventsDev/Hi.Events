@@ -13,6 +13,11 @@ class Organizer extends BaseModel
     use HasImages;
     use SoftDeletes;
 
+    public function account(): BelongsTo
+    {
+        return $this->belongsTo(Account::class);
+    }
+
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);

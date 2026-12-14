@@ -216,6 +216,8 @@ use HiEvents\Http\Actions\Admin\SpamEvents\ApproveSpamEventAction;
 use HiEvents\Http\Actions\Admin\SpamEvents\ConfirmSpamEventAction;
 use HiEvents\Http\Actions\Admin\SpamEvents\DeleteSpamEventAction;
 use HiEvents\Http\Actions\Admin\SpamEvents\GetAllSpamEventsAction;
+use HiEvents\Http\Actions\Admin\SpamOrganizers\ApproveSpamOrganizerAction;
+use HiEvents\Http\Actions\Admin\SpamOrganizers\GetAllSpamOrganizersAction;
 use HiEvents\Http\Actions\Admin\Stats\GetAdminDashboardDataAction;
 use HiEvents\Http\Actions\Admin\Stats\GetAdminStatsAction;
 use HiEvents\Http\Actions\Admin\Users\GetAllUsersAction;
@@ -1100,6 +1102,9 @@ $router->prefix('/admin')->middleware(['auth:api'])->group(
         $router->post('/spam-events/{event_id}/approve', ApproveSpamEventAction::class);
         $router->post('/spam-events/{event_id}/confirm-spam', ConfirmSpamEventAction::class);
         $router->post('/spam-events/{event_id}/delete', DeleteSpamEventAction::class)->whereNumber('event_id');
+
+        $router->get('/spam-organizers', GetAllSpamOrganizersAction::class);
+        $router->post('/spam-organizers/{organizer_id}/approve', ApproveSpamOrganizerAction::class)->whereNumber('organizer_id');
 
         // Announcements
         $router->get('/announcements', GetAllAnnouncementsAction::class);

@@ -152,6 +152,10 @@ class AccountHardDeletionService
         }
 
         if ($context->organizerIds !== []) {
+            $manifest['organizer_spam_checks'] = $connection->table('organizer_spam_checks')
+                ->whereIn('organizer_id', $context->organizerIds)
+                ->delete();
+
             $manifest['organizers'] = $connection->table('organizers')
                 ->whereIn('id', $context->organizerIds)
                 ->delete();
@@ -223,6 +227,10 @@ class AccountHardDeletionService
                 ->delete();
 
             $manifest['event_spam_check_reviewers'] = $connection->table('event_spam_checks')
+                ->whereIn('reviewed_by_user_id', $context->soleUserIds)
+                ->update(['reviewed_by_user_id' => null]);
+
+            $manifest['organizer_spam_check_reviewers'] = $connection->table('organizer_spam_checks')
                 ->whereIn('reviewed_by_user_id', $context->soleUserIds)
                 ->update(['reviewed_by_user_id' => null]);
         }

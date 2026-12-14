@@ -6,6 +6,7 @@ use HiEvents\DomainObjects\EmailTemplateDomainObject;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Generated\EventDomainObjectAbstract;
 use HiEvents\Jobs\Event\EventSpamCheckJob;
+use HiEvents\Jobs\Organizer\OrganizerSpamCheckJob;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 
 class EventSpamCheckDispatchService
@@ -29,6 +30,8 @@ class EventSpamCheckDispatchService
         if (! $this->eventSpamCheckService->isEnabled()) {
             return;
         }
+
+        OrganizerSpamCheckJob::dispatch($organizerId)->afterCommit();
 
         $this->eventRepository
             ->findWhere([
