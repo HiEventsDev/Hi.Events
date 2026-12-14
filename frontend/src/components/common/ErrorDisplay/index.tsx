@@ -39,7 +39,7 @@ export const ErrorDisplay = () => {
                     <Stack gap="xl" align="center">
                         <Image
                             src={getConfig("VITE_APP_LOGO_DARK", "/logos/hi-events-stacked-light.svg")}
-                            alt={getConfig("VITE_APP_NAME", "Hi.Events") + " Logo"}
+                            alt={t`${getConfig("VITE_APP_NAME", "Hi.Events")} logo`}
                             w={rem(140)}
                             h="auto"
                             fit="contain"
