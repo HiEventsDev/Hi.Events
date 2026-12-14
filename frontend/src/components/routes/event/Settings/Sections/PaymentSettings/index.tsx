@@ -332,7 +332,7 @@ export const PaymentAndInvoicingSettings = () => {
                                     >
                                         <TextInput
                                             id="event-payment-invoice-label"
-                                            placeholder="Invoice"
+                                            placeholder={t`Invoice`}
                                             {...form.getInputProps('invoice_label')}
                                         />
                                     </SettingsRow>
@@ -389,7 +389,7 @@ export const PaymentAndInvoicingSettings = () => {
                                         >
                                             <TextInput
                                                 id="event-payment-organization-name"
-                                                placeholder="Your Company Ltd"
+                                                placeholder={t`Your Company Ltd`}
                                                 {...form.getInputProps('organization_name')}
                                             />
                                         </SettingsRow>

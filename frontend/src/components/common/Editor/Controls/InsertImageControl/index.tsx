@@ -93,8 +93,8 @@ export const InsertImageControl = ({uploadOnly = false}: {uploadOnly?: boolean})
         <>
             <RichTextEditor.Control
                 onClick={() => setModalOpen(true)}
-                aria-label="Insert image"
-                title="Insert image"
+                aria-label={t`Insert image`}
+                title={t`Insert image`}
             >
                 <IconPhotoPlus stroke={1.5} size="1rem"/>
             </RichTextEditor.Control>
