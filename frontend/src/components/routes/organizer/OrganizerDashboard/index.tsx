@@ -246,7 +246,7 @@ export const OrganizerDashboard = () => {
                             h={64}
                             data={heroChartData}
                             dataKey="date"
-                            series={[{name: 'value', color: 'primary.5', label: ''}]}
+                            series={[{name: 'value', color: 'primary.5', label: heroLabel}]}
                             withGradient
                             withXAxis={false}
                             withYAxis={false}
