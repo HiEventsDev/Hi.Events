@@ -52,10 +52,10 @@ class EmailTokenContextBuilder
         $context = [
             'event' => [
                 'title' => $event->getTitle().($occurrence?->getLabel() ? ' - '.$occurrence->getLabel() : ''),
-                'date' => $eventStartDate?->format('F j, Y') ?? '',
-                'time' => $eventStartDate?->format('g:i A') ?? '',
-                'end_date' => $eventEndDate?->format('F j, Y') ?? '',
-                'end_time' => $eventEndDate?->format('g:i A') ?? '',
+                'date' => DateHelper::formatDate($eventStartDate),
+                'time' => DateHelper::formatTime($eventStartDate),
+                'end_date' => DateHelper::formatDate($eventEndDate),
+                'end_time' => DateHelper::formatTime($eventEndDate),
                 'full_address' => $structuredAddress ? AddressHelper::formatAddress($structuredAddress) : '',
                 'location_details' => $structuredAddress,
                 'description' => $event->getDescription() ?? '',
@@ -72,7 +72,7 @@ class EmailTokenContextBuilder
                 ),
                 'number' => $order->getPublicId(),
                 'total' => Currency::format($order->getTotalGross(), $event->getCurrency()),
-                'date' => (new Carbon($order->getCreatedAt()))->format('F j, Y'),
+                'date' => DateHelper::formatDate(new Carbon($order->getCreatedAt())),
                 'currency' => $order->getCurrency(),
                 'locale' => $order->getLocale(),
                 'first_name' => $order->getFirstName() ?? '',
@@ -96,10 +96,10 @@ class EmailTokenContextBuilder
             ],
 
             'occurrence' => [
-                'start_date' => $eventStartDate?->format('F j, Y') ?? '',
-                'start_time' => $eventStartDate?->format('g:i A') ?? '',
-                'end_date' => $eventEndDate?->format('F j, Y') ?? '',
-                'end_time' => $eventEndDate?->format('g:i A') ?? '',
+                'start_date' => DateHelper::formatDate($eventStartDate),
+                'start_time' => DateHelper::formatTime($eventStartDate),
+                'end_date' => DateHelper::formatDate($eventEndDate),
+                'end_time' => DateHelper::formatTime($eventEndDate),
                 'label' => $occurrence?->getLabel() ?? '',
             ],
         ];
@@ -180,10 +180,10 @@ class EmailTokenContextBuilder
         return [
             'event' => [
                 'title' => $event->getTitle().($occurrence->getLabel() ? ' - '.$occurrence->getLabel() : ''),
-                'date' => $eventStartDate?->format('F j, Y') ?? '',
-                'time' => $eventStartDate?->format('g:i A') ?? '',
-                'end_date' => $eventEndDate?->format('F j, Y') ?? '',
-                'end_time' => $eventEndDate?->format('g:i A') ?? '',
+                'date' => DateHelper::formatDate($eventStartDate),
+                'time' => DateHelper::formatTime($eventStartDate),
+                'end_date' => DateHelper::formatDate($eventEndDate),
+                'end_time' => DateHelper::formatTime($eventEndDate),
                 'full_address' => $structuredAddress ? AddressHelper::formatAddress($structuredAddress) : '',
                 'location_details' => $structuredAddress,
                 'description' => $event->getDescription() ?? '',
@@ -198,10 +198,10 @@ class EmailTokenContextBuilder
             'event_location' => $this->buildLocationContext($eventLocation, $structuredAddress),
 
             'occurrence' => [
-                'start_date' => $eventStartDate?->format('F j, Y') ?? '',
-                'start_time' => $eventStartDate?->format('g:i A') ?? '',
-                'end_date' => $eventEndDate?->format('F j, Y') ?? '',
-                'end_time' => $eventEndDate?->format('g:i A') ?? '',
+                'start_date' => DateHelper::formatDate($eventStartDate),
+                'start_time' => DateHelper::formatTime($eventStartDate),
+                'end_date' => DateHelper::formatDate($eventEndDate),
+                'end_time' => DateHelper::formatTime($eventEndDate),
                 'label' => $occurrence->getLabel() ?? '',
             ],
 
@@ -223,14 +223,16 @@ class EmailTokenContextBuilder
     public function buildPreviewContext(string $templateType): array
     {
         $previewOrderNumber = IdHelper::publicId(IdHelper::ORDER_PREFIX);
+        $previewStart = Carbon::parse('2029-04-25 19:00');
+        $previewEnd = Carbon::parse('2029-04-26 23:00');
 
         $baseContext = [
             'event' => [
                 'title' => __('Summer Music Festival 2024'),
-                'date' => 'April 25, 2029',
-                'time' => '7:00 PM',
-                'end_date' => 'April 26, 2029',
-                'end_time' => '11:00 PM',
+                'date' => DateHelper::formatDate($previewStart),
+                'time' => DateHelper::formatTime($previewStart),
+                'end_date' => DateHelper::formatDate($previewEnd),
+                'end_time' => DateHelper::formatTime($previewEnd),
                 'full_address' => __('3 Arena, North Wall Quay, Dublin 1, Ireland'),
                 'description' => __('Join us for an unforgettable evening of live music featuring top artists from around the world.'),
                 'timezone' => 'UTC',
@@ -248,7 +250,7 @@ class EmailTokenContextBuilder
                 'url' => 'https://example.com/order/ABC123',
                 'number' => $previewOrderNumber,
                 'total' => '$150.00',
-                'date' => 'January 10, 2024',
+                'date' => DateHelper::formatDate(Carbon::parse('2024-01-10')),
                 'first_name' => 'John',
                 'last_name' => 'Smith',
                 'email' => 'john@example.com',
@@ -271,10 +273,10 @@ class EmailTokenContextBuilder
         ];
 
         $baseContext['occurrence'] = [
-            'start_date' => 'April 25, 2029',
-            'start_time' => '7:00 PM',
-            'end_date' => 'April 26, 2029',
-            'end_time' => '11:00 PM',
+            'start_date' => DateHelper::formatDate($previewStart),
+            'start_time' => DateHelper::formatTime($previewStart),
+            'end_date' => DateHelper::formatDate($previewEnd),
+            'end_time' => DateHelper::formatTime($previewEnd),
             'label' => 'Session A',
         ];
 
@@ -282,8 +284,8 @@ class EmailTokenContextBuilder
             'heading' => __('Lineup'),
             'names' => ['Velvet Harbour', 'The Northern Arcs', 'Mira Solenne'],
             'slots' => [
-                ['time' => 'Fri 25 Apr · 9:30 PM', 'title' => 'Velvet Harbour', 'stage' => __('Main Stage')],
-                ['time' => 'Sat 26 Apr · 10:00 PM', 'title' => 'The Northern Arcs', 'stage' => __('Main Stage')],
+                ['time' => Carbon::parse('2025-04-25 21:30')->translatedFormat('D j M · g:i A'), 'title' => 'Velvet Harbour', 'stage' => __('Main Stage')],
+                ['time' => Carbon::parse('2025-04-26 22:00')->translatedFormat('D j M · g:i A'), 'title' => 'The Northern Arcs', 'stage' => __('Main Stage')],
             ],
             'url' => 'https://example.com/event/123/summer-fest#schedule',
         ];
