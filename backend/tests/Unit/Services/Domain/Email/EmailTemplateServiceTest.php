@@ -128,6 +128,27 @@ class EmailTemplateServiceTest extends TestCase
         $this->assertSame('Your Order is Confirmed! 🎉', $renderer->render($subject, ['order' => ['is_awaiting_offline_payment' => false]]));
     }
 
+    public function test_default_templates_are_in_the_current_language_and_keep_their_tokens(): void
+    {
+        $tokens = static function (array $template): array {
+            preg_match_all('/{{.*?}}|{%.*?%}/', $template['subject'].$template['body'], $matches);
+            sort($matches[0]);
+
+            return $matches[0];
+        };
+
+        foreach (EmailTemplateType::cases() as $type) {
+            app()->setLocale('en');
+            $english = $this->emailTemplateService->getDefaultTemplate($type);
+
+            app()->setLocale('es');
+            $spanish = $this->emailTemplateService->getDefaultTemplate($type);
+
+            $this->assertNotSame($english['subject'], $spanish['subject']);
+            $this->assertSame($tokens($english), $tokens($spanish));
+        }
+    }
+
     public function test_gets_event_level_template_when_exists(): void
     {
         $eventTemplate = $this->createMockTemplate(
