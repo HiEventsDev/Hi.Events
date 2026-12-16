@@ -18,6 +18,21 @@ test.describe('organizer public page', () => {
     await expect(page.getByRole('heading', { name: event.title })).toBeVisible();
   });
 
+  test("search engines get a title and description in the page's language", async ({ request, api }) => {
+    const organizer = await createFreshOrganizer(api, uniqueName('E2E Public Org'));
+    await api.updateOrganizerStatus(organizer.id, 'LIVE');
+
+    for (const [language, title, description] of [
+      ['en', `${organizer.name} - Events`, `Discover upcoming events by ${organizer.name}.`],
+      ['es', `${organizer.name} - Eventos`, `Descubre los próximos eventos de ${organizer.name}.`],
+    ]) {
+      const html = await (await request.get(`/events/${organizer.id}/${organizer.slug}`, { headers: { 'Accept-Language': language } })).text();
+
+      expect(html).toMatch(new RegExp(`<title[^>]*>${title}</title>`));
+      expect(html).toMatch(new RegExp(`<meta[^>]* name="description" content="${description}"`));
+    }
+  });
+
   test('a recurring event card shows its next date, remaining dates and only publicly visible prices', async ({ page, api }) => {
     const organizer = await createFreshOrganizer(api, uniqueName('E2E Listing Org'));
     await api.updateOrganizerStatus(organizer.id, 'LIVE');
