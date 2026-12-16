@@ -632,6 +632,15 @@ export class ApiClient {
     );
   }
 
+  setEventLocation(eventId: number, locationId: number): Promise<void> {
+    return check(
+      this.request.patch(`events/${eventId}/event-location`, {
+        headers: jsonHeaders,
+        data: { event_location: { type: 'IN_PERSON', location_id: locationId } },
+      }),
+    );
+  }
+
   setOrganizerLocation(organizerId: number, locationId: number | null): Promise<void> {
     return check(
       this.request.patch(`organizers/${organizerId}/location`, { headers: jsonHeaders, data: { location_id: locationId } }),
