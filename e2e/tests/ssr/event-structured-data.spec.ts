@@ -1,6 +1,7 @@
 import type { APIRequestContext } from '@playwright/test';
 import { expect, test } from '../../fixtures';
 import { createFreshOrganizer, createLiveEventWithProduct, createRecurringLiveEvent } from '../../api/factory';
+import { uniqueName } from '../../utils/unique';
 
 type JsonLd = Record<string, any>;
 
@@ -81,12 +82,39 @@ test.describe('event structured data', () => {
     expect(new Set(data.map(({ url }) => url)).size).toBe(data.length);
   });
 
-  test("the organizer's own address is not given as the place of an event that has none", async ({ request, api }) => {
+  test('each schedule item of a recurring event is described with the date it takes place on', async ({ request, api }) => {
+    const organizer = await createFreshOrganizer(api);
+    const event = await createRecurringLiveEvent(api, organizer.id, { count: 3 });
+    const [first] = event.occurrences.map(({ start_date }) => start_date.slice(0, 10)).sort();
+    const nextDay = new Date(Date.parse(`${first}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+    const during = uniqueName('During the first date');
+    const between = uniqueName('Between dates');
+    await api.importLineup(event.eventId, {
+      people: [{ name: during }, { name: between }],
+      slots: [
+        { starts_at: `${first} 19:30:00`, ends_at: `${first} 20:30:00`, people: [during] },
+        { starts_at: `${nextDay} 10:00:00`, ends_at: `${nextDay} 11:00:00`, people: [between] },
+      ],
+    });
+
+    const data = await structuredData(request, event);
+    const sessions = data.map(({ subEvent }) => (subEvent ?? []).map(({ name }: JsonLd) => name));
+
+    expect(data[0].startDate).toMatch(new RegExp(`^${first}T19:00:00`));
+    expect(sessions[0]).toEqual([during]);
+    expect(sessions.slice(1).flat()).toEqual([]);
+  });
+
+  test("an event without an address has no location, not even the organizer's own address", async ({ request, api }) => {
     const organizer = await createFreshOrganizer(api);
     const office = await api.createOrganizerLocation(organizer.id, theatre);
     await api.setOrganizerLocation(organizer.id, office.id);
     const event = await createLiveEventWithProduct(api, { organizerId: organizer.id });
 
-    expect(await structuredData(request, event)).toEqual([]);
+    const [data, ...others] = await structuredData(request, event);
+
+    expect(others).toEqual([]);
+    expect(data).toMatchObject({ '@type': 'Event', name: event.title });
+    expect(data).not.toHaveProperty('location');
   });
 });

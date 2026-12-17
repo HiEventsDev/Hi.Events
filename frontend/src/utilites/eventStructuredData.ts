@@ -90,6 +90,23 @@ const offersFor = (event: Event, date: EventDate, url: string) =>
                 validFrom: localTime(price.sale_start_date ?? product.sale_start_date, event.timezone),
             })));
 
+/**
+ * The schedule items that take place during a date. Items belong to the event rather than to one of its dates,
+ * so in a series each one goes to the date it falls on. A date without an end lasts until the end of its day.
+ */
+const subEventsDuring = (subEvent: unknown, date: EventDate, tz: string): unknown[] => {
+    if (!Array.isArray(subEvent)) {
+        return [];
+    }
+    const start = dayjs.utc(date.start_date);
+    const end = date.end_date ? dayjs.utc(date.end_date) : start.tz(tz).endOf('day');
+
+    return subEvent.filter(({startDate}: {startDate?: string}) => {
+        const time = dayjs(startDate);
+        return time.isValid() && !time.isBefore(start) && !time.isAfter(end);
+    });
+};
+
 /** The dates to describe: those still to come, or the ones that were, once the event is over. */
 const datesOf = (event: Event): EventDate[] => {
     const dates = event.occurrences ?? [];
@@ -102,7 +119,8 @@ const datesOf = (event: Event): EventDate[] => {
 
 /**
  * schema.org data for an event page: one `Event` per date, as Google asks for a series, each with its own address.
- * A date without a place is left out, because Google rejects an event that has none.
+ * A date without an address has no `location`, rather than an empty one: Google needs it for event results,
+ * but the rest, such as the lineup, still describes the event.
  * https://developers.google.com/search/docs/appearance/structured-data/event
  */
 export const eventStructuredData = (
@@ -117,9 +135,6 @@ export const eventStructuredData = (
         const isOnline = eventLocation?.type === LocationType.Online;
         const url = dates.length > 1 && date.id ? `${page.url}?occurrence_id=${date.id}` : page.url;
         const location = isOnline ? {"@type": "VirtualLocation", url} : structuredPlace(eventLocation);
-        if (!location) {
-            return [];
-        }
 
         return [compact({
             "@context": "https://schema.org",
@@ -147,8 +162,7 @@ export const eventStructuredData = (
                 : null,
             offers: offersFor(event, date, url),
             performer: lineup.performer,
-            // The schedule has no date of its own in a series.
-            subEvent: dates.length === 1 ? lineup.subEvent : null,
+            subEvent: dates.length === 1 ? lineup.subEvent : subEventsDuring(lineup.subEvent, date, event.timezone),
         })];
     });
 };
