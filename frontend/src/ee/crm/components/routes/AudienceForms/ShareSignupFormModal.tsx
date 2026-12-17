@@ -80,7 +80,7 @@ export const ShareSignupFormModal = ({form, onClose}: {form: CrmSignupForm, onCl
                             variant="default"
                             size="xs"
                             leftSection={<IconDownload size={14}/>}
-                            onClick={() => downloadQrCode(qrRef.current, `${form.public_id}-qr.png`)}
+                            onClick={() => downloadQrCode(qrRef.current, `${form.public_id}-${t({message: "qr", context: "Export file name"})}.png`)}
                         >
                             {t`Download PNG`}
                         </Button>

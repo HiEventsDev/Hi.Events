@@ -269,7 +269,7 @@ msgstr "Nedoručeno: {0}"
 msgid "{0} bounced, {1} marked as spam"
 msgstr "{0} nedoručeno, {1} označeno jako spam"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:83
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:85
 msgid "{0} can sign in with their password"
 msgstr "{0} se může přihlásit svým heslem"
 
@@ -337,12 +337,16 @@ msgstr "Zbývá {0}"
 msgid "{0} left today"
 msgstr "Dnes zbývá: {0}"
 
+#: src/components/common/ErrorDisplay/index.tsx:42
+#: src/components/common/GenericErrorPage/index.tsx:52
+#: src/components/common/Header/index.tsx:17
 #: src/components/layouts/AppLayout/Sidebar/index.tsx:117
+#: src/components/layouts/AppLayout/Topbar/index.tsx:45
 #: src/components/layouts/AuthLayout/AuthShell.tsx:168
 msgid "{0} logo"
 msgstr "Logo {0}"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:82
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:84
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0} se nyní musí přihlašovat přes {providerName}"
 
@@ -492,9 +496,9 @@ msgstr "{0} – {1}"
 msgid "{0} wants to give you a ticket for {1}."
 msgstr "{0} vám chce darovat vstupenku na {1}."
 
-#: src/components/routes/oauth/Connect/index.tsx:89
-msgid "{0} wants to use your Hi.Events account {1}. It will act as you, with the access you choose below."
-msgstr "{0} chce používat váš účet Hi.Events {1}. Bude jednat vaším jménem s přístupem, který níže zvolíte."
+#: src/components/routes/oauth/Connect/index.tsx:91
+msgid "{0} wants to use your {appName} account {1}. It will act as you, with the access you choose below."
+msgstr "{0} chce používat váš účet {appName} {1}. Bude jednat vaším jménem s přístupem, který níže zvolíte."
 
 #: src/components/routes/settings/Security/SignInMethods.tsx:139
 msgid "{0} was disconnected."
@@ -516,9 +520,22 @@ msgstr "Na adresu {alternativeAddress} se e-maily doručují. Chcete-li psát na
 msgid "{amount} estimated"
 msgstr "Odhadem {amount}"
 
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:80
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:122
+msgid "{appName} fee"
+msgstr "Poplatek {appName}"
+
+#: src/components/routes/oauth/Connect/index.tsx:112
+msgid "{appName} hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
+msgstr "Tato aplikace nebyla službou {appName} ověřena. Pokračujte jen tehdy, pokud jste připojení zahájili sami a aplikaci důvěřujete."
+
 #: src/components/common/CheckIn/CheckInInfoModal.tsx:101
 msgid "{appName} logo"
 msgstr "Logo {appName}"
+
+#: src/components/routes/organizer/Reports/index.tsx:75
+msgid "{appName} platform fees and the VAT charged on them, payment by payment."
+msgstr "Poplatky platformy {appName} a z nich účtovaná DPH, po jednotlivých platbách."
 
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:19
 msgid "{appName} recovery codes"
@@ -678,7 +695,7 @@ msgstr "před {diffMin} min"
 msgid "{diffSec}s ago"
 msgstr "před {diffSec} s"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:127
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:129
 msgid "{enforcedCount, plural, one {# member will need to sign in with {providerName}.} other {# members will need to sign in with {providerName}.}}"
 msgstr "{enforcedCount, plural, one {# člen se bude muset přihlašovat přes {providerName}.} few {# členové se budou muset přihlašovat přes {providerName}.} many {# člena se bude muset přihlašovat přes {providerName}.} other {# členů se bude muset přihlašovat přes {providerName}.}}"
 
@@ -923,7 +940,7 @@ msgstr "{organizerCount, plural, one {# organizátor} few {# organizátoři} man
 msgid "{organizerName} can send marketing emails to {email} again. You can unsubscribe at any time from the link in their emails."
 msgstr "{organizerName} může znovu posílat marketingové e-maily na {email}. Odhlásit se můžete kdykoli pomocí odkazu v jejich e-mailech."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:132
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:134
 msgid "{outsideDomainCount, plural, one {# member outside your verified domains keeps their current sign-in.} other {# members outside your verified domains keep their current sign-in.}}"
 msgstr "{outsideDomainCount, plural, one {# člen mimo vaše ověřené domény si ponechá svůj současný způsob přihlášení.} few {# členové mimo vaše ověřené domény si ponechají svůj současný způsob přihlášení.} many {# člena mimo vaše ověřené domény si ponechá svůj současný způsob přihlášení.} other {# členů mimo vaše ověřené domény si ponechá svůj současný způsob přihlášení.}}"
 
@@ -1176,15 +1193,15 @@ msgstr "+ {formattedAmount} poplatky a daň"
 msgid "+ {formattedAmount} tax"
 msgstr "+ {formattedAmount} daň"
 
-#: src/components/modals/CreateEventModal/index.tsx:449
+#: src/components/modals/CreateEventModal/index.tsx:450
 msgid "+ Category"
 msgstr "+ Kategorie"
 
-#: src/components/modals/CreateEventModal/index.tsx:460
+#: src/components/modals/CreateEventModal/index.tsx:461
 msgid "+ Description"
 msgstr "+ Popis"
 
-#: src/components/modals/CreateEventModal/index.tsx:401
+#: src/components/modals/CreateEventModal/index.tsx:402
 msgid "+ End time"
 msgstr "+ Čas konce"
 
@@ -1480,7 +1497,7 @@ msgstr "24 hodin poté, co organizátor vytvoří placenou vstupenku nebo začne
 msgid "25 places per date, plus 30 T-shirts across the whole run."
 msgstr "25 míst na termín a k tomu 30 triček pro celou sérii."
 
-#: src/components/common/AdminUsersTable/index.tsx:168
+#: src/components/common/AdminUsersTable/index.tsx:169
 msgid "2FA on"
 msgstr "2FA zapnuto"
 
@@ -1677,6 +1694,7 @@ msgid "Abandon this sale? A card payment waiting on the reader is cancelled, and
 msgstr "Opustit tento prodej? Platba kartou čekající na čtečce bude zrušena a její vstupenky a místa budou uvolněny."
 
 #: src/components/common/OrdersTable/index.tsx:53
+#: src/components/common/OrderStatusBadge/index.tsx:21
 msgid "Abandoned"
 msgstr "Opuštěno"
 
@@ -1691,6 +1709,7 @@ msgstr "Opuštěná pokladna"
 
 #: src/components/layouts/EventHomepage/index.tsx:205
 #: src/components/layouts/OrganizerHomepage/index.tsx:211
+#: src/components/modals/AboutModal/index.tsx:13
 #: src/components/widget/WidgetSections/index.tsx:90
 #: src/utilites/homepageSections.ts:21
 msgid "About"
@@ -1699,6 +1718,10 @@ msgstr "O nás"
 #: src/components/layouts/EventHomepage/Lineup/LineupGrid.tsx:46
 msgid "About {name}"
 msgstr "O {name}"
+
+#: src/components/common/GlobalMenu/index.tsx:96
+msgid "About & Support"
+msgstr "Informace a podpora"
 
 #: src/ee/seating/components/SeatPicker/SeatPrices.tsx:166
 msgid "About the tickets"
@@ -1741,11 +1764,11 @@ msgstr "Přijmout vstupenku"
 msgid "Accepting makes this ticket yours. The sender's copy stops working straight away. Accept before {0}."
 msgstr "Přijetím se vstupenka stane vaší. Kopie odesílatele okamžitě přestane fungovat. Přijměte ji před {0}."
 
-#: src/components/common/TeamAccessFields/index.tsx:205
-#: src/components/common/TeamAccessFields/index.tsx:207
+#: src/components/common/TeamAccessFields/index.tsx:209
+#: src/components/common/TeamAccessFields/index.tsx:211
 #: src/components/common/TeamAccessPanel/index.tsx:118
 #: src/components/forms/ProductForm/index.tsx:611
-#: src/components/routes/oauth/Connect/index.tsx:117
+#: src/components/routes/oauth/Connect/index.tsx:119
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:237
 #: src/components/routes/settings/Team/index.tsx:218
 #: src/components/routes/settings/Team/MemberRow.tsx:141
@@ -1776,13 +1799,13 @@ msgstr "bezbariérové"
 msgid "Accessible"
 msgstr "Bezbariérová"
 
-#: src/components/common/AdminOrdersTable/index.tsx:37
+#: src/components/common/AdminOrdersTable/index.tsx:38
 #: src/components/layouts/SettingsLayout/index.tsx:64
 #: src/components/routes/admin/Dashboard/index.tsx:66
 #: src/components/routes/admin/Dashboard/index.tsx:78
-#: src/components/routes/admin/DeletionRequests/index.tsx:80
-#: src/components/routes/admin/Messages/index.tsx:159
-#: src/components/routes/admin/Messages/index.tsx:329
+#: src/components/routes/admin/DeletionRequests/index.tsx:93
+#: src/components/routes/admin/Messages/index.tsx:160
+#: src/components/routes/admin/Messages/index.tsx:330
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:45
 #: src/components/routes/admin/SpamEvents/index.tsx:155
 #: src/components/routes/admin/SpamEvents/index.tsx:338
@@ -1798,7 +1821,7 @@ msgstr "Účet · {0}"
 msgid "Account · {0} · {1}"
 msgstr "Účet · {0} · {1}"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:83
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:84
 msgid "Account deletion cancelled"
 msgstr "Smazání účtu bylo zrušeno"
 
@@ -1811,24 +1834,24 @@ msgid "Account deletion is blocked"
 msgstr "Smazání účtu je zablokováno"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:28
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:75
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:76
 msgid "Account deletion queued"
 msgstr "Smazání účtu bylo zařazeno do fronty"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:168
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:169
 msgid "Account Information"
 msgstr "Informace o účtu"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:65
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:66
 msgid "Account marked as verified"
 msgstr "Účet označen jako ověřený"
 
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:183
-#: src/components/routes/settings/Account/index.tsx:77
+#: src/components/routes/settings/Account/index.tsx:75
 msgid "Account name"
 msgstr "Název účtu"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:134
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:135
 msgid "Account not found"
 msgstr "Účet nebyl nalezen"
 
@@ -1840,7 +1863,7 @@ msgstr "Účet zatím není důvěryhodný"
 msgid "Account overrides ({overrideCount})"
 msgstr "Přepsání pro účty ({overrideCount})"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:108
+#: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Account owner"
 msgstr "Vlastník účtu"
 
@@ -1856,15 +1879,15 @@ msgstr "Nastavení účtu"
 msgid "Account suspended"
 msgstr "Účet pozastaven"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:98
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:99
 msgid "Account unsuspended"
 msgstr "Pozastavení účtu zrušeno"
 
-#: src/components/routes/settings/Account/index.tsx:59
+#: src/components/routes/settings/Account/index.tsx:57
 msgid "Account updated successfully"
 msgstr "Účet byl úspěšně aktualizován"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:66
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:67
 msgid "Account verification revoked"
 msgstr "Ověření účtu odvoláno"
 
@@ -1876,7 +1899,7 @@ msgstr "První kampaň účtu"
 msgid "accounts"
 msgstr "účtů"
 
-#: src/components/common/AdminUsersTable/index.tsx:139
+#: src/components/common/AdminUsersTable/index.tsx:140
 #: src/components/layouts/Admin/index.tsx:26
 #: src/components/routes/admin/Accounts/index.tsx:58
 #: src/components/routes/admin/Attribution/index.tsx:104
@@ -1908,8 +1931,8 @@ msgid "Action Required: VAT Information Needed"
 msgstr "Vyžadována akce: Potřebné informace o DPH"
 
 #: src/components/common/ActionMenu/index.tsx:36
-#: src/components/common/AdminEventsTable/index.tsx:99
-#: src/components/common/AdminEventsTable/index.tsx:104
+#: src/components/common/AdminEventsTable/index.tsx:114
+#: src/components/common/AdminEventsTable/index.tsx:119
 #: src/components/common/AffiliateTable/index.tsx:134
 #: src/components/common/AffiliateTable/index.tsx:142
 #: src/components/common/AttendeeTable/index.tsx:328
@@ -1934,11 +1957,11 @@ msgstr "Vyžadována akce: Potřebné informace o DPH"
 #: src/components/modals/OfferWaitlistModal/index.tsx:215
 #: src/components/routes/admin/Announcements/index.tsx:171
 #: src/components/routes/admin/Announcements/index.tsx:176
-#: src/components/routes/admin/DeletionRequests/index.tsx:140
+#: src/components/routes/admin/DeletionRequests/index.tsx:153
 #: src/components/routes/admin/FailedJobs/index.tsx:148
 #: src/components/routes/admin/FailedJobs/index.tsx:153
-#: src/components/routes/admin/Messages/index.tsx:209
-#: src/components/routes/admin/Messages/index.tsx:229
+#: src/components/routes/admin/Messages/index.tsx:210
+#: src/components/routes/admin/Messages/index.tsx:230
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:81
 #: src/components/routes/admin/SpamEvents/index.tsx:180
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:187
@@ -2120,7 +2143,7 @@ msgstr "Přidejte název nebo vyberte někoho z line-upu"
 msgid "Add a tracking link"
 msgstr "Přidat sledovací odkaz"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:96
+#: src/components/common/WidgetEditor/InstallPanel.tsx:97
 msgid "Add after the embed code"
 msgstr "Přidejte za kód pro vložení"
 
@@ -2370,7 +2393,7 @@ msgstr "Přesto přidat tohoto účastníka (překročit kapacitu)"
 msgid "Add this event to your calendar"
 msgstr "Přidejte tuto událost do svého kalendáře"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:76
+#: src/components/common/WidgetEditor/InstallPanel.tsx:77
 msgid "Add this to your site's <head>"
 msgstr "Přidejte toto do sekce <head> vašeho webu"
 
@@ -2416,11 +2439,11 @@ msgstr "Automaticky přidávat k novým produktům"
 msgid "Add to order"
 msgstr "Přidat do objednávky"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:38
+#: src/components/common/WidgetEditor/InstallPanel.tsx:39
 msgid "Add to your site"
 msgstr "Přidat na váš web"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:173
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:174
 msgid "Add tracking pixels to your public event pages and organizer homepage. A cookie consent banner will be shown to visitors when tracking is active."
 msgstr "Přidejte sledovací pixely na své veřejné stránky událostí a domovskou stránku organizátora. Když je sledování aktivní, návštěvníkům se zobrazí banner se souhlasem s cookies."
 
@@ -2544,9 +2567,9 @@ msgid "Adds the form under your upcoming events"
 msgstr "Zobrazí formulář pod vašimi nadcházejícími událostmi"
 
 #: src/components/common/TeamAccessFields/index.tsx:32
-#: src/components/common/TeamAccessFields/index.tsx:90
+#: src/components/common/TeamAccessFields/index.tsx:94
 #: src/components/layouts/Admin/index.tsx:24
-#: src/components/routes/admin/DeletionRequests/index.tsx:108
+#: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Admin"
 msgstr "Administrátor"
 
@@ -2564,6 +2587,11 @@ msgstr "Administrátorský panel"
 #: src/components/routes/settings/Team/index.tsx:165
 msgid "Admins"
 msgstr "Administrátoři"
+
+#: src/components/layouts/AuthLayout/AuthShell.tsx:65
+#: src/components/layouts/AuthLayout/AuthShell.tsx:87
+msgid "Admit One"
+msgstr "Vstup pro 1 osobu"
 
 #: src/components/forms/ProductForm/index.tsx:234
 msgid "Admits attendees to your event"
@@ -2610,6 +2638,11 @@ msgstr "Partnerské prodeje nebudou sledovány. Tím se partner deaktivuje."
 #: src/components/modals/EditAffiliateModal/index.tsx:63
 msgid "Affiliate updated successfully"
 msgstr "Partner byl úspěšně aktualizován"
+
+#: src/components/routes/event/Affiliates/index.tsx:38
+msgctxt "Export file name"
+msgid "affiliates"
+msgstr "partneri"
 
 #: src/components/layouts/Event/index.tsx:148
 #: src/components/modals/DuplicateEventModal/index.tsx:126
@@ -2687,6 +2720,22 @@ msgstr "Zarovnat svisle na střed"
 msgid "Align right"
 msgstr "Zarovnat doprava"
 
+#: src/components/common/Editor/Editor.tsx:56
+msgid "Align text: center"
+msgstr "Zarovnat na střed"
+
+#: src/components/common/Editor/Editor.tsx:58
+msgid "Align text: justify"
+msgstr "Zarovnat do bloku"
+
+#: src/components/common/Editor/Editor.tsx:55
+msgid "Align text: left"
+msgstr "Zarovnat vlevo"
+
+#: src/components/common/Editor/Editor.tsx:57
+msgid "Align text: right"
+msgstr "Zarovnat vpravo"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:157
 msgid "Align top"
 msgstr "Zarovnat nahoru"
@@ -2697,7 +2746,7 @@ msgstr "všechny"
 
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:135
 #: src/components/modals/ProductPurchasesModal/index.tsx:250
-#: src/components/routes/admin/DeletionRequests/index.tsx:193
+#: src/components/routes/admin/DeletionRequests/index.tsx:206
 #: src/components/routes/event/OccurrencesTab/index.tsx:522
 #: src/components/routes/event/Resale/index.tsx:97
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:88
@@ -2737,7 +2786,7 @@ msgstr "Všechny změny uloženy"
 msgid "All contacts"
 msgstr "Všechny kontakty"
 
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:80
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:97
 msgid "All currencies"
 msgstr "Všechny měny"
 
@@ -2771,7 +2820,7 @@ msgstr "Všechny dny"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:180
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:128
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:130
 msgid "All events"
 msgstr "Všechny události"
 
@@ -2841,7 +2890,7 @@ msgstr "Všechny vstupenky"
 
 #: src/components/routes/admin/Attribution/index.tsx:82
 #: src/components/routes/event/Reports/EventReport.tsx:66
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:87
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:104
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:66
 msgid "All time"
 msgstr "Celé období"
@@ -3020,8 +3069,8 @@ msgstr "Částka k úhradě"
 msgid "Amount off"
 msgstr "Sleva v částce"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:77
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:79
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:121
 msgid "Amount paid"
 msgstr "Zaplacená částka"
 
@@ -3037,7 +3086,7 @@ msgstr "Přijatá částka"
 msgid "An account with this email already exists. Sign in instead."
 msgstr "Účet s tímto e-mailem již existuje. Přihlaste se."
 
-#: src/components/routes/oauth/Connect/index.tsx:18
+#: src/components/routes/oauth/Connect/index.tsx:19
 msgid "an app on this computer"
 msgstr "aplikace v tomto počítači"
 
@@ -3053,7 +3102,7 @@ msgstr "Prázdná zpráva připravená na vaše slova."
 msgid "An empty plan. Draw your own rows, tables and standing areas."
 msgstr "Prázdný plánek. Nakreslete si vlastní řady, stoly a prostory k stání."
 
-#: src/mutations/useExportAnswers.ts:45
+#: src/mutations/useExportAnswers.ts:47
 msgid "An error occurred while checking export status."
 msgstr "Při kontrole stavu exportu došlo k chybě."
 
@@ -3081,7 +3130,7 @@ msgstr "Volitelný popis této kategorie, který se zobrazí na stránce událos
 msgid "An optional message to display on the highlighted product, e.g. \"Selling fast 🔥\" or \"Best value\""
 msgstr "Volitelná zpráva zobrazená u zvýrazněného produktu, např. \\\"Rychle mizí 🔥\\\" nebo \\\"Nejlepší hodnota\\\""
 
-#: src/components/common/TeamAccessFields/index.tsx:235
+#: src/components/common/TeamAccessFields/index.tsx:239
 msgid "An organizer gives access to all of its events, including new ones."
 msgstr "Organizátor poskytuje přístup ke všem svým událostem, včetně nových."
 
@@ -3130,7 +3179,7 @@ msgstr "Oznámení aktualizováno"
 msgid "Announcements"
 msgstr "Oznámení"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:129
+#: src/components/routes/admin/DeletionRequests/index.tsx:142
 msgid "Anonymize"
 msgstr "Anonymizovat"
 
@@ -3166,6 +3215,11 @@ msgstr "Odpovídá osoba, která objednávku zadává."
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:238
 msgid "Answered once for every ticket in the order."
 msgstr "Odpovídá se jednou za každou vstupenku v objednávce."
+
+#: src/mutations/useExportAnswers.ts:35
+msgctxt "Export file name"
+msgid "answers"
+msgstr "odpovedi"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:246
 msgid "Answers"
@@ -3361,12 +3415,12 @@ msgstr "Schválit a naplánovat"
 msgid "Approve and send"
 msgstr "Schválit a odeslat"
 
-#: src/components/routes/admin/Messages/index.tsx:214
-#: src/components/routes/admin/Messages/index.tsx:218
+#: src/components/routes/admin/Messages/index.tsx:215
+#: src/components/routes/admin/Messages/index.tsx:219
 msgid "Approve Message"
 msgstr "Schválit zprávu"
 
-#: src/components/routes/admin/Messages/index.tsx:29
+#: src/components/routes/admin/Messages/index.tsx:30
 msgid "Approved automatically"
 msgstr "Schváleno automaticky"
 
@@ -3401,7 +3455,9 @@ msgstr "Archivujte tuto událost, aby byla skryta před veřejností. Později j
 msgid "Archive this organizer. This will also archive all events belonging to this organizer."
 msgstr "Archivovat tohoto organizátora. Tím se archivují také všechny události patřící tomuto organizátorovi."
 
+#: src/components/common/AdminEventsTable/index.tsx:35
 #: src/components/common/EventsStatusControl/index.tsx:33
+#: src/components/common/EventStatusBadge/index.tsx:33
 #: src/components/modals/SwitchOrganizerModal/index.tsx:67
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:12
 #: src/components/routes/settings/Organizers/index.tsx:21
@@ -3711,7 +3767,7 @@ msgstr "Přiřadit jiný plán"
 msgid "Assign plan"
 msgstr "Přiřadit plán"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:253
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:254
 msgid "Assigned Tier"
 msgstr "Přiřazená úroveň"
 
@@ -3835,11 +3891,16 @@ msgstr "Účastník byl úspěšně aktualizován"
 msgid "Attendee's ticket not included in this list"
 msgstr "Vstupenka účastníka není v tomto seznamu zahrnuta"
 
+#: src/components/routes/event/attendees.tsx:156
+msgctxt "Export file name"
+msgid "attendees"
+msgstr "ucastnici"
+
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:194
 msgid "attendees"
 msgstr "účastníků"
 
-#: src/components/common/AdminEventsTable/index.tsx:76
+#: src/components/common/AdminEventsTable/index.tsx:91
 #: src/components/common/EventCard/index.tsx:135
 #: src/components/common/EventsTable/index.tsx:166
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:60
@@ -3850,8 +3911,8 @@ msgstr "účastníků"
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
 #: src/components/modals/ManageOrderModal/index.tsx:356
 #: src/components/routes/admin/Dashboard/index.tsx:285
-#: src/components/routes/admin/Messages/index.tsx:130
-#: src/components/routes/admin/Messages/index.tsx:285
+#: src/components/routes/admin/Messages/index.tsx:131
+#: src/components/routes/admin/Messages/index.tsx:286
 #: src/components/routes/event/attendees.tsx:206
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:61
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:65
@@ -3864,7 +3925,7 @@ msgstr "účastníků"
 msgid "Attendees"
 msgstr "Účastníci"
 
-#: src/components/routes/organizer/Reports/index.tsx:66
+#: src/components/routes/organizer/Reports/index.tsx:68
 msgid "Attendees and check-ins for every event, across all time."
 msgstr "Účastníci a odbavení u všech událostí za celou dobu."
 
@@ -3975,8 +4036,8 @@ msgstr "Automatické zpracování pořadníku"
 msgid "Automated"
 msgstr "Automatické"
 
-#: src/components/routes/admin/Messages/index.tsx:38
-#: src/components/routes/admin/Messages/index.tsx:184
+#: src/components/routes/admin/Messages/index.tsx:39
+#: src/components/routes/admin/Messages/index.tsx:185
 msgid "Automatic check"
 msgstr "Automatická kontrola"
 
@@ -4114,7 +4175,7 @@ msgstr "Awesome Organizer Ltd."
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:52
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:82
 #: src/components/layouts/SettingsLayout/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:252
+#: src/components/modals/CreateEventModal/index.tsx:253
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:151
 #: src/ee/box-office/components/layouts/BoxOffice/AttendeeQuestionsStage.tsx:118
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:55
@@ -4124,7 +4185,7 @@ msgstr "Awesome Organizer Ltd."
 msgid "Back"
 msgstr "Zpět"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:156
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:157
 msgid "Back to Accounts"
 msgstr "Zpět na účty"
 
@@ -4380,6 +4441,10 @@ msgstr "Obsah"
 msgid "Body is required"
 msgstr "Tělo je povinné"
 
+#: src/components/common/Editor/Editor.tsx:42
+msgid "Bold"
+msgstr "Tučné"
+
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:397
 msgid "Booked"
@@ -4575,6 +4640,10 @@ msgstr "Hromadná úprava termínů"
 msgid "Bulk update failed."
 msgstr "Hromadná aktualizace se nezdařila."
 
+#: src/components/common/Editor/Editor.tsx:51
+msgid "Bullet list"
+msgstr "Odrážky"
+
 #: src/constants/eventCategories.ts:26
 msgid "Business"
 msgstr "Byznys"
@@ -4696,7 +4765,7 @@ msgstr "Uživatel {user}"
 msgid "By a team member"
 msgstr "Člen týmu"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:219
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:220
 msgid "By adding tracking pixels, you acknowledge that you and this platform are joint controllers of the data collected. You are responsible for ensuring you have a lawful basis for this processing under applicable privacy laws (GDPR, CCPA, etc.)."
 msgstr "Přidáním sledovacích pixelů berete na vědomí, že vy a tato platforma jste společnými správci shromážděných dat. Nesete odpovědnost za zajištění právního základu pro toto zpracování podle platných zákonů o ochraně osobních údajů (GDPR, CCPA atd.)."
 
@@ -4823,15 +4892,15 @@ msgstr "Kampaně všechny na tomto seznamu přeskakují."
 msgid "Campaigns you already made from it aren't affected."
 msgstr "Kampaně, které jste z ní již vytvořili, nejsou ovlivněny."
 
-#: src/components/common/TeamAccessFields/index.tsx:263
+#: src/components/common/TeamAccessFields/index.tsx:267
 msgid "Can issue refunds"
 msgstr "Může vracet peníze"
 
-#: src/components/common/TeamAccessFields/index.tsx:104
+#: src/components/common/TeamAccessFields/index.tsx:108
 msgid "Can see events, orders and attendees but can't change anything."
 msgstr "Může zobrazit události, objednávky a účastníky, ale nemůže nic měnit."
 
-#: src/components/common/TeamAccessFields/index.tsx:255
+#: src/components/common/TeamAccessFields/index.tsx:259
 #: src/components/routes/settings/Team/MemberRow.tsx:70
 msgid "Can see financials"
 msgstr "Může vidět finanční údaje"
@@ -4868,6 +4937,7 @@ msgstr "Nemůžete použít ověřovací aplikaci ani záložní kódy?"
 #: src/components/common/ConfirmIdentity/ConfirmIdentityModal.tsx:58
 #: src/components/common/ContactOrganizerModal/index.tsx:107
 #: src/components/common/Editor/Controls/InsertButtonControl/index.tsx:61
+#: src/components/common/Editor/Editor.tsx:63
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:130
 #: src/components/common/LocationPicker/index.tsx:352
 #: src/components/common/PromoCodeTable/index.tsx:47
@@ -4883,7 +4953,7 @@ msgstr "Nemůžete použít ověřovací aplikaci ani záložní kódy?"
 #: src/components/modals/CreateAttendeeModal/index.tsx:335
 #: src/components/modals/CreateCapacityAssignmentModal/index.tsx:75
 #: src/components/modals/CreateCheckInListModal/index.tsx:104
-#: src/components/modals/CreateEventModal/index.tsx:486
+#: src/components/modals/CreateEventModal/index.tsx:487
 #: src/components/modals/CreateOrganizerModal/index.tsx:66
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:89
 #: src/components/modals/CreateProductCategoryModal/index.tsx:56
@@ -4910,7 +4980,7 @@ msgstr "Nemůžete použít ověřovací aplikaci ani záložní kódy?"
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:65
 #: src/components/routes/admin/Announcements/index.tsx:510
 #: src/components/routes/admin/Configurations/index.tsx:269
-#: src/components/routes/admin/DeletionRequests/index.tsx:150
+#: src/components/routes/admin/DeletionRequests/index.tsx:163
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -4924,7 +4994,7 @@ msgstr "Nemůžete použít ověřovací aplikaci ani záložní kódy?"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:62
-#: src/components/routes/oauth/Connect/index.tsx:166
+#: src/components/routes/oauth/Connect/index.tsx:168
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:67
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:106
@@ -4959,7 +5029,7 @@ msgstr "Nemůžete použít ověřovací aplikaci ani záložní kódy?"
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:108
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:182
 #: src/hooks/useAttendeeActions.tsx:117
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
@@ -4994,13 +5064,13 @@ msgid "Cancel Date"
 msgstr "Zrušit termín"
 
 #: src/components/common/PendingDeletionBanner/index.tsx:39
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:470
-#: src/components/routes/admin/DeletionRequests/index.tsx:237
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:471
+#: src/components/routes/admin/DeletionRequests/index.tsx:250
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:101
 msgid "Cancel deletion"
 msgstr "Zrušit smazání"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:218
+#: src/components/routes/admin/DeletionRequests/index.tsx:231
 msgid "Cancel deletion request"
 msgstr "Zrušit žádost o smazání"
 
@@ -5020,7 +5090,7 @@ msgstr "Zrušit objednávku"
 msgid "Cancel Order {0}"
 msgstr "Zrušit objednávku {0}"
 
-#: src/components/routes/settings/Account/index.tsx:112
+#: src/components/routes/settings/Account/index.tsx:110
 msgid "Cancel the account deletion to make changes."
 msgstr "Chcete-li provádět změny, zrušte smazání účtu."
 
@@ -5058,8 +5128,9 @@ msgstr "Zrušením se zruší všichni účastníci spojení s touto objednávko
 #: src/components/modals/ProductPurchasesModal/index.tsx:75
 #: src/components/modals/ProductPurchasesModal/index.tsx:210
 #: src/components/modals/ProductPurchasesModal/index.tsx:249
-#: src/components/routes/admin/DeletionRequests/index.tsx:192
-#: src/components/routes/admin/Messages/index.tsx:272
+#: src/components/routes/admin/DeletionRequests/index.tsx:29
+#: src/components/routes/admin/DeletionRequests/index.tsx:205
+#: src/components/routes/admin/Messages/index.tsx:273
 #: src/components/routes/event/attendees.tsx:30
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:219
 #: src/components/routes/event/orders.tsx:31
@@ -5199,7 +5270,7 @@ msgid "Categories reordered successfully."
 msgstr "Kategorie byly úspěšně přeuspořádány."
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
-#: src/components/modals/CreateEventModal/index.tsx:450
+#: src/components/modals/CreateEventModal/index.tsx:451
 #: src/components/routes/event/products.tsx:151
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
 #: src/components/routes/welcome/FirstEventStep.tsx:245
@@ -5329,6 +5400,14 @@ msgstr "Změny oproti plánku sálu místa konání"
 msgid "Changes saved"
 msgstr "Změny uloženy"
 
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:65
+msgid "channel"
+msgstr "kanál"
+
+#: src/components/common/Editor/Editor.tsx:138
+msgid "Character limit exceeded: {htmlLength}/{maxLength}"
+msgstr "Překročen limit znaků: {htmlLength}/{maxLength}"
+
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:28
 msgid "Charge"
 msgstr "Zaplatit"
@@ -5456,6 +5535,11 @@ msgstr "Zkontrolujte svou schránku! Pokud jsou k tomuto e-mailu přiřazeny vst
 msgid "Check your name and we'll create your account."
 msgstr "Zkontrolujte své jméno a my vám vytvoříme účet."
 
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:31
+msgctxt "Export file name"
+msgid "check_in_summary"
+msgstr "souhrn_odbaveni"
+
 #: src/components/layouts/CheckIn/index.tsx:167
 msgid "Check-in"
 msgstr "Odbavení"
@@ -5518,6 +5602,10 @@ msgstr "Seznam odbavení není aktivní"
 msgid "Check-in list not found"
 msgstr "Seznam odbavení nenalezen"
 
+#: src/components/layouts/CheckIn/index.tsx:146
+msgid "Check-in list will activate in"
+msgstr "Seznam odbavení bude aktivován za"
+
 #: src/components/modals/DuplicateEventModal/index.tsx:137
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:41
 msgid "Check-in lists"
@@ -5556,7 +5644,7 @@ msgstr "Stav odbavení"
 msgid "Check-In URL copied to clipboard"
 msgstr "URL odbavení zkopírována do schránky"
 
-#: src/components/routes/organizer/Reports/index.tsx:65
+#: src/components/routes/organizer/Reports/index.tsx:67
 #: src/ee/crm/components/ContactDrawer/index.tsx:177
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:63
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:143
@@ -5577,7 +5665,7 @@ msgstr "Zaškrtávací políčka"
 msgid "Checked"
 msgstr "Zkontrolováno"
 
-#: src/components/routes/admin/Messages/index.tsx:48
+#: src/components/routes/admin/Messages/index.tsx:49
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:107
 msgid "Checked {checked}, {confidence}% confident."
 msgstr "Zkontrolováno {checked}, jistota {confidence} %."
@@ -5798,7 +5886,7 @@ msgstr "Zvolte „Code“, vložte níže uvedený kód a klikněte na „Update
 msgid "Choose dates"
 msgstr "Zvolit termíny"
 
-#: src/components/modals/CreateEventModal/index.tsx:270
+#: src/components/modals/CreateEventModal/index.tsx:271
 msgid "Choose organizer"
 msgstr "Vybrat organizátora"
 
@@ -5896,10 +5984,18 @@ msgstr "Vymazat"
 msgid "Clear all"
 msgstr "Odznačit vše"
 
+#: src/components/common/Editor/Editor.tsx:64
+msgid "Clear color"
+msgstr "Odebrat barvu"
+
 #: src/ee/crm/components/routes/AudienceContacts/ContactFilters.tsx:40
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:308
 msgid "Clear filter"
 msgstr "Zrušit filtr"
+
+#: src/components/common/Editor/Editor.tsx:45
+msgid "Clear formatting"
+msgstr "Vymazat formátování"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:477
 msgid "Clear location — fall back to the event default"
@@ -5962,6 +6058,10 @@ msgstr "Kliknutím umístěte stůl. Jeho židle a tvar změníte vpravo."
 msgid "Click to reopen for new sales"
 msgstr "Kliknutím znovu otevřete prodej"
 
+#: src/components/common/ImageUploadDropzone/index.tsx:180
+msgid "Click to upload"
+msgstr "Klikněte pro nahrání"
+
 #: src/components/common/AttendeeTable/index.tsx:181
 msgid "Click to view notes"
 msgstr "Kliknutím zobrazíte poznámky"
@@ -6005,7 +6105,7 @@ msgstr "zavřít"
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:56
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:86
 #: src/components/layouts/EventHomepage/Sections/GallerySection.tsx:122
-#: src/components/modals/CreateEventModal/index.tsx:289
+#: src/components/modals/CreateEventModal/index.tsx:290
 #: src/components/modals/JoinWaitlistModal/index.tsx:117
 #: src/components/modals/JoinWaitlistModal/index.tsx:144
 #: src/components/modals/RefundOrderModal/index.tsx:172
@@ -6092,7 +6192,7 @@ msgstr "Kód nesmí mít více než 20 znaků"
 msgid "Code of conduct"
 msgstr "Pravidla chování"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:81
+#: src/components/common/WidgetEditor/InstallPanel.tsx:82
 msgid "Code to paste"
 msgstr "Kód k vložení"
 
@@ -6124,6 +6224,14 @@ msgstr "Barva"
 #: src/components/common/ThemeColorControls/index.tsx:133
 msgid "Color Mode"
 msgstr "Barevný režim"
+
+#: src/components/common/Editor/Editor.tsx:66
+msgid "Color palette"
+msgstr "Paleta barev"
+
+#: src/components/common/Editor/Editor.tsx:65
+msgid "Color picker"
+msgstr "Výběr barvy"
 
 #: src/ee/seating/components/SeatMapDesigner/BandsPanel.tsx:29
 msgid "Colour for {0}"
@@ -6235,7 +6343,8 @@ msgstr "Dokončete platbu a zajistěte si vstupenky."
 #: src/components/common/OrdersTable/index.tsx:49
 #: src/components/common/OrderStatusBadge/index.tsx:8
 #: src/components/modals/SendMessageModal/index.tsx:482
-#: src/components/routes/admin/DeletionRequests/index.tsx:191
+#: src/components/routes/admin/DeletionRequests/index.tsx:31
+#: src/components/routes/admin/DeletionRequests/index.tsx:204
 #: src/components/routes/event/orders.tsx:30
 #: src/components/routes/my-tickets/index.tsx:38
 msgid "Completed"
@@ -6433,8 +6542,8 @@ msgstr "Gratulujeme! Vaše událost je nyní viditelná pro veřejnost."
 msgid "Connect"
 msgstr "Připojit"
 
-#: src/components/routes/oauth/Connect/index.tsx:88
-#: src/components/routes/oauth/Connect/index.tsx:153
+#: src/components/routes/oauth/Connect/index.tsx:90
+#: src/components/routes/oauth/Connect/index.tsx:155
 #: src/components/routes/settings/Security/SignInMethods.tsx:246
 msgid "Connect {0}"
 msgstr "Připojit {0}"
@@ -6591,6 +6700,12 @@ msgstr "Kontakt obnoven"
 msgid "Contact your account administrator or our support team. Once they've confirmed it's you, they can reset two-factor authentication so you can sign in with your password and set it up again."
 msgstr "Kontaktujte správce účtu nebo náš tým podpory. Jakmile ověří vaši totožnost, mohou dvoufázové ověření resetovat, abyste se mohli přihlásit heslem a znovu ho nastavit."
 
+#: src/ee/crm/mutations/useCrmBulkMutations.ts:47
+#: src/ee/crm/mutations/useExportCrmContacts.ts:16
+msgctxt "Export file name"
+msgid "contacts"
+msgstr "kontakty"
+
 #: src/components/layouts/OrganizerLayout/index.tsx:138
 #: src/ee/crm/components/AudienceShell/index.tsx:37
 #: src/ee/crm/components/routes/AudienceContacts/ContactsHeaderActions.tsx:38
@@ -6609,6 +6724,10 @@ msgstr "Kontakty zablokovány"
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:208
 msgid "Contacts to show"
 msgstr "Zobrazit kontakty"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:54
+msgid "Container ID"
+msgstr "ID kontejneru"
 
 #: src/components/routes/admin/Announcements/index.tsx:399
 #: src/components/routes/admin/Announcements/index.tsx:408
@@ -6715,7 +6834,7 @@ msgstr "Nastavení cookies"
 #: src/components/common/TanStackTable/cells.tsx:93
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
 #: src/components/common/WidgetEditor/index.tsx:221
-#: src/components/common/WidgetEditor/InstallPanel.tsx:52
+#: src/components/common/WidgetEditor/InstallPanel.tsx:53
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:74
 #: src/components/modals/ManageOrderModal/index.tsx:240
@@ -6742,7 +6861,7 @@ msgstr "Zkopírováno do schránky"
 msgid "Copied!"
 msgstr "Zkopírováno!"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:42
+#: src/components/common/WidgetEditor/InstallPanel.tsx:43
 msgid "Copies step-by-step instructions to paste into ChatGPT, Claude, Cursor or your site builder's AI assistant"
 msgstr "Zkopíruje podrobné pokyny k vložení do ChatGPT, Claude, Cursor nebo do AI asistenta vašeho nástroje pro tvorbu webu"
 
@@ -6821,7 +6940,7 @@ msgstr "Kopírovat údaje k prvnímu účastníkovi"
 msgid "Copy Email"
 msgstr "Kopírovat e-mail"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:52
+#: src/components/common/WidgetEditor/InstallPanel.tsx:53
 msgid "Copy for AI agent"
 msgstr "Kopírovat pro AI agenta"
 
@@ -7210,7 +7329,7 @@ msgstr "Vytvořte událost, aby se zde zobrazilo její odbavení."
 msgid "Create and change events, orders, attendees and more."
 msgstr "Vytvářet a měnit události, objednávky, účastníky a další."
 
-#: src/components/routes/oauth/Connect/index.tsx:124
+#: src/components/routes/oauth/Connect/index.tsx:126
 msgid "Create and change events, tickets, questions and settings."
 msgstr "Vytvářet a měnit akce, vstupenky, otázky a nastavení."
 
@@ -7291,7 +7410,7 @@ msgstr "Vytvořit termín"
 msgid "Create discounts, access codes for hidden tickets, and special offers."
 msgstr "Vytvářejte slevy, přístupové kódy pro skryté vstupenky a speciální nabídky."
 
-#: src/components/modals/CreateEventModal/index.tsx:500
+#: src/components/modals/CreateEventModal/index.tsx:501
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:412
 #: src/components/routes/welcome/FirstEventStep.tsx:300
 msgid "Create event"
@@ -7433,9 +7552,9 @@ msgstr "Vytvořte vlastní událost"
 #: src/components/common/LocationsTable/index.tsx:69
 #: src/components/common/OrdersTable/index.tsx:341
 #: src/components/common/OrdersTable/index.tsx:342
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:177
-#: src/components/routes/admin/Messages/index.tsx:202
-#: src/components/routes/admin/Messages/index.tsx:357
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:178
+#: src/components/routes/admin/Messages/index.tsx:203
+#: src/components/routes/admin/Messages/index.tsx:358
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:69
 #: src/components/routes/settings/ApiKeys/index.tsx:175
 msgid "Created"
@@ -7475,18 +7594,18 @@ msgid "CTA label is required"
 msgstr "Popisek výzvy k akci je povinný"
 
 #: src/components/forms/OrganizerForm/index.tsx:51
-#: src/components/modals/CreateEventModal/index.tsx:438
 #: src/components/modals/CreateEventModal/index.tsx:439
+#: src/components/modals/CreateEventModal/index.tsx:440
 #: src/components/modals/CreateOrganizerModal/index.tsx:50
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:194
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:195
 #: src/components/routes/admin/Dashboard/index.tsx:200
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:145
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:63
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:113
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:76
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:130
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:78
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:33
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:153
-#: src/components/routes/settings/Account/index.tsx:83
+#: src/components/routes/settings/Account/index.tsx:81
 #: src/components/routes/welcome/FirstEventStep.tsx:268
 #: src/ee/crm/components/SegmentBuilder/index.tsx:198
 msgid "Currency"
@@ -7581,7 +7700,7 @@ msgstr "Vlastní pravidla"
 msgid "Custom template"
 msgstr "Vlastní šablona"
 
-#: src/components/common/AdminOrdersTable/index.tsx:44
+#: src/components/common/AdminOrdersTable/index.tsx:45
 #: src/components/common/OrdersTable/index.tsx:198
 #: src/components/common/OrdersTable/index.tsx:199
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:171
@@ -7645,6 +7764,11 @@ msgstr "Denně"
 msgid "Daily sales"
 msgstr "Denní prodej"
 
+#: src/components/routes/event/Reports/DailySalesReport/index.tsx:48
+msgctxt "Export file name"
+msgid "daily_sales_report"
+msgstr "report_dennich_prodeju"
+
 #: src/constants/eventCategories.ts:13
 msgid "Dance"
 msgstr "Tanec"
@@ -7694,7 +7818,7 @@ msgstr "Tmavý"
 msgid "Dashboard"
 msgstr "Nástěnka"
 
-#: src/components/common/AdminOrdersTable/index.tsx:83
+#: src/components/common/AdminOrdersTable/index.tsx:84
 #: src/components/common/AttendeeTable/index.tsx:227
 #: src/components/common/CheckInListTable/index.tsx:90
 #: src/components/common/EventsTable/index.tsx:127
@@ -7983,8 +8107,8 @@ msgstr "Smazat {profileName} všude? Profil bude odebrán ze všech line-upů a 
 msgid "Delete {spaceName}? Time slots on it stay on the schedule without a stage."
 msgstr "Smazat {spaceName}? Časové bloky na něm zůstanou v programu bez pódia."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:447
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:485
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:448
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:486
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:112
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:158
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:171
@@ -8094,8 +8218,8 @@ msgid "Delete note"
 msgstr "Smazat poznámku"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:88
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:78
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:463
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:79
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:464
 msgid "Delete now"
 msgstr "Smazat nyní"
 
@@ -8154,7 +8278,7 @@ msgstr "Smazat štítek „{tagName}“?"
 msgid "Delete the template \"{name}\"?"
 msgstr "Smazat šablonu \"{name}\"?"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:73
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:74
 msgid "Delete this account now instead of waiting for the grace period? This cannot be undone."
 msgstr "Smazat tento účet ihned, místo čekání na ochrannou lhůtu? Tuto akci nelze vrátit zpět."
 
@@ -8210,7 +8334,7 @@ msgstr "Smazat Webhook"
 msgid "Deleted {0} date(s)"
 msgstr "Smazané termíny: {0}"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:85
+#: src/components/routes/admin/DeletionRequests/index.tsx:98
 msgid "Deleted account"
 msgstr "Smazaný účet"
 
@@ -8246,20 +8370,20 @@ msgstr "Smazané dříve: zůstávají smazané a blokované"
 msgid "Deleted segment"
 msgstr "Smazaný segment"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:451
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:452
 msgid "Deletion is scheduled for {0}."
 msgstr "Smazání je naplánováno na {0}."
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:61
+#: src/components/routes/admin/DeletionRequests/index.tsx:74
 msgid "Deletion queued for execution"
 msgstr "Smazání zařazeno k provedení"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:60
+#: src/components/routes/admin/DeletionRequests/index.tsx:73
 msgid "Deletion request cancelled"
 msgstr "Žádost o smazání zrušena"
 
 #: src/components/layouts/Admin/index.tsx:36
-#: src/components/routes/admin/DeletionRequests/index.tsx:169
+#: src/components/routes/admin/DeletionRequests/index.tsx:182
 msgid "Deletion Requests"
 msgstr "Žádosti o smazání"
 
@@ -8286,7 +8410,7 @@ msgstr "Stav doručení u každé osoby"
 msgid "Depth"
 msgstr "Hloubka"
 
-#: src/components/modals/CreateEventModal/index.tsx:477
+#: src/components/modals/CreateEventModal/index.tsx:478
 msgid "Describe your event to Claude or ChatGPT and it sets it up for you, tickets and all."
 msgstr "Popište svou akci Claude nebo ChatGPT a nastaví ji za vás, včetně vstupenek."
 
@@ -8296,7 +8420,7 @@ msgstr "Popište svou akci Claude nebo ChatGPT a nastaví ji za vás, včetně v
 #: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
-#: src/components/modals/CreateEventModal/index.tsx:352
+#: src/components/modals/CreateEventModal/index.tsx:353
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:324
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
@@ -8528,8 +8652,8 @@ msgstr "Máte nějaké potřeby v oblasti přístupnosti?"
 msgid "Document Label"
 msgstr "Popisek dokumentu"
 
-#: src/components/modals/CreateEventModal/index.tsx:226
-#: src/components/modals/CreateEventModal/index.tsx:419
+#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:420
 msgid "Doesn't repeat"
 msgstr "Neopakuje se"
 
@@ -8576,6 +8700,10 @@ msgstr "Dar"
 #: src/ee/crm/components/ImportProgress/index.tsx:79
 msgid "Done"
 msgstr "Hotovo"
+
+#: src/components/layouts/AuthLayout/AuthShell.tsx:72
+msgid "Door"
+msgstr "Vchod"
 
 #: src/components/common/CheckIn/CheckInDescriptionModal.tsx:20
 msgid "Door staff instructions"
@@ -8638,6 +8766,8 @@ msgstr "Stáhnout tabulku (.xlsx)"
 msgid "Downloading Invoice"
 msgstr "Stahování faktury"
 
+#: src/components/common/AdminEventsTable/index.tsx:33
+#: src/components/common/EventStatusBadge/index.tsx:31
 #: src/components/layouts/Event/index.tsx:262
 #: src/components/layouts/OrganizerLayout/index.tsx:298
 #: src/components/routes/admin/Announcements/index.tsx:134
@@ -8660,6 +8790,10 @@ msgstr "Koncept uložen"
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:89
 msgid "Drafts"
 msgstr "Koncepty"
+
+#: src/components/common/ImageUploadDropzone/index.tsx:200
+msgid "Drag & drop or click to upload"
+msgstr "Přetáhněte sem soubor nebo klikněte pro nahrání"
 
 #: src/components/common/WidgetEditor/installGuides.ts:49
 msgid "Drag a Code Embed element onto the page where the widget should appear."
@@ -9198,7 +9332,7 @@ msgstr "Vzdělávání"
 msgid "Eligibility"
 msgstr "Způsobilost"
 
-#: src/components/routes/admin/Messages/index.tsx:372
+#: src/components/routes/admin/Messages/index.tsx:373
 msgid "Eligibility Failures"
 msgstr "Neúspěšná ověření způsobilosti"
 
@@ -9213,7 +9347,8 @@ msgstr "Způsobilé seznamy pro odbavení"
 #: src/components/modals/JoinWaitlistModal/index.tsx:190
 #: src/components/modals/ManageAttendeeModal/index.tsx:191
 #: src/components/modals/ManageOrderModal/index.tsx:150
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:173
+#: src/components/modals/ShareModal/platforms.ts:76
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:174
 #: src/components/routes/admin/Dashboard/index.tsx:88
 #: src/components/routes/admin/EmailDelivery/index.tsx:67
 #: src/components/routes/auth/ForgotPassword/index.tsx:69
@@ -9515,14 +9650,14 @@ msgstr "Konec"
 msgid "End can be after midnight. Separate several people with a semicolon."
 msgstr "Konec může být po půlnoci. Více osob oddělte středníkem."
 
-#: src/components/common/AdminEventsTable/index.tsx:63
+#: src/components/common/AdminEventsTable/index.tsx:78
 #: src/components/modals/DuplicateEventModal/index.tsx:243
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:137
 msgid "End Date"
 msgstr "Datum konce"
 
-#: src/components/modals/CreateEventModal/index.tsx:409
+#: src/components/modals/CreateEventModal/index.tsx:410
 msgid "End date and time"
 msgstr "Datum a čas konce"
 
@@ -9551,7 +9686,7 @@ msgstr "Ukončeno {0}"
 msgid "Ends"
 msgstr "Konec"
 
-#: src/components/modals/CreateEventModal/index.tsx:400
+#: src/components/modals/CreateEventModal/index.tsx:401
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:46
 msgid "Ends {0}"
 msgstr "Končí {0}"
@@ -9719,6 +9854,10 @@ msgstr "Zadejte URL vydavatele začínající na https://."
 msgid "Enter unique affiliate code"
 msgstr "Zadejte jedinečný affiliate kód"
 
+#: src/components/common/Editor/Editor.tsx:59
+msgid "Enter URL"
+msgstr "Zadejte URL"
+
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
 #: src/components/routes/my-tickets/index.tsx:276
@@ -9797,6 +9936,10 @@ msgstr "Chyba při potvrzování změny e-mailu"
 msgid "Error loading logs"
 msgstr "Chyba při načítání protokolů"
 
+#: src/hooks/useFormErrorResponseHandler.tsx:35
+msgid "Error: {0}"
+msgstr "Chyba: {0}"
+
 #: src/components/forms/ProductForm/ProductDrawer.tsx:100
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:890
 msgid "Esc to close"
@@ -9816,7 +9959,7 @@ msgid "Estimated total"
 msgstr "Odhadovaná celková částka"
 
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:167
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:164
 msgid "EUR"
 msgstr "EUR"
 
@@ -9824,18 +9967,18 @@ msgstr "EUR"
 msgid "Even numbers only"
 msgstr "Pouze sudá čísla"
 
-#: src/components/common/AdminOrdersTable/index.tsx:55
+#: src/components/common/AdminOrdersTable/index.tsx:56
 #: src/components/common/EventsTable/index.tsx:60
 #: src/components/routes/admin/Dashboard/index.tsx:50
-#: src/components/routes/admin/Messages/index.tsx:152
-#: src/components/routes/admin/Messages/index.tsx:325
+#: src/components/routes/admin/Messages/index.tsx:153
+#: src/components/routes/admin/Messages/index.tsx:326
 #: src/components/routes/admin/SpamEvents/index.tsx:140
 #: src/components/routes/admin/SpamEvents/index.tsx:319
 #: src/components/routes/events/Dashboard/index.tsx:149
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:32
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:52
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:60
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:127
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:62
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:129
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:30
 #: src/components/routes/ticket-transfer/Claim/index.tsx:138
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:252
@@ -9843,7 +9986,7 @@ msgstr "Pouze sudá čísla"
 msgid "Event"
 msgstr "Událost"
 
-#: src/components/common/TeamAccessFields/index.tsx:155
+#: src/components/common/TeamAccessFields/index.tsx:159
 msgid "Event #{0}"
 msgstr "Událost č. {0}"
 
@@ -9930,7 +10073,7 @@ msgstr "Podrobnosti události"
 msgid "Event duplicated"
 msgstr "Událost duplikována"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:358
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:359
 msgid "Event ID: {0}"
 msgstr "ID události: {0}"
 
@@ -9942,8 +10085,8 @@ msgstr "Celé trvání události"
 msgid "Event location & venue details"
 msgstr "Místo konání a údaje o prostorách"
 
-#: src/components/modals/CreateEventModal/index.tsx:330
 #: src/components/modals/CreateEventModal/index.tsx:331
+#: src/components/modals/CreateEventModal/index.tsx:332
 #: src/components/routes/welcome/FirstEventStep.tsx:214
 msgid "Event name"
 msgstr "Název události"
@@ -9997,7 +10140,7 @@ msgstr "Aktualizace stavu události selhala. Zkuste to prosím později"
 msgid "Event status updated"
 msgstr "Stav události byl aktualizován"
 
-#: src/components/common/AdminEventsTable/index.tsx:45
+#: src/components/common/AdminEventsTable/index.tsx:60
 msgid "Event Title"
 msgstr "Název události"
 
@@ -10005,7 +10148,7 @@ msgstr "Název události"
 msgid "Event title, date and image"
 msgstr "Název, datum a obrázek události"
 
-#: src/components/routes/admin/Messages/index.tsx:117
+#: src/components/routes/admin/Messages/index.tsx:118
 msgid "Event Too New"
 msgstr "Událost je příliš nová"
 
@@ -10027,12 +10170,12 @@ msgstr "Typy událostí"
 msgid "Event Updated"
 msgstr "Událost aktualizována"
 
-#: src/components/common/AdminAccountsTable/index.tsx:85
+#: src/components/common/AdminAccountsTable/index.tsx:86
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:127
 #: src/components/layouts/Admin/index.tsx:28
 #: src/components/layouts/OrganizerHomepage/index.tsx:143
 #: src/components/layouts/OrganizerLayout/index.tsx:125
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:204
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:205
 #: src/components/routes/admin/Attribution/index.tsx:110
 #: src/components/routes/admin/Dashboard/index.tsx:322
 #: src/components/routes/admin/Events/index.tsx:80
@@ -10040,7 +10183,7 @@ msgstr "Událost aktualizována"
 #: src/components/routes/events/Dashboard/index.tsx:81
 #: src/components/routes/organizer/Events/index.tsx:34
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:84
-#: src/components/routes/organizer/Reports/index.tsx:50
+#: src/components/routes/organizer/Reports/index.tsx:52
 #: src/ee/crm/components/ContactDrawer/index.tsx:175
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:61
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:141
@@ -10059,6 +10202,11 @@ msgstr "Události na osobu"
 #: src/components/common/WidgetEditor/index.tsx:189
 msgid "Events Widget"
 msgstr "Widget událostí"
+
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:27
+msgctxt "Export file name"
+msgid "events_performance"
+msgstr "vykon_udalosti"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:915
 msgid "Every"
@@ -10126,7 +10274,7 @@ msgstr "Každá událost má seznam odbavení"
 msgid "Every order, ticket, check-in and waitlist join, across all your events."
 msgstr "Každá objednávka, vstupenka, odbavení a zápis na seznam náhradníků ze všech vašich událostí."
 
-#: src/components/common/TeamAccessFields/index.tsx:113
+#: src/components/common/TeamAccessFields/index.tsx:117
 msgid "Every organizer and event, including new ones."
 msgstr "Všichni organizátoři a události, včetně nových."
 
@@ -10240,27 +10388,27 @@ msgstr "Excel (.xlsx) nebo CSV. Než se cokoli uloží, uvidíte přesně, co se
 msgid "Exception"
 msgstr "Výjimka"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:237
+#: src/components/routes/admin/DeletionRequests/index.tsx:250
 msgid "Execute deletion"
 msgstr "Provést smazání"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:218
+#: src/components/routes/admin/DeletionRequests/index.tsx:231
 msgid "Execute deletion now"
 msgstr "Provést smazání nyní"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:159
+#: src/components/routes/admin/DeletionRequests/index.tsx:172
 msgid "Execute now"
 msgstr "Provést nyní"
 
 #: src/components/routes/settings/Team/MemberRow.tsx:37
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:153
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:199
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:207
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:155
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:201
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:209
 msgid "Exempt"
 msgstr "Vyjmut"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:155
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:204
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:157
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:206
 msgid "Exempt {0}"
 msgstr "Udělit výjimku: {0}"
 
@@ -10327,7 +10475,7 @@ msgstr "Exportovat odpovědi"
 msgid "Export CSV"
 msgstr "Exportovat CSV"
 
-#: src/mutations/useExportAnswers.ts:39
+#: src/mutations/useExportAnswers.ts:41
 msgid "Export failed. Please try again."
 msgstr "Export se nezdařil. Zkuste to prosím znovu."
 
@@ -10371,7 +10519,7 @@ msgstr "Facebook"
 #: src/components/common/MessageList/index.tsx:31
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:144
 #: src/components/modals/MessageRecipientsModal/index.tsx:18
-#: src/components/routes/admin/Messages/index.tsx:273
+#: src/components/routes/admin/Messages/index.tsx:274
 #: src/components/routes/event/Resale/ResaleListingsTable.tsx:68
 #: src/ee/crm/components/ImportContactsModal/index.tsx:39
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:19
@@ -10412,7 +10560,7 @@ msgstr "Stránku organizátora se nepodařilo schválit"
 msgid "Failed to assign configuration"
 msgstr "Konfiguraci se nepodařilo přiřadit"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:84
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:85
 msgid "Failed to cancel account deletion"
 msgstr "Smazání účtu se nepodařilo zrušit"
 
@@ -10469,7 +10617,7 @@ msgid "Failed to create template"
 msgstr "Šablonu se nepodařilo vytvořit"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:33
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:76
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:77
 msgid "Failed to delete account"
 msgstr "Účet se nepodařilo smazat"
 
@@ -10667,11 +10815,11 @@ msgstr "Zosobnění se nepodařilo ukončit. Zkuste to prosím znovu."
 msgid "Failed to suspend account"
 msgstr "Účet se nepodařilo pozastavit"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:99
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:100
 msgid "Failed to unsuspend account"
 msgstr "Pozastavení účtu se nepodařilo zrušit"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:68
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:69
 msgid "Failed to update account verification"
 msgstr "Ověření účtu se nepodařilo aktualizovat"
 
@@ -10703,7 +10851,7 @@ msgstr "Stav události se nepodařilo aktualizovat"
 msgid "Failed to update feature flag"
 msgstr "Přepínač funkce se nepodařilo aktualizovat"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:57
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:58
 msgid "Failed to update messaging tier"
 msgstr "Úroveň zasílání zpráv se nepodařilo aktualizovat"
 
@@ -10752,7 +10900,7 @@ msgstr "Časté dotazy"
 msgid "Fast payouts to your bank"
 msgstr "Rychlé výplaty na váš bankovní účet"
 
-#: src/components/modals/CreateEventModal/index.tsx:476
+#: src/components/modals/CreateEventModal/index.tsx:477
 msgid "Faster with an AI assistant"
 msgstr "Rychleji s asistentem AI"
 
@@ -10995,7 +11143,7 @@ msgstr "Prvních 90 dní"
 msgid "First attendee"
 msgstr "První účastník"
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:186
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:183
 msgid "First day of the week"
 msgstr "První den v týdnu"
 
@@ -11375,7 +11523,7 @@ msgstr "Kotel vpředu"
 msgid "Front right"
 msgstr "Vpředu vpravo"
 
-#: src/components/common/TeamAccessFields/index.tsx:92
+#: src/components/common/TeamAccessFields/index.tsx:96
 msgid "Full access to every event, the team, payments and account settings."
 msgstr "Plný přístup ke všem událostem, týmu, platbám a nastavení účtu."
 
@@ -11402,7 +11550,7 @@ msgstr "Pouze budoucí termíny"
 #: src/components/layouts/SettingsLayout/index.tsx:65
 #: src/components/routes/event/Settings/index.tsx:45
 #: src/components/routes/organizer/Settings/index.tsx:37
-#: src/components/routes/settings/Account/index.tsx:70
+#: src/components/routes/settings/Account/index.tsx:68
 msgid "General"
 msgstr "Obecné"
 
@@ -11560,7 +11708,7 @@ msgstr "Pojmenujte svou událost"
 msgid "Gluten-free"
 msgstr "Bezlepková strava"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:229
+#: src/components/routes/admin/DeletionRequests/index.tsx:242
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:157
 msgid "Go back"
 msgstr "Zpět"
@@ -11578,7 +11726,7 @@ msgstr "Zpět"
 msgid "Go back to profile"
 msgstr "Zpět na profil"
 
-#: src/components/routes/oauth/Connect/index.tsx:27
+#: src/components/routes/oauth/Connect/index.tsx:28
 msgid "Go back to the app you were connecting and start again."
 msgstr "Vraťte se do aplikace, kterou jste připojovali, a začněte znovu."
 
@@ -11740,7 +11888,7 @@ msgstr "Měli vstupenku na"
 msgid "Halal"
 msgstr "Halal"
 
-#: src/components/routes/admin/Messages/index.tsx:29
+#: src/components/routes/admin/Messages/index.tsx:30
 msgid "Handed to a person"
 msgstr "Předáno člověku"
 
@@ -11759,7 +11907,7 @@ msgstr "trvale nedoručeno"
 msgid "Hard bounces"
 msgstr "Trvalá nedoručení"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:128
+#: src/components/routes/admin/DeletionRequests/index.tsx:141
 msgid "Hard delete"
 msgstr "Trvalé smazání"
 
@@ -11787,6 +11935,22 @@ msgstr "Čestný stůl"
 #: src/ee/crm/components/routes/AudienceForms/SignupFormModal.tsx:102
 msgid "Heading"
 msgstr "Nadpis"
+
+#: src/components/common/Editor/Editor.tsx:47
+msgid "Heading 1"
+msgstr "Nadpis 1"
+
+#: src/components/common/Editor/Editor.tsx:48
+msgid "Heading 2"
+msgstr "Nadpis 2"
+
+#: src/components/common/Editor/Editor.tsx:49
+msgid "Heading 3"
+msgstr "Nadpis 3"
+
+#: src/components/common/Editor/Editor.tsx:50
+msgid "Heading 4"
+msgstr "Nadpis 4"
 
 #: src/utilites/lineup.ts:45
 msgid "Headliner"
@@ -11860,19 +12024,6 @@ msgstr "Po tomto datu se branding Hi.Events vrátí. Do té doby můžete předp
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:52
 msgid "Hi.Events Cloud"
 msgstr "Hi.Events Cloud"
-
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:78
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:120
-msgid "Hi.Events fee"
-msgstr "Poplatek Hi.Events"
-
-#: src/components/routes/oauth/Connect/index.tsx:110
-msgid "Hi.Events hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
-msgstr "Hi.Events tuto aplikaci neověřil. Pokračujte jen tehdy, pokud jste připojení zahájili sami a aplikaci důvěřujete."
-
-#: src/components/routes/organizer/Reports/index.tsx:73
-msgid "Hi.Events platform fees and the VAT charged on them, payment by payment."
-msgstr "Poplatky platformy Hi.Events a DPH účtovaná z nich, platba po platbě."
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:137
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
@@ -12238,7 +12389,7 @@ msgstr "Jak chcete začít?"
 msgid "How you sign in, and two-factor authentication. They protect every account you belong to."
 msgstr "Způsob přihlášení a dvoufázové ověření. Chrání všechny účty, do kterých patříte."
 
-#: src/components/common/Editor/Editor.tsx:131
+#: src/components/common/Editor/Editor.tsx:164
 msgid "HTML character limit exceeded: {htmlLength}/{maxLength}"
 msgstr "Překročen limit znaků HTML: {htmlLength}/{maxLength}"
 
@@ -12258,7 +12409,7 @@ msgstr "https://webhook-domain.com/webhook"
 msgid "Hungarian"
 msgstr "Maďarština"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:218
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:219
 msgid "I acknowledge my responsibilities as a data controller"
 msgstr "Beru na vědomí své povinnosti jako správce údajů"
 
@@ -12363,14 +12514,18 @@ msgstr "Obrázky"
 msgid "Images from other sites can't be used, so we removed them. Upload them instead."
 msgstr "Obrázky z jiných webů nelze použít, proto jsme je odstranili. Místo toho je nahrajte."
 
-#: src/components/common/AdminAccountsTable/index.tsx:137
-#: src/components/common/AdminUsersTable/index.tsx:96
-#: src/components/common/AdminUsersTable/index.tsx:108
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:394
+#: src/components/common/ImageUploadDropzone/index.tsx:208
+msgid "Images only · Max 5MB"
+msgstr "Pouze obrázky · Max. 5 MB"
+
+#: src/components/common/AdminAccountsTable/index.tsx:138
+#: src/components/common/AdminUsersTable/index.tsx:97
+#: src/components/common/AdminUsersTable/index.tsx:109
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:395
 msgid "Impersonate"
 msgstr "Přihlásit se jako uživatel"
 
-#: src/components/common/AdminEventsTable/index.tsx:117
+#: src/components/common/AdminEventsTable/index.tsx:132
 msgid "Impersonate User"
 msgstr "Přihlásit se jako uživatel"
 
@@ -12627,6 +12782,11 @@ msgstr "Vložit tlačítko"
 msgid "Insert divider"
 msgstr "Vložit oddělovač"
 
+#: src/components/common/Editor/Controls/InsertImageControl/index.tsx:96
+#: src/components/common/Editor/Controls/InsertImageControl/index.tsx:97
+msgid "Insert image"
+msgstr "Vložit obrázek"
+
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:109
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:132
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:165
@@ -12733,6 +12893,7 @@ msgid "Invited"
 msgstr "Pozván"
 
 #: src/components/common/OrdersTable/index.tsx:331
+#: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:335
 msgid "Invoice"
 msgstr "Faktura"
 
@@ -12850,6 +13011,10 @@ msgstr "Zobrazuje se nad vašimi pokyny, abyste mohli každou platbu spárovat s
 #: src/locales.ts:64
 msgid "Italian"
 msgstr "Italština"
+
+#: src/components/common/Editor/Editor.tsx:43
+msgid "Italic"
+msgstr "Kurzíva"
 
 #: src/components/routes/product-widget/CollectInformation/index.tsx:766
 msgid "Item"
@@ -13015,7 +13180,7 @@ msgstr "Zisk zůstane vám."
 msgid "Keep them off the public lineup and schedule until you're ready to announce"
 msgstr "Nezobrazovat je ve veřejném line-upu a programu, dokud nebudete připraveni je oznámit"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:46
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:48
 msgid "Keeps signing in with a password. {providerName} can't be used to sign this member in."
 msgstr "Nadále se přihlašuje heslem. {providerName} nelze k přihlášení tohoto člena použít."
 
@@ -13453,7 +13618,7 @@ msgid "Licence key not recognised"
 msgstr "Licenční klíč nebyl rozpoznán"
 
 #: src/components/layouts/Admin/index.tsx:34
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:341
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:342
 #: src/components/routes/admin/LifecycleEmails/index.tsx:39
 msgid "Lifecycle Emails"
 msgstr "E-maily životního cyklu"
@@ -13510,6 +13675,7 @@ msgstr "Line-up je na stránce události skrytý, takže ho widget nemůže zobr
 
 #: src/components/common/AffiliateTable/index.tsx:119
 #: src/components/common/Editor/Controls/InsertButtonControl/index.tsx:51
+#: src/components/common/Editor/Editor.tsx:53
 #: src/components/modals/ShareModal/index.tsx:221
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:62
 msgid "Link"
@@ -13559,7 +13725,7 @@ msgstr "Odkazy"
 msgid "Links"
 msgstr "Odkazy"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:277
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:278
 msgid "Links Allowed"
 msgstr "Povolené odkazy"
 
@@ -13611,6 +13777,8 @@ msgstr "Nabídka uzavřena. Prodávající dostal e-mail."
 msgid "Listing withdrawn. Your ticket works again."
 msgstr "Nabídka stažena. Vaše vstupenka opět platí."
 
+#: src/components/common/AdminEventsTable/index.tsx:31
+#: src/components/common/EventStatusBadge/index.tsx:29
 #: src/components/layouts/Event/index.tsx:264
 #: src/components/layouts/OrganizerLayout/index.tsx:300
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:122
@@ -13681,6 +13849,7 @@ msgid "Loading tokens..."
 msgstr "Načítání tokenů..."
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:144
+#: src/components/modals/WebhookLogsModal/index.tsx:158
 msgid "Loading webhook logs..."
 msgstr "Načítání protokolů Webhooků..."
 
@@ -13852,7 +14021,7 @@ msgstr "Ať stránky vašich událostí, widgety, vstupenky a e-maily vypadají 
 #: src/components/common/PromoCodeTable/index.tsx:135
 #: src/components/common/WebhookTable/index.tsx:176
 #: src/components/layouts/OrganizerLayout/index.tsx:124
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:328
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:329
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:89
 #: src/components/routes/event/Questions/QuestionRow.tsx:162
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:199
@@ -13952,7 +14121,7 @@ msgstr "Ručně přidat účastníka"
 msgid "Manually Add Attendee"
 msgstr "Ručně přidat účastníka"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:229
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:230
 msgid "Manually verified"
 msgstr "Ručně ověřeno"
 
@@ -14012,11 +14181,11 @@ msgstr "Podle vaší stránky"
 msgid "Matching contacts"
 msgstr "Odpovídající kontakty"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:265
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:266
 msgid "Max Messages / 24h"
 msgstr "Max. zpráv / 24 h"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:271
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:272
 msgid "Max Recipients / Message"
 msgstr "Max. příjemců / zpráva"
 
@@ -14035,6 +14204,10 @@ msgstr "Maximální počet míst na objednávku"
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:82
 msgid "May"
 msgstr "Květen"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:45
+msgid "Measurement ID"
+msgstr "ID měření"
 
 #: src/components/routes/admin/Attribution/index.tsx:220
 msgid "Medium"
@@ -14056,11 +14229,11 @@ msgstr "Člen byl znovu aktivován"
 msgid "Members change their own email in <0>profile settings</0>."
 msgstr "Členové si e-mail mění sami v <0>nastavení profilu</0>."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:189
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:191
 msgid "Members on verified domains"
 msgstr "Členové na ověřených doménách"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:105
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:107
 msgid "Members with an email on a verified domain must sign in with {providerName}. Their other sessions end."
 msgstr "Členové s e-mailem na ověřené doméně se musí přihlašovat přes {providerName}. Jejich ostatní relace budou ukončeny."
 
@@ -14090,7 +14263,7 @@ msgstr "Zpráva"
 msgid "Message after confirming"
 msgstr "Zpráva po potvrzení"
 
-#: src/components/routes/admin/Messages/index.tsx:76
+#: src/components/routes/admin/Messages/index.tsx:77
 msgid "Message approved successfully"
 msgstr "Zpráva byla úspěšně schválena"
 
@@ -14118,11 +14291,11 @@ msgstr "Zpráva byla zrušena"
 msgid "Message cannot exceed 5000 characters"
 msgstr "Zpráva nesmí přesáhnout 5000 znaků"
 
-#: src/components/routes/admin/Messages/index.tsx:362
+#: src/components/routes/admin/Messages/index.tsx:363
 msgid "Message Content"
 msgstr "Obsah zprávy"
 
-#: src/components/routes/admin/Messages/index.tsx:314
+#: src/components/routes/admin/Messages/index.tsx:315
 msgid "Message Details"
 msgstr "Podrobnosti zprávy"
 
@@ -14170,12 +14343,12 @@ msgstr "Zprávy ke schválení"
 msgid "Messaging Service"
 msgstr "Messaging Service"
 
-#: src/components/common/AdminAccountsTable/index.tsx:99
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:244
+#: src/components/common/AdminAccountsTable/index.tsx:100
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:245
 msgid "Messaging Tier"
 msgstr "Úroveň zasílání zpráv"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:56
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:57
 msgid "Messaging tier updated successfully"
 msgstr "Úroveň zasílání zpráv byla úspěšně aktualizována"
 
@@ -14400,7 +14573,7 @@ msgstr "Přesunout {0} na jiné místo"
 msgid "Move all dates earlier or later"
 msgstr "Posunout všechny termíny dříve nebo později"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:430
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:431
 msgid "Move all events and organizer pages to draft and stop members signing in."
 msgstr "Přesunout všechny události a stránky organizátora do konceptu a zabránit členům v přihlášení."
 
@@ -14475,6 +14648,22 @@ msgstr "Více typů vstupenek"
 #: src/constants/eventCategories.ts:8
 msgid "Music"
 msgstr "Hudba"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:65
+msgid "Must be 6-30 alphanumeric characters"
+msgstr "Musí mít 6 až 30 alfanumerických znaků"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:38
+msgid "Must be 9-20 digits"
+msgstr "Musí mít 9 až 20 číslic"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:47
+msgid "Must start with G- followed by 6-20 characters"
+msgstr "Musí začínat na G- a za tím mít 6 až 20 znaků"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:56
+msgid "Must start with GTM- followed by 4-20 characters"
+msgstr "Musí začínat na GTM- a za tím mít 4 až 20 znaků"
 
 #: src/components/routes/event/Settings/Sections/SeoSettings/index.tsx:82
 msgid "My amazing event description..."
@@ -14676,7 +14865,7 @@ msgstr "Nové kontakty přidané jako blokované"
 msgid "New email campaign"
 msgstr "Nová e-mailová kampaň"
 
-#: src/components/modals/CreateEventModal/index.tsx:282
+#: src/components/modals/CreateEventModal/index.tsx:283
 msgid "New event"
 msgstr "Nová událost"
 
@@ -14727,8 +14916,8 @@ msgstr "Nové objednávky se do publika dostávají samy. Použijte to, pokud n�
 msgid "New orders won't overwrite a name you set here."
 msgstr "Jméno, které zde nastavíte, nové objednávky nepřepíšou."
 
-#: src/components/modals/CreateEventModal/index.tsx:255
-#: src/components/modals/CreateEventModal/index.tsx:275
+#: src/components/modals/CreateEventModal/index.tsx:256
+#: src/components/modals/CreateEventModal/index.tsx:276
 msgid "New organizer"
 msgstr "Nový organizátor"
 
@@ -14859,7 +15048,7 @@ msgstr "Další odeslání: {at}, po skončení akce {title} ({date})."
 msgid "Next send: {at}, before {title} on {date}."
 msgstr "Další odeslání: {at}, před akcí {title} ({date})."
 
-#: src/components/modals/CreateEventModal/index.tsx:483
+#: src/components/modals/CreateEventModal/index.tsx:484
 msgid "Next, you'll add tickets and set up your event page."
 msgstr "Dále přidáte vstupenky a nastavíte stránku události."
 
@@ -14892,7 +15081,7 @@ msgstr "Noční život"
 msgid "no"
 msgstr "ne"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:279
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:280
 #: src/components/routes/admin/Dashboard/index.tsx:311
 #: src/components/routes/event/Questions/questionTemplates.ts:64
 #: src/components/routes/event/Questions/questionTemplates.ts:66
@@ -14916,11 +15105,11 @@ msgstr "Účet nebyl nalezen"
 msgid "No account overrides. Add one from an account's admin page."
 msgstr "Žádná přepsání pro účty. Přidejte ho na administrátorské stránce účtu."
 
-#: src/components/common/AdminUsersTable/index.tsx:155
+#: src/components/common/AdminUsersTable/index.tsx:156
 msgid "No accounts"
 msgstr "Žádné účty"
 
-#: src/components/common/AdminAccountsTable/index.tsx:21
+#: src/components/common/AdminAccountsTable/index.tsx:22
 msgid "No accounts found"
 msgstr "Nebyly nalezeny žádné účty"
 
@@ -15114,7 +15303,7 @@ msgstr "Žádné naplánované termíny"
 msgid "No dates scheduled yet"
 msgstr "Zatím nejsou naplánovány žádné termíny"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:203
+#: src/components/routes/admin/DeletionRequests/index.tsx:216
 msgid "No deletion requests found"
 msgstr "Nebyly nalezeny žádné žádosti o smazání"
 
@@ -15130,7 +15319,7 @@ msgstr "Žádné koncepty. Začněte kampaň a zůstane tady, dokud ji neodešle
 msgid "No email"
 msgstr "Bez e-mailu"
 
-#: src/components/common/AdminOrdersTable/index.tsx:49
+#: src/components/common/AdminOrdersTable/index.tsx:50
 #: src/components/common/AttendeeTable/index.tsx:108
 #: src/components/common/OrderDetails/index.tsx:39
 #: src/components/common/OrdersTable/index.tsx:147
@@ -15171,7 +15360,7 @@ msgstr "V tento den nemá událost žádný termín, takže se nezobrazí na str
 msgid "No event page views in this period"
 msgstr "V tomto období nejsou žádná zobrazení stránek událostí"
 
-#: src/components/common/AdminEventsTable/index.tsx:128
+#: src/components/common/AdminEventsTable/index.tsx:143
 msgid "No events found"
 msgstr "Nebyly nalezeny žádné akce"
 
@@ -15227,7 +15416,7 @@ msgstr "Bez licence"
 msgid "No licence key is set, so reserved seating, the box office and enterprise single sign-on can't be set up. To unlock them, set APP_LICENCE_KEY in the backend environment and redeploy the backend. With Docker Compose, use docker compose up -d, because docker compose restart doesn't reload the environment."
 msgstr "Není nastaven žádný licenční klíč, proto nelze nastavit rezervovaná místa, pokladnu na místě ani podnikové jednotné přihlášení. Pro jejich odemčení nastavte APP_LICENCE_KEY v prostředí backendu a znovu nasaďte backend. S Docker Compose použijte docker compose up -d, protože docker compose restart prostředí znovu nenačte."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:343
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:344
 msgid "No lifecycle emails have been sent to this account."
 msgstr "Na tento účet nebyly odeslány žádné e-maily životního cyklu."
 
@@ -15277,7 +15466,7 @@ msgstr "Vyhledávání neodpovídají žádní členové."
 msgid "No members yet."
 msgstr "Zatím žádní členové."
 
-#: src/components/routes/admin/Messages/index.tsx:299
+#: src/components/routes/admin/Messages/index.tsx:300
 msgid "No messages found"
 msgstr "Nebyly nalezeny žádné zprávy"
 
@@ -15318,7 +15507,7 @@ msgstr "Zatím nejsou zaznamenány žádné souhlasy ani odhlášení."
 msgid "No order questions yet"
 msgstr "Zatím žádné otázky k objednávce"
 
-#: src/components/common/AdminOrdersTable/index.tsx:91
+#: src/components/common/AdminOrdersTable/index.tsx:92
 msgid "No orders found"
 msgstr "Nebyly nalezeny žádné objednávky"
 
@@ -15358,7 +15547,7 @@ msgstr "Nejsou k dispozici žádní další organizátoři"
 msgid "No overlap with your other events yet."
 msgstr "Zatím žádný překryv s vašimi dalšími událostmi."
 
-#: src/components/routes/admin/Messages/index.tsx:115
+#: src/components/routes/admin/Messages/index.tsx:116
 msgid "No Paid Orders"
 msgstr "Žádné zaplacené objednávky"
 
@@ -15389,7 +15578,7 @@ msgstr "Bez fotky"
 msgid "No PIN"
 msgstr "Bez PINu"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:117
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "No platform fees were charged in this period."
 msgstr "V tomto období nebyly účtovány žádné poplatky platformy."
 
@@ -15466,6 +15655,7 @@ msgid "No response"
 msgstr "Bez odpovědi"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:79
+#: src/components/modals/WebhookLogsModal/index.tsx:80
 msgid "No Response"
 msgstr "Bez odpovědi"
 
@@ -15631,7 +15821,7 @@ msgstr "Žádné nadcházející termíny"
 msgid "No upcoming events"
 msgstr "Žádné nadcházející akce"
 
-#: src/components/common/AdminUsersTable/index.tsx:19
+#: src/components/common/AdminUsersTable/index.tsx:20
 msgid "No users found"
 msgstr "Nebyli nalezeni žádní uživatelé"
 
@@ -15705,7 +15895,7 @@ msgstr "Tomuto výběru už nikdo neodpovídá"
 msgid "Nobody on the lineup yet."
 msgstr "V line-upu zatím nikdo není."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:126
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:128
 msgid "Nobody on your team uses a verified domain yet. People who join from one will need to sign in with {providerName}."
 msgstr "Nikdo z vašeho týmu zatím nepoužívá ověřenou doménu. Lidé, kteří se připojí z ověřené domény, se budou muset přihlašovat přes {providerName}."
 
@@ -16113,6 +16303,11 @@ msgstr "Termín zrušen"
 msgid "Occurrence Schedule"
 msgstr "Harmonogram termínů"
 
+#: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:78
+msgctxt "Export file name"
+msgid "occurrence_summary_report"
+msgstr "souhrnny_report_terminu"
+
 #: src/components/common/OrderDetails/index.tsx:57
 #: src/components/modals/ManageOrderModal/index.tsx:160
 #: src/components/routes/event/Reports/index.tsx:55
@@ -16342,7 +16537,7 @@ msgstr "Jeden sloupec, shora dolů"
 
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
-#: src/components/modals/CreateEventModal/index.tsx:226
+#: src/components/modals/CreateEventModal/index.tsx:227
 msgid "One date"
 msgstr "Jeden termín"
 
@@ -16449,7 +16644,7 @@ msgstr "Organizátory mohou mazat nebo archivovat pouze administrátoři účtu.
 msgid "Only account admins can change billing. Ask an admin to upgrade from Settings → Billing."
 msgstr "Fakturaci mohou měnit pouze administrátoři účtu. Požádejte administrátora o přechod na vyšší tarif v Nastavení → Fakturace."
 
-#: src/components/routes/settings/Account/index.tsx:113
+#: src/components/routes/settings/Account/index.tsx:111
 msgid "Only account admins can change these settings."
 msgstr "Tato nastavení mohou měnit pouze administrátoři účtu."
 
@@ -16461,7 +16656,7 @@ msgstr "Přístup týmu mohou spravovat pouze administrátoři."
 msgid "Only available as an add-on"
 msgstr "Dostupné pouze jako doplněk"
 
-#: src/components/routes/oauth/Connect/index.tsx:109
+#: src/components/routes/oauth/Connect/index.tsx:111
 msgid "Only continue if you just started connecting from an app on this computer, such as Claude Code or Cursor."
 msgstr "Pokračujte, jen pokud jste právě zahájili připojení z aplikace v tomto počítači, například Claude Code nebo Cursor."
 
@@ -16566,7 +16761,7 @@ msgstr "Viditelné pouze pro kupující s platným promo kódem."
 msgid "Only visible with promo code"
 msgstr "Viditelné pouze s promo kódem"
 
-#: src/components/common/TeamAccessFields/index.tsx:119
+#: src/components/common/TeamAccessFields/index.tsx:123
 msgid "Only what you pick below."
 msgstr "Pouze to, co vyberete níže."
 
@@ -16663,6 +16858,14 @@ msgstr "Otevřít stránku události"
 msgid "Open homepage designer"
 msgstr "Otevřít návrhář domovské stránky"
 
+#: src/components/common/Editor/Editor.tsx:60
+msgid "Open link in a new tab"
+msgstr "Otevřít odkaz na nové kartě"
+
+#: src/components/common/Editor/Editor.tsx:61
+msgid "Open link in the same tab"
+msgstr "Otevřít odkaz na stejné kartě"
+
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:217
 msgid "Open occurrence"
 msgstr "Otevřít termín"
@@ -16692,7 +16895,7 @@ msgstr "Otevřít stránku"
 msgid "Open this page in your browser"
 msgstr "Otevřete tuto stránku v prohlížeči"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:98
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:100
 msgid "Open this payment in Stripe"
 msgstr "Otevřít tuto platbu ve Stripe"
 
@@ -16899,7 +17102,7 @@ msgstr "objednávka"
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:261
 #: src/components/modals/ManageAttendeeModal/index.tsx:162
 #: src/components/routes/my-tickets/index.tsx:73
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:68
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:70
 msgid "Order"
 msgstr "Objednávka"
 
@@ -16984,12 +17187,12 @@ msgstr "Objednávka byla zrušena a refundována. Vlastník objednávky byl info
 msgid "Order has been canceled and the order owner has been notified."
 msgstr "Objednávka byla zrušena a vlastník objednávky byl informován."
 
-#: src/components/routes/admin/Messages/index.tsx:128
-#: src/components/routes/admin/Messages/index.tsx:284
+#: src/components/routes/admin/Messages/index.tsx:129
+#: src/components/routes/admin/Messages/index.tsx:285
 msgid "Order Holders"
 msgstr "Držitelé objednávky"
 
-#: src/components/common/AdminOrdersTable/index.tsx:31
+#: src/components/common/AdminOrdersTable/index.tsx:32
 msgid "Order ID"
 msgstr "ID objednávky"
 
@@ -17094,11 +17297,20 @@ msgstr "Objednali po jeho obdržení. Kliknutí se v této instalaci nesledují,
 msgid "Ordered after receiving the text"
 msgstr "Objednali po obdržení SMS"
 
+#: src/components/common/Editor/Editor.tsx:52
+msgid "Ordered list"
+msgstr "Číslovaný seznam"
+
 #: src/components/routes/event/OccurrencesTab/index.tsx:454
 msgid "orders"
 msgstr "objednávek"
 
-#: src/components/common/AdminEventsTable/index.tsx:84
+#: src/components/routes/event/orders.tsx:161
+msgctxt "Export file name"
+msgid "orders"
+msgstr "objednavky"
+
+#: src/components/common/AdminEventsTable/index.tsx:99
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:65
 #: src/components/common/WidgetEditor/WidgetStats.tsx:16
 #: src/components/layouts/Admin/index.tsx:29
@@ -17166,12 +17378,12 @@ msgstr "Podrobnosti o organizaci"
 msgid "Organization Name"
 msgstr "Název organizace"
 
-#: src/components/common/AdminEventsTable/index.tsx:51
+#: src/components/common/AdminEventsTable/index.tsx:66
 #: src/components/common/TeamAccessFields/index.tsx:36
-#: src/components/common/TeamAccessFields/index.tsx:96
+#: src/components/common/TeamAccessFields/index.tsx:100
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:36
 #: src/components/layouts/EventHomepage/index.tsx:219
-#: src/components/modals/CreateEventModal/index.tsx:271
+#: src/components/modals/CreateEventModal/index.tsx:272
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:37
 #: src/components/routes/admin/SpamEvents/index.tsx:148
 #: src/components/routes/admin/SpamEvents/index.tsx:334
@@ -17263,17 +17475,17 @@ msgid "Organizer/default template will be used"
 msgstr "Použije se šablona organizátora / výchozí šablona"
 
 #: src/components/layouts/SettingsLayout/index.tsx:66
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:290
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:291
 #: src/components/routes/settings/Organizers/index.tsx:81
 #: src/components/routes/settings/Team/index.tsx:143
 msgid "Organizers"
 msgstr "Organizátoři"
 
-#: src/components/common/TeamAccessFields/index.tsx:138
+#: src/components/common/TeamAccessFields/index.tsx:142
 msgid "Organizers (includes all their events)"
 msgstr "Organizátoři (včetně všech jejich událostí)"
 
-#: src/components/common/TeamAccessFields/index.tsx:234
+#: src/components/common/TeamAccessFields/index.tsx:238
 msgid "Organizers and events"
 msgstr "Organizátoři a události"
 
@@ -17285,7 +17497,7 @@ msgstr "Organizátoři a události"
 msgid "Other"
 msgstr "Ostatní"
 
-#: src/components/common/TeamAccessFields/index.tsx:242
+#: src/components/common/TeamAccessFields/index.tsx:246
 msgid "Other events"
 msgstr "Ostatní události"
 
@@ -17305,7 +17517,7 @@ msgstr "Jiný poskytovatel OIDC"
 msgid "Other orders from recipients"
 msgstr "Další objednávky od příjemců"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:126
+#: src/components/routes/admin/DeletionRequests/index.tsx:139
 msgid "Outcome"
 msgstr "Výsledek"
 
@@ -17313,7 +17525,7 @@ msgstr "Výsledek"
 msgid "Outdoors"
 msgstr "Venkovní aktivity"
 
-#: src/components/routes/admin/Messages/index.tsx:248
+#: src/components/routes/admin/Messages/index.tsx:249
 msgid "Outgoing Messages"
 msgstr "Odchozí zprávy"
 
@@ -17335,6 +17547,7 @@ msgid "Override the global default for this account."
 msgstr "Přepsat globální výchozí hodnotu pro tento účet."
 
 #: src/components/layouts/Event/index.tsx:118
+#: src/components/layouts/OrganizerLayout/index.tsx:110
 #: src/components/layouts/OrganizerLayout/index.tsx:131
 msgid "Overview"
 msgstr "Přehled"
@@ -17348,9 +17561,9 @@ msgstr "Vlastní události"
 msgid "Owner"
 msgstr "Vlastník"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:47
-msgid "Owns another Hi.Events account, so keeps signing in with a password until they connect {providerName} in their security settings."
-msgstr "Vlastní jiný účet Hi.Events, a proto se nadále přihlašuje heslem, dokud si v nastavení zabezpečení nepřipojí {providerName}."
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:49
+msgid "Owns another {appName} account, so keeps signing in with a password until they connect {providerName} in their security settings."
+msgstr "Vlastní jiný účet {appName}, a proto se nadále přihlašuje heslem, dokud si v nastavení zabezpečení nepřipojí {providerName}."
 
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:118
 msgid "Padding"
@@ -17461,7 +17674,7 @@ msgstr "Přenést na kupujícího"
 #: src/components/routes/settings/Security/SignInMethods.tsx:93
 #: src/components/routes/settings/Team/index.tsx:204
 #: src/components/routes/settings/Team/MemberRow.tsx:39
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:199
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:201
 msgid "Password"
 msgstr "Heslo"
 
@@ -17538,7 +17751,7 @@ msgstr "Vložte níže uvedený kód a poté stránku aktualizujte."
 msgid "Paste this where the form should appear. It fits the width of its container."
 msgstr "Vložte tento kód tam, kde se má formulář zobrazit. Přizpůsobí se šířce svého kontejneru."
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:77
+#: src/components/common/WidgetEditor/InstallPanel.tsx:78
 msgid "Paste this where the widget should appear"
 msgstr "Vložte toto tam, kde se má widget zobrazit"
 
@@ -17607,6 +17820,7 @@ msgid "Pay what you want"
 msgstr "Zaplaťte, kolik chcete"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:107
+#: src/components/modals/WebhookLogsModal/index.tsx:111
 #: src/components/routes/admin/FailedJobs/index.tsx:268
 msgid "Payload"
 msgstr "Payload"
@@ -17626,7 +17840,7 @@ msgstr "Platby a fakturace"
 msgid "Payment complete"
 msgstr "Platba dokončena"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:63
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:65
 msgid "Payment date"
 msgstr "Datum platby"
 
@@ -17733,7 +17947,7 @@ msgstr "Platby nejsou dostupné"
 msgid "Payouts"
 msgstr "Výplaty"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:190
+#: src/components/routes/admin/DeletionRequests/index.tsx:203
 #: src/components/routes/event/Resale/ResaleListingsTable.tsx:64
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
@@ -17757,13 +17971,14 @@ msgstr "Čekající pozvánky"
 msgid "Pending review"
 msgstr "Čeká na kontrolu"
 
+#: src/components/common/AdminEventsTable/index.tsx:37
 #: src/components/layouts/Event/index.tsx:260
-#: src/components/routes/admin/Messages/index.tsx:270
+#: src/components/routes/admin/Messages/index.tsx:271
 #: src/utilites/eventSummary.ts:28
 msgid "Pending Review"
 msgstr "Čeká na kontrolu"
 
-#: src/components/common/EventStatusBadge/index.tsx:31
+#: src/components/common/EventStatusBadge/index.tsx:27
 msgid "PENDING REVIEW"
 msgstr "ČEKÁ NA KONTROLU"
 
@@ -17923,7 +18138,7 @@ msgstr "Trvale smazat tohoto pořadatele a všechny jeho události."
 msgid "Permanently remove this date"
 msgstr "Trvale odstranit tento termín"
 
-#: src/components/common/TeamAccessFields/index.tsx:252
+#: src/components/common/TeamAccessFields/index.tsx:256
 msgid "Permissions"
 msgstr "Oprávnění"
 
@@ -17950,6 +18165,10 @@ msgstr "Telefon"
 #: src/components/routes/event/Questions/questionTemplates.ts:42
 msgid "Phone number"
 msgstr "Telefonní číslo"
+
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:90
+msgid "phone_number"
+msgstr "telefonní_číslo"
 
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:75
 msgid "Photo {photoNumber}"
@@ -18044,6 +18263,14 @@ msgstr "Růžová"
 msgid "Pinterest"
 msgstr "Pinterest"
 
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:63
+msgid "Pixel ID"
+msgstr "ID pixelu"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:36
+msgid "Pixel ID (numeric)"
+msgstr "ID pixelu (číselné)"
+
 #: src/components/routes/product-widget/Payment/index.tsx:185
 msgid "Place order"
 msgstr "Odeslat objednávku"
@@ -18107,7 +18334,7 @@ msgstr "Poplatek platformy"
 msgid "Platform fee of {0} deducted from your payout"
 msgstr "Poplatek platformy {0} odečten z vaší výplaty"
 
-#: src/components/routes/organizer/Reports/index.tsx:72
+#: src/components/routes/organizer/Reports/index.tsx:74
 msgid "Platform fees"
 msgstr "Poplatky platformy"
 
@@ -18117,6 +18344,11 @@ msgstr "Poplatky platformy"
 #: src/components/routes/organizer/Settings/Sections/PlatformFeesSettings/index.tsx:38
 msgid "Platform Fees"
 msgstr "Poplatky platformy"
+
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:33
+msgctxt "Export file name"
+msgid "platform_fees"
+msgstr "poplatky_platformy"
 
 #: src/components/layouts/EventHomepage/Lineup/ProfileEmbed.tsx:66
 msgid "Play on {service}"
@@ -18289,7 +18521,7 @@ msgstr "Poháněno"
 msgid "Pre Checkout message"
 msgstr "Zpráva před objednávkou"
 
-#: src/components/routes/settings/Account/index.tsx:84
+#: src/components/routes/settings/Account/index.tsx:82
 msgid "Prefilled when you create an organizer."
 msgstr "Předvyplní se při vytváření organizátora."
 
@@ -18379,6 +18611,7 @@ msgstr "Předchozí fotka"
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:325
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
+#: src/components/layouts/AuthLayout/AuthShell.tsx:80
 msgid "Price"
 msgstr "Cena"
 
@@ -18499,6 +18732,10 @@ msgstr "Odkaz na zásady ochrany osobních údajů"
 msgid "Process Refund"
 msgstr "Zpracovat refundaci"
 
+#: src/components/common/ImageUploadDropzone/index.tsx:149
+msgid "Processing image..."
+msgstr "Zpracování obrázku..."
+
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:537
 msgid "Processing order"
 msgstr "Zpracování objednávky"
@@ -18575,6 +18812,17 @@ msgstr "Produkt aktualizován"
 #: src/components/routes/settings/Profile/index.tsx:255
 msgid "Product updates"
 msgstr "Novinky v produktu"
+
+#: src/components/routes/event/Reports/ProductSalesReport/index.tsx:36
+msgctxt "Export file name"
+msgid "product_sales_report"
+msgstr "report_prodeje_produktu"
+
+#: src/components/modals/ProductPurchasesModal/index.tsx:167
+#: src/components/routes/event/products.tsx:61
+msgctxt "Export file name"
+msgid "product-purchases"
+msgstr "nakupy-produktu"
 
 #: src/components/common/PromoCodeTable/index.tsx:107
 msgid "Product(s)"
@@ -18661,10 +18909,6 @@ msgstr "Promo kód {0}"
 msgid "Promo code only"
 msgstr "Pouze s promo kódem"
 
-#: src/components/forms/ProductForm/index.tsx:621
-msgid "Promo Code page"
-msgstr "Stránka promo kódů"
-
 #: src/components/forms/ProductForm/ledgerSummaries.ts:181
 msgid "Promo code required"
 msgstr "Vyžadován promo kód"
@@ -18687,6 +18931,11 @@ msgstr "Promo kódy lze použít k nabídnutí slev, přístupu k předprodeji n
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 msgid "Promo Only"
 msgstr "Pouze promo"
+
+#: src/components/routes/event/Reports/PromoCodesReport/index.tsx:63
+msgctxt "Export file name"
+msgid "promo_codes_report"
+msgstr "report_promo_kodu"
 
 #: src/components/modals/SendMessageModal/index.tsx:598
 msgid "Promotional emails may result in account suspension"
@@ -18772,6 +19021,11 @@ msgstr "Fialová"
 msgid "Put the new key in <0>APP_LICENCE_KEY</0> and redeploy the backend."
 msgstr "Vložte nový klíč do <0>APP_LICENCE_KEY</0> a znovu nasaďte backend."
 
+#: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:83
+msgctxt "Export file name"
+msgid "qr"
+msgstr "qr"
+
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:74
 msgid "QR code"
 msgstr "QR kód"
@@ -18787,6 +19041,11 @@ msgstr "Odbavení pomocí QR kódu"
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:76
 msgid "QR code for the form link"
 msgstr "QR kód odkazu na formulář"
+
+#: src/components/modals/ShareModal/index.tsx:117
+msgctxt "Export file name"
+msgid "qr-code"
+msgstr "qr-kod"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:195
 #: src/components/modals/ProductPurchasesModal/index.tsx:94
@@ -18955,7 +19214,7 @@ msgstr "Znovu aktivoval člen týmu"
 msgid "Read aloud to people who can't see images, and shown when images are blocked."
 msgstr "Předčítá se lidem, kteří nevidí obrázky, a zobrazuje se, když jsou obrázky blokovány."
 
-#: src/components/routes/oauth/Connect/index.tsx:123
+#: src/components/routes/oauth/Connect/index.tsx:125
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:52
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:88
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:250
@@ -18967,7 +19226,7 @@ msgstr "Čtení a zápis"
 msgid "Read more"
 msgstr "Číst dál"
 
-#: src/components/routes/oauth/Connect/index.tsx:129
+#: src/components/routes/oauth/Connect/index.tsx:131
 msgid "Read only"
 msgstr "Pouze čtení"
 
@@ -19038,7 +19297,7 @@ msgstr "Důvod (nepovinné)"
 msgid "Reason for the organizer (optional)"
 msgstr "Důvod pro pořadatele (nepovinné)"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:414
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:415
 msgid "Reason: {0}"
 msgstr "Důvod: {0}"
 
@@ -19096,8 +19355,8 @@ msgstr "příjemci"
 
 #: src/components/modals/MessageRecipientsModal/index.tsx:43
 #: src/components/modals/SendMessageModal/index.tsx:441
-#: src/components/routes/admin/Messages/index.tsx:171
-#: src/components/routes/admin/Messages/index.tsx:347
+#: src/components/routes/admin/Messages/index.tsx:172
+#: src/components/routes/admin/Messages/index.tsx:348
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:184
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:90
 msgid "Recipients"
@@ -19128,6 +19387,11 @@ msgstr "Záložní kód"
 #: src/components/routes/settings/Security/index.tsx:140
 msgid "Recovery codes"
 msgstr "Záložní kódy"
+
+#: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:37
+msgctxt "Export file name"
+msgid "recovery-codes"
+msgstr "kody-pro-obnoveni"
 
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:80
 msgid "Rectangular"
@@ -19237,6 +19501,7 @@ msgstr "Částka refundace"
 msgid "Refund failed"
 msgstr "Refundace selhala"
 
+#: src/components/common/OrderStatusBadge/index.tsx:19
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:91
 msgid "Refund Failed"
 msgstr "Refundace selhala"
@@ -19272,7 +19537,7 @@ msgstr "Refundace byla spuštěna znovu. Může trvat několik minut, než prob�
 msgid "Refund Status"
 msgstr "Stav refundace"
 
-#: src/components/common/TeamAccessFields/index.tsx:264
+#: src/components/common/TeamAccessFields/index.tsx:268
 msgid "Refund, cancel with a refund, and mark orders as paid."
 msgstr "Vracet peníze, rušit s vrácením peněz a označovat objednávky jako zaplacené."
 
@@ -19419,7 +19684,7 @@ msgstr "Odebrat vše"
 msgid "Remove card reader"
 msgstr "Odebrat čtečku karet"
 
-#: src/components/modals/CreateEventModal/index.tsx:366
+#: src/components/modals/CreateEventModal/index.tsx:367
 msgid "Remove description"
 msgstr "Odebrat popis"
 
@@ -19459,6 +19724,10 @@ msgstr "Odebrat klíč"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:461
 msgid "Remove label from all dates"
 msgstr "Odebrat popisek ze všech termínů"
+
+#: src/components/common/Editor/Editor.tsx:54
+msgid "Remove link"
+msgstr "Odebrat odkaz"
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:46
 msgid "Remove link {linkNumber}"
@@ -19559,7 +19828,7 @@ msgstr "Přejmenovat a uložit"
 msgid "Rename widget"
 msgstr "Přejmenovat widget"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:86
+#: src/components/common/WidgetEditor/InstallPanel.tsx:87
 msgid "Render it where the widget should appear"
 msgstr "Vykreslete komponentu tam, kde se má widget zobrazit"
 
@@ -19596,7 +19865,7 @@ msgstr "Změnit pořadí: {label}"
 msgid "Reorder option {position}"
 msgstr "Změnit pořadí možnosti {position}"
 
-#: src/components/modals/CreateEventModal/index.tsx:420
+#: src/components/modals/CreateEventModal/index.tsx:421
 msgid "Repeat"
 msgstr "Opakování"
 
@@ -19612,10 +19881,14 @@ msgstr "Míra návratnosti, štamgasti, kteří se vytratili, a ti, kdo nikdy ne
 msgid "Repeated"
 msgstr "Opakuje se"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:905
 msgid "Repeats"
 msgstr "Opakuje se"
+
+#: src/components/common/ImageUploadDropzone/index.tsx:168
+msgid "Replace Image"
+msgstr "Nahradit obrázek"
 
 #: src/components/common/AttendeeTable/index.tsx:257
 #: src/components/modals/ManageAttendeeModal/index.tsx:179
@@ -19660,7 +19933,7 @@ msgstr "Období reportu: {currentLabel}"
 #: src/components/layouts/Event/index.tsx:122
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/routes/event/Reports/index.tsx:25
-#: src/components/routes/organizer/Reports/index.tsx:33
+#: src/components/routes/organizer/Reports/index.tsx:35
 msgid "Reports"
 msgstr "Reporty"
 
@@ -19668,11 +19941,12 @@ msgstr "Reporty"
 msgid "Request a new link"
 msgstr "Požádat o nový odkaz"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:116
+#: src/components/routes/admin/DeletionRequests/index.tsx:27
+#: src/components/routes/admin/DeletionRequests/index.tsx:129
 msgid "Requested"
 msgstr "Vyžádáno"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:102
+#: src/components/routes/admin/DeletionRequests/index.tsx:115
 msgid "Requested by"
 msgstr "Vyžádal(a)"
 
@@ -19680,17 +19954,17 @@ msgstr "Vyžádal(a)"
 msgid "Require Billing Address"
 msgstr "Vyžadovat fakturační adresu"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:102
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:114
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:182
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:104
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:116
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:184
 msgid "Require single sign-on"
 msgstr "Vyžadovat jednotné přihlašování"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:207
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:209
 msgid "Require SSO"
 msgstr "Vyžadovat SSO"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:204
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:206
 msgid "Require SSO for {0}"
 msgstr "Vyžadovat SSO pro {0}"
 
@@ -19815,6 +20089,7 @@ msgid "Resend ticket email"
 msgstr "Odeslat e-mail se vstupenkou znovu"
 
 #: src/components/common/OrdersTable/index.tsx:50
+#: src/components/common/OrderStatusBadge/index.tsx:20
 msgid "Reserved"
 msgstr "Rezervováno"
 
@@ -19840,7 +20115,7 @@ msgstr "Rezervováno do"
 msgid "Reset"
 msgstr "Obnovit"
 
-#: src/components/common/AdminUsersTable/index.tsx:83
+#: src/components/common/AdminUsersTable/index.tsx:84
 #: src/components/routes/admin/Users/index.tsx:35
 msgid "Reset 2FA"
 msgstr "Resetovat 2FA"
@@ -19891,6 +20166,7 @@ msgid "Resold to a new buyer"
 msgstr "Dále prodáno novému kupujícímu"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:116
+#: src/components/modals/WebhookLogsModal/index.tsx:125
 msgid "Response"
 msgstr "Odpověď"
 
@@ -19983,11 +20259,11 @@ msgstr "Zpět na stránku události"
 msgid "Returning"
 msgstr "Vracející se"
 
-#: src/components/routes/oauth/Connect/index.tsx:79
+#: src/components/routes/oauth/Connect/index.tsx:81
 msgid "Returning you to {leavingTo}…"
 msgstr "Vracíme vás na {leavingTo}…"
 
-#: src/components/routes/oauth/Connect/index.tsx:94
+#: src/components/routes/oauth/Connect/index.tsx:96
 msgid "Returns you to"
 msgstr "Vrátí vás na"
 
@@ -20022,7 +20298,7 @@ msgstr "Použijte znovu propojení Stripe od jiného organizátora v tomto účt
 #: src/components/common/StatsCharts/index.tsx:70
 #: src/components/common/WidgetEditor/WidgetStats.tsx:18
 #: src/components/routes/admin/Attribution/index.tsx:134
-#: src/components/routes/organizer/Reports/index.tsx:43
+#: src/components/routes/organizer/Reports/index.tsx:45
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:193
 msgid "Revenue"
 msgstr "Tržby"
@@ -20031,7 +20307,12 @@ msgstr "Tržby"
 msgid "Revenue will appear here once orders are completed."
 msgstr "Tržby se zde zobrazí po dokončení objednávek."
 
-#: src/components/common/TeamAccessFields/index.tsx:256
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:25
+msgctxt "Export file name"
+msgid "revenue_summary"
+msgstr "souhrn_trzeb"
+
+#: src/components/common/TeamAccessFields/index.tsx:260
 msgid "Revenue, order totals, reports, payouts and payment settings."
 msgstr "Tržby, celkové částky objednávek, reporty, výplaty a nastavení plateb."
 
@@ -20094,8 +20375,8 @@ msgstr "Vpravo"
 msgid "Right wing"
 msgstr "Pravé křídlo"
 
-#: src/components/common/TeamAccessFields/index.tsx:175
-#: src/components/common/TeamAccessFields/index.tsx:177
+#: src/components/common/TeamAccessFields/index.tsx:179
+#: src/components/common/TeamAccessFields/index.tsx:181
 #: src/components/common/TeamAccessPanel/index.tsx:113
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:255
 #: src/components/routes/settings/Team/index.tsx:217
@@ -20173,11 +20454,16 @@ msgstr "Minutáž"
 msgid "Run sheet · {eventTitle}"
 msgstr "Minutáž · {eventTitle}"
 
+#: src/utilites/lineup.ts:75
+msgctxt "Export file name"
+msgid "run-sheet"
+msgstr "minutaz"
+
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1073
 msgid "Runs"
 msgstr "Trvání"
 
-#: src/components/common/TeamAccessFields/index.tsx:98
+#: src/components/common/TeamAccessFields/index.tsx:102
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "Řídí události: produkty, objednávky, účastníky, zprávy a odbavení."
 
@@ -20233,7 +20519,7 @@ msgstr "Prodej začíná {0}"
 msgid "Sale window"
 msgstr "Období prodeje"
 
-#: src/components/common/AdminEventsTable/index.tsx:68
+#: src/components/common/AdminEventsTable/index.tsx:83
 #: src/components/common/AffiliateTable/index.tsx:99
 #: src/components/common/AffiliateTable/index.tsx:100
 #: src/components/routes/admin/Dashboard/index.tsx:230
@@ -20307,11 +20593,11 @@ msgstr "Prodej, účast a odbavení pro každý termín této události."
 msgid "Sales, availability and check-in switch to the date you pick."
 msgstr "Prodej, dostupnost a odbavení se přepnou na zvolený termín."
 
-#: src/components/routes/organizer/Reports/index.tsx:51
+#: src/components/routes/organizer/Reports/index.tsx:53
 msgid "Sales, orders and page views for every event, across all time."
 msgstr "Prodej, objednávky a zobrazení stránky u všech událostí za celou dobu."
 
-#: src/components/routes/organizer/Reports/index.tsx:44
+#: src/components/routes/organizer/Reports/index.tsx:46
 msgid "Sales, refunds, tax and fees from completed orders across all your events, day by day. Days are counted in UTC."
 msgstr "Prodej, refundace, daně a poplatky z dokončených objednávek napříč všemi vašimi událostmi, den po dni. Dny se počítají v UTC."
 
@@ -20350,6 +20636,8 @@ msgstr "So"
 msgid "Saturday"
 msgstr "Sobota"
 
+#: src/components/common/Editor/Editor.tsx:62
+#: src/components/common/Editor/Editor.tsx:67
 #: src/components/common/QuestionAndAnswerList/index.tsx:119
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
@@ -20464,7 +20752,7 @@ msgstr "Uložit šablonu"
 msgid "Save Template"
 msgstr "Uložit šablonu"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:85
+#: src/components/common/WidgetEditor/InstallPanel.tsx:86
 msgid "Save this as HiEventsWidget.jsx"
 msgstr "Uložte toto jako HiEventsWidget.jsx"
 
@@ -20641,7 +20929,7 @@ msgstr "Naplánovat zprávu"
 msgid "Schedule preview"
 msgstr "Náhled harmonogramu"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 msgid "Schedule set up next"
 msgstr "Termíny nastavíte v dalším kroku"
 
@@ -20655,7 +20943,7 @@ msgstr "Začátek harmonogramu"
 
 #: src/components/common/MessageList/index.tsx:29
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:131
-#: src/components/routes/admin/Messages/index.tsx:271
+#: src/components/routes/admin/Messages/index.tsx:272
 #: src/components/routes/event/Lineup/LineupStats.tsx:43
 #: src/components/routes/event/messages.tsx:67
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:90
@@ -20671,7 +20959,7 @@ msgstr "Naplánované kampaně jsou pozastaveny"
 msgid "Scheduled campaigns don't send while your licence is inactive."
 msgstr "Naplánované kampaně se během neaktivní licence neodesílají."
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:121
+#: src/components/routes/admin/DeletionRequests/index.tsx:134
 msgid "Scheduled deletion"
 msgstr "Naplánované smazání"
 
@@ -20699,7 +20987,7 @@ msgid "Search attendees"
 msgstr "Hledat účastníky"
 
 #: src/components/routes/admin/Accounts/index.tsx:61
-#: src/components/routes/admin/DeletionRequests/index.tsx:176
+#: src/components/routes/admin/DeletionRequests/index.tsx:189
 msgid "Search by account name or email..."
 msgstr "Hledat podle názvu účtu nebo e-mailu..."
 
@@ -20778,7 +21066,7 @@ msgstr "Hledat podle ID objednávky, jména zákazníka nebo e-mailu..."
 msgid "Search by subject or name"
 msgstr "Hledat podle předmětu nebo názvu"
 
-#: src/components/routes/admin/Messages/index.tsx:257
+#: src/components/routes/admin/Messages/index.tsx:258
 msgid "Search by subject, event, or account..."
 msgstr "Hledat podle předmětu, události nebo účtu..."
 
@@ -20842,7 +21130,7 @@ msgstr "Hledat objednávky"
 msgid "Search organizers"
 msgstr "Hledat organizátory"
 
-#: src/components/common/TeamAccessFields/index.tsx:236
+#: src/components/common/TeamAccessFields/index.tsx:240
 msgid "Search organizers and events"
 msgstr "Hledat organizátory a události"
 
@@ -20895,6 +21183,7 @@ msgstr "Sezónní"
 
 #: src/components/common/AttendeeTable/index.tsx:222
 #: src/components/common/AttendeeTicket/index.tsx:152
+#: src/components/layouts/AuthLayout/AuthShell.tsx:76
 #: src/components/modals/ManageAttendeeModal/index.tsx:175
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -20988,6 +21277,11 @@ msgstr "Místa k sezení"
 #: src/ee/seating/components/routes/event/SeatingSales/index.tsx:130
 msgid "Seating settings"
 msgstr "Nastavení míst k sezení"
+
+#: src/ee/seating/components/routes/event/Reports/SeatingSalesReport/index.tsx:68
+msgctxt "Export file name"
+msgid "seating_sales_report"
+msgstr "report_prodeje_mist"
 
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:72
 msgid "Seats"
@@ -21143,11 +21437,11 @@ msgstr "Vyberte datum"
 msgid "Select a message to view its contents"
 msgstr "Vyberte zprávu pro zobrazení jejího obsahu"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:258
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:259
 msgid "Select a tier"
 msgstr "Vyberte úroveň"
 
-#: src/components/common/AdminUsersTable/index.tsx:112
+#: src/components/common/AdminUsersTable/index.tsx:113
 msgid "Select Account"
 msgstr "Vybrat účet"
 
@@ -21227,7 +21521,7 @@ msgstr "Vyberte produkty"
 msgid "Select products..."
 msgstr "Vybrat produkty..."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:254
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:255
 msgid "Select the messaging tier for this account. This controls message limits and link permissions."
 msgstr "Vyberte úroveň zasílání zpráv pro tento účet. Určuje limity zpráv a oprávnění k odkazům."
 
@@ -21524,7 +21818,7 @@ msgstr "odesláno"
 #: src/components/common/MessageList/index.tsx:27
 #: src/components/modals/MessageRecipientsModal/index.tsx:29
 #: src/components/routes/admin/EmailDelivery/index.tsx:73
-#: src/components/routes/admin/Messages/index.tsx:269
+#: src/components/routes/admin/Messages/index.tsx:270
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:42
 #: src/ee/crm/components/routes/AudienceCampaign/Report.tsx:29
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:91
@@ -21541,8 +21835,8 @@ msgstr "Odeslána kampaň"
 msgid "Sent at 10:00 in the event's timezone"
 msgstr "Odesílá se v 10:00 v časovém pásmu události"
 
-#: src/components/routes/admin/Messages/index.tsx:195
-#: src/components/routes/admin/Messages/index.tsx:353
+#: src/components/routes/admin/Messages/index.tsx:196
+#: src/components/routes/admin/Messages/index.tsx:354
 msgid "Sent By"
 msgstr "Odeslal(a)"
 
@@ -21699,6 +21993,10 @@ msgstr "Nastavit nebo vymazat popisek termínu"
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:170
 msgid "Set PIN"
 msgstr "Nastavit PIN"
+
+#: src/components/common/Editor/Editor.tsx:68
+msgid "Set text color {color}"
+msgstr "Nastavit barvu textu {color}"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:408
 msgid "Set the end time of each date to be this long after its start time."
@@ -22429,11 +22727,11 @@ msgstr "Jednotné přihlášení"
 msgid "Single sign-on connections keep signing people in. They can be switched off or deleted, but not changed or switched back on without a licence."
 msgstr "Připojení jednotného přihlášení dál přihlašují uživatele. Lze je vypnout nebo smazat, ale bez licence je nelze měnit ani znovu zapnout."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:72
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:74
 msgid "Single sign-on is no longer required"
 msgstr "Jednotné přihlašování již není vyžadováno"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:59
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:61
 msgid "Single sign-on is now required"
 msgstr "Jednotné přihlašování je nyní vyžadováno"
 
@@ -22566,6 +22864,7 @@ msgid "Sold out"
 msgstr "Vyprodáno"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:128
+#: src/components/layouts/AuthLayout/AuthShell.tsx:121
 #: src/components/layouts/EventHomepage/index.tsx:133
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:221
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:34
@@ -22732,7 +23031,7 @@ msgstr "Něco se pokazilo. Zkuste to prosím znovu později."
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
 #: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:197
-#: src/components/routes/admin/DeletionRequests/index.tsx:69
+#: src/components/routes/admin/DeletionRequests/index.tsx:82
 #: src/components/routes/admin/Users/index.tsx:33
 #: src/components/routes/auth/AcceptInvitation/index.tsx:98
 #: src/components/routes/auth/AcceptInvitation/index.tsx:107
@@ -22740,8 +23039,8 @@ msgstr "Něco se pokazilo. Zkuste to prosím znovu později."
 #: src/components/routes/auth/Register/index.tsx:85
 #: src/components/routes/event/Resale/ResaleSettings.tsx:29
 #: src/components/routes/my-tickets/index.tsx:229
-#: src/components/routes/oauth/Connect/index.tsx:65
-#: src/components/routes/oauth/Connect/index.tsx:72
+#: src/components/routes/oauth/Connect/index.tsx:67
+#: src/components/routes/oauth/Connect/index.tsx:74
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:33
@@ -22762,7 +23061,7 @@ msgstr "Něco se pokazilo. Zkuste to prosím znovu později."
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:27
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:61
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:72
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:19
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:20
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:53
 #: src/hooks/useLoginSteps.ts:68
 #: src/hooks/useSubscriptionRedirect.ts:25
@@ -22789,6 +23088,14 @@ msgstr "Řadit"
 #: src/ee/crm/components/routes/AudienceContacts/ContactStack.tsx:98
 msgid "Sort by"
 msgstr "Řadit podle"
+
+#: src/components/common/SortArrows/index.tsx:44
+msgid "Sort Down"
+msgstr "Posunout dolů"
+
+#: src/components/common/SortArrows/index.tsx:36
+msgid "Sort Up"
+msgstr "Posunout nahoru"
 
 #: src/components/common/TanStackTable/sorting.tsx:37
 msgid "Sorted ascending"
@@ -22831,7 +23138,7 @@ msgstr "Řečníci, umělci a moderátoři, které můžete přidat k jakékoli 
 msgid "Specific accounts"
 msgstr "Konkrétní účty"
 
-#: src/components/common/TeamAccessFields/index.tsx:118
+#: src/components/common/TeamAccessFields/index.tsx:122
 msgid "Specific organizers and events"
 msgstr "Konkrétní organizátoři a události"
 
@@ -22882,7 +23189,7 @@ msgstr "Čtverec, alespoň 200 × 200 px"
 
 #: src/components/routes/auth/Login/index.tsx:54
 #: src/components/routes/settings/Team/MemberRow.tsx:35
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:198
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:200
 msgid "SSO"
 msgstr "SSO"
 
@@ -23015,13 +23322,13 @@ msgstr "Začít"
 msgid "Start check-in"
 msgstr "Zahájit odbavení"
 
-#: src/components/modals/CreateEventModal/index.tsx:388
+#: src/components/modals/CreateEventModal/index.tsx:389
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:35
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:55
 msgid "Start date"
 msgstr "Datum začátku"
 
-#: src/components/common/AdminEventsTable/index.tsx:58
+#: src/components/common/AdminEventsTable/index.tsx:73
 #: src/components/modals/DuplicateEventModal/index.tsx:238
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:132
@@ -23032,7 +23339,7 @@ msgstr "Datum zahájení"
 msgid "Start date & time"
 msgstr "Datum a čas zahájení"
 
-#: src/components/modals/CreateEventModal/index.tsx:393
+#: src/components/modals/CreateEventModal/index.tsx:394
 msgid "Start date and time"
 msgstr "Datum a čas začátku"
 
@@ -23138,8 +23445,8 @@ msgstr "Statistiky vycházejí z data vytvoření účtu"
 msgid "Stats"
 msgstr "Statistiky"
 
-#: src/components/common/AdminEventsTable/index.tsx:92
-#: src/components/common/AdminOrdersTable/index.tsx:76
+#: src/components/common/AdminEventsTable/index.tsx:107
+#: src/components/common/AdminOrdersTable/index.tsx:77
 #: src/components/common/AffiliateTable/index.tsx:90
 #: src/components/common/AttendeeTable/index.tsx:246
 #: src/components/common/CapacityAssignmentList/index.tsx:94
@@ -23157,10 +23464,10 @@ msgstr "Statistiky"
 #: src/components/modals/ManageOrderModal/index.tsx:134
 #: src/components/routes/admin/Announcements/index.tsx:132
 #: src/components/routes/admin/Announcements/index.tsx:479
-#: src/components/routes/admin/DeletionRequests/index.tsx:133
-#: src/components/routes/admin/Messages/index.tsx:177
-#: src/components/routes/admin/Messages/index.tsx:266
-#: src/components/routes/admin/Messages/index.tsx:341
+#: src/components/routes/admin/DeletionRequests/index.tsx:146
+#: src/components/routes/admin/Messages/index.tsx:178
+#: src/components/routes/admin/Messages/index.tsx:267
+#: src/components/routes/admin/Messages/index.tsx:342
 #: src/components/routes/event/OccurrencesTab/index.tsx:354
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:61
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:46
@@ -23225,7 +23532,7 @@ msgstr "Přestat dostávat marketingové SMS od {organizer}."
 msgid "Stop receiving emails that help you set up and run your events. Emails about your orders and account will still be sent."
 msgstr "Přestat dostávat e-maily, které vám pomáhají nastavit a pořádat vaše události. E-maily o vašich objednávkách a účtu budete dostávat i nadále."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:75
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:77
 msgid "Stop requiring"
 msgstr "Přestat vyžadovat"
 
@@ -23237,7 +23544,7 @@ msgstr "Před smazáním připojení přestaňte vyžadovat jednotné přihlašo
 msgid "Stop requiring single sign-on before removing a verified domain."
 msgstr "Před odebráním ověřené domény přestaňte vyžadovat jednotné přihlašování."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:70
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:72
 msgid "Stop requiring single sign-on? Members can sign in with their password again, or reset it if they never had one."
 msgstr "Přestat vyžadovat jednotné přihlašování? Členové se budou moci znovu přihlašovat heslem, případně si ho obnovit, pokud ho nikdy neměli."
 
@@ -23338,11 +23645,11 @@ msgstr "Stripe vaši platbu zatím nepotvrdil. Než to zkusíte znovu, obnovte t
 msgid "Stripe is not configured on this installation, so card readers are unavailable."
 msgstr "Stripe není v této instalaci nakonfigurován, proto čtečky karet nejsou k dispozici."
 
-#: src/components/routes/admin/Messages/index.tsx:113
+#: src/components/routes/admin/Messages/index.tsx:114
 msgid "Stripe Not Connected"
 msgstr "Stripe není připojen"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:90
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:92
 msgid "Stripe payment ID"
 msgstr "ID platby Stripe"
 
@@ -23374,8 +23681,8 @@ msgstr "Studio"
 #: src/components/modals/SendMessageModal/index.tsx:496
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:141
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:174
-#: src/components/routes/admin/Messages/index.tsx:146
-#: src/components/routes/admin/Messages/index.tsx:320
+#: src/components/routes/admin/Messages/index.tsx:147
+#: src/components/routes/admin/Messages/index.tsx:321
 #: src/ee/crm/components/routes/AudienceAutomations/ConfirmAutomationModal.tsx:125
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:482
 msgid "Subject"
@@ -23584,7 +23891,7 @@ msgstr "Nastavení bylo úspěšně aktualizováno"
 msgid "Successfully Updated Social Links"
 msgstr "Odkazy na sociální sítě byly úspěšně aktualizovány"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:160
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:161
 msgid "Successfully Updated Tracking Settings"
 msgstr "Nastavení sledování bylo úspěšně aktualizováno"
 
@@ -23633,6 +23940,10 @@ msgstr "Ne"
 msgid "Sunday"
 msgstr "Neděle"
 
+#: src/components/common/TeamAccessFields/index.tsx:41
+msgid "Superadmin"
+msgstr "Superadministrátor"
+
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:59
 msgid "Support Email"
 msgstr "E-mail podpory"
@@ -23654,19 +23965,19 @@ msgstr "Seznam blokovaných adres importován"
 msgid "Suspend {0}"
 msgstr "Pozastavit {0}"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:407
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:438
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:408
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:439
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:72
 msgid "Suspend account"
 msgstr "Pozastavit účet"
 
-#: src/components/common/AdminAccountsTable/index.tsx:66
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:162
+#: src/components/common/AdminAccountsTable/index.tsx:67
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:163
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:21
 msgid "Suspended"
 msgstr "Pozastaveno"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:411
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:412
 msgid "Suspended on {0}. Members can't sign in and its API keys are blocked."
 msgstr "Pozastaveno {0}. Členové se nemohou přihlásit a jeho API klíče jsou zablokované."
 
@@ -23805,7 +24116,7 @@ msgstr "Cíloví uživatelé"
 msgid "Targeting attendees across {0} selected sessions."
 msgstr "Cílení na účastníky vybraných termínů ({0})."
 
-#: src/components/common/AdminOrdersTable/index.tsx:70
+#: src/components/common/AdminOrdersTable/index.tsx:71
 #: src/components/common/OrdersTable/index.tsx:235
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:36
@@ -23814,7 +24125,7 @@ msgstr "Cílení na účastníky vybraných termínů ({0})."
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:28
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:42
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:67
-#: src/components/routes/organizer/Reports/index.tsx:57
+#: src/components/routes/organizer/Reports/index.tsx:59
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:31
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:31
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:91
@@ -23826,7 +24137,7 @@ msgstr "Daň"
 msgid "Tax collected"
 msgstr "Vybraná daň"
 
-#: src/components/routes/organizer/Reports/index.tsx:58
+#: src/components/routes/organizer/Reports/index.tsx:60
 msgid "Tax collected on completed orders, by tax and event."
 msgstr "Daň vybraná u dokončených objednávek podle daně a události."
 
@@ -23853,6 +24164,11 @@ msgstr "Sazba daně"
 #: src/components/modals/EditTaxOrFeeModal/index.tsx:28
 msgid "Tax updated"
 msgstr "Daň aktualizována"
+
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:29
+msgctxt "Export file name"
+msgid "tax_summary"
+msgstr "souhrn_dani"
 
 #: src/components/common/InlineOrderSummary/index.tsx:195
 #: src/components/forms/ProductForm/index.tsx:500
@@ -24012,6 +24328,10 @@ msgstr "Testovací SMS odeslána"
 msgid "Text"
 msgstr "Text"
 
+#: src/components/common/Editor/Editor.tsx:46
+msgid "Text color"
+msgstr "Barva textu"
+
 #: src/components/routes/product-widget/CollectInformation/index.tsx:705
 msgid "Text me news and updates from {organizerName}"
 msgstr "Posílejte mi SMS s novinkami od {organizerName}"
@@ -24134,11 +24454,11 @@ msgstr "A je konec"
 msgid "The \"Powered by Hi.Events\" notice is shown again until you renew."
 msgstr "Upozornění „Powered by Hi.Events“ se znovu zobrazuje, dokud licenci neobnovíte."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:454
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:455
 msgid "The account has completed orders, so it will be anonymised."
 msgstr "Účet má dokončené objednávky, proto bude anonymizován."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:168
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:170
 msgid "The account owner ({0}) can still sign in with their password and two-factor authentication, so you can recover access if {providerName} is unavailable. Every admin is emailed when that happens."
 msgstr "Vlastník účtu ({0}) se stále může přihlásit heslem a dvoufázovým ověřením, takže můžete obnovit přístup, pokud bude {providerName} nedostupný. Když k tomu dojde, dostane e-mail každý administrátor."
 
@@ -24154,7 +24474,7 @@ msgstr "Roli a přístup vlastníka účtu nelze změnit."
 msgid "The account will be deleted as soon as the queue picks up the job."
 msgstr "Účet bude smazán, jakmile fronta úlohu zpracuje."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:455
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:456
 msgid "The account will be permanently deleted."
 msgstr "Účet bude trvale smazán."
 
@@ -24231,7 +24551,7 @@ msgstr "Datum poslední akce, na které byli odbaveni. Zůstane prázdné, pokud
 msgid "The date's own prices, product visibility, capacity and label will be removed. This can't be undone."
 msgstr "Vlastní ceny termínu, viditelnost produktů, kapacita a popisek budou odstraněny. Tuto akci nelze vrátit zpět."
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:187
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:184
 msgid "The day your calendars and date pickers start on."
 msgstr "Den, kterým začínají vaše kalendáře a výběry data."
 
@@ -24243,7 +24563,7 @@ msgstr "Výchozí hodnota platí pro každý účet. Přepsání pro účet má 
 msgid "The default currency for your events."
 msgstr "Výchozí měna pro vaše události."
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:172
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:169
 msgid "The default timezone for your events."
 msgstr "Výchozí časové pásmo pro vaše události."
 
@@ -24410,7 +24730,7 @@ msgstr "Druhá adresa se odhlásila z odběru. Pokud se to stalo poté, co {kept
 msgid "The override is recorded in the order audit log."
 msgstr "Překročení kapacity se zaznamená do auditního protokolu objednávky."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:169
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:171
 msgid "The owner can connect {providerName} in their security settings to sign in with it day to day."
 msgstr "Vlastník si může v nastavení zabezpečení připojit {providerName} a běžně se přes něj přihlašovat."
 
@@ -24723,7 +25043,7 @@ msgstr "Tyto údaje nahradí stávající místo u dotčených termínů a zobra
 msgid "These events are not available"
 msgstr "Tyto události nejsou dostupné"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:139
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:141
 msgid "These figures are a guide. Your Stripe dashboard has the complete payment history, and a tax adviser can confirm what to use in your accounts."
 msgstr "Tyto údaje jsou orientační. Úplnou historii plateb najdete na svém Stripe dashboardu a daňový poradce vám potvrdí, co použít ve svém účetnictví."
 
@@ -24992,11 +25312,11 @@ msgstr "Tento seznam odbavení patří k termínu, který byl zrušen, takže ho
 msgid "This code will be used to track sales. Only letters, numbers, hyphens, and underscores allowed."
 msgstr "Tento kód bude použit ke sledování prodejů. Povolena jsou pouze písmena, číslice, pomlčky a podtržítka."
 
-#: src/components/routes/oauth/Connect/index.tsx:26
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "This connection link doesn't work"
 msgstr "Tento odkaz pro připojení nefunguje"
 
-#: src/components/routes/oauth/Connect/index.tsx:26
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "This connection request has expired"
 msgstr "Tento požadavek na připojení vypršel"
 
@@ -25506,7 +25826,7 @@ msgstr "Počet dotčených termínů: {loadedAffectedCount}."
 msgid "This will be used for notifications and communication with your users."
 msgstr "Toto bude použito pro oznámení a komunikaci s vašimi uživateli."
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:223
+#: src/components/routes/admin/DeletionRequests/index.tsx:236
 msgid "This will cancel the scheduled deletion and reactivate the account. The account owner will be notified by email."
 msgstr "Tímto se zruší naplánované smazání a účet se znovu aktivuje. Vlastník účtu bude informován e-mailem."
 
@@ -25514,7 +25834,7 @@ msgstr "Tímto se zruší naplánované smazání a účet se znovu aktivuje. Vl
 msgid "This will not be visible to customers, but helps you identify the affiliate."
 msgstr "Toto nebude viditelné pro zákazníky, ale pomůže vám identifikovat affiliate partnera."
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:224
+#: src/components/routes/admin/DeletionRequests/index.tsx:237
 msgid "This will permanently delete or anonymize the account immediately, without waiting for the scheduled date. This cannot be undone."
 msgstr "Tímto se účet okamžitě trvale smaže nebo anonymizuje, bez čekání na naplánované datum. Tuto akci nelze vrátit zpět."
 
@@ -25640,8 +25960,8 @@ msgstr "Vstupenka pro: {name} (host)"
 msgid "Ticket holders"
 msgstr "Držitelé vstupenek"
 
-#: src/components/routes/admin/Messages/index.tsx:126
-#: src/components/routes/admin/Messages/index.tsx:283
+#: src/components/routes/admin/Messages/index.tsx:127
+#: src/components/routes/admin/Messages/index.tsx:284
 msgid "Ticket Holders"
 msgstr "Držitelé vstupenek"
 
@@ -25957,15 +26277,15 @@ msgid "Timetable"
 msgstr "Časový harmonogram"
 
 #: src/components/forms/OrganizerForm/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:428
 #: src/components/modals/CreateEventModal/index.tsx:429
+#: src/components/modals/CreateEventModal/index.tsx:430
 #: src/components/modals/CreateOrganizerModal/index.tsx:59
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:185
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:186
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:171
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:168
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:491
-#: src/components/routes/settings/Account/index.tsx:96
+#: src/components/routes/settings/Account/index.tsx:94
 #: src/components/routes/settings/Profile/index.tsx:243
 #: src/components/routes/welcome/FirstEventStep.tsx:276
 msgid "Timezone"
@@ -26107,7 +26427,7 @@ msgstr "Nejprodávanější události"
 msgid "total"
 msgstr "celkem"
 
-#: src/components/common/AdminOrdersTable/index.tsx:62
+#: src/components/common/AdminOrdersTable/index.tsx:63
 #: src/components/common/InlineOrderSummary/index.tsx:225
 #: src/components/common/OrderSummary/index.tsx:104
 #: src/components/common/ReportView/index.tsx:152
@@ -26123,8 +26443,8 @@ msgstr "Celkem"
 msgid "Total Entries"
 msgstr "Celkem záznamů"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:87
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:122
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:89
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:124
 msgid "Total fee"
 msgstr "Poplatek celkem"
 
@@ -26178,12 +26498,12 @@ msgstr "Prohlídky"
 msgid "Track account growth and performance by attribution source"
 msgstr "Sledujte růst a výkon účtů podle zdroje atribuce"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:92
+#: src/components/common/WidgetEditor/InstallPanel.tsx:93
 msgid "Track sales in your own analytics"
 msgstr "Sledujte prodeje ve vlastní analytice"
 
 #: src/components/routes/organizer/Settings/index.tsx:127
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:172
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:173
 msgid "Tracking & Analytics"
 msgstr "Sledování a analytika"
 
@@ -26377,7 +26697,7 @@ msgstr "Zapnout"
 msgid "Turn on \"{confirmingName}\"?"
 msgstr "Zapnout „{confirmingName}“?"
 
-#: src/components/common/TeamAccessFields/index.tsx:265
+#: src/components/common/TeamAccessFields/index.tsx:269
 msgid "Turn on Can see financials to allow refunds."
 msgstr "Chcete-li povolit vracení peněz, zapněte „Může vidět finanční údaje“."
 
@@ -26389,7 +26709,7 @@ msgstr "Zapněte další sekce a přetažením změňte jejich pořadí."
 msgid "Turn on resale"
 msgstr "Zapnout další prodej"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:106
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:108
 msgid "Turn on sign-in with {providerName} and verify a domain first."
 msgstr "Nejprve zapněte přihlášení přes {providerName} a ověřte doménu."
 
@@ -26507,9 +26827,9 @@ msgstr "Dvoufázové ověření zapnuto"
 #: src/components/forms/TaxAndFeeForm/index.tsx:39
 #: src/components/routes/admin/Announcements/index.tsx:127
 #: src/components/routes/admin/Attribution/index.tsx:225
-#: src/components/routes/admin/Messages/index.tsx:166
-#: src/components/routes/admin/Messages/index.tsx:280
-#: src/components/routes/admin/Messages/index.tsx:335
+#: src/components/routes/admin/Messages/index.tsx:167
+#: src/components/routes/admin/Messages/index.tsx:281
+#: src/components/routes/admin/Messages/index.tsx:336
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:89
 msgid "Type"
 msgstr "Typ"
@@ -26690,6 +27010,10 @@ msgstr "V části „Credentials“ vytvořte OAuth client ID pro webovou aplika
 msgid "Under Token configuration, add the optional claims email and xms_edov to the ID token."
 msgstr "V části „Token configuration“ přidejte do ID tokenu volitelné claimy email a xms_edov."
 
+#: src/components/common/Editor/Editor.tsx:44
+msgid "Underline"
+msgstr "Podtržení"
+
 #: src/ee/crm/components/routes/AudienceContacts/useBulkContactActions.tsx:66
 #: src/ee/crm/components/routes/AudienceContacts/useBulkContactActions.tsx:73
 #: src/ee/seating/components/SeatMapDesigner/index.tsx:299
@@ -26801,7 +27125,7 @@ msgstr "Nezaplacená objednávka"
 msgid "Unpaid orders"
 msgstr "Nezaplacené objednávky"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:477
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:478
 msgid "Unpublish all events and delete or anonymise this account and its users."
 msgstr "Zrušit publikování všech událostí a smazat nebo anonymizovat tento účet a jeho uživatele."
 
@@ -26862,15 +27186,15 @@ msgstr "Odhlášen"
 msgid "Unsubscribed before it reached them"
 msgstr "Odhlášení z odběru dřív, než zpráva dorazila"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:101
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:102
 msgid "Unsuspend"
 msgstr "Zrušit pozastavení"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:423
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:424
 msgid "Unsuspend account"
 msgstr "Zrušit pozastavení účtu"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:96
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:97
 msgid "Unsuspend this account? Its members can sign in again. Events and organizer pages stay in draft until they republish them."
 msgstr "Zrušit pozastavení tohoto účtu? Jeho členové se budou moci znovu přihlásit. Události a stránky organizátora zůstanou v konceptu, dokud je znovu nepublikují."
 
@@ -26903,11 +27227,11 @@ msgstr "Produkt bez názvu"
 msgid "Untitled ticket"
 msgstr "Vstupenka bez názvu"
 
-#: src/components/common/AdminAccountsTable/index.tsx:104
+#: src/components/common/AdminAccountsTable/index.tsx:105
 msgid "Untrusted"
 msgstr "Nedůvěryhodné"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:224
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:225
 msgid "Unverified"
 msgstr "Neověřeno"
 
@@ -27039,6 +27363,10 @@ msgstr "Nahrát loga sponzorů"
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:86
 msgid "Upload sponsor logos below."
 msgstr "Níže nahrajte loga sponzorů."
+
+#: src/components/common/ImageUploadDropzone/index.tsx:159
+msgid "Uploaded preview"
+msgstr "Náhled nahraného obrázku"
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:143
 msgid "Uploading image..."
@@ -27183,7 +27511,7 @@ msgstr "Používá se pro okraje, zvýraznění a styl QR kódu"
 msgid "Used for buttons, links and highlights"
 msgstr "Používá se pro tlačítka, odkazy a zvýraznění"
 
-#: src/components/routes/settings/Account/index.tsx:97
+#: src/components/routes/settings/Account/index.tsx:95
 msgid "Used for dates in account emails, like deletion notices."
 msgstr "Používá se pro data v e-mailech týkajících se účtu, například v oznámeních o smazání."
 
@@ -27211,15 +27539,36 @@ msgstr "Slouží k měření a personalizaci reklam."
 msgid "Used to sign in. Changing it sends a confirmation link to the new address."
 msgstr "Slouží k přihlášení. Při změně se na novou adresu odešle potvrzovací odkaz."
 
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:69
+msgid "user_id"
+msgstr "id_uživatele"
+
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:47
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:54
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:57
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:62
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:67
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:74
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:77
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:78
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:83
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:97
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:101
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:102
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:103
+msgid "username"
+msgstr "uživatelské_jméno"
+
 #: src/components/routes/admin/Dashboard/index.tsx:335
 msgid "users"
 msgstr "uživatelů"
 
-#: src/components/common/AdminAccountsTable/index.tsx:92
-#: src/components/common/AdminAccountsTable/index.tsx:112
+#: src/components/common/AdminAccountsTable/index.tsx:93
+#: src/components/common/AdminAccountsTable/index.tsx:113
 #: src/components/layouts/Admin/index.tsx:27
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:211
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:373
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:212
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:374
 #: src/components/routes/admin/Users/index.tsx:51
 msgid "Users"
 msgstr "Uživatelé"
@@ -27253,7 +27602,7 @@ msgid "Using your key"
 msgstr "Používání klíče"
 
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:168
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:182
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:179
 msgid "UTC"
 msgstr "UTC"
 
@@ -27315,12 +27664,12 @@ msgstr "Ověření DIČ se nezdařilo"
 msgid "VAT number validation failed. Please check your VAT number."
 msgstr "Ověření DIČ se nezdařilo. Zkontrolujte prosím své DIČ."
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:86
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:121
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:88
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:123
 msgid "VAT on fee"
 msgstr "DPH z poplatku"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:81
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:83
 msgid "VAT rate"
 msgstr "Sazba DPH"
 
@@ -27357,11 +27706,11 @@ msgstr "Služba ověřování DPH je dočasně nedostupná"
 msgid "VAT, GST or sales tax"
 msgstr "DPH, GST nebo daň z prodeje"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:313
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:314
 msgid "VAT: {0}"
 msgstr "DPH: {0}"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:318
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:319
 msgid "VAT: not registered"
 msgstr "DPH: neregistrován"
 
@@ -27382,7 +27731,7 @@ msgstr "Místo konání"
 msgid "Venue Name"
 msgstr "Název místa konání"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:222
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:223
 msgid "Verification"
 msgstr "Ověření"
 
@@ -27395,15 +27744,15 @@ msgstr "Ověřovací kód"
 msgid "Verification email sent. Check your inbox."
 msgstr "Ověřovací e-mail byl odeslán. Zkontrolujte svou doručenou poštu."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:224
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:225
 #: src/components/routes/admin/Attribution/index.tsx:128
 #: src/components/routes/admin/Dashboard/index.tsx:308
-#: src/components/routes/oauth/Connect/index.tsx:99
+#: src/components/routes/oauth/Connect/index.tsx:101
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:17
 msgid "Verified"
 msgstr "Ověřeno"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:230
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:231
 msgid "Verified accounts can send messages to attendees and manage email templates. Connecting Stripe verifies an account automatically."
 msgstr "Ověřené účty mohou posílat zprávy účastníkům a spravovat e-mailové šablony. Připojením Stripe se účet ověří automaticky."
 
@@ -27502,7 +27851,7 @@ msgstr "Zobrazit všechny funkce"
 msgid "View all check-in lists"
 msgstr "Zobrazit všechny seznamy odbavení"
 
-#: src/components/routes/admin/Messages/index.tsx:249
+#: src/components/routes/admin/Messages/index.tsx:250
 msgid "View all messages sent across the platform"
 msgstr "Zobrazit všechny zprávy odeslané napříč platformou"
 
@@ -27530,7 +27879,7 @@ msgstr "Zobrazovat data a spouštět exporty. Nemůže nic měnit."
 msgid "View details"
 msgstr "Zobrazit podrobnosti"
 
-#: src/components/common/AdminAccountsTable/index.tsx:76
+#: src/components/common/AdminAccountsTable/index.tsx:77
 #: src/components/routes/admin/FailedJobs/index.tsx:159
 #: src/components/routes/admin/SpamEvents/index.tsx:233
 msgid "View Details"
@@ -27544,7 +27893,7 @@ msgstr "Zobrazit podrobnosti: {0} {1}"
 msgid "View event"
 msgstr "Zobrazit událost"
 
-#: src/components/common/AdminEventsTable/index.tsx:110
+#: src/components/common/AdminEventsTable/index.tsx:125
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:58
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 msgid "View Event"
@@ -27558,7 +27907,7 @@ msgstr "Zobrazit stránku události"
 msgid "View Event Page"
 msgstr "Zobrazit stránku události"
 
-#: src/components/routes/oauth/Connect/index.tsx:130
+#: src/components/routes/oauth/Connect/index.tsx:132
 msgid "View events, tickets and sales, without changing anything."
 msgstr "Zobrazovat akce, vstupenky a prodeje, bez jakýchkoli změn."
 
@@ -27566,7 +27915,7 @@ msgstr "Zobrazovat akce, vstupenky a prodeje, bez jakýchkoli změn."
 msgid "View logs"
 msgstr "Zobrazit protokoly"
 
-#: src/components/routes/admin/Messages/index.tsx:235
+#: src/components/routes/admin/Messages/index.tsx:236
 msgid "View Message"
 msgstr "Zobrazit zprávu"
 
@@ -27635,7 +27984,7 @@ msgid "View, edit, and export your registered attendees."
 msgstr "Zobrazte, upravte a exportujte své registrované účastníky."
 
 #: src/components/common/TeamAccessFields/index.tsx:34
-#: src/components/common/TeamAccessFields/index.tsx:102
+#: src/components/common/TeamAccessFields/index.tsx:106
 msgid "Viewer"
 msgstr "Pozorovatel"
 
@@ -28489,7 +28838,7 @@ msgstr "Na které produkty se tento kód vztahuje? (Ve výchozím nastavení pla
 msgid "What products should this capacity apply to?"
 msgstr "Na které produkty se má tato kapacita vztahovat?"
 
-#: src/components/modals/CreateEventModal/index.tsx:351
+#: src/components/modals/CreateEventModal/index.tsx:352
 msgid "What should people expect?"
 msgstr "Co mohou lidé očekávat?"
 
@@ -28606,7 +28955,7 @@ msgstr "Když je událost archivována"
 msgid "When an event is updated"
 msgstr "Když je událost aktualizována"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:94
+#: src/components/common/WidgetEditor/InstallPanel.tsx:95
 msgid "When an order completes, the widget fires an hievents:order-completed event on your page with the order total and currency. This example sends it to Google Analytics and Meta."
 msgstr "Po dokončení objednávky widget na vaší stránce vyvolá událost hievents:order-completed s celkovou částkou a měnou objednávky. Tento příklad ji odešle do Google Analytics a Meta."
 
@@ -28714,7 +29063,7 @@ msgstr "Když zveřejníte událost · {audience}"
 msgid "When: {conditionValues}"
 msgstr "Když: {conditionValues}"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:60
+#: src/components/common/WidgetEditor/InstallPanel.tsx:61
 msgid "Where is your website?"
 msgstr "Kde máte svůj web?"
 
@@ -28778,7 +29127,7 @@ msgstr "Kdo vystupuje?"
 msgid "Who's selling your tickets?"
 msgstr "Kdo prodává vaše vstupenky?"
 
-#: src/components/common/TeamAccessFields/index.tsx:112
+#: src/components/common/TeamAccessFields/index.tsx:116
 #: src/components/common/TeamAccessPanel/index.tsx:90
 #: src/components/routes/settings/Team/MemberRow.tsx:45
 msgid "Whole account"
@@ -28956,7 +29305,7 @@ msgstr "roky"
 msgid "yes"
 msgstr "ano"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:279
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:280
 #: src/components/routes/admin/Dashboard/index.tsx:310
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:221
 #: src/components/routes/event/Questions/questionTemplates.ts:64
@@ -29060,10 +29409,10 @@ msgid "You can configure additional service fees and taxes in your account setti
 msgstr "Další servisní poplatky a daně můžete nastavit v nastavení svého účtu."
 
 #: src/components/forms/ProductForm/index.tsx:618
-msgid "You can create a promo code which targets this product on the"
-msgstr "Promo kód zaměřený na tento produkt můžete vytvořit na"
+msgid "You can create a promo code which targets this product on the <0>Promo Code page</0>"
+msgstr "Promo kód zaměřený na tento produkt můžete vytvořit na <0>stránce promo kódů</0>"
 
-#: src/components/routes/oauth/Connect/index.tsx:169
+#: src/components/routes/oauth/Connect/index.tsx:171
 msgid "You can disconnect it at any time from Settings → API keys."
 msgstr "Kdykoli ji můžete odpojit v Nastavení → API klíče."
 
@@ -29198,7 +29547,7 @@ msgstr "Tento klíč jste nezkopírovali. Po zavření tohoto okna jej již nebu
 msgid "You must acknowledge that this email is not promotional"
 msgstr "Musíte potvrdit, že tento e-mail není propagační"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:145
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:146
 msgid "You must acknowledge your responsibilities before saving"
 msgstr "Před uložením musíte potvrdit své povinnosti"
 
@@ -29278,7 +29627,7 @@ msgstr "Přes {0} se již nebudete moci přihlásit. Ostatní zařízení přihl
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "Tyto e-maily už nebudete dostávat. E-maily o vašich objednávkách a účtu budete dostávat i nadále."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:175
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:177
 msgid "You'll be signed out and will need to sign in again with {providerName}."
 msgstr "Budete odhlášeni a budete se muset znovu přihlásit přes {providerName}."
 
@@ -29318,7 +29667,7 @@ msgstr "Na další obrazovce uvidíte, jak zaplatit a jaká je částka k úhrad
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "Na další obrazovce uvidíte, jak zaplatit a jaká je částka k úhradě."
 
-#: src/components/modals/CreateEventModal/index.tsx:375
+#: src/components/modals/CreateEventModal/index.tsx:376
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "Data a harmonogram nastavíte po vytvoření události."
 
@@ -29447,7 +29796,7 @@ msgstr "Váš účet není aktivní"
 msgid "Your account isn't active. Ask the account owner to invite you again."
 msgstr "Váš účet není aktivní. Požádejte vlastníka účtu, aby vás znovu pozval."
 
-#: src/components/routes/settings/Account/index.tsx:71
+#: src/components/routes/settings/Account/index.tsx:69
 msgid "Your account name and its default currency and timezone."
 msgstr "Název vašeho účtu a jeho výchozí měna a časové pásmo."
 
@@ -29490,6 +29839,10 @@ msgstr "Váš prohlížeč zablokoval kopírování. Označte klíč a zkopíruj
 #: src/components/modals/CheckInListSuccessModal/index.tsx:23
 msgid "Your check-in list has been created successfully. Share the link below with your check-in staff."
 msgstr "Váš seznam pro odbavení byl úspěšně vytvořen. Sdílejte odkaz níže se svým odbavovacím personálem."
+
+#: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:392
+msgid "Your Company Ltd"
+msgstr "Vaše firma s.r.o."
 
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:73
 msgid "Your cover image is landscape, so it will look small here. Flyer works best with square or portrait artwork."

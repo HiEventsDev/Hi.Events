@@ -8,7 +8,8 @@ import {relativeDate} from "../../../../utilites/dates";
 import {useDisclosure} from "@mantine/hooks";
 import {AdminMessage, AdminMessageAiReview} from "../../../../api/admin.client";
 import {showSuccess} from "../../../../utilites/notifications";
-import {IdParam} from "../../../../types";
+import {IdParam, Message} from "../../../../types";
+import {messageStatusLabel} from "../../../common/MessageList";
 import {TanStackTable, TanStackTableColumn} from "../../../common/TanStackTable";
 import {CellText, EmptyCell} from "../../../common/TanStackTable/cells.tsx";
 import {StatusBadge, StatusTone} from "../../../common/StatusBadge";
@@ -176,7 +177,7 @@ const Messages = () => {
             id: 'status',
             header: t`Status`,
             cell: ({row: {original: message}}) => (
-                <StatusBadge tone={STATUS_TONES[message.status.toLowerCase()] ?? 'neutral'}>{message.status}</StatusBadge>
+                <StatusBadge tone={STATUS_TONES[message.status.toLowerCase()] ?? 'neutral'}>{messageStatusLabel(message.status.toUpperCase() as Message['status'])}</StatusBadge>
             ),
         },
         {
@@ -340,7 +341,7 @@ const Messages = () => {
                             <div>
                                 <Text size="sm" fw={500} c="dimmed">{t`Status`}</Text>
                                 <Badge color={getStatusColor(selectedMessage.status)} variant="light">
-                                    {selectedMessage.status}
+                                    {messageStatusLabel(selectedMessage.status.toUpperCase() as Message['status'])}
                                 </Badge>
                             </div>
                             <div>

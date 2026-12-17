@@ -1,5 +1,6 @@
 import {Badge, Button, Menu, Stack, Text} from "@mantine/core";
 import {t} from "@lingui/macro";
+import {adminRoleLabel} from "../TeamAccessFields";
 import {AdminUser} from "../../../api/admin.client";
 import {IconChevronDown, IconCalendar, IconShieldCheck, IconWorld} from "@tabler/icons-react";
 import classes from "./AdminUsersTable.module.scss";
@@ -121,7 +122,7 @@ const AdminUsersTable = ({users, onImpersonate, onResetTwoFactor, isLoading}: Ad
                                                                     size="xs"
                                                                     color={getRoleBadgeColor(account.role)}
                                                                 >
-                                                                    {account.role}
+                                                                    {adminRoleLabel(account.role)}
                                                                 </Badge>
                                                             </Stack>
                                                         </Menu.Item>
@@ -146,7 +147,7 @@ const AdminUsersTable = ({users, onImpersonate, onResetTwoFactor, isLoading}: Ad
                                                 size="sm"
                                                 color={getRoleBadgeColor(account.role)}
                                             >
-                                                {account.role}
+                                                {adminRoleLabel(account.role)}
                                             </Badge>
                                         </div>
                                     ))}

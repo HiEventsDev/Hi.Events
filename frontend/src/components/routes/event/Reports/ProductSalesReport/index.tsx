@@ -33,7 +33,7 @@ const ProductSalesReport = ({description}: { description: string }) => {
         <EventReport<ProductSalesRow>
             description={description}
             event={event}
-            fileName="product_sales_report.csv"
+            fileName={`${t({message: "product_sales_report", context: "Export file name"})}.csv`}
             columns={columns}
             emptyMessage={t`Add tickets or products to this event to see their sales here.`}
             summary={sum => [

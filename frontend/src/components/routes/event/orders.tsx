@@ -158,7 +158,7 @@ export const Orders: React.FC = () => {
                     occurrenceId,
                     currentFilters.product_id.flatMap((value: string) => String(value).split(',')),
                 );
-                downloadBinary(blob, 'orders.xlsx');
+                downloadBinary(blob, `${t({message: "orders", context: "Export file name"})}.xlsx`);
             },
             {
                 loading: {

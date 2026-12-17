@@ -1,15 +1,16 @@
-import {Link, RichTextEditor} from "@mantine/tiptap";
+import {Link, RichTextEditor, RichTextEditorLabels} from "@mantine/tiptap";
 import {useEditor} from "@tiptap/react";
 import {BubbleMenu} from "@tiptap/react/menus";
 import {Placeholder} from "@tiptap/extensions";
 import StarterKit from '@tiptap/starter-kit';
 import {TextAlign} from '@tiptap/extension-text-align';
 import {Color, TextStyle} from '@tiptap/extension-text-style';
-import React, {useEffect, useState} from "react";
+import React, {useEffect, useMemo, useState} from "react";
 import {InputDescription, InputError, InputLabel, MantineFontSize} from "@mantine/core";
 import classes from "./Editor.module.scss";
 import classNames from "classnames";
-import {Trans} from "@lingui/macro";
+import {t, Trans} from "@lingui/macro";
+import {useLingui} from "@lingui/react";
 import {InsertImageControl} from "./Controls/InsertImageControl";
 import {InsertButtonControl} from "./Controls/InsertButtonControl";
 import {InsertDividerControl} from "./Controls/InsertDividerControl";
@@ -36,6 +37,36 @@ export interface EditorProps {
     additionalToolbarControls?: React.ReactNode;
     emailContent?: boolean;
 }
+
+const getEditorLabels = (): Partial<RichTextEditorLabels> => ({
+    boldControlLabel: t`Bold`,
+    italicControlLabel: t`Italic`,
+    underlineControlLabel: t`Underline`,
+    clearFormattingControlLabel: t`Clear formatting`,
+    colorPickerControlLabel: t`Text color`,
+    h1ControlLabel: t`Heading 1`,
+    h2ControlLabel: t`Heading 2`,
+    h3ControlLabel: t`Heading 3`,
+    h4ControlLabel: t`Heading 4`,
+    bulletListControlLabel: t`Bullet list`,
+    orderedListControlLabel: t`Ordered list`,
+    linkControlLabel: t`Link`,
+    unlinkControlLabel: t`Remove link`,
+    alignLeftControlLabel: t`Align text: left`,
+    alignCenterControlLabel: t`Align text: center`,
+    alignRightControlLabel: t`Align text: right`,
+    alignJustifyControlLabel: t`Align text: justify`,
+    linkEditorInputLabel: t`Enter URL`,
+    linkEditorExternalLink: t`Open link in a new tab`,
+    linkEditorInternalLink: t`Open link in the same tab`,
+    linkEditorSave: t`Save`,
+    colorPickerCancel: t`Cancel`,
+    colorPickerClear: t`Clear color`,
+    colorPickerColorPicker: t`Color picker`,
+    colorPickerPalette: t`Color palette`,
+    colorPickerSave: t`Save`,
+    colorPickerColorLabel: (color: string) => t`Set text color ${color}`,
+});
 
 const EmailLink = Link.extend({
     addAttributes() {
@@ -66,6 +97,8 @@ export const Editor = ({
                            dataTestId,
                        }: EditorProps) => {
     const [charError, setCharError] = useState<string | null | React.ReactNode>(null);
+    const {i18n} = useLingui();
+    const labels = useMemo(getEditorLabels, [i18n.locale]);
 
     const editor = useEditor({
         extensions: [
@@ -102,7 +135,7 @@ export const Editor = ({
             const htmlLength = html.length;
 
             if (maxLength && htmlLength > maxLength) {
-                setCharError(`Character limit exceeded: ${htmlLength}/${maxLength}`);
+                setCharError(t`Character limit exceeded: ${htmlLength}/${maxLength}`);
             } else {
                 setCharError(null);
             }
@@ -147,6 +180,7 @@ export const Editor = ({
             <RichTextEditor
                 variant={'subtle'}
                 editor={editor}
+                labels={labels}
                 className={editorType === 'inline' ? classes.inline : undefined}
             >
                 {editorType === 'inline' && editor && (

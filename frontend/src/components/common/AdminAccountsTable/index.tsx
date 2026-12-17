@@ -1,5 +1,6 @@
 import {Badge, Button, Group, Stack, Text} from "@mantine/core";
 import {t} from "@lingui/macro";
+import {adminRoleLabel} from "../TeamAccessFields";
 import {AdminAccount} from "../../../api/admin.client";
 import {IconCalendar, IconWorld, IconBuildingBank, IconUsers, IconEye, IconMessage} from "@tabler/icons-react";
 import classes from "./AdminAccountsTable.module.scss";
@@ -123,7 +124,7 @@ const AdminAccountsTable = ({accounts, onImpersonate, isLoading}: AdminAccountsT
                                                     color={getRoleBadgeColor(user.role)}
                                                     mt={4}
                                                 >
-                                                    {user.role}
+                                                    {adminRoleLabel(user.role)}
                                                 </Badge>
                                             </div>
                                             {canImpersonate(user.role) && (
