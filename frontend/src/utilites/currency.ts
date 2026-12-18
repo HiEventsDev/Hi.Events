@@ -10,7 +10,6 @@ export const formatCurrency = (value: number | string, currency = 'USD') => {
     return formatter.format(value as number);
 }
 
-// Intl prints the code itself when the locale has no symbol for the currency, e.g. "CHF 20.00"
 export const getCurrencyCodeSuffix = (formattedAmount: string, currency: string): string | null =>
     formattedAmount.includes(currency) ? null : currency;
 
