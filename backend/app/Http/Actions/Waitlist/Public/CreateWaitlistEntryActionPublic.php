@@ -21,6 +21,8 @@ class CreateWaitlistEntryActionPublic extends BaseAction
 
     public function __invoke(CreateWaitlistEntryRequest $request, int $eventId): JsonResponse
     {
+        $locale = $request->input('locale', 'en');
+
         try {
             $entry = $this->handler->handle(new CreateWaitlistEntryDTO(
                 event_id: $eventId,
@@ -28,7 +30,7 @@ class CreateWaitlistEntryActionPublic extends BaseAction
                 email: $request->validated('email'),
                 first_name: $request->validated('first_name'),
                 last_name: $request->validated('last_name'),
-                locale: Locale::tryFrom((string) $request->input('locale'))?->value ?? Locale::EN->value,
+                locale: Locale::tryFrom((string) $locale)?->value ?? Locale::EN->value,
                 event_occurrence_id: $request->validated('event_occurrence_id'),
                 promo_code: $request->validated('promo_code'),
             ));
