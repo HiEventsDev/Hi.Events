@@ -26,21 +26,41 @@ class RefuseCrossSiteCookieWritesTest extends TestCase
 
         config(['cors.allowed_origins' => [self::FRONTEND_ORIGIN]]);
 
-        Route::middleware('api')->post('public/cross-site-probe', fn () => ['authenticated' => Auth::check()]);
+        Route::middleware('api')->post('cross-site-probe', fn () => ['authenticated' => Auth::check()]);
     }
 
-    public function test_a_public_write_from_another_site_goes_through_signed_out(): void
+    public function test_a_write_to_a_route_without_sign_in_from_another_site_goes_through_signed_out(): void
     {
         $this->postProbeWithCookie('https://attacker.example')
             ->assertOk()
             ->assertExactJson(['authenticated' => false]);
     }
 
-    public function test_a_public_write_from_the_frontend_keeps_the_signed_in_member(): void
+    public function test_a_write_to_a_route_without_sign_in_from_the_frontend_keeps_the_signed_in_member(): void
     {
         $this->postProbeWithCookie(self::FRONTEND_ORIGIN)
             ->assertOk()
             ->assertExactJson(['authenticated' => true]);
+    }
+
+    public function test_logging_out_from_another_site_is_not_refused(): void
+    {
+        [$owner, $accountId] = $this->createAccountOwner();
+
+        $this->withCredentials()
+            ->withUnencryptedCookie('token', $this->tokenFor($owner, $accountId))
+            ->postJson('/auth/logout', [], ['Origin' => 'https://attacker.example'])
+            ->assertSuccessful();
+    }
+
+    public function test_a_same_origin_fetch_is_trusted_whatever_the_host(): void
+    {
+        $this->postWithCookie(['Origin' => 'https://proxied.example', 'Sec-Fetch-Site' => 'same-origin'])->assertSuccessful();
+    }
+
+    public function test_a_same_site_fetch_from_another_origin_is_refused(): void
+    {
+        $this->postWithCookie(['Origin' => 'https://other.example', 'Sec-Fetch-Site' => 'same-site'])->assertForbidden();
     }
 
     public function test_a_cookie_authenticated_write_from_another_site_is_refused(): void
@@ -111,6 +131,6 @@ class RefuseCrossSiteCookieWritesTest extends TestCase
 
         return $this->withCredentials()
             ->withUnencryptedCookie('token', $this->tokenFor($owner, $accountId))
-            ->postJson('/public/cross-site-probe', [], ['Origin' => $origin]);
+            ->postJson('/cross-site-probe', [], ['Origin' => $origin]);
     }
 }

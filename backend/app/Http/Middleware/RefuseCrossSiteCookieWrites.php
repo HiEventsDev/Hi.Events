@@ -5,11 +5,16 @@ namespace HiEvents\Http\Middleware;
 use Closure;
 use HiEvents\Exceptions\CrossSiteCookieRequestException;
 use HiEvents\Helper\CorsAllowedOrigins;
+use HiEvents\Services\Domain\Auth\AuthUserService;
 use Illuminate\Http\Request;
 
 class RefuseCrossSiteCookieWrites
 {
     private const AUTH_COOKIE = 'token';
+
+    public function __construct(
+        private readonly AuthUserService $authUserService,
+    ) {}
 
     /**
      * @throws CrossSiteCookieRequestException
@@ -17,19 +22,14 @@ class RefuseCrossSiteCookieWrites
     public function handle(Request $request, Closure $next): mixed
     {
         if ($this->isCookieAuthenticatedWrite($request) && ! $this->comesFromTrustedOrigin($request)) {
-            if (! $this->isPublicRoute($request)) {
+            if ($this->routeRequiresAuthentication($request)) {
                 throw new CrossSiteCookieRequestException;
             }
 
-            $request->cookies->remove(self::AUTH_COOKIE);
+            $this->authUserService->treatRequestAsAnonymous($request);
         }
 
         return $next($request);
-    }
-
-    private function isPublicRoute(Request $request): bool
-    {
-        return str_starts_with($request->route()?->uri() ?? '', 'public/');
     }
 
     private function isCookieAuthenticatedWrite(Request $request): bool
@@ -39,11 +39,17 @@ class RefuseCrossSiteCookieWrites
             && $request->bearerToken() === null;
     }
 
+    private function routeRequiresAuthentication(Request $request): bool
+    {
+        return collect($request->route()?->gatherMiddleware() ?? [])
+            ->contains(fn ($middleware) => is_string($middleware) && str_starts_with($middleware, 'auth:'));
+    }
+
     private function comesFromTrustedOrigin(Request $request): bool
     {
         $origin = $request->headers->get('Origin');
 
-        if ($origin === null) {
+        if ($origin === null || $request->headers->get('Sec-Fetch-Site') === 'same-origin') {
             return true;
         }
 
