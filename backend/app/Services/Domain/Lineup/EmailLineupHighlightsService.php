@@ -17,6 +17,7 @@ use HiEvents\DomainObjects\Generated\EventLineupEntryDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\EventScheduleItemDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\EventSpaceDomainObjectAbstract;
 use HiEvents\DomainObjects\ProfileDomainObject;
+use HiEvents\Helper\DateHelper;
 use HiEvents\Repository\Eloquent\Value\OrderAndDirection;
 use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventLineupEntryRepositoryInterface;
@@ -171,9 +172,10 @@ class EmailLineupHighlightsService
 
         return $slotRows
             ->map(fn (array $row) => [
-                'time' => CarbonImmutable::parse($row['item']->getStartsAt(), 'UTC')
-                    ->setTimezone($timezone)
-                    ->translatedFormat('D j M · g:i A'),
+                'time' => DateHelper::formatLocalized(
+                    CarbonImmutable::parse($row['item']->getStartsAt(), 'UTC')->setTimezone($timezone),
+                    'ddd D MMM · LT',
+                ),
                 'title' => $row['item']->getTitle() ?? $row['people']
                     ->map(fn (EventLineupEntryDomainObject $entry) => $entry->getProfile()->getName())
                     ->implode(', '),

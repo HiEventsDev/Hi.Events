@@ -284,8 +284,8 @@ class EmailTokenContextBuilder
             'heading' => __('Lineup'),
             'names' => ['Velvet Harbour', 'The Northern Arcs', 'Mira Solenne'],
             'slots' => [
-                ['time' => Carbon::parse('2025-04-25 21:30')->translatedFormat('D j M · g:i A'), 'title' => 'Velvet Harbour', 'stage' => __('Main Stage')],
-                ['time' => Carbon::parse('2025-04-26 22:00')->translatedFormat('D j M · g:i A'), 'title' => 'The Northern Arcs', 'stage' => __('Main Stage')],
+                ['time' => DateHelper::formatLocalized(Carbon::parse('2025-04-25 21:30'), 'ddd D MMM · LT'), 'title' => 'Velvet Harbour', 'stage' => __('Main Stage')],
+                ['time' => DateHelper::formatLocalized(Carbon::parse('2025-04-26 22:00'), 'ddd D MMM · LT'), 'title' => 'The Northern Arcs', 'stage' => __('Main Stage')],
             ],
             'url' => 'https://example.com/event/123/summer-fest#schedule',
         ];
