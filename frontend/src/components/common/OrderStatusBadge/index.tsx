@@ -20,7 +20,7 @@ export const getOrderStatusLabel = (status: string): string => {
         'RESERVED': t`Reserved`,
         'ABANDONED': t`Abandoned`,
     };
-    return labels[status] || status.replace('_', ' ');
+    return labels[status] || status.replaceAll('_', ' ');
 };
 
 export const OrderStatusBadge = ({order, variant = 'outline'}: { order: Order, variant?: BadgeVariant }) => {
