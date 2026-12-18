@@ -18,6 +18,7 @@ use HiEvents\Services\Domain\Email\EmailTokenContextBuilder;
 use HiEvents\Services\Domain\Email\MailBuilderService;
 use HiEvents\Services\Domain\Lineup\EmailLineupHighlightsService;
 use HiEvents\Services\Domain\Order\OfflinePaymentInstructionsRenderService;
+use HiEvents\Services\Infrastructure\Email\LiquidTemplateRenderer;
 use Mockery as m;
 use Tests\TestCase;
 
@@ -184,7 +185,7 @@ class MailBuilderServiceTest extends TestCase
         $this->assertSame('🎟️ Your Ticket for Summer Session', $mails[0]->envelope()->subject);
     }
 
-    public function test_custom_template_dates_are_in_each_recipients_language(): void
+    public function test_custom_template_dates_keep_a_format_the_date_filter_can_read_in_every_language(): void
     {
         $contexts = [];
         $emailTemplateService = m::mock(EmailTemplateService::class);
@@ -199,7 +200,7 @@ class MailBuilderServiceTest extends TestCase
         [$order, $event, $settings, $organizer] = $this->ticketFixtures();
         $order->setLocale('de');
         $occurrence = (new EventOccurrenceDomainObject)->setId(1)->setStartDate('2026-11-05 18:00:00');
-        $attendee = $this->attendee(1, $occurrence)->setLocale('es');
+        $attendee = $this->attendee(1, $occurrence)->setLocale('pl');
         $builder = $this->builder($emailTemplateService);
 
         $builder->buildOrderSummaryMail($order, $event, $settings, $organizer);
@@ -207,10 +208,14 @@ class MailBuilderServiceTest extends TestCase
         $builder->buildOccurrenceCancellationMail($event, $occurrence, $organizer, $settings, locale: 'fr');
 
         [$orderContext, $ticketContext, $cancellationContext] = $contexts;
-        $this->assertSame('1. August 2026', $orderContext['order']['date']);
-        $this->assertSame('5 de noviembre de 2026', $ticketContext['occurrence']['start_date']);
-        $this->assertSame('18:00', $ticketContext['occurrence']['start_time']);
-        $this->assertSame('5 novembre 2026', $cancellationContext['occurrence']['start_date']);
+        $this->assertSame('August 1, 2026', $orderContext['order']['date']);
+        $this->assertSame('November 5, 2026', $ticketContext['occurrence']['start_date']);
+        $this->assertSame('6:00 PM', $ticketContext['occurrence']['start_time']);
+        $this->assertSame('November 5, 2026', $cancellationContext['occurrence']['start_date']);
+        $this->assertSame(
+            '05.11.2026 18:00',
+            (new LiquidTemplateRenderer)->render('{{ occurrence.start_date | date: "%d.%m.%Y" }} {{ occurrence.start_time | date: "%H:%M" }}', $ticketContext),
+        );
         $this->assertSame('en', app()->getLocale());
     }
 
