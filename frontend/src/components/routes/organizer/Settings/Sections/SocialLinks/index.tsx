@@ -66,7 +66,7 @@ const getSocialPlatforms = (): SocialPlatform[] => [
 
     {name: t`TikTok`, field: 'tiktok_handle', icon: IconBrandTiktok, placeholder: t`username`, priority: 'primary'},
     {name: t`Bluesky`, field: 'bluesky_handle', icon: IconBrandBluesky, placeholder: 'name.bsky.social', priority: 'primary'},
-    {name: t`Discord`, field: 'discord_handle', icon: IconBrandDiscord, placeholder: t`user_id`, priority: 'secondary'},
+    {name: t`Discord`, field: 'discord_handle', icon: IconBrandDiscord, placeholder: 'user_id', priority: 'secondary'},
     {
         name: t`Snapchat`,
         field: 'snapchat_handle',
@@ -87,7 +87,7 @@ const getSocialPlatforms = (): SocialPlatform[] => [
         name: t`WhatsApp`,
         field: 'whatsapp_handle',
         icon: IconBrandWhatsapp,
-        placeholder: t`phone_number`,
+        placeholder: 'phone_number',
         priority: 'secondary'
     },
     {
