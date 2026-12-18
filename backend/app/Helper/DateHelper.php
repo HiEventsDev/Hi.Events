@@ -67,6 +67,10 @@ class DateHelper
 
     private static function carbonLocale(string $locale): string
     {
-        return $locale === Locale::SE->value ? 'sv' : $locale;
+        return match (Locale::tryFrom($locale)) {
+            null => Locale::EN->value,
+            Locale::SE => 'sv',
+            default => $locale,
+        };
     }
 }
