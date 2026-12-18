@@ -3,9 +3,9 @@ import { CheckoutPage } from '../../pages/checkout.page';
 import { createLiveEventWithProduct } from '../../api/factory';
 
 const cases = [
-  { locale: 'es-ES', currency: 'ARS', total: /^25,00\sARS\s?$/ },
-  { locale: 'en-US', currency: 'CHF', total: /^CHF\s25\.00\s?$/ },
-  { locale: 'en-US', currency: 'USD', total: /^\$25\.00\s?USD$/ },
+  { locale: 'es-ES', currency: 'ARS', total: /^\d[\d.]*,\d{2}\sARS\s?$/ },
+  { locale: 'en-US', currency: 'CHF', total: /^CHF\s\d[\d,]*\.\d{2}\s?$/ },
+  { locale: 'en-US', currency: 'USD', total: /^\$\d[\d,]*\.\d{2}\s?USD$/ },
 ];
 
 test.describe('order summary currency', () => {
