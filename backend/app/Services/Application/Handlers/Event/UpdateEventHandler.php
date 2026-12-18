@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace HiEvents\Services\Application\Handlers\Event;
 
-use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\DataTransferObjects\AttributesDTO;
+use HiEvents\DomainObjects\Enums\EventType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventLocationDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
