@@ -28,10 +28,10 @@ const nameOf = (names: Intl.DisplayNames | null, code: string, fallback: string)
 
 const byLabel = (a: NamedOption, b: NamedOption) => a.label.localeCompare(b.label, activeIntlLocale());
 
-/**
- * Currency names in the active UI language, e.g. "dólar estadounidense" for USD in Spanish.
- */
-export const getCurrencyOptions = (): NamedOption[] => {
+const currencyOptionsByLocale = new Map<string, NamedOption[]>();
+const countryOptionsByLocale = new Map<string, NamedOption[]>();
+
+const buildCurrencyOptions = (): NamedOption[] => {
     const names = displayNames('currency');
 
     return Object.entries(currencies)
@@ -39,10 +39,7 @@ export const getCurrencyOptions = (): NamedOption[] => {
         .sort(byLabel);
 };
 
-/**
- * Country names in the active UI language. Keeps the leading empty option of the country list.
- */
-export const getCountryOptions = (): NamedOption[] => {
+const buildCountryOptions = (): NamedOption[] => {
     const names = displayNames('region');
     const list = countries as NamedOption[];
 
@@ -54,3 +51,19 @@ export const getCountryOptions = (): NamedOption[] => {
             .sort(byLabel),
     ];
 };
+
+const cachedForLocale = (cache: Map<string, NamedOption[]>, build: () => NamedOption[]): NamedOption[] => {
+    const locale = activeIntlLocale();
+    const cached = cache.get(locale);
+    if (cached) {
+        return cached;
+    }
+
+    const options = build();
+    cache.set(locale, options);
+    return options;
+};
+
+export const getCurrencyOptions = (): NamedOption[] => cachedForLocale(currencyOptionsByLocale, buildCurrencyOptions);
+
+export const getCountryOptions = (): NamedOption[] => cachedForLocale(countryOptionsByLocale, buildCountryOptions);
