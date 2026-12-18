@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+namespace HiEvents\Http\Actions\Admin\Messages;
+
+use HiEvents\Http\Actions\BaseAction;
+use HiEvents\Services\Application\Handlers\Admin\CancelMessageHandler;
+use Illuminate\Http\JsonResponse;
+
+class CancelMessageAction extends BaseAction
+{
+    public function __construct(
+        private readonly CancelMessageHandler $handler,
+    ) {}
+
+    public function __invoke(int $messageId): JsonResponse
+    {
+        $this->requireSuperAdmin();
+
+        $this->handler->handle($messageId);
+
+        return $this->jsonResponse([
+            'message' => __('Message cancelled'),
+        ]);
+    }
+}
