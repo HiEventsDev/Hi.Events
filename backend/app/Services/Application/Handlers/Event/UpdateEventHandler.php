@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiEvents\Services\Application\Handlers\Event;
 
 use HiEvents\DomainObjects\Enums\EventType;
+use HiEvents\DataTransferObjects\AttributesDTO;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventLocationDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
@@ -86,6 +87,12 @@ readonly class UpdateEventHandler
             'timezone' => $eventData->timezone ?? $existingEvent->getTimezone(),
             'currency' => $eventData->currency ?? $existingEvent->getCurrency(),
         ];
+
+        if ($eventData->attributes !== null) {
+            $attributes['attributes'] = $eventData->attributes
+                ->map(fn (AttributesDTO $attribute) => $attribute->toArray())
+                ->all();
+        }
 
         $this->eventRepository->updateWhere(
             attributes: $attributes,
