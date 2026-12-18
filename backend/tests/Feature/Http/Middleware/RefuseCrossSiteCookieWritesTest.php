@@ -5,6 +5,8 @@ namespace Tests\Feature\Http\Middleware;
 use HiEvents\Exceptions\CrossSiteCookieRequestException;
 use HiEvents\Helper\CorsAllowedOrigins;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
 use Tests\Concerns\ActsAsAccountUsers;
 use Tests\TestCase;
@@ -23,6 +25,22 @@ class RefuseCrossSiteCookieWritesTest extends TestCase
         parent::setUp();
 
         config(['cors.allowed_origins' => [self::FRONTEND_ORIGIN]]);
+
+        Route::middleware('api')->post('public/cross-site-probe', fn () => ['authenticated' => Auth::check()]);
+    }
+
+    public function test_a_public_write_from_another_site_goes_through_signed_out(): void
+    {
+        $this->postProbeWithCookie('https://attacker.example')
+            ->assertOk()
+            ->assertExactJson(['authenticated' => false]);
+    }
+
+    public function test_a_public_write_from_the_frontend_keeps_the_signed_in_member(): void
+    {
+        $this->postProbeWithCookie(self::FRONTEND_ORIGIN)
+            ->assertOk()
+            ->assertExactJson(['authenticated' => true]);
     }
 
     public function test_a_cookie_authenticated_write_from_another_site_is_refused(): void
@@ -85,5 +103,14 @@ class RefuseCrossSiteCookieWritesTest extends TestCase
         return $this->withCredentials()
             ->withUnencryptedCookie('token', $this->tokenFor($owner, $accountId))
             ->postJson('/organizers', self::ORGANIZER, $headers);
+    }
+
+    private function postProbeWithCookie(string $origin): TestResponse
+    {
+        [$owner, $accountId] = $this->createAccountOwner();
+
+        return $this->withCredentials()
+            ->withUnencryptedCookie('token', $this->tokenFor($owner, $accountId))
+            ->postJson('/public/cross-site-probe', [], ['Origin' => $origin]);
     }
 }

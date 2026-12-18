@@ -84,8 +84,8 @@ class Kernel extends HttpKernel
         ],
 
         'api' => [
-            ThrottleRequests::class.':api',
             RefuseCrossSiteCookieWrites::class,
+            ThrottleRequests::class.':api',
             SubstituteBindings::class,
             EnsureTokenNotRevoked::class,
             EnsureAccountIsNotSuspended::class,

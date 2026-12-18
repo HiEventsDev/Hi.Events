@@ -17,10 +17,19 @@ class RefuseCrossSiteCookieWrites
     public function handle(Request $request, Closure $next): mixed
     {
         if ($this->isCookieAuthenticatedWrite($request) && ! $this->comesFromTrustedOrigin($request)) {
-            throw new CrossSiteCookieRequestException;
+            if (! $this->isPublicRoute($request)) {
+                throw new CrossSiteCookieRequestException;
+            }
+
+            $request->cookies->remove(self::AUTH_COOKIE);
         }
 
         return $next($request);
+    }
+
+    private function isPublicRoute(Request $request): bool
+    {
+        return str_starts_with($request->route()?->uri() ?? '', 'public/');
     }
 
     private function isCookieAuthenticatedWrite(Request $request): bool
