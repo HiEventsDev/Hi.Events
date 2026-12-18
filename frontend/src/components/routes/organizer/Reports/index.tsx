@@ -2,6 +2,7 @@ import {useParams} from "react-router";
 import {t} from "@lingui/macro";
 import {IconCalendarEvent, IconChartBar, IconReceipt, IconReceiptTax, IconUserCheck} from "@tabler/icons-react";
 import {OrganizerReportTypes} from "../../../../types.ts";
+import {getConfig} from "../../../../utilites/config.ts";
 import {useAccess} from "../../../../hooks/useAccess.ts";
 import {useGetAccount} from "../../../../queries/useGetAccount.ts";
 import {PageBody} from "../../../common/PageBody";
@@ -22,6 +23,7 @@ const FINANCIAL_REPORTS: string[] = [
 ];
 
 const OrganizerReports = () => {
+    const appName = getConfig("VITE_APP_NAME", "Hi.Events");
     const {organizerId, reportType} = useParams();
     const {isLoaded, can} = useAccess();
     const {data: account} = useGetAccount();
@@ -70,7 +72,7 @@ const OrganizerReports = () => {
         ...(canViewFinancials && account?.is_saas_mode_enabled ? [{
             id: OrganizerReportTypes.PlatformFees,
             label: t`Platform fees`,
-            description: t`Hi.Events platform fees and the VAT charged on them, payment by payment.`,
+            description: t`${appName} platform fees and the VAT charged on them, payment by payment.`,
             icon: IconReceipt,
             component: PlatformFeesReport,
         }] : []),

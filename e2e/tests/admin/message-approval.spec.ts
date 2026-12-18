@@ -26,7 +26,7 @@ test.describe('admin message approval', () => {
     const messageRow = superAdminPage.getByRole('row').filter({ hasText: subject });
     await expect(messageRow).toBeVisible();
     await messageRow.getByTestId('admin-approve-message-button').click();
-    await expect(messageRow.getByText(/^(PROCESSING|SENT)$/)).toBeVisible();
+    await expect(messageRow.getByText(/^(Sending|Sent)$/)).toBeVisible();
 
     const delivered = await mailpit.waitForMessage(event.attendeeEmail, { subjectContains: subject });
     expect(delivered.Subject).toContain(subject);

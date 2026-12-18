@@ -3,7 +3,7 @@ import {Badge, Button, Combobox, Group, Input, Loader, Select, Text, TextInput, 
 import {useDebouncedValue} from "@mantine/hooks";
 import {ReactNode, useEffect, useRef, useState} from "react";
 import {IconArrowLeft, IconCheck, IconMapPin, IconPencil, IconSearch} from "@tabler/icons-react";
-import countries from "../../../../data/countries.json";
+import {getCountryOptions} from "../../../utilites/localizedNames.ts";
 import {GeoPlace, IdParam, Location, VenueAddress} from "../../../types.ts";
 import {useGetOrganizerLocations} from "../../../queries/useGetOrganizerLocations.ts";
 import {useGeoAutocomplete} from "../../../queries/useGeoAutocomplete.ts";
@@ -264,7 +264,7 @@ export const LocationPicker = ({organizerId, value, onChange, error, clearable =
                         />
                         <Select
                             searchable
-                            data={countries}
+                            data={getCountryOptions()}
                             label={t`Country`}
                             placeholder={t`United States`}
                             value={value.address.country || null}

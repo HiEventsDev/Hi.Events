@@ -31,7 +31,9 @@ export const useExportAnswers = (eventId: IdParam) => {
 
                 if (data.status === "FINISHED" && data.download_url) {
                     showSuccess(t`Exporting complete. Downloading file...`);
-                    downloadFile(data.download_url as string, data.download_url.split("/").pop() as string);
+                    const fileName = (data.download_url.split("/").pop() as string)
+                        .replace(/^answers/, t({message: "answers", context: "Export file name"}));
+                    downloadFile(data.download_url as string, fileName);
                     setJobUuid(null);
                 }
 

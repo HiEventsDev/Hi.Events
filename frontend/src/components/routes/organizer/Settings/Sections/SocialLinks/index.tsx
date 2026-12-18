@@ -44,63 +44,63 @@ const getSocialPlatforms = (): SocialPlatform[] => [
         name: t`Facebook`,
         field: 'facebook_handle',
         icon: IconBrandFacebook,
-        placeholder: 'username',
+        placeholder: t`username`,
         priority: 'primary'
     },
     {
         name: t`Instagram`,
         field: 'instagram_handle',
         icon: IconBrandInstagram,
-        placeholder: 'username',
+        placeholder: t`username`,
         priority: 'primary'
     },
-    {name: t`X (Twitter)`, field: 'twitter_handle', icon: IconBrandX, placeholder: 'username', priority: 'primary'},
+    {name: t`X (Twitter)`, field: 'twitter_handle', icon: IconBrandX, placeholder: t`username`, priority: 'primary'},
     {
         name: t`LinkedIn`,
         field: 'linkedin_handle',
         icon: IconBrandLinkedin,
-        placeholder: 'username',
+        placeholder: t`username`,
         priority: 'primary'
     },
-    {name: t`YouTube`, field: 'youtube_handle', icon: IconBrandYoutube, placeholder: 'channel', priority: 'primary'},
+    {name: t`YouTube`, field: 'youtube_handle', icon: IconBrandYoutube, placeholder: t`channel`, priority: 'primary'},
 
-    {name: t`TikTok`, field: 'tiktok_handle', icon: IconBrandTiktok, placeholder: 'username', priority: 'primary'},
+    {name: t`TikTok`, field: 'tiktok_handle', icon: IconBrandTiktok, placeholder: t`username`, priority: 'primary'},
     {name: t`Bluesky`, field: 'bluesky_handle', icon: IconBrandBluesky, placeholder: 'name.bsky.social', priority: 'primary'},
-    {name: t`Discord`, field: 'discord_handle', icon: IconBrandDiscord, placeholder: 'user_id', priority: 'secondary'},
+    {name: t`Discord`, field: 'discord_handle', icon: IconBrandDiscord, placeholder: t`user_id`, priority: 'secondary'},
     {
         name: t`Snapchat`,
         field: 'snapchat_handle',
         icon: IconBrandSnapchat,
-        placeholder: 'username',
+        placeholder: t`username`,
         priority: 'secondary'
     },
-    {name: t`Twitch`, field: 'twitch_handle', icon: IconBrandTwitch, placeholder: 'username', priority: 'secondary'},
-    {name: t`Reddit`, field: 'reddit_handle', icon: IconBrandReddit, placeholder: 'username', priority: 'secondary'},
+    {name: t`Twitch`, field: 'twitch_handle', icon: IconBrandTwitch, placeholder: t`username`, priority: 'secondary'},
+    {name: t`Reddit`, field: 'reddit_handle', icon: IconBrandReddit, placeholder: t`username`, priority: 'secondary'},
     {
         name: t`Pinterest`,
         field: 'pinterest_handle',
         icon: IconBrandPinterest,
-        placeholder: 'username',
+        placeholder: t`username`,
         priority: 'secondary'
     },
     {
         name: t`WhatsApp`,
         field: 'whatsapp_handle',
         icon: IconBrandWhatsapp,
-        placeholder: 'phone_number',
+        placeholder: t`phone_number`,
         priority: 'secondary'
     },
     {
         name: t`Telegram`,
         field: 'telegram_handle',
         icon: IconBrandTelegram,
-        placeholder: 'username',
+        placeholder: t`username`,
         priority: 'secondary'
     },
-    {name: t`GitHub`, field: 'github_handle', icon: IconBrandGithub, placeholder: 'username', priority: 'secondary'},
-    {name: t`Vimeo`, field: 'vimeo_handle', icon: IconBrandVimeo, placeholder: 'username', priority: 'secondary'},
-    {name: t`VK`, field: 'vk_handle', icon: IconBrandVk, placeholder: 'username', priority: 'secondary'},
-    {name: t`Weibo`, field: 'weibo_handle', icon: IconBrandWeibo, placeholder: 'username', priority: 'secondary'},
+    {name: t`GitHub`, field: 'github_handle', icon: IconBrandGithub, placeholder: t`username`, priority: 'secondary'},
+    {name: t`Vimeo`, field: 'vimeo_handle', icon: IconBrandVimeo, placeholder: t`username`, priority: 'secondary'},
+    {name: t`VK`, field: 'vk_handle', icon: IconBrandVk, placeholder: t`username`, priority: 'secondary'},
+    {name: t`Weibo`, field: 'weibo_handle', icon: IconBrandWeibo, placeholder: t`username`, priority: 'secondary'},
 ];
 
 export const SocialLinks = () => {

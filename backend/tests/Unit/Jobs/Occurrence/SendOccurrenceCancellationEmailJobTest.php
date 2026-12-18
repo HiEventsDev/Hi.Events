@@ -108,6 +108,32 @@ class SendOccurrenceCancellationEmailJobTest extends TestCase
         $this->assertContains('bob@example.com', $emailsSent);
     }
 
+    public function test_each_attendee_gets_the_email_built_in_their_own_language(): void
+    {
+        $this->setupCommon([101, 102], [
+            $this->makeAttendee('alice@example.com', 'es'),
+            $this->makeAttendee('bob@example.com', 'de'),
+        ]);
+
+        $builtIn = [];
+        $mailBuilderService = Mockery::mock(MailBuilderService::class);
+        $mailBuilderService->shouldReceive('buildOccurrenceCancellationMail')
+            ->andReturnUsing(function (...$arguments) use (&$builtIn) {
+                $builtIn[] = $arguments['locale'] ?? $arguments[5] ?? null;
+
+                return Mockery::mock(OccurrenceCancellationMail::class);
+            });
+        $pendingMail = Mockery::mock(PendingMail::class);
+        $pendingMail->shouldReceive('locale')->andReturnSelf();
+        $pendingMail->shouldReceive('send');
+        $this->mailer->shouldReceive('to')->andReturn($pendingMail);
+
+        $job = new SendOccurrenceCancellationEmailJob(1, 10, [101, 102]);
+        $job->handle($this->eventRepository, $this->occurrenceRepository, $this->attendeeRepository, $this->mailer, $mailBuilderService);
+
+        $this->assertSame(['es', 'de'], $builtIn);
+    }
+
     public function test_handle_deduplicates_by_email(): void
     {
         $this->setupCommon([101, 102], [

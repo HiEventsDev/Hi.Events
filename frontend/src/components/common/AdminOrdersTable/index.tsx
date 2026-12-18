@@ -8,6 +8,7 @@ import {TanStackTable, TanStackTableColumn} from "../TanStackTable";
 import {CellText, IdentityCell} from "../TanStackTable/cells.tsx";
 import {sortableHeader, TableSort} from "../TanStackTable/sorting.tsx";
 import {StatusBadge, StatusTone} from "../StatusBadge";
+import {getOrderStatusLabel} from "../OrderStatusBadge";
 import tableStyles from "../../../styles/admin-table.module.scss";
 
 interface AdminOrdersTableProps {
@@ -75,7 +76,7 @@ const AdminOrdersTable = ({orders, sort}: AdminOrdersTableProps) => {
             id: 'status',
             header: t`Status`,
             cell: ({row: {original: order}}) => (
-                <StatusBadge tone={STATUS_TONES[order.status.toUpperCase()] ?? 'neutral'}>{order.status}</StatusBadge>
+                <StatusBadge tone={STATUS_TONES[order.status.toUpperCase()] ?? 'neutral'}>{getOrderStatusLabel(order.status.toUpperCase())}</StatusBadge>
             ),
         },
         {

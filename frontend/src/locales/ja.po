@@ -270,7 +270,7 @@ msgstr "{0}件がバウンス"
 msgid "{0} bounced, {1} marked as spam"
 msgstr "{0}件バウンス、{1}件スパム報告"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:83
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:85
 msgid "{0} can sign in with their password"
 msgstr "{0}はパスワードでサインインできます"
 
@@ -338,12 +338,16 @@ msgstr "残り{0}"
 msgid "{0} left today"
 msgstr "本日あと{0}回"
 
+#: src/components/common/ErrorDisplay/index.tsx:42
+#: src/components/common/GenericErrorPage/index.tsx:52
+#: src/components/common/Header/index.tsx:17
 #: src/components/layouts/AppLayout/Sidebar/index.tsx:117
+#: src/components/layouts/AppLayout/Topbar/index.tsx:45
 #: src/components/layouts/AuthLayout/AuthShell.tsx:168
 msgid "{0} logo"
 msgstr "{0}のロゴ"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:82
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:84
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0}は今後{providerName}でサインインする必要があります"
 
@@ -493,9 +497,9 @@ msgstr "{0}〜{1}"
 msgid "{0} wants to give you a ticket for {1}."
 msgstr "{0}さんが{1}のチケットを譲ろうとしています。"
 
-#: src/components/routes/oauth/Connect/index.tsx:89
-msgid "{0} wants to use your Hi.Events account {1}. It will act as you, with the access you choose below."
-msgstr "{0} があなたの Hi.Events アカウント {1} を使用しようとしています。以下で選択したアクセス権で、あなたとして操作します。"
+#: src/components/routes/oauth/Connect/index.tsx:91
+msgid "{0} wants to use your {appName} account {1}. It will act as you, with the access you choose below."
+msgstr "{0} があなたの {appName} アカウント {1} を使用しようとしています。以下で選択したアクセス権で、あなたとして操作します。"
 
 #: src/components/routes/settings/Security/SignInMethods.tsx:139
 msgid "{0} was disconnected."
@@ -517,9 +521,22 @@ msgstr "{alternativeAddress}はバウンスしていません。このアドレ�
 msgid "{amount} estimated"
 msgstr "見込み {amount}"
 
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:80
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:122
+msgid "{appName} fee"
+msgstr "{appName}手数料"
+
+#: src/components/routes/oauth/Connect/index.tsx:112
+msgid "{appName} hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
+msgstr "このアプリは {appName} による確認を受けていません。ご自身で接続を開始し、信頼できる場合にのみ続行してください。"
+
 #: src/components/common/CheckIn/CheckInInfoModal.tsx:101
 msgid "{appName} logo"
 msgstr "{appName}のロゴ"
+
+#: src/components/routes/organizer/Reports/index.tsx:75
+msgid "{appName} platform fees and the VAT charged on them, payment by payment."
+msgstr "{appName}のプラットフォーム手数料と、それに課されたVAT（支払いごと）。"
 
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:19
 msgid "{appName} recovery codes"
@@ -679,7 +696,7 @@ msgstr "{diffMin}分前"
 msgid "{diffSec}s ago"
 msgstr "{diffSec}秒前"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:127
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:129
 msgid "{enforcedCount, plural, one {# member will need to sign in with {providerName}.} other {# members will need to sign in with {providerName}.}}"
 msgstr "{enforcedCount, plural, other {#人のメンバーは{providerName}でサインインする必要があります。}}"
 
@@ -924,7 +941,7 @@ msgstr "{organizerCount, plural, other {#件の主催者}}"
 msgid "{organizerName} can send marketing emails to {email} again. You can unsubscribe at any time from the link in their emails."
 msgstr "{organizerName}は再び{email}にマーケティングメールを送信できます。メール内のリンクからいつでも配信停止できます。"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:132
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:134
 msgid "{outsideDomainCount, plural, one {# member outside your verified domains keeps their current sign-in.} other {# members outside your verified domains keep their current sign-in.}}"
 msgstr "{outsideDomainCount, plural, other {確認済みドメイン外の#人のメンバーは、現在のサインイン方法のままです。}}"
 
@@ -1177,15 +1194,15 @@ msgstr "+ 手数料・税金{formattedAmount}"
 msgid "+ {formattedAmount} tax"
 msgstr "+ 税金{formattedAmount}"
 
-#: src/components/modals/CreateEventModal/index.tsx:449
+#: src/components/modals/CreateEventModal/index.tsx:450
 msgid "+ Category"
 msgstr "+ カテゴリー"
 
-#: src/components/modals/CreateEventModal/index.tsx:460
+#: src/components/modals/CreateEventModal/index.tsx:461
 msgid "+ Description"
 msgstr "+ 説明"
 
-#: src/components/modals/CreateEventModal/index.tsx:401
+#: src/components/modals/CreateEventModal/index.tsx:402
 msgid "+ End time"
 msgstr "+ 終了時刻"
 
@@ -1481,7 +1498,7 @@ msgstr "主催者が有料チケットを作成するか Stripe の接続を開�
 msgid "25 places per date, plus 30 T-shirts across the whole run."
 msgstr "1日程あたり25席、全公演を通じてTシャツ30枚。"
 
-#: src/components/common/AdminUsersTable/index.tsx:168
+#: src/components/common/AdminUsersTable/index.tsx:169
 msgid "2FA on"
 msgstr "2FAオン"
 
@@ -1678,6 +1695,7 @@ msgid "Abandon this sale? A card payment waiting on the reader is cancelled, and
 msgstr "この販売を中止しますか？リーダーで待機中のカード決済はキャンセルされ、チケットと座席は解放されます。"
 
 #: src/components/common/OrdersTable/index.tsx:53
+#: src/components/common/OrderStatusBadge/index.tsx:21
 msgid "Abandoned"
 msgstr "中止済み"
 
@@ -1692,6 +1710,7 @@ msgstr "チェックアウト中断"
 
 #: src/components/layouts/EventHomepage/index.tsx:205
 #: src/components/layouts/OrganizerHomepage/index.tsx:211
+#: src/components/modals/AboutModal/index.tsx:13
 #: src/components/widget/WidgetSections/index.tsx:90
 #: src/utilites/homepageSections.ts:21
 msgid "About"
@@ -1700,6 +1719,10 @@ msgstr "概要"
 #: src/components/layouts/EventHomepage/Lineup/LineupGrid.tsx:46
 msgid "About {name}"
 msgstr "{name} について"
+
+#: src/components/common/GlobalMenu/index.tsx:96
+msgid "About & Support"
+msgstr "概要とサポート"
 
 #: src/ee/seating/components/SeatPicker/SeatPrices.tsx:166
 msgid "About the tickets"
@@ -1742,11 +1765,11 @@ msgstr "チケットを受け取る"
 msgid "Accepting makes this ticket yours. The sender's copy stops working straight away. Accept before {0}."
 msgstr "承諾するとこのチケットはあなたのものになります。送信者のチケットはすぐに使えなくなります。{0}までに承諾してください。"
 
-#: src/components/common/TeamAccessFields/index.tsx:205
-#: src/components/common/TeamAccessFields/index.tsx:207
+#: src/components/common/TeamAccessFields/index.tsx:209
+#: src/components/common/TeamAccessFields/index.tsx:211
 #: src/components/common/TeamAccessPanel/index.tsx:118
 #: src/components/forms/ProductForm/index.tsx:611
-#: src/components/routes/oauth/Connect/index.tsx:117
+#: src/components/routes/oauth/Connect/index.tsx:119
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:237
 #: src/components/routes/settings/Team/index.tsx:218
 #: src/components/routes/settings/Team/MemberRow.tsx:141
@@ -1777,13 +1800,13 @@ msgstr "バリアフリー対応"
 msgid "Accessible"
 msgstr "バリアフリー対応"
 
-#: src/components/common/AdminOrdersTable/index.tsx:37
+#: src/components/common/AdminOrdersTable/index.tsx:38
 #: src/components/layouts/SettingsLayout/index.tsx:64
 #: src/components/routes/admin/Dashboard/index.tsx:66
 #: src/components/routes/admin/Dashboard/index.tsx:78
-#: src/components/routes/admin/DeletionRequests/index.tsx:80
-#: src/components/routes/admin/Messages/index.tsx:159
-#: src/components/routes/admin/Messages/index.tsx:329
+#: src/components/routes/admin/DeletionRequests/index.tsx:93
+#: src/components/routes/admin/Messages/index.tsx:160
+#: src/components/routes/admin/Messages/index.tsx:330
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:45
 #: src/components/routes/admin/SpamEvents/index.tsx:155
 #: src/components/routes/admin/SpamEvents/index.tsx:338
@@ -1799,7 +1822,7 @@ msgstr "アカウント · {0}"
 msgid "Account · {0} · {1}"
 msgstr "アカウント · {0} · {1}"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:83
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:84
 msgid "Account deletion cancelled"
 msgstr "アカウントの削除をキャンセルしました"
 
@@ -1812,24 +1835,24 @@ msgid "Account deletion is blocked"
 msgstr "アカウントの削除はブロックされています"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:28
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:75
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:76
 msgid "Account deletion queued"
 msgstr "アカウントの削除をキューに追加しました"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:168
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:169
 msgid "Account Information"
 msgstr "アカウント情報"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:65
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:66
 msgid "Account marked as verified"
 msgstr "アカウントを認証済みにしました"
 
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:183
-#: src/components/routes/settings/Account/index.tsx:77
+#: src/components/routes/settings/Account/index.tsx:75
 msgid "Account name"
 msgstr "アカウント名"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:134
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:135
 msgid "Account not found"
 msgstr "アカウントが見つかりません"
 
@@ -1841,7 +1864,7 @@ msgstr "アカウントはまだ信頼されていません"
 msgid "Account overrides ({overrideCount})"
 msgstr "アカウントの上書き設定（{overrideCount}）"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:108
+#: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Account owner"
 msgstr "アカウント所有者"
 
@@ -1857,15 +1880,15 @@ msgstr "アカウント設定"
 msgid "Account suspended"
 msgstr "アカウントを停止しました"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:98
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:99
 msgid "Account unsuspended"
 msgstr "アカウントの停止を解除しました"
 
-#: src/components/routes/settings/Account/index.tsx:59
+#: src/components/routes/settings/Account/index.tsx:57
 msgid "Account updated successfully"
 msgstr "アカウントを更新しました"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:66
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:67
 msgid "Account verification revoked"
 msgstr "アカウントの認証を取り消しました"
 
@@ -1877,7 +1900,7 @@ msgstr "アカウントの最初のキャンペーン"
 msgid "accounts"
 msgstr "アカウント"
 
-#: src/components/common/AdminUsersTable/index.tsx:139
+#: src/components/common/AdminUsersTable/index.tsx:140
 #: src/components/layouts/Admin/index.tsx:26
 #: src/components/routes/admin/Accounts/index.tsx:58
 #: src/components/routes/admin/Attribution/index.tsx:104
@@ -1909,8 +1932,8 @@ msgid "Action Required: VAT Information Needed"
 msgstr "対応が必要です：VAT情報が必要です"
 
 #: src/components/common/ActionMenu/index.tsx:36
-#: src/components/common/AdminEventsTable/index.tsx:99
-#: src/components/common/AdminEventsTable/index.tsx:104
+#: src/components/common/AdminEventsTable/index.tsx:114
+#: src/components/common/AdminEventsTable/index.tsx:119
 #: src/components/common/AffiliateTable/index.tsx:134
 #: src/components/common/AffiliateTable/index.tsx:142
 #: src/components/common/AttendeeTable/index.tsx:328
@@ -1935,11 +1958,11 @@ msgstr "対応が必要です：VAT情報が必要です"
 #: src/components/modals/OfferWaitlistModal/index.tsx:215
 #: src/components/routes/admin/Announcements/index.tsx:171
 #: src/components/routes/admin/Announcements/index.tsx:176
-#: src/components/routes/admin/DeletionRequests/index.tsx:140
+#: src/components/routes/admin/DeletionRequests/index.tsx:153
 #: src/components/routes/admin/FailedJobs/index.tsx:148
 #: src/components/routes/admin/FailedJobs/index.tsx:153
-#: src/components/routes/admin/Messages/index.tsx:209
-#: src/components/routes/admin/Messages/index.tsx:229
+#: src/components/routes/admin/Messages/index.tsx:210
+#: src/components/routes/admin/Messages/index.tsx:230
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:81
 #: src/components/routes/admin/SpamEvents/index.tsx:180
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:187
@@ -2121,7 +2144,7 @@ msgstr "タイトルを追加するか、ラインナップから出演者を選
 msgid "Add a tracking link"
 msgstr "トラッキングリンクを追加"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:96
+#: src/components/common/WidgetEditor/InstallPanel.tsx:97
 msgid "Add after the embed code"
 msgstr "埋め込みコードの後に追加"
 
@@ -2371,7 +2394,7 @@ msgstr "それでもこの参加者を追加する（定員を超過）"
 msgid "Add this event to your calendar"
 msgstr "このイベントをカレンダーに追加"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:76
+#: src/components/common/WidgetEditor/InstallPanel.tsx:77
 msgid "Add this to your site's <head>"
 msgstr "これをサイトの<head>に追加"
 
@@ -2417,11 +2440,11 @@ msgstr "新しい商品に自動的に追加"
 msgid "Add to order"
 msgstr "注文に追加"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:38
+#: src/components/common/WidgetEditor/InstallPanel.tsx:39
 msgid "Add to your site"
 msgstr "サイトに追加"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:173
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:174
 msgid "Add tracking pixels to your public event pages and organizer homepage. A cookie consent banner will be shown to visitors when tracking is active."
 msgstr "公開イベントページと主催者ホームページにトラッキングピクセルを追加します。トラッキングが有効な場合、訪問者にCookie同意バナーが表示されます。"
 
@@ -2545,9 +2568,9 @@ msgid "Adds the form under your upcoming events"
 msgstr "今後のイベントの下にフォームを追加します"
 
 #: src/components/common/TeamAccessFields/index.tsx:32
-#: src/components/common/TeamAccessFields/index.tsx:90
+#: src/components/common/TeamAccessFields/index.tsx:94
 #: src/components/layouts/Admin/index.tsx:24
-#: src/components/routes/admin/DeletionRequests/index.tsx:108
+#: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Admin"
 msgstr "管理者"
 
@@ -2565,6 +2588,11 @@ msgstr "管理ダッシュボード"
 #: src/components/routes/settings/Team/index.tsx:165
 msgid "Admins"
 msgstr "管理者"
+
+#: src/components/layouts/AuthLayout/AuthShell.tsx:65
+#: src/components/layouts/AuthLayout/AuthShell.tsx:87
+msgid "Admit One"
+msgstr "1名入場"
 
 #: src/components/forms/ProductForm/index.tsx:234
 msgid "Admits attendees to your event"
@@ -2611,6 +2639,11 @@ msgstr "アフィリエイト経由の売上は追跡されません。これに
 #: src/components/modals/EditAffiliateModal/index.tsx:63
 msgid "Affiliate updated successfully"
 msgstr "アフィリエイトを更新しました"
+
+#: src/components/routes/event/Affiliates/index.tsx:38
+msgctxt "Export file name"
+msgid "affiliates"
+msgstr "affiliates"
 
 #: src/components/layouts/Event/index.tsx:148
 #: src/components/modals/DuplicateEventModal/index.tsx:126
@@ -2688,6 +2721,22 @@ msgstr "上下中央揃え"
 msgid "Align right"
 msgstr "右揃え"
 
+#: src/components/common/Editor/Editor.tsx:56
+msgid "Align text: center"
+msgstr "中央揃え"
+
+#: src/components/common/Editor/Editor.tsx:58
+msgid "Align text: justify"
+msgstr "両端揃え"
+
+#: src/components/common/Editor/Editor.tsx:55
+msgid "Align text: left"
+msgstr "左揃え"
+
+#: src/components/common/Editor/Editor.tsx:57
+msgid "Align text: right"
+msgstr "右揃え"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:157
 msgid "Align top"
 msgstr "上揃え"
@@ -2698,7 +2747,7 @@ msgstr "すべて"
 
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:135
 #: src/components/modals/ProductPurchasesModal/index.tsx:250
-#: src/components/routes/admin/DeletionRequests/index.tsx:193
+#: src/components/routes/admin/DeletionRequests/index.tsx:206
 #: src/components/routes/event/OccurrencesTab/index.tsx:522
 #: src/components/routes/event/Resale/index.tsx:97
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:88
@@ -2738,7 +2787,7 @@ msgstr "すべての変更を保存しました"
 msgid "All contacts"
 msgstr "すべての連絡先"
 
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:80
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:97
 msgid "All currencies"
 msgstr "すべての通貨"
 
@@ -2772,7 +2821,7 @@ msgstr "すべての日"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:180
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:128
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:130
 msgid "All events"
 msgstr "すべてのイベント"
 
@@ -2842,7 +2891,7 @@ msgstr "すべてのチケット"
 
 #: src/components/routes/admin/Attribution/index.tsx:82
 #: src/components/routes/event/Reports/EventReport.tsx:66
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:87
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:104
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:66
 msgid "All time"
 msgstr "全期間"
@@ -3021,8 +3070,8 @@ msgstr "お支払い金額"
 msgid "Amount off"
 msgstr "割引額"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:77
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:79
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:121
 msgid "Amount paid"
 msgstr "支払額"
 
@@ -3038,7 +3087,7 @@ msgstr "預かり金額"
 msgid "An account with this email already exists. Sign in instead."
 msgstr "このメールアドレスのアカウントはすでに存在します。サインインしてください。"
 
-#: src/components/routes/oauth/Connect/index.tsx:18
+#: src/components/routes/oauth/Connect/index.tsx:19
 msgid "an app on this computer"
 msgstr "このコンピューター上のアプリ"
 
@@ -3054,7 +3103,7 @@ msgstr "空のメッセージから自由に書き始められます。"
 msgid "An empty plan. Draw your own rows, tables and standing areas."
 msgstr "空のプランです。行、テーブル、立ち見エリアを自由に描画できます。"
 
-#: src/mutations/useExportAnswers.ts:45
+#: src/mutations/useExportAnswers.ts:47
 msgid "An error occurred while checking export status."
 msgstr "エクスポートの状況の確認中にエラーが発生しました。"
 
@@ -3082,7 +3131,7 @@ msgstr "イベントページに表示するこのカテゴリーの任意の説
 msgid "An optional message to display on the highlighted product, e.g. \"Selling fast 🔥\" or \"Best value\""
 msgstr "ハイライトされた商品に表示する任意のメッセージ。例：\"もうすぐ完売 🔥\" や \"一番お得\""
 
-#: src/components/common/TeamAccessFields/index.tsx:235
+#: src/components/common/TeamAccessFields/index.tsx:239
 msgid "An organizer gives access to all of its events, including new ones."
 msgstr "主催者を選ぶと、新しいイベントを含むそのすべてのイベントにアクセスできます。"
 
@@ -3131,7 +3180,7 @@ msgstr "お知らせを更新しました"
 msgid "Announcements"
 msgstr "お知らせ"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:129
+#: src/components/routes/admin/DeletionRequests/index.tsx:142
 msgid "Anonymize"
 msgstr "匿名化"
 
@@ -3167,6 +3216,11 @@ msgstr "注文者が回答します。"
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:238
 msgid "Answered once for every ticket in the order."
 msgstr "注文内のチケットごとに1回回答します。"
+
+#: src/mutations/useExportAnswers.ts:35
+msgctxt "Export file name"
+msgid "answers"
+msgstr "answers"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:246
 msgid "Answers"
@@ -3362,12 +3416,12 @@ msgstr "承認して送信予約"
 msgid "Approve and send"
 msgstr "承認して送信"
 
-#: src/components/routes/admin/Messages/index.tsx:214
-#: src/components/routes/admin/Messages/index.tsx:218
+#: src/components/routes/admin/Messages/index.tsx:215
+#: src/components/routes/admin/Messages/index.tsx:219
 msgid "Approve Message"
 msgstr "メッセージを承認"
 
-#: src/components/routes/admin/Messages/index.tsx:29
+#: src/components/routes/admin/Messages/index.tsx:30
 msgid "Approved automatically"
 msgstr "自動承認済み"
 
@@ -3402,7 +3456,9 @@ msgstr "このイベントをアーカイブして、一般公開から非表示
 msgid "Archive this organizer. This will also archive all events belonging to this organizer."
 msgstr "この主催者をアーカイブします。この主催者に属するすべてのイベントもアーカイブされます。"
 
+#: src/components/common/AdminEventsTable/index.tsx:35
 #: src/components/common/EventsStatusControl/index.tsx:33
+#: src/components/common/EventStatusBadge/index.tsx:33
 #: src/components/modals/SwitchOrganizerModal/index.tsx:67
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:12
 #: src/components/routes/settings/Organizers/index.tsx:21
@@ -3712,7 +3768,7 @@ msgstr "別のプランを割り当てる"
 msgid "Assign plan"
 msgstr "プランを割り当てる"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:253
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:254
 msgid "Assigned Tier"
 msgstr "割り当てられたティア"
 
@@ -3844,11 +3900,16 @@ msgstr "参加者を更新しました"
 msgid "Attendee's ticket not included in this list"
 msgstr "参加者のチケットはこのリストに含まれていません"
 
+#: src/components/routes/event/attendees.tsx:156
+msgctxt "Export file name"
+msgid "attendees"
+msgstr "attendees"
+
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:194
 msgid "attendees"
 msgstr "参加者"
 
-#: src/components/common/AdminEventsTable/index.tsx:76
+#: src/components/common/AdminEventsTable/index.tsx:91
 #: src/components/common/EventCard/index.tsx:135
 #: src/components/common/EventsTable/index.tsx:166
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:60
@@ -3859,8 +3920,8 @@ msgstr "参加者"
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
 #: src/components/modals/ManageOrderModal/index.tsx:356
 #: src/components/routes/admin/Dashboard/index.tsx:285
-#: src/components/routes/admin/Messages/index.tsx:130
-#: src/components/routes/admin/Messages/index.tsx:285
+#: src/components/routes/admin/Messages/index.tsx:131
+#: src/components/routes/admin/Messages/index.tsx:286
 #: src/components/routes/event/attendees.tsx:206
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:61
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:65
@@ -3873,7 +3934,7 @@ msgstr "参加者"
 msgid "Attendees"
 msgstr "参加者"
 
-#: src/components/routes/organizer/Reports/index.tsx:66
+#: src/components/routes/organizer/Reports/index.tsx:68
 msgid "Attendees and check-ins for every event, across all time."
 msgstr "全期間の各イベントの参加者とチェックイン。"
 
@@ -3984,8 +4045,8 @@ msgstr "キャンセル待ちを自動処理"
 msgid "Automated"
 msgstr "自動"
 
-#: src/components/routes/admin/Messages/index.tsx:38
-#: src/components/routes/admin/Messages/index.tsx:184
+#: src/components/routes/admin/Messages/index.tsx:39
+#: src/components/routes/admin/Messages/index.tsx:185
 msgid "Automatic check"
 msgstr "自動チェック"
 
@@ -4123,7 +4184,7 @@ msgstr "Awesome Organizer Ltd."
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:52
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:82
 #: src/components/layouts/SettingsLayout/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:252
+#: src/components/modals/CreateEventModal/index.tsx:253
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:151
 #: src/ee/box-office/components/layouts/BoxOffice/AttendeeQuestionsStage.tsx:118
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:55
@@ -4133,7 +4194,7 @@ msgstr "Awesome Organizer Ltd."
 msgid "Back"
 msgstr "戻る"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:156
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:157
 msgid "Back to Accounts"
 msgstr "アカウントに戻る"
 
@@ -4389,6 +4450,10 @@ msgstr "本文"
 msgid "Body is required"
 msgstr "本文は必須です"
 
+#: src/components/common/Editor/Editor.tsx:42
+msgid "Bold"
+msgstr "太字"
+
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:397
 msgid "Booked"
@@ -4584,6 +4649,10 @@ msgstr "日付を一括編集"
 msgid "Bulk update failed."
 msgstr "一括更新に失敗しました。"
 
+#: src/components/common/Editor/Editor.tsx:51
+msgid "Bullet list"
+msgstr "箇条書き"
+
 #: src/constants/eventCategories.ts:26
 msgid "Business"
 msgstr "ビジネス"
@@ -4705,7 +4774,7 @@ msgstr "{user}による"
 msgid "By a team member"
 msgstr "チームメンバーによる"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:219
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:220
 msgid "By adding tracking pixels, you acknowledge that you and this platform are joint controllers of the data collected. You are responsible for ensuring you have a lawful basis for this processing under applicable privacy laws (GDPR, CCPA, etc.)."
 msgstr "トラッキングピクセルを追加すると、収集されるデータについて、お客様と本プラットフォームが共同管理者となることに同意したものとみなされます。適用されるプライバシー法（GDPR、CCPAなど）に基づき、この処理の適法な根拠を確保する責任はお客様にあります。"
 
@@ -4832,15 +4901,15 @@ msgstr "このリストの全員はキャンペーンの送信対象外です。
 msgid "Campaigns you already made from it aren't affected."
 msgstr "このテンプレートから作成済みのキャンペーンには影響しません。"
 
-#: src/components/common/TeamAccessFields/index.tsx:263
+#: src/components/common/TeamAccessFields/index.tsx:267
 msgid "Can issue refunds"
 msgstr "返金を行える"
 
-#: src/components/common/TeamAccessFields/index.tsx:104
+#: src/components/common/TeamAccessFields/index.tsx:108
 msgid "Can see events, orders and attendees but can't change anything."
 msgstr "イベント、注文、参加者を閲覧できますが、変更はできません。"
 
-#: src/components/common/TeamAccessFields/index.tsx:255
+#: src/components/common/TeamAccessFields/index.tsx:259
 #: src/components/routes/settings/Team/MemberRow.tsx:70
 msgid "Can see financials"
 msgstr "財務情報を閲覧できる"
@@ -4877,6 +4946,7 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/components/common/ConfirmIdentity/ConfirmIdentityModal.tsx:58
 #: src/components/common/ContactOrganizerModal/index.tsx:107
 #: src/components/common/Editor/Controls/InsertButtonControl/index.tsx:61
+#: src/components/common/Editor/Editor.tsx:63
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:130
 #: src/components/common/LocationPicker/index.tsx:352
 #: src/components/common/PromoCodeTable/index.tsx:47
@@ -4892,7 +4962,7 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/components/modals/CreateAttendeeModal/index.tsx:335
 #: src/components/modals/CreateCapacityAssignmentModal/index.tsx:75
 #: src/components/modals/CreateCheckInListModal/index.tsx:104
-#: src/components/modals/CreateEventModal/index.tsx:486
+#: src/components/modals/CreateEventModal/index.tsx:487
 #: src/components/modals/CreateOrganizerModal/index.tsx:66
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:89
 #: src/components/modals/CreateProductCategoryModal/index.tsx:56
@@ -4919,7 +4989,7 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:65
 #: src/components/routes/admin/Announcements/index.tsx:510
 #: src/components/routes/admin/Configurations/index.tsx:269
-#: src/components/routes/admin/DeletionRequests/index.tsx:150
+#: src/components/routes/admin/DeletionRequests/index.tsx:163
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -4933,7 +5003,7 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:62
-#: src/components/routes/oauth/Connect/index.tsx:166
+#: src/components/routes/oauth/Connect/index.tsx:168
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:67
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:106
@@ -4968,7 +5038,7 @@ msgstr "認証アプリまたはリカバリーコードを使用できません
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:108
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:182
 #: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
@@ -5003,13 +5073,13 @@ msgid "Cancel Date"
 msgstr "日付をキャンセル"
 
 #: src/components/common/PendingDeletionBanner/index.tsx:39
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:470
-#: src/components/routes/admin/DeletionRequests/index.tsx:237
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:471
+#: src/components/routes/admin/DeletionRequests/index.tsx:250
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:101
 msgid "Cancel deletion"
 msgstr "削除をキャンセル"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:218
+#: src/components/routes/admin/DeletionRequests/index.tsx:231
 msgid "Cancel deletion request"
 msgstr "削除リクエストをキャンセル"
 
@@ -5029,7 +5099,7 @@ msgstr "注文をキャンセル"
 msgid "Cancel Order {0}"
 msgstr "注文{0}をキャンセル"
 
-#: src/components/routes/settings/Account/index.tsx:112
+#: src/components/routes/settings/Account/index.tsx:110
 msgid "Cancel the account deletion to make changes."
 msgstr "変更するには、アカウントの削除をキャンセルしてください。"
 
@@ -5067,8 +5137,9 @@ msgstr "キャンセルすると、この注文に関連するすべての参加
 #: src/components/modals/ProductPurchasesModal/index.tsx:75
 #: src/components/modals/ProductPurchasesModal/index.tsx:210
 #: src/components/modals/ProductPurchasesModal/index.tsx:249
-#: src/components/routes/admin/DeletionRequests/index.tsx:192
-#: src/components/routes/admin/Messages/index.tsx:272
+#: src/components/routes/admin/DeletionRequests/index.tsx:29
+#: src/components/routes/admin/DeletionRequests/index.tsx:205
+#: src/components/routes/admin/Messages/index.tsx:273
 #: src/components/routes/event/attendees.tsx:30
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:219
 #: src/components/routes/event/orders.tsx:31
@@ -5208,7 +5279,7 @@ msgid "Categories reordered successfully."
 msgstr "カテゴリーの並び替えが完了しました。"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
-#: src/components/modals/CreateEventModal/index.tsx:450
+#: src/components/modals/CreateEventModal/index.tsx:451
 #: src/components/routes/event/products.tsx:151
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
 #: src/components/routes/welcome/FirstEventStep.tsx:245
@@ -5338,6 +5409,14 @@ msgstr "会場の座席マップからの変更"
 msgid "Changes saved"
 msgstr "変更を保存しました"
 
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:65
+msgid "channel"
+msgstr "チャンネル"
+
+#: src/components/common/Editor/Editor.tsx:138
+msgid "Character limit exceeded: {htmlLength}/{maxLength}"
+msgstr "文字数の上限を超えています: {htmlLength}/{maxLength}"
+
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:28
 msgid "Charge"
 msgstr "請求"
@@ -5465,6 +5544,11 @@ msgstr "受信トレイをご確認ください！このメールアドレスに
 msgid "Check your name and we'll create your account."
 msgstr "お名前を確認してください。アカウントを作成します。"
 
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:31
+msgctxt "Export file name"
+msgid "check_in_summary"
+msgstr "check_in_summary"
+
 #: src/components/layouts/CheckIn/index.tsx:167
 msgid "Check-in"
 msgstr "チェックイン"
@@ -5527,6 +5611,10 @@ msgstr "チェックインリストは有効ではありません"
 msgid "Check-in list not found"
 msgstr "チェックインリストが見つかりません"
 
+#: src/components/layouts/CheckIn/index.tsx:146
+msgid "Check-in list will activate in"
+msgstr "チェックインリストの有効化まで"
+
 #: src/components/modals/DuplicateEventModal/index.tsx:137
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:41
 msgid "Check-in lists"
@@ -5565,7 +5653,7 @@ msgstr "チェックイン状況"
 msgid "Check-In URL copied to clipboard"
 msgstr "チェックインURLをクリップボードにコピーしました"
 
-#: src/components/routes/organizer/Reports/index.tsx:65
+#: src/components/routes/organizer/Reports/index.tsx:67
 #: src/ee/crm/components/ContactDrawer/index.tsx:177
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:63
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:143
@@ -5586,7 +5674,7 @@ msgstr "チェックボックス"
 msgid "Checked"
 msgstr "チェック済み"
 
-#: src/components/routes/admin/Messages/index.tsx:48
+#: src/components/routes/admin/Messages/index.tsx:49
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:107
 msgid "Checked {checked}, {confidence}% confident."
 msgstr "{checked}にチェック済み、確信度{confidence}%。"
@@ -5807,7 +5895,7 @@ msgstr "「Code」を選択し、下のコードを貼り付けて「Update」�
 msgid "Choose dates"
 msgstr "日付を選択"
 
-#: src/components/modals/CreateEventModal/index.tsx:270
+#: src/components/modals/CreateEventModal/index.tsx:271
 msgid "Choose organizer"
 msgstr "主催者を選択"
 
@@ -5905,10 +5993,18 @@ msgstr "クリア"
 msgid "Clear all"
 msgstr "すべて解除"
 
+#: src/components/common/Editor/Editor.tsx:64
+msgid "Clear color"
+msgstr "色をクリア"
+
 #: src/ee/crm/components/routes/AudienceContacts/ContactFilters.tsx:40
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:308
 msgid "Clear filter"
 msgstr "フィルターをクリア"
+
+#: src/components/common/Editor/Editor.tsx:45
+msgid "Clear formatting"
+msgstr "書式のクリア"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:477
 msgid "Clear location — fall back to the event default"
@@ -5971,6 +6067,10 @@ msgstr "クリックしてテーブルを配置します。椅子の数と形は
 msgid "Click to reopen for new sales"
 msgstr "クリックして新規販売を再開"
 
+#: src/components/common/ImageUploadDropzone/index.tsx:180
+msgid "Click to upload"
+msgstr "クリックしてアップロード"
+
 #: src/components/common/AttendeeTable/index.tsx:181
 msgid "Click to view notes"
 msgstr "クリックしてメモを表示"
@@ -6014,9 +6114,9 @@ msgstr "閉じる"
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:56
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:86
 #: src/components/layouts/EventHomepage/Sections/GallerySection.tsx:122
-#: src/components/modals/CreateEventModal/index.tsx:289
-#: src/components/modals/JoinWaitlistModal/index.tsx:117
-#: src/components/modals/JoinWaitlistModal/index.tsx:144
+#: src/components/modals/CreateEventModal/index.tsx:290
+#: src/components/modals/JoinWaitlistModal/index.tsx:118
+#: src/components/modals/JoinWaitlistModal/index.tsx:145
 #: src/components/modals/RefundOrderModal/index.tsx:172
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:892
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1245
@@ -6101,7 +6201,7 @@ msgstr "コードは20文字以内にしてください"
 msgid "Code of conduct"
 msgstr "行動規範"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:81
+#: src/components/common/WidgetEditor/InstallPanel.tsx:82
 msgid "Code to paste"
 msgstr "貼り付けるコード"
 
@@ -6133,6 +6233,14 @@ msgstr "色"
 #: src/components/common/ThemeColorControls/index.tsx:133
 msgid "Color Mode"
 msgstr "カラーモード"
+
+#: src/components/common/Editor/Editor.tsx:66
+msgid "Color palette"
+msgstr "カラーパレット"
+
+#: src/components/common/Editor/Editor.tsx:65
+msgid "Color picker"
+msgstr "カラーピッカー"
 
 #: src/ee/seating/components/SeatMapDesigner/BandsPanel.tsx:29
 msgid "Colour for {0}"
@@ -6244,7 +6352,8 @@ msgstr "お支払いを完了してチケットを確保してください。"
 #: src/components/common/OrdersTable/index.tsx:49
 #: src/components/common/OrderStatusBadge/index.tsx:8
 #: src/components/modals/SendMessageModal/index.tsx:482
-#: src/components/routes/admin/DeletionRequests/index.tsx:191
+#: src/components/routes/admin/DeletionRequests/index.tsx:31
+#: src/components/routes/admin/DeletionRequests/index.tsx:204
 #: src/components/routes/event/orders.tsx:30
 #: src/components/routes/my-tickets/index.tsx:38
 msgid "Completed"
@@ -6442,8 +6551,8 @@ msgstr "おめでとうございます！イベントが一般に公開されま
 msgid "Connect"
 msgstr "接続"
 
-#: src/components/routes/oauth/Connect/index.tsx:88
-#: src/components/routes/oauth/Connect/index.tsx:153
+#: src/components/routes/oauth/Connect/index.tsx:90
+#: src/components/routes/oauth/Connect/index.tsx:155
 #: src/components/routes/settings/Security/SignInMethods.tsx:246
 msgid "Connect {0}"
 msgstr "{0} を接続"
@@ -6600,6 +6709,12 @@ msgstr "連絡先を復元しました"
 msgid "Contact your account administrator or our support team. Once they've confirmed it's you, they can reset two-factor authentication so you can sign in with your password and set it up again."
 msgstr "アカウント管理者またはサポートチームにお問い合わせください。ご本人確認が取れ次第、二要素認証をリセットしてもらえるため、パスワードでサインインして再設定できます。"
 
+#: src/ee/crm/mutations/useCrmBulkMutations.ts:47
+#: src/ee/crm/mutations/useExportCrmContacts.ts:16
+msgctxt "Export file name"
+msgid "contacts"
+msgstr "contacts"
+
 #: src/components/layouts/OrganizerLayout/index.tsx:138
 #: src/ee/crm/components/AudienceShell/index.tsx:37
 #: src/ee/crm/components/routes/AudienceContacts/ContactsHeaderActions.tsx:38
@@ -6618,6 +6733,10 @@ msgstr "配信除外した連絡先"
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:208
 msgid "Contacts to show"
 msgstr "表示する連絡先"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:54
+msgid "Container ID"
+msgstr "コンテナ ID"
 
 #: src/components/routes/admin/Announcements/index.tsx:399
 #: src/components/routes/admin/Announcements/index.tsx:408
@@ -6724,7 +6843,7 @@ msgstr "Cookie設定"
 #: src/components/common/TanStackTable/cells.tsx:93
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
 #: src/components/common/WidgetEditor/index.tsx:221
-#: src/components/common/WidgetEditor/InstallPanel.tsx:52
+#: src/components/common/WidgetEditor/InstallPanel.tsx:53
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:74
 #: src/components/modals/ManageOrderModal/index.tsx:240
@@ -6751,7 +6870,7 @@ msgstr "クリップボードにコピーしました"
 msgid "Copied!"
 msgstr "コピーしました！"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:42
+#: src/components/common/WidgetEditor/InstallPanel.tsx:43
 msgid "Copies step-by-step instructions to paste into ChatGPT, Claude, Cursor or your site builder's AI assistant"
 msgstr "ChatGPT、Claude、Cursor、またはサイトビルダーのAIアシスタントに貼り付けるための手順をコピーします"
 
@@ -6830,7 +6949,7 @@ msgstr "詳細を最初の参加者にコピー"
 msgid "Copy Email"
 msgstr "メールアドレスをコピー"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:52
+#: src/components/common/WidgetEditor/InstallPanel.tsx:53
 msgid "Copy for AI agent"
 msgstr "AIエージェント用にコピー"
 
@@ -7219,7 +7338,7 @@ msgstr "イベントを作成すると、チェックインがここに表示さ
 msgid "Create and change events, orders, attendees and more."
 msgstr "イベント、注文、参加者などの作成と変更ができます。"
 
-#: src/components/routes/oauth/Connect/index.tsx:124
+#: src/components/routes/oauth/Connect/index.tsx:126
 msgid "Create and change events, tickets, questions and settings."
 msgstr "イベント、チケット、質問、設定の作成と変更。"
 
@@ -7300,7 +7419,7 @@ msgstr "日付を作成"
 msgid "Create discounts, access codes for hidden tickets, and special offers."
 msgstr "割引、非表示チケット用のアクセスコード、特別オファーを作成します。"
 
-#: src/components/modals/CreateEventModal/index.tsx:500
+#: src/components/modals/CreateEventModal/index.tsx:501
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:412
 #: src/components/routes/welcome/FirstEventStep.tsx:300
 msgid "Create event"
@@ -7442,9 +7561,9 @@ msgstr "自分のイベントを作成"
 #: src/components/common/LocationsTable/index.tsx:69
 #: src/components/common/OrdersTable/index.tsx:341
 #: src/components/common/OrdersTable/index.tsx:342
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:177
-#: src/components/routes/admin/Messages/index.tsx:202
-#: src/components/routes/admin/Messages/index.tsx:357
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:178
+#: src/components/routes/admin/Messages/index.tsx:203
+#: src/components/routes/admin/Messages/index.tsx:358
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:69
 #: src/components/routes/settings/ApiKeys/index.tsx:175
 msgid "Created"
@@ -7484,18 +7603,18 @@ msgid "CTA label is required"
 msgstr "CTAラベルは必須です"
 
 #: src/components/forms/OrganizerForm/index.tsx:51
-#: src/components/modals/CreateEventModal/index.tsx:438
 #: src/components/modals/CreateEventModal/index.tsx:439
+#: src/components/modals/CreateEventModal/index.tsx:440
 #: src/components/modals/CreateOrganizerModal/index.tsx:50
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:194
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:195
 #: src/components/routes/admin/Dashboard/index.tsx:200
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:145
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:63
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:113
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:76
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:130
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:78
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:33
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:153
-#: src/components/routes/settings/Account/index.tsx:83
+#: src/components/routes/settings/Account/index.tsx:81
 #: src/components/routes/welcome/FirstEventStep.tsx:268
 #: src/ee/crm/components/SegmentBuilder/index.tsx:198
 msgid "Currency"
@@ -7590,7 +7709,7 @@ msgstr "カスタムルール"
 msgid "Custom template"
 msgstr "カスタムテンプレート"
 
-#: src/components/common/AdminOrdersTable/index.tsx:44
+#: src/components/common/AdminOrdersTable/index.tsx:45
 #: src/components/common/OrdersTable/index.tsx:198
 #: src/components/common/OrdersTable/index.tsx:199
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:171
@@ -7654,6 +7773,11 @@ msgstr "毎日"
 msgid "Daily sales"
 msgstr "日別売上"
 
+#: src/components/routes/event/Reports/DailySalesReport/index.tsx:48
+msgctxt "Export file name"
+msgid "daily_sales_report"
+msgstr "daily_sales_report"
+
 #: src/constants/eventCategories.ts:13
 msgid "Dance"
 msgstr "ダンス"
@@ -7703,7 +7827,7 @@ msgstr "ダーク"
 msgid "Dashboard"
 msgstr "ダッシュボード"
 
-#: src/components/common/AdminOrdersTable/index.tsx:83
+#: src/components/common/AdminOrdersTable/index.tsx:84
 #: src/components/common/AttendeeTable/index.tsx:227
 #: src/components/common/CheckInListTable/index.tsx:90
 #: src/components/common/EventsTable/index.tsx:127
@@ -7992,8 +8116,8 @@ msgstr "{profileName} をすべての場所から削除しますか？この主�
 msgid "Delete {spaceName}? Time slots on it stay on the schedule without a stage."
 msgstr "{spaceName} を削除しますか？このステージの時間枠は、ステージなしでスケジュールに残ります。"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:447
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:485
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:448
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:486
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:112
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:158
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:171
@@ -8103,8 +8227,8 @@ msgid "Delete note"
 msgstr "メモを削除"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:88
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:78
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:463
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:79
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:464
 msgid "Delete now"
 msgstr "今すぐ削除"
 
@@ -8163,7 +8287,7 @@ msgstr "タグ \"{tagName}\" を削除しますか？"
 msgid "Delete the template \"{name}\"?"
 msgstr "テンプレート\"{name}\"を削除しますか？"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:73
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:74
 msgid "Delete this account now instead of waiting for the grace period? This cannot be undone."
 msgstr "猶予期間を待たずに、このアカウントを今すぐ削除しますか？この操作は元に戻せません。"
 
@@ -8219,7 +8343,7 @@ msgstr "Webhookを削除"
 msgid "Deleted {0} date(s)"
 msgstr "{0}件の日付を削除しました"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:85
+#: src/components/routes/admin/DeletionRequests/index.tsx:98
 msgid "Deleted account"
 msgstr "削除済みアカウント"
 
@@ -8255,20 +8379,20 @@ msgstr "以前に削除済み: 削除・配信除外されたままです"
 msgid "Deleted segment"
 msgstr "削除されたセグメント"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:451
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:452
 msgid "Deletion is scheduled for {0}."
 msgstr "削除予定日：{0}"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:61
+#: src/components/routes/admin/DeletionRequests/index.tsx:74
 msgid "Deletion queued for execution"
 msgstr "削除を実行待ちに追加しました"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:60
+#: src/components/routes/admin/DeletionRequests/index.tsx:73
 msgid "Deletion request cancelled"
 msgstr "削除リクエストをキャンセルしました"
 
 #: src/components/layouts/Admin/index.tsx:36
-#: src/components/routes/admin/DeletionRequests/index.tsx:169
+#: src/components/routes/admin/DeletionRequests/index.tsx:182
 msgid "Deletion Requests"
 msgstr "削除リクエスト"
 
@@ -8295,7 +8419,7 @@ msgstr "一人ひとりの配信状況"
 msgid "Depth"
 msgstr "奥行き"
 
-#: src/components/modals/CreateEventModal/index.tsx:477
+#: src/components/modals/CreateEventModal/index.tsx:478
 msgid "Describe your event to Claude or ChatGPT and it sets it up for you, tickets and all."
 msgstr "イベントの内容を Claude や ChatGPT に伝えるだけで、チケットも含めて設定してくれます。"
 
@@ -8305,7 +8429,7 @@ msgstr "イベントの内容を Claude や ChatGPT に伝えるだけで、チ�
 #: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
-#: src/components/modals/CreateEventModal/index.tsx:352
+#: src/components/modals/CreateEventModal/index.tsx:353
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:324
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
@@ -8537,8 +8661,8 @@ msgstr "アクセシビリティに関して配慮が必要なことはありま
 msgid "Document Label"
 msgstr "ドキュメントラベル"
 
-#: src/components/modals/CreateEventModal/index.tsx:226
-#: src/components/modals/CreateEventModal/index.tsx:419
+#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:420
 msgid "Doesn't repeat"
 msgstr "繰り返しなし"
 
@@ -8585,6 +8709,10 @@ msgstr "寄付"
 #: src/ee/crm/components/ImportProgress/index.tsx:79
 msgid "Done"
 msgstr "完了"
+
+#: src/components/layouts/AuthLayout/AuthShell.tsx:72
+msgid "Door"
+msgstr "入口"
 
 #: src/components/common/CheckIn/CheckInDescriptionModal.tsx:20
 msgid "Door staff instructions"
@@ -8647,6 +8775,8 @@ msgstr "スプレッドシートをダウンロード (.xlsx)"
 msgid "Downloading Invoice"
 msgstr "請求書をダウンロード中"
 
+#: src/components/common/AdminEventsTable/index.tsx:33
+#: src/components/common/EventStatusBadge/index.tsx:31
 #: src/components/layouts/Event/index.tsx:262
 #: src/components/layouts/OrganizerLayout/index.tsx:298
 #: src/components/routes/admin/Announcements/index.tsx:134
@@ -8669,6 +8799,10 @@ msgstr "下書きを保存しました"
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:89
 msgid "Drafts"
 msgstr "下書き"
+
+#: src/components/common/ImageUploadDropzone/index.tsx:200
+msgid "Drag & drop or click to upload"
+msgstr "ドラッグ＆ドロップまたはクリックしてアップロード"
 
 #: src/components/common/WidgetEditor/installGuides.ts:49
 msgid "Drag a Code Embed element onto the page where the widget should appear."
@@ -9207,7 +9341,7 @@ msgstr "教育"
 msgid "Eligibility"
 msgstr "参加資格"
 
-#: src/components/routes/admin/Messages/index.tsx:372
+#: src/components/routes/admin/Messages/index.tsx:373
 msgid "Eligibility Failures"
 msgstr "適格性エラー"
 
@@ -9219,10 +9353,11 @@ msgstr "対象のチェックインリスト"
 #: src/components/common/TicketHistory/index.tsx:69
 #: src/components/forms/AffiliateForm/index.tsx:89
 #: src/components/modals/InviteUserModal/index.tsx:61
-#: src/components/modals/JoinWaitlistModal/index.tsx:190
+#: src/components/modals/JoinWaitlistModal/index.tsx:191
 #: src/components/modals/ManageAttendeeModal/index.tsx:191
 #: src/components/modals/ManageOrderModal/index.tsx:150
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:173
+#: src/components/modals/ShareModal/platforms.ts:76
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:174
 #: src/components/routes/admin/Dashboard/index.tsx:88
 #: src/components/routes/admin/EmailDelivery/index.tsx:67
 #: src/components/routes/auth/ForgotPassword/index.tsx:69
@@ -9524,14 +9659,14 @@ msgstr "終了"
 msgid "End can be after midnight. Separate several people with a semicolon."
 msgstr "終了時刻は深夜0時を過ぎても構いません。複数人はセミコロンで区切ってください。"
 
-#: src/components/common/AdminEventsTable/index.tsx:63
+#: src/components/common/AdminEventsTable/index.tsx:78
 #: src/components/modals/DuplicateEventModal/index.tsx:243
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:137
 msgid "End Date"
 msgstr "終了日"
 
-#: src/components/modals/CreateEventModal/index.tsx:409
+#: src/components/modals/CreateEventModal/index.tsx:410
 msgid "End date and time"
 msgstr "終了日時"
 
@@ -9560,7 +9695,7 @@ msgstr "{0}に終了"
 msgid "Ends"
 msgstr "終了"
 
-#: src/components/modals/CreateEventModal/index.tsx:400
+#: src/components/modals/CreateEventModal/index.tsx:401
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:46
 msgid "Ends {0}"
 msgstr "{0}に終了予定"
@@ -9728,6 +9863,10 @@ msgstr "https:// で始まる発行者URLを入力してください。"
 msgid "Enter unique affiliate code"
 msgstr "一意のアフィリエイトコードを入力"
 
+#: src/components/common/Editor/Editor.tsx:59
+msgid "Enter URL"
+msgstr "URLを入力"
+
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
 #: src/components/routes/my-tickets/index.tsx:276
@@ -9806,6 +9945,10 @@ msgstr "メールアドレスの変更の確認中にエラーが発生しまし
 msgid "Error loading logs"
 msgstr "ログの読み込み中にエラーが発生しました"
 
+#: src/hooks/useFormErrorResponseHandler.tsx:35
+msgid "Error: {0}"
+msgstr "エラー: {0}"
+
 #: src/components/forms/ProductForm/ProductDrawer.tsx:100
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:890
 msgid "Esc to close"
@@ -9825,7 +9968,7 @@ msgid "Estimated total"
 msgstr "概算合計"
 
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:167
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:164
 msgid "EUR"
 msgstr "EUR"
 
@@ -9833,18 +9976,18 @@ msgstr "EUR"
 msgid "Even numbers only"
 msgstr "偶数のみ"
 
-#: src/components/common/AdminOrdersTable/index.tsx:55
+#: src/components/common/AdminOrdersTable/index.tsx:56
 #: src/components/common/EventsTable/index.tsx:60
 #: src/components/routes/admin/Dashboard/index.tsx:50
-#: src/components/routes/admin/Messages/index.tsx:152
-#: src/components/routes/admin/Messages/index.tsx:325
+#: src/components/routes/admin/Messages/index.tsx:153
+#: src/components/routes/admin/Messages/index.tsx:326
 #: src/components/routes/admin/SpamEvents/index.tsx:140
 #: src/components/routes/admin/SpamEvents/index.tsx:319
 #: src/components/routes/events/Dashboard/index.tsx:149
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:32
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:52
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:60
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:127
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:62
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:129
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:30
 #: src/components/routes/ticket-transfer/Claim/index.tsx:138
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:252
@@ -9852,7 +9995,7 @@ msgstr "偶数のみ"
 msgid "Event"
 msgstr "イベント"
 
-#: src/components/common/TeamAccessFields/index.tsx:155
+#: src/components/common/TeamAccessFields/index.tsx:159
 msgid "Event #{0}"
 msgstr "イベント #{0}"
 
@@ -9939,7 +10082,7 @@ msgstr "イベントの詳細"
 msgid "Event duplicated"
 msgstr "イベントを複製しました"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:358
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:359
 msgid "Event ID: {0}"
 msgstr "イベント ID: {0}"
 
@@ -9951,8 +10094,8 @@ msgstr "イベントの有効期間"
 msgid "Event location & venue details"
 msgstr "イベントの場所と会場の詳細"
 
-#: src/components/modals/CreateEventModal/index.tsx:330
 #: src/components/modals/CreateEventModal/index.tsx:331
+#: src/components/modals/CreateEventModal/index.tsx:332
 #: src/components/routes/welcome/FirstEventStep.tsx:214
 msgid "Event name"
 msgstr "イベント名"
@@ -10006,7 +10149,7 @@ msgstr "イベントのステータスの更新に失敗しました。しばら
 msgid "Event status updated"
 msgstr "イベントのステータスを更新しました"
 
-#: src/components/common/AdminEventsTable/index.tsx:45
+#: src/components/common/AdminEventsTable/index.tsx:60
 msgid "Event Title"
 msgstr "イベントタイトル"
 
@@ -10014,7 +10157,7 @@ msgstr "イベントタイトル"
 msgid "Event title, date and image"
 msgstr "イベントのタイトル、日付、画像"
 
-#: src/components/routes/admin/Messages/index.tsx:117
+#: src/components/routes/admin/Messages/index.tsx:118
 msgid "Event Too New"
 msgstr "イベントが新しすぎます"
 
@@ -10036,12 +10179,12 @@ msgstr "イベントタイプ"
 msgid "Event Updated"
 msgstr "イベントを更新しました"
 
-#: src/components/common/AdminAccountsTable/index.tsx:85
+#: src/components/common/AdminAccountsTable/index.tsx:86
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:127
 #: src/components/layouts/Admin/index.tsx:28
 #: src/components/layouts/OrganizerHomepage/index.tsx:143
 #: src/components/layouts/OrganizerLayout/index.tsx:125
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:204
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:205
 #: src/components/routes/admin/Attribution/index.tsx:110
 #: src/components/routes/admin/Dashboard/index.tsx:322
 #: src/components/routes/admin/Events/index.tsx:80
@@ -10049,7 +10192,7 @@ msgstr "イベントを更新しました"
 #: src/components/routes/events/Dashboard/index.tsx:81
 #: src/components/routes/organizer/Events/index.tsx:34
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:84
-#: src/components/routes/organizer/Reports/index.tsx:50
+#: src/components/routes/organizer/Reports/index.tsx:52
 #: src/ee/crm/components/ContactDrawer/index.tsx:175
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:61
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:141
@@ -10068,6 +10211,11 @@ msgstr "1人あたりのイベント数"
 #: src/components/common/WidgetEditor/index.tsx:189
 msgid "Events Widget"
 msgstr "イベントウィジェット"
+
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:27
+msgctxt "Export file name"
+msgid "events_performance"
+msgstr "events_performance"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:915
 msgid "Every"
@@ -10135,7 +10283,7 @@ msgstr "すべてのイベントにチェックインリストがあります"
 msgid "Every order, ticket, check-in and waitlist join, across all your events."
 msgstr "すべてのイベントの注文、チケット、チェックイン、キャンセル待ち登録。"
 
-#: src/components/common/TeamAccessFields/index.tsx:113
+#: src/components/common/TeamAccessFields/index.tsx:117
 msgid "Every organizer and event, including new ones."
 msgstr "新しいものも含む、すべての主催者とイベント。"
 
@@ -10249,27 +10397,27 @@ msgstr "Excel (.xlsx) または CSV。保存前に、何が変更されるかを
 msgid "Exception"
 msgstr "例外"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:237
+#: src/components/routes/admin/DeletionRequests/index.tsx:250
 msgid "Execute deletion"
 msgstr "削除を実行"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:218
+#: src/components/routes/admin/DeletionRequests/index.tsx:231
 msgid "Execute deletion now"
 msgstr "今すぐ削除を実行"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:159
+#: src/components/routes/admin/DeletionRequests/index.tsx:172
 msgid "Execute now"
 msgstr "今すぐ実行"
 
 #: src/components/routes/settings/Team/MemberRow.tsx:37
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:153
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:199
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:207
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:155
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:201
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:209
 msgid "Exempt"
 msgstr "対象外"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:155
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:204
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:157
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:206
 msgid "Exempt {0}"
 msgstr "{0}を対象外にする"
 
@@ -10336,7 +10484,7 @@ msgstr "回答をエクスポート"
 msgid "Export CSV"
 msgstr "CSVをエクスポート"
 
-#: src/mutations/useExportAnswers.ts:39
+#: src/mutations/useExportAnswers.ts:41
 msgid "Export failed. Please try again."
 msgstr "エクスポートに失敗しました。もう一度お試しください。"
 
@@ -10380,7 +10528,7 @@ msgstr "Facebook"
 #: src/components/common/MessageList/index.tsx:31
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:144
 #: src/components/modals/MessageRecipientsModal/index.tsx:18
-#: src/components/routes/admin/Messages/index.tsx:273
+#: src/components/routes/admin/Messages/index.tsx:274
 #: src/components/routes/event/Resale/ResaleListingsTable.tsx:68
 #: src/ee/crm/components/ImportContactsModal/index.tsx:39
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:19
@@ -10421,7 +10569,7 @@ msgstr "主催者ページの承認に失敗しました"
 msgid "Failed to assign configuration"
 msgstr "設定の割り当てに失敗しました"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:84
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:85
 msgid "Failed to cancel account deletion"
 msgstr "アカウント削除のキャンセルに失敗しました"
 
@@ -10478,7 +10626,7 @@ msgid "Failed to create template"
 msgstr "テンプレートの作成に失敗しました"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:33
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:76
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:77
 msgid "Failed to delete account"
 msgstr "アカウントの削除に失敗しました"
 
@@ -10676,11 +10824,11 @@ msgstr "なりすましの停止に失敗しました。もう一度お試しく
 msgid "Failed to suspend account"
 msgstr "アカウントを停止できませんでした"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:99
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:100
 msgid "Failed to unsuspend account"
 msgstr "アカウントの停止を解除できませんでした"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:68
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:69
 msgid "Failed to update account verification"
 msgstr "アカウント認証の更新に失敗しました"
 
@@ -10712,7 +10860,7 @@ msgstr "イベントのステータスの更新に失敗しました"
 msgid "Failed to update feature flag"
 msgstr "フィーチャーフラグの更新に失敗しました"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:57
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:58
 msgid "Failed to update messaging tier"
 msgstr "メッセージ送信ティアの更新に失敗しました"
 
@@ -10761,7 +10909,7 @@ msgstr "よくある質問"
 msgid "Fast payouts to your bank"
 msgstr "銀行口座への迅速な入金"
 
-#: src/components/modals/CreateEventModal/index.tsx:476
+#: src/components/modals/CreateEventModal/index.tsx:477
 msgid "Faster with an AI assistant"
 msgstr "AI アシスタントならもっと速く"
 
@@ -10827,7 +10975,7 @@ msgstr "手数料を更新しました"
 msgid "Feed"
 msgstr "フィード"
 
-#: src/components/common/InlineOrderSummary/index.tsx:164
+#: src/components/common/InlineOrderSummary/index.tsx:166
 #: src/components/common/OrdersTable/index.tsx:235
 #: src/components/forms/ProductForm/index.tsx:503
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
@@ -11004,7 +11152,7 @@ msgstr "最初の90日間"
 msgid "First attendee"
 msgstr "最初の参加者"
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:186
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:183
 msgid "First day of the week"
 msgstr "週の始まり"
 
@@ -11041,7 +11189,7 @@ msgstr "名"
 
 #: src/components/modals/EditUserModal/index.tsx:87
 #: src/components/modals/InviteUserModal/index.tsx:54
-#: src/components/modals/JoinWaitlistModal/index.tsx:180
+#: src/components/modals/JoinWaitlistModal/index.tsx:181
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:144
 #: src/components/routes/product-widget/CollectInformation/index.tsx:546
@@ -11384,7 +11532,7 @@ msgstr "前方ピット"
 msgid "Front right"
 msgstr "前方右"
 
-#: src/components/common/TeamAccessFields/index.tsx:92
+#: src/components/common/TeamAccessFields/index.tsx:96
 msgid "Full access to every event, the team, payments and account settings."
 msgstr "すべてのイベント、チーム、支払い、アカウント設定にフルアクセスできます。"
 
@@ -11411,7 +11559,7 @@ msgstr "今後の日付のみ"
 #: src/components/layouts/SettingsLayout/index.tsx:65
 #: src/components/routes/event/Settings/index.tsx:45
 #: src/components/routes/organizer/Settings/index.tsx:37
-#: src/components/routes/settings/Account/index.tsx:70
+#: src/components/routes/settings/Account/index.tsx:68
 msgid "General"
 msgstr "一般"
 
@@ -11569,7 +11717,7 @@ msgstr "イベントに名前を付けてください"
 msgid "Gluten-free"
 msgstr "グルテンフリー"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:229
+#: src/components/routes/admin/DeletionRequests/index.tsx:242
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:157
 msgid "Go back"
 msgstr "戻る"
@@ -11587,7 +11735,7 @@ msgstr "戻る"
 msgid "Go back to profile"
 msgstr "プロフィールに戻る"
 
-#: src/components/routes/oauth/Connect/index.tsx:27
+#: src/components/routes/oauth/Connect/index.tsx:28
 msgid "Go back to the app you were connecting and start again."
 msgstr "接続しようとしていたアプリに戻って、最初からやり直してください。"
 
@@ -11749,7 +11897,7 @@ msgstr "チケットを持っていたイベント"
 msgid "Halal"
 msgstr "ハラール"
 
-#: src/components/routes/admin/Messages/index.tsx:29
+#: src/components/routes/admin/Messages/index.tsx:30
 msgid "Handed to a person"
 msgstr "担当者に引き継ぎ済み"
 
@@ -11768,7 +11916,7 @@ msgstr "ハードバウンス"
 msgid "Hard bounces"
 msgstr "ハードバウンス"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:128
+#: src/components/routes/admin/DeletionRequests/index.tsx:141
 msgid "Hard delete"
 msgstr "完全削除"
 
@@ -11796,6 +11944,22 @@ msgstr "ヘッド"
 #: src/ee/crm/components/routes/AudienceForms/SignupFormModal.tsx:102
 msgid "Heading"
 msgstr "見出し"
+
+#: src/components/common/Editor/Editor.tsx:47
+msgid "Heading 1"
+msgstr "見出し 1"
+
+#: src/components/common/Editor/Editor.tsx:48
+msgid "Heading 2"
+msgstr "見出し 2"
+
+#: src/components/common/Editor/Editor.tsx:49
+msgid "Heading 3"
+msgstr "見出し 3"
+
+#: src/components/common/Editor/Editor.tsx:50
+msgid "Heading 4"
+msgstr "見出し 4"
 
 #: src/utilites/lineup.ts:45
 msgid "Headliner"
@@ -11869,19 +12033,6 @@ msgstr "この日以降、Hi.Eventsのブランド表示が戻ります。それ
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:52
 msgid "Hi.Events Cloud"
 msgstr "Hi.Events Cloud"
-
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:78
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:120
-msgid "Hi.Events fee"
-msgstr "Hi.Events手数料"
-
-#: src/components/routes/oauth/Connect/index.tsx:110
-msgid "Hi.Events hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
-msgstr "このアプリは Hi.Events による確認を受けていません。ご自身で接続を開始し、信頼できる場合にのみ続行してください。"
-
-#: src/components/routes/organizer/Reports/index.tsx:73
-msgid "Hi.Events platform fees and the VAT charged on them, payment by payment."
-msgstr "Hi.Eventsプラットフォーム手数料とそれにかかる付加価値税 (VAT)(支払いごと)。"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:137
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
@@ -12247,7 +12398,7 @@ msgstr "どのように始めますか？"
 msgid "How you sign in, and two-factor authentication. They protect every account you belong to."
 msgstr "サインイン方法と二要素認証。これらはあなたが所属するすべてのアカウントを保護します。"
 
-#: src/components/common/Editor/Editor.tsx:131
+#: src/components/common/Editor/Editor.tsx:164
 msgid "HTML character limit exceeded: {htmlLength}/{maxLength}"
 msgstr "HTMLの文字数制限を超えています：{htmlLength}/{maxLength}"
 
@@ -12267,7 +12418,7 @@ msgstr "https://webhook-domain.com/webhook"
 msgid "Hungarian"
 msgstr "ハンガリー語"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:218
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:219
 msgid "I acknowledge my responsibilities as a data controller"
 msgstr "データ管理者としての責任を理解しました"
 
@@ -12275,7 +12426,7 @@ msgstr "データ管理者としての責任を理解しました"
 msgid "I agree to follow the event code of conduct"
 msgstr "イベントの行動規範に従うことに同意します"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:196
+#: src/components/modals/JoinWaitlistModal/index.tsx:197
 msgid "I agree to receive email notifications related to this event"
 msgstr "このイベントに関するメール通知の受信に同意します"
 
@@ -12372,14 +12523,18 @@ msgstr "画像"
 msgid "Images from other sites can't be used, so we removed them. Upload them instead."
 msgstr "他のサイトの画像は使用できないため、削除しました。代わりに画像をアップロードしてください。"
 
-#: src/components/common/AdminAccountsTable/index.tsx:137
-#: src/components/common/AdminUsersTable/index.tsx:96
-#: src/components/common/AdminUsersTable/index.tsx:108
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:394
+#: src/components/common/ImageUploadDropzone/index.tsx:208
+msgid "Images only · Max 5MB"
+msgstr "画像のみ · 最大5MB"
+
+#: src/components/common/AdminAccountsTable/index.tsx:138
+#: src/components/common/AdminUsersTable/index.tsx:97
+#: src/components/common/AdminUsersTable/index.tsx:109
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:395
 msgid "Impersonate"
 msgstr "なりすまし"
 
-#: src/components/common/AdminEventsTable/index.tsx:117
+#: src/components/common/AdminEventsTable/index.tsx:132
 msgid "Impersonate User"
 msgstr "ユーザーになりすます"
 
@@ -12636,6 +12791,11 @@ msgstr "ボタンを挿入"
 msgid "Insert divider"
 msgstr "区切り線を挿入"
 
+#: src/components/common/Editor/Controls/InsertImageControl/index.tsx:96
+#: src/components/common/Editor/Controls/InsertImageControl/index.tsx:97
+msgid "Insert image"
+msgstr "画像の挿入"
+
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:109
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:132
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:165
@@ -12742,6 +12902,7 @@ msgid "Invited"
 msgstr "招待済み"
 
 #: src/components/common/OrdersTable/index.tsx:331
+#: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:335
 msgid "Invoice"
 msgstr "請求書"
 
@@ -12860,6 +13021,10 @@ msgstr "案内の上に表示されるので、各入金を注文と照合でき
 msgid "Italian"
 msgstr "イタリア語"
 
+#: src/components/common/Editor/Editor.tsx:43
+msgid "Italic"
+msgstr "斜体"
+
 #: src/components/routes/product-widget/CollectInformation/index.tsx:766
 msgid "Item"
 msgstr "項目"
@@ -12933,11 +13098,11 @@ msgid "Join from anywhere"
 msgstr "どこからでも参加"
 
 #: src/components/common/JoinWaitlistButton/index.tsx:38
-#: src/components/modals/JoinWaitlistModal/index.tsx:208
+#: src/components/modals/JoinWaitlistModal/index.tsx:209
 msgid "Join Waitlist"
 msgstr "キャンセル待ちに登録"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:157
+#: src/components/modals/JoinWaitlistModal/index.tsx:158
 msgid "Join Waitlist for {productDisplayName}"
 msgstr "{productDisplayName}のキャンセル待ちに登録"
 
@@ -13024,7 +13189,7 @@ msgstr "利益はそのまま手元に。"
 msgid "Keep them off the public lineup and schedule until you're ready to announce"
 msgstr "発表の準備ができるまで、公開ラインナップとスケジュールに表示しません"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:46
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:48
 msgid "Keeps signing in with a password. {providerName} can't be used to sign this member in."
 msgstr "引き続きパスワードでサインインします。このメンバーは{providerName}でサインインできません。"
 
@@ -13192,7 +13357,7 @@ msgstr "姓"
 
 #: src/components/modals/EditUserModal/index.tsx:88
 #: src/components/modals/InviteUserModal/index.tsx:55
-#: src/components/modals/JoinWaitlistModal/index.tsx:185
+#: src/components/modals/JoinWaitlistModal/index.tsx:186
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:150
 #: src/components/routes/product-widget/CollectInformation/index.tsx:553
@@ -13466,7 +13631,7 @@ msgid "Licence key not recognised"
 msgstr "ライセンスキーが認識されません"
 
 #: src/components/layouts/Admin/index.tsx:34
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:341
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:342
 #: src/components/routes/admin/LifecycleEmails/index.tsx:39
 msgid "Lifecycle Emails"
 msgstr "ライフサイクルメール"
@@ -13523,6 +13688,7 @@ msgstr "ラインナップがイベントページで非表示になっている
 
 #: src/components/common/AffiliateTable/index.tsx:119
 #: src/components/common/Editor/Controls/InsertButtonControl/index.tsx:51
+#: src/components/common/Editor/Editor.tsx:53
 #: src/components/modals/ShareModal/index.tsx:221
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:62
 msgid "Link"
@@ -13572,7 +13738,7 @@ msgstr "リンク"
 msgid "Links"
 msgstr "リンク"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:277
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:278
 msgid "Links Allowed"
 msgstr "リンクを許可"
 
@@ -13624,6 +13790,8 @@ msgstr "出品を終了しました。売り手にメールでお知らせしま
 msgid "Listing withdrawn. Your ticket works again."
 msgstr "出品を取り下げました。チケットは再び使えます。"
 
+#: src/components/common/AdminEventsTable/index.tsx:31
+#: src/components/common/EventStatusBadge/index.tsx:29
 #: src/components/layouts/Event/index.tsx:264
 #: src/components/layouts/OrganizerLayout/index.tsx:300
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:122
@@ -13698,6 +13866,7 @@ msgid "Loading tokens..."
 msgstr "トークンを読み込み中..."
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:144
+#: src/components/modals/WebhookLogsModal/index.tsx:158
 msgid "Loading webhook logs..."
 msgstr "Webhookログを読み込み中..."
 
@@ -13869,7 +14038,7 @@ msgstr "イベントページ、ウィジェット、チケット、メールを
 #: src/components/common/PromoCodeTable/index.tsx:135
 #: src/components/common/WebhookTable/index.tsx:176
 #: src/components/layouts/OrganizerLayout/index.tsx:124
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:328
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:329
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:89
 #: src/components/routes/event/Questions/QuestionRow.tsx:162
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:199
@@ -13969,7 +14138,7 @@ msgstr "参加者を手動で追加"
 msgid "Manually Add Attendee"
 msgstr "参加者を手動で追加"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:229
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:230
 msgid "Manually verified"
 msgstr "手動で認証済み"
 
@@ -14029,11 +14198,11 @@ msgstr "あなたのページと同じ"
 msgid "Matching contacts"
 msgstr "一致する連絡先"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:265
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:266
 msgid "Max Messages / 24h"
 msgstr "最大メッセージ数 / 24時間"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:271
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:272
 msgid "Max Recipients / Message"
 msgstr "メッセージあたりの最大受信者数"
 
@@ -14052,6 +14221,10 @@ msgstr "1注文あたりの最大座席数"
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:82
 msgid "May"
 msgstr "5月"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:45
+msgid "Measurement ID"
+msgstr "測定 ID"
 
 #: src/components/routes/admin/Attribution/index.tsx:220
 msgid "Medium"
@@ -14073,11 +14246,11 @@ msgstr "メンバーを再度有効にしました"
 msgid "Members change their own email in <0>profile settings</0>."
 msgstr "メンバーは<0>プロフィール設定</0>で自分のメールアドレスを変更できます。"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:189
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:191
 msgid "Members on verified domains"
 msgstr "確認済みドメインのメンバー"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:105
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:107
 msgid "Members with an email on a verified domain must sign in with {providerName}. Their other sessions end."
 msgstr "確認済みドメインのメールアドレスを持つメンバーは、{providerName}でサインインする必要があります。他のセッションは終了します。"
 
@@ -14107,7 +14280,7 @@ msgstr "メッセージ"
 msgid "Message after confirming"
 msgstr "確認後のメッセージ"
 
-#: src/components/routes/admin/Messages/index.tsx:76
+#: src/components/routes/admin/Messages/index.tsx:77
 msgid "Message approved successfully"
 msgstr "メッセージを承認しました"
 
@@ -14135,11 +14308,11 @@ msgstr "メッセージをキャンセルしました"
 msgid "Message cannot exceed 5000 characters"
 msgstr "メッセージは5000文字以内にしてください"
 
-#: src/components/routes/admin/Messages/index.tsx:362
+#: src/components/routes/admin/Messages/index.tsx:363
 msgid "Message Content"
 msgstr "メッセージ内容"
 
-#: src/components/routes/admin/Messages/index.tsx:314
+#: src/components/routes/admin/Messages/index.tsx:315
 msgid "Message Details"
 msgstr "メッセージの詳細"
 
@@ -14187,12 +14360,12 @@ msgstr "承認待ちのメッセージ"
 msgid "Messaging Service"
 msgstr "Messaging Service"
 
-#: src/components/common/AdminAccountsTable/index.tsx:99
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:244
+#: src/components/common/AdminAccountsTable/index.tsx:100
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:245
 msgid "Messaging Tier"
 msgstr "メッセージ送信ティア"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:56
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:57
 msgid "Messaging tier updated successfully"
 msgstr "メッセージ送信ティアを更新しました"
 
@@ -14417,7 +14590,7 @@ msgstr "{0}を別の座席に移動"
 msgid "Move all dates earlier or later"
 msgstr "すべての日付を前後にずらす"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:430
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:431
 msgid "Move all events and organizer pages to draft and stop members signing in."
 msgstr "すべてのイベントと主催者ページを下書きに戻し、メンバーのサインインを停止します。"
 
@@ -14492,6 +14665,22 @@ msgstr "複数のチケットタイプ"
 #: src/constants/eventCategories.ts:8
 msgid "Music"
 msgstr "音楽"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:65
+msgid "Must be 6-30 alphanumeric characters"
+msgstr "6〜30文字の英数字で入力してください"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:38
+msgid "Must be 9-20 digits"
+msgstr "9〜20桁の数字で入力してください"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:47
+msgid "Must start with G- followed by 6-20 characters"
+msgstr "G- で始まり、その後に6〜20文字が続く必要があります"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:56
+msgid "Must start with GTM- followed by 4-20 characters"
+msgstr "GTM- で始まり、その後に4〜20文字が続く必要があります"
 
 #: src/components/routes/event/Settings/Sections/SeoSettings/index.tsx:82
 msgid "My amazing event description..."
@@ -14693,7 +14882,7 @@ msgstr "新しい連絡先を配信除外として追加"
 msgid "New email campaign"
 msgstr "新しいメールキャンペーン"
 
-#: src/components/modals/CreateEventModal/index.tsx:282
+#: src/components/modals/CreateEventModal/index.tsx:283
 msgid "New event"
 msgstr "新規イベント"
 
@@ -14744,8 +14933,8 @@ msgstr "新しい注文は自動的にオーディエンスに反映されます
 msgid "New orders won't overwrite a name you set here."
 msgstr "ここで設定した名前は、新しい注文で上書きされません。"
 
-#: src/components/modals/CreateEventModal/index.tsx:255
-#: src/components/modals/CreateEventModal/index.tsx:275
+#: src/components/modals/CreateEventModal/index.tsx:256
+#: src/components/modals/CreateEventModal/index.tsx:276
 msgid "New organizer"
 msgstr "新しい主催者"
 
@@ -14876,7 +15065,7 @@ msgstr "次回の送信: {at}（{date}の{title}の終了後）。"
 msgid "Next send: {at}, before {title} on {date}."
 msgstr "次回の送信: {at}（{date}の{title}の前）。"
 
-#: src/components/modals/CreateEventModal/index.tsx:483
+#: src/components/modals/CreateEventModal/index.tsx:484
 msgid "Next, you'll add tickets and set up your event page."
 msgstr "次に、チケットを追加して、イベントページを設定します。"
 
@@ -14909,7 +15098,7 @@ msgstr "ナイトライフ"
 msgid "no"
 msgstr "いいえ"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:279
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:280
 #: src/components/routes/admin/Dashboard/index.tsx:311
 #: src/components/routes/event/Questions/questionTemplates.ts:64
 #: src/components/routes/event/Questions/questionTemplates.ts:66
@@ -14933,11 +15122,11 @@ msgstr "アカウントが見つかりません"
 msgid "No account overrides. Add one from an account's admin page."
 msgstr "アカウントの上書き設定はありません。アカウントの管理ページから追加してください。"
 
-#: src/components/common/AdminUsersTable/index.tsx:155
+#: src/components/common/AdminUsersTable/index.tsx:156
 msgid "No accounts"
 msgstr "アカウントがありません"
 
-#: src/components/common/AdminAccountsTable/index.tsx:21
+#: src/components/common/AdminAccountsTable/index.tsx:22
 msgid "No accounts found"
 msgstr "アカウントが見つかりません"
 
@@ -15131,7 +15320,7 @@ msgstr "スケジュールされた日付がありません"
 msgid "No dates scheduled yet"
 msgstr "スケジュールされた日付はまだありません"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:203
+#: src/components/routes/admin/DeletionRequests/index.tsx:216
 msgid "No deletion requests found"
 msgstr "削除リクエストが見つかりません"
 
@@ -15147,7 +15336,7 @@ msgstr "下書きはありません。キャンペーンを作成すると、送
 msgid "No email"
 msgstr "メールなし"
 
-#: src/components/common/AdminOrdersTable/index.tsx:49
+#: src/components/common/AdminOrdersTable/index.tsx:50
 #: src/components/common/AttendeeTable/index.tsx:108
 #: src/components/common/OrderDetails/index.tsx:39
 #: src/components/common/OrdersTable/index.tsx:147
@@ -15188,7 +15377,7 @@ msgstr "この日にはイベントの日程がないため、イベントペー
 msgid "No event page views in this period"
 msgstr "この期間のイベントページの閲覧はありません"
 
-#: src/components/common/AdminEventsTable/index.tsx:128
+#: src/components/common/AdminEventsTable/index.tsx:143
 msgid "No events found"
 msgstr "イベントが見つかりません"
 
@@ -15244,7 +15433,7 @@ msgstr "ライセンスなし"
 msgid "No licence key is set, so reserved seating, the box office and enterprise single sign-on can't be set up. To unlock them, set APP_LICENCE_KEY in the backend environment and redeploy the backend. With Docker Compose, use docker compose up -d, because docker compose restart doesn't reload the environment."
 msgstr "ライセンスキーが設定されていないため、指定席、ボックスオフィス、エンタープライズシングルサインオンを設定できません。これらを利用可能にするには、バックエンド環境でAPP_LICENCE_KEYを設定し、バックエンドを再デプロイしてください。Docker Composeの場合、docker compose restartでは環境が再読み込みされないため、docker compose up -dを使用してください。"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:343
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:344
 msgid "No lifecycle emails have been sent to this account."
 msgstr "このアカウントにはライフサイクルメールが送信されていません。"
 
@@ -15294,7 +15483,7 @@ msgstr "検索条件に一致するメンバーはいません。"
 msgid "No members yet."
 msgstr "まだメンバーがいません。"
 
-#: src/components/routes/admin/Messages/index.tsx:299
+#: src/components/routes/admin/Messages/index.tsx:300
 msgid "No messages found"
 msgstr "メッセージが見つかりません"
 
@@ -15335,7 +15524,7 @@ msgstr "同意や配信停止の記録はまだありません。"
 msgid "No order questions yet"
 msgstr "注文への質問はまだありません"
 
-#: src/components/common/AdminOrdersTable/index.tsx:91
+#: src/components/common/AdminOrdersTable/index.tsx:92
 msgid "No orders found"
 msgstr "注文が見つかりません"
 
@@ -15375,7 +15564,7 @@ msgstr "利用可能な他の主催者はありません"
 msgid "No overlap with your other events yet."
 msgstr "他のイベントとの重複はまだありません。"
 
-#: src/components/routes/admin/Messages/index.tsx:115
+#: src/components/routes/admin/Messages/index.tsx:116
 msgid "No Paid Orders"
 msgstr "支払い済みの注文はありません"
 
@@ -15406,7 +15595,7 @@ msgstr "写真なし"
 msgid "No PIN"
 msgstr "PINなし"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:117
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "No platform fees were charged in this period."
 msgstr "この期間にプラットフォーム手数料はありませんでした。"
 
@@ -15483,6 +15672,7 @@ msgid "No response"
 msgstr "応答なし"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:79
+#: src/components/modals/WebhookLogsModal/index.tsx:80
 msgid "No Response"
 msgstr "応答なし"
 
@@ -15648,7 +15838,7 @@ msgstr "今後の日付はありません"
 msgid "No upcoming events"
 msgstr "今後のイベントはありません"
 
-#: src/components/common/AdminUsersTable/index.tsx:19
+#: src/components/common/AdminUsersTable/index.tsx:20
 msgid "No users found"
 msgstr "ユーザーが見つかりません"
 
@@ -15722,7 +15912,7 @@ msgstr "この選択に一致する人はもういません"
 msgid "Nobody on the lineup yet."
 msgstr "ラインナップにはまだ誰もいません。"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:126
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:128
 msgid "Nobody on your team uses a verified domain yet. People who join from one will need to sign in with {providerName}."
 msgstr "確認済みドメインを使用しているメンバーはまだいません。そのドメインで参加した人は、{providerName}でサインインする必要があります。"
 
@@ -16130,6 +16320,11 @@ msgstr "開催回がキャンセルされました"
 msgid "Occurrence Schedule"
 msgstr "開催スケジュール"
 
+#: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:78
+msgctxt "Export file name"
+msgid "occurrence_summary_report"
+msgstr "occurrence_summary_report"
+
 #: src/components/common/OrderDetails/index.tsx:57
 #: src/components/modals/ManageOrderModal/index.tsx:160
 #: src/components/routes/event/Reports/index.tsx:55
@@ -16359,7 +16554,7 @@ msgstr "上から下への1カラム"
 
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
-#: src/components/modals/CreateEventModal/index.tsx:226
+#: src/components/modals/CreateEventModal/index.tsx:227
 msgid "One date"
 msgstr "1日程"
 
@@ -16466,7 +16661,7 @@ msgstr "主催者の削除またはアーカイブは、アカウント管理者
 msgid "Only account admins can change billing. Ask an admin to upgrade from Settings → Billing."
 msgstr "請求を変更できるのはアカウント管理者のみです。設定 → 請求 からアップグレードするよう管理者に依頼してください。"
 
-#: src/components/routes/settings/Account/index.tsx:113
+#: src/components/routes/settings/Account/index.tsx:111
 msgid "Only account admins can change these settings."
 msgstr "これらの設定を変更できるのはアカウント管理者のみです。"
 
@@ -16478,7 +16673,7 @@ msgstr "チームのアクセス権を管理できるのは管理者のみです
 msgid "Only available as an add-on"
 msgstr "アドオンとしてのみ利用可能"
 
-#: src/components/routes/oauth/Connect/index.tsx:109
+#: src/components/routes/oauth/Connect/index.tsx:111
 msgid "Only continue if you just started connecting from an app on this computer, such as Claude Code or Cursor."
 msgstr "このコンピューター上のアプリ（Claude Code や Cursor など）から接続を開始したばかりの場合にのみ続行してください。"
 
@@ -16583,7 +16778,7 @@ msgstr "該当するプロモーションコードを持つ購入者にのみ表
 msgid "Only visible with promo code"
 msgstr "プロモーションコードがある場合のみ表示"
 
-#: src/components/common/TeamAccessFields/index.tsx:119
+#: src/components/common/TeamAccessFields/index.tsx:123
 msgid "Only what you pick below."
 msgstr "下で選択したもののみ。"
 
@@ -16680,6 +16875,14 @@ msgstr "イベントページを開く"
 msgid "Open homepage designer"
 msgstr "ホームページデザイナーを開く"
 
+#: src/components/common/Editor/Editor.tsx:60
+msgid "Open link in a new tab"
+msgstr "リンクを新しいタブで開く"
+
+#: src/components/common/Editor/Editor.tsx:61
+msgid "Open link in the same tab"
+msgstr "リンクを同じタブで開く"
+
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:217
 msgid "Open occurrence"
 msgstr "開催回を開く"
@@ -16709,7 +16912,7 @@ msgstr "ページを開く"
 msgid "Open this page in your browser"
 msgstr "このページをブラウザで開く"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:98
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:100
 msgid "Open this payment in Stripe"
 msgstr "この支払いをStripeで開く"
 
@@ -16916,7 +17119,7 @@ msgstr "注文"
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:261
 #: src/components/modals/ManageAttendeeModal/index.tsx:162
 #: src/components/routes/my-tickets/index.tsx:73
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:68
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:70
 msgid "Order"
 msgstr "注文"
 
@@ -17001,12 +17204,12 @@ msgstr "注文はキャンセルされ、返金されました。注文者に通
 msgid "Order has been canceled and the order owner has been notified."
 msgstr "注文はキャンセルされ、注文者に通知しました。"
 
-#: src/components/routes/admin/Messages/index.tsx:128
-#: src/components/routes/admin/Messages/index.tsx:284
+#: src/components/routes/admin/Messages/index.tsx:129
+#: src/components/routes/admin/Messages/index.tsx:285
 msgid "Order Holders"
 msgstr "注文者"
 
-#: src/components/common/AdminOrdersTable/index.tsx:31
+#: src/components/common/AdminOrdersTable/index.tsx:32
 msgid "Order ID"
 msgstr "注文ID"
 
@@ -17070,7 +17273,7 @@ msgstr "注文ステータス"
 msgid "Order statuses"
 msgstr "注文ステータス"
 
-#: src/components/common/InlineOrderSummary/index.tsx:66
+#: src/components/common/InlineOrderSummary/index.tsx:68
 #: src/components/modals/ManageOrderModal/index.tsx:344
 msgid "Order Summary"
 msgstr "注文概要"
@@ -17111,11 +17314,20 @@ msgstr "受信後に注文。このインストールではクリックが追跡
 msgid "Ordered after receiving the text"
 msgstr "SMSの受信後に注文"
 
+#: src/components/common/Editor/Editor.tsx:52
+msgid "Ordered list"
+msgstr "段落番号"
+
 #: src/components/routes/event/OccurrencesTab/index.tsx:454
 msgid "orders"
 msgstr "注文"
 
-#: src/components/common/AdminEventsTable/index.tsx:84
+#: src/components/routes/event/orders.tsx:161
+msgctxt "Export file name"
+msgid "orders"
+msgstr "orders"
+
+#: src/components/common/AdminEventsTable/index.tsx:99
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:65
 #: src/components/common/WidgetEditor/WidgetStats.tsx:16
 #: src/components/layouts/Admin/index.tsx:29
@@ -17183,12 +17395,12 @@ msgstr "組織の詳細"
 msgid "Organization Name"
 msgstr "組織名"
 
-#: src/components/common/AdminEventsTable/index.tsx:51
+#: src/components/common/AdminEventsTable/index.tsx:66
 #: src/components/common/TeamAccessFields/index.tsx:36
-#: src/components/common/TeamAccessFields/index.tsx:96
+#: src/components/common/TeamAccessFields/index.tsx:100
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:36
 #: src/components/layouts/EventHomepage/index.tsx:219
-#: src/components/modals/CreateEventModal/index.tsx:271
+#: src/components/modals/CreateEventModal/index.tsx:272
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:37
 #: src/components/routes/admin/SpamEvents/index.tsx:148
 #: src/components/routes/admin/SpamEvents/index.tsx:334
@@ -17280,17 +17492,17 @@ msgid "Organizer/default template will be used"
 msgstr "主催者/デフォルトのテンプレートが使用されます"
 
 #: src/components/layouts/SettingsLayout/index.tsx:66
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:290
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:291
 #: src/components/routes/settings/Organizers/index.tsx:81
 #: src/components/routes/settings/Team/index.tsx:143
 msgid "Organizers"
 msgstr "主催者"
 
-#: src/components/common/TeamAccessFields/index.tsx:138
+#: src/components/common/TeamAccessFields/index.tsx:142
 msgid "Organizers (includes all their events)"
 msgstr "主催者（すべてのイベントを含む）"
 
-#: src/components/common/TeamAccessFields/index.tsx:234
+#: src/components/common/TeamAccessFields/index.tsx:238
 msgid "Organizers and events"
 msgstr "主催者とイベント"
 
@@ -17302,7 +17514,7 @@ msgstr "主催者とイベント"
 msgid "Other"
 msgstr "その他"
 
-#: src/components/common/TeamAccessFields/index.tsx:242
+#: src/components/common/TeamAccessFields/index.tsx:246
 msgid "Other events"
 msgstr "その他のイベント"
 
@@ -17322,7 +17534,7 @@ msgstr "その他のOIDCプロバイダー"
 msgid "Other orders from recipients"
 msgstr "受信者からのその他の注文"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:126
+#: src/components/routes/admin/DeletionRequests/index.tsx:139
 msgid "Outcome"
 msgstr "結果"
 
@@ -17330,7 +17542,7 @@ msgstr "結果"
 msgid "Outdoors"
 msgstr "屋外"
 
-#: src/components/routes/admin/Messages/index.tsx:248
+#: src/components/routes/admin/Messages/index.tsx:249
 msgid "Outgoing Messages"
 msgstr "送信済みメッセージ"
 
@@ -17352,6 +17564,7 @@ msgid "Override the global default for this account."
 msgstr "このアカウントのグローバルデフォルトを上書きします。"
 
 #: src/components/layouts/Event/index.tsx:118
+#: src/components/layouts/OrganizerLayout/index.tsx:110
 #: src/components/layouts/OrganizerLayout/index.tsx:131
 msgid "Overview"
 msgstr "概要"
@@ -17365,9 +17578,9 @@ msgstr "自社イベント"
 msgid "Owner"
 msgstr "オーナー"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:47
-msgid "Owns another Hi.Events account, so keeps signing in with a password until they connect {providerName} in their security settings."
-msgstr "別のHi.Eventsアカウントを所有しているため、セキュリティ設定で{providerName}を接続するまでは、引き続きパスワードでサインインします。"
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:49
+msgid "Owns another {appName} account, so keeps signing in with a password until they connect {providerName} in their security settings."
+msgstr "別の{appName}アカウントを所有しているため、セキュリティ設定で{providerName}を接続するまでは、引き続きパスワードでサインインします。"
 
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:118
 msgid "Padding"
@@ -17478,7 +17691,7 @@ msgstr "購入者に転嫁"
 #: src/components/routes/settings/Security/SignInMethods.tsx:93
 #: src/components/routes/settings/Team/index.tsx:204
 #: src/components/routes/settings/Team/MemberRow.tsx:39
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:199
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:201
 msgid "Password"
 msgstr "パスワード"
 
@@ -17555,7 +17768,7 @@ msgstr "下のコードを貼り付けてから、ページを更新します。
 msgid "Paste this where the form should appear. It fits the width of its container."
 msgstr "フォームを表示したい場所に貼り付けてください。親要素の幅に合わせて表示されます。"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:77
+#: src/components/common/WidgetEditor/InstallPanel.tsx:78
 msgid "Paste this where the widget should appear"
 msgstr "ウィジェットを表示したい場所にこれを貼り付け"
 
@@ -17624,6 +17837,7 @@ msgid "Pay what you want"
 msgstr "任意の金額で支払い"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:107
+#: src/components/modals/WebhookLogsModal/index.tsx:111
 #: src/components/routes/admin/FailedJobs/index.tsx:268
 msgid "Payload"
 msgstr "ペイロード"
@@ -17643,7 +17857,7 @@ msgstr "お支払いと請求書"
 msgid "Payment complete"
 msgstr "支払い完了"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:63
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:65
 msgid "Payment date"
 msgstr "支払日"
 
@@ -17750,7 +17964,7 @@ msgstr "お支払いは利用できません"
 msgid "Payouts"
 msgstr "入金"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:190
+#: src/components/routes/admin/DeletionRequests/index.tsx:203
 #: src/components/routes/event/Resale/ResaleListingsTable.tsx:64
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
@@ -17774,13 +17988,14 @@ msgstr "保留中の招待"
 msgid "Pending review"
 msgstr "レビュー待ち"
 
+#: src/components/common/AdminEventsTable/index.tsx:37
 #: src/components/layouts/Event/index.tsx:260
-#: src/components/routes/admin/Messages/index.tsx:270
+#: src/components/routes/admin/Messages/index.tsx:271
 #: src/utilites/eventSummary.ts:28
 msgid "Pending Review"
 msgstr "レビュー待ち"
 
-#: src/components/common/EventStatusBadge/index.tsx:31
+#: src/components/common/EventStatusBadge/index.tsx:27
 msgid "PENDING REVIEW"
 msgstr "レビュー待ち"
 
@@ -17940,7 +18155,7 @@ msgstr "この主催者とそのすべてのイベントを完全に削除しま
 msgid "Permanently remove this date"
 msgstr "この日付を完全に削除"
 
-#: src/components/common/TeamAccessFields/index.tsx:252
+#: src/components/common/TeamAccessFields/index.tsx:256
 msgid "Permissions"
 msgstr "権限"
 
@@ -17966,6 +18181,10 @@ msgstr "電話番号"
 #: src/components/routes/event/Questions/questionTemplates.ts:41
 #: src/components/routes/event/Questions/questionTemplates.ts:42
 msgid "Phone number"
+msgstr "電話番号"
+
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:90
+msgid "phone_number"
 msgstr "電話番号"
 
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:75
@@ -18061,6 +18280,14 @@ msgstr "ピンク"
 msgid "Pinterest"
 msgstr "Pinterest"
 
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:63
+msgid "Pixel ID"
+msgstr "ピクセル ID"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:36
+msgid "Pixel ID (numeric)"
+msgstr "ピクセル ID（数字）"
+
 #: src/components/routes/product-widget/Payment/index.tsx:185
 msgid "Place order"
 msgstr "注文する"
@@ -18124,7 +18351,7 @@ msgstr "プラットフォーム手数料"
 msgid "Platform fee of {0} deducted from your payout"
 msgstr "プラットフォーム手数料{0}がお支払い額から差し引かれます"
 
-#: src/components/routes/organizer/Reports/index.tsx:72
+#: src/components/routes/organizer/Reports/index.tsx:74
 msgid "Platform fees"
 msgstr "プラットフォーム手数料"
 
@@ -18134,6 +18361,11 @@ msgstr "プラットフォーム手数料"
 #: src/components/routes/organizer/Settings/Sections/PlatformFeesSettings/index.tsx:38
 msgid "Platform Fees"
 msgstr "プラットフォーム手数料"
+
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:33
+msgctxt "Export file name"
+msgid "platform_fees"
+msgstr "platform_fees"
 
 #: src/components/layouts/EventHomepage/Lineup/ProfileEmbed.tsx:66
 msgid "Play on {service}"
@@ -18306,7 +18538,7 @@ msgstr "提供："
 msgid "Pre Checkout message"
 msgstr "チェックアウト前のメッセージ"
 
-#: src/components/routes/settings/Account/index.tsx:84
+#: src/components/routes/settings/Account/index.tsx:82
 msgid "Prefilled when you create an organizer."
 msgstr "主催者を作成する際に自動入力されます。"
 
@@ -18396,6 +18628,7 @@ msgstr "前の写真"
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:325
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
+#: src/components/layouts/AuthLayout/AuthShell.tsx:80
 msgid "Price"
 msgstr "価格"
 
@@ -18516,6 +18749,10 @@ msgstr "プライバシーポリシーのリンク"
 msgid "Process Refund"
 msgstr "返金を処理"
 
+#: src/components/common/ImageUploadDropzone/index.tsx:149
+msgid "Processing image..."
+msgstr "画像を処理中..."
+
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:537
 msgid "Processing order"
 msgstr "注文を処理中"
@@ -18592,6 +18829,17 @@ msgstr "商品を更新しました"
 #: src/components/routes/settings/Profile/index.tsx:255
 msgid "Product updates"
 msgstr "製品のアップデート情報"
+
+#: src/components/routes/event/Reports/ProductSalesReport/index.tsx:36
+msgctxt "Export file name"
+msgid "product_sales_report"
+msgstr "product_sales_report"
+
+#: src/components/modals/ProductPurchasesModal/index.tsx:167
+#: src/components/routes/event/products.tsx:61
+msgctxt "Export file name"
+msgid "product-purchases"
+msgstr "product-purchases"
 
 #: src/components/common/PromoCodeTable/index.tsx:107
 msgid "Product(s)"
@@ -18678,10 +18926,6 @@ msgstr "プロモーションコード {0}"
 msgid "Promo code only"
 msgstr "プロモーションコード限定"
 
-#: src/components/forms/ProductForm/index.tsx:621
-msgid "Promo Code page"
-msgstr "プロモーションコードページ"
-
 #: src/components/forms/ProductForm/ledgerSummaries.ts:181
 msgid "Promo code required"
 msgstr "プロモーションコードが必要です"
@@ -18704,6 +18948,11 @@ msgstr "プロモーションコードを使うと、割引、先行販売への
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 msgid "Promo Only"
 msgstr "プロモーション限定"
+
+#: src/components/routes/event/Reports/PromoCodesReport/index.tsx:63
+msgctxt "Export file name"
+msgid "promo_codes_report"
+msgstr "promo_codes_report"
 
 #: src/components/modals/SendMessageModal/index.tsx:598
 msgid "Promotional emails may result in account suspension"
@@ -18789,6 +19038,11 @@ msgstr "紫"
 msgid "Put the new key in <0>APP_LICENCE_KEY</0> and redeploy the backend."
 msgstr "新しいキーを<0>APP_LICENCE_KEY</0>に設定して、バックエンドを再デプロイしてください。"
 
+#: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:83
+msgctxt "Export file name"
+msgid "qr"
+msgstr "qr"
+
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:74
 msgid "QR code"
 msgstr "QRコード"
@@ -18804,6 +19058,11 @@ msgstr "QRコードによるチェックイン"
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:76
 msgid "QR code for the form link"
 msgstr "フォームリンクのQRコード"
+
+#: src/components/modals/ShareModal/index.tsx:117
+msgctxt "Export file name"
+msgid "qr-code"
+msgstr "qr-code"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:195
 #: src/components/modals/ProductPurchasesModal/index.tsx:94
@@ -18972,7 +19231,7 @@ msgstr "チームメンバーが再度有効化"
 msgid "Read aloud to people who can't see images, and shown when images are blocked."
 msgstr "画像が見えない方には読み上げられ、画像がブロックされている場合に表示されます。"
 
-#: src/components/routes/oauth/Connect/index.tsx:123
+#: src/components/routes/oauth/Connect/index.tsx:125
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:52
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:88
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:250
@@ -18984,7 +19243,7 @@ msgstr "読み取りと書き込み"
 msgid "Read more"
 msgstr "続きを読む"
 
-#: src/components/routes/oauth/Connect/index.tsx:129
+#: src/components/routes/oauth/Connect/index.tsx:131
 msgid "Read only"
 msgstr "読み取り専用"
 
@@ -19055,7 +19314,7 @@ msgstr "理由（任意）"
 msgid "Reason for the organizer (optional)"
 msgstr "主催者への理由（任意）"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:414
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:415
 msgid "Reason: {0}"
 msgstr "理由: {0}"
 
@@ -19113,8 +19372,8 @@ msgstr "受信者"
 
 #: src/components/modals/MessageRecipientsModal/index.tsx:43
 #: src/components/modals/SendMessageModal/index.tsx:441
-#: src/components/routes/admin/Messages/index.tsx:171
-#: src/components/routes/admin/Messages/index.tsx:347
+#: src/components/routes/admin/Messages/index.tsx:172
+#: src/components/routes/admin/Messages/index.tsx:348
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:184
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:90
 msgid "Recipients"
@@ -19145,6 +19404,11 @@ msgstr "リカバリーコード"
 #: src/components/routes/settings/Security/index.tsx:140
 msgid "Recovery codes"
 msgstr "リカバリーコード"
+
+#: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:37
+msgctxt "Export file name"
+msgid "recovery-codes"
+msgstr "recovery-codes"
 
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:80
 msgid "Rectangular"
@@ -19254,6 +19518,7 @@ msgstr "返金額"
 msgid "Refund failed"
 msgstr "返金に失敗しました"
 
+#: src/components/common/OrderStatusBadge/index.tsx:19
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:91
 msgid "Refund Failed"
 msgstr "返金に失敗しました"
@@ -19289,7 +19554,7 @@ msgstr "返金を再試行しました。完了まで数分かかる場合があ
 msgid "Refund Status"
 msgstr "返金ステータス"
 
-#: src/components/common/TeamAccessFields/index.tsx:264
+#: src/components/common/TeamAccessFields/index.tsx:268
 msgid "Refund, cancel with a refund, and mark orders as paid."
 msgstr "返金、返金付きキャンセル、注文の支払い済みマーク。"
 
@@ -19436,7 +19701,7 @@ msgstr "すべて削除"
 msgid "Remove card reader"
 msgstr "カードリーダーを削除"
 
-#: src/components/modals/CreateEventModal/index.tsx:366
+#: src/components/modals/CreateEventModal/index.tsx:367
 msgid "Remove description"
 msgstr "説明を削除"
 
@@ -19476,6 +19741,10 @@ msgstr "キーを削除"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:461
 msgid "Remove label from all dates"
 msgstr "すべての日付からラベルを削除"
+
+#: src/components/common/Editor/Editor.tsx:54
+msgid "Remove link"
+msgstr "リンクの削除"
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:46
 msgid "Remove link {linkNumber}"
@@ -19576,7 +19845,7 @@ msgstr "名前を変更して保存"
 msgid "Rename widget"
 msgstr "ウィジェット名を変更"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:86
+#: src/components/common/WidgetEditor/InstallPanel.tsx:87
 msgid "Render it where the widget should appear"
 msgstr "ウィジェットを表示したい場所でレンダリング"
 
@@ -19613,7 +19882,7 @@ msgstr "{label}を並べ替え"
 msgid "Reorder option {position}"
 msgstr "選択肢 {position} を並べ替え"
 
-#: src/components/modals/CreateEventModal/index.tsx:420
+#: src/components/modals/CreateEventModal/index.tsx:421
 msgid "Repeat"
 msgstr "繰り返し"
 
@@ -19629,10 +19898,14 @@ msgstr "リピート率、離れてしまった常連、来場しない人を確
 msgid "Repeated"
 msgstr "重複"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:905
 msgid "Repeats"
 msgstr "繰り返し"
+
+#: src/components/common/ImageUploadDropzone/index.tsx:168
+msgid "Replace Image"
+msgstr "画像を差し替え"
 
 #: src/components/common/AttendeeTable/index.tsx:257
 #: src/components/modals/ManageAttendeeModal/index.tsx:179
@@ -19677,7 +19950,7 @@ msgstr "集計期間:{currentLabel}"
 #: src/components/layouts/Event/index.tsx:122
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/routes/event/Reports/index.tsx:25
-#: src/components/routes/organizer/Reports/index.tsx:33
+#: src/components/routes/organizer/Reports/index.tsx:35
 msgid "Reports"
 msgstr "レポート"
 
@@ -19685,11 +19958,12 @@ msgstr "レポート"
 msgid "Request a new link"
 msgstr "新しいリンクをリクエスト"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:116
+#: src/components/routes/admin/DeletionRequests/index.tsx:27
+#: src/components/routes/admin/DeletionRequests/index.tsx:129
 msgid "Requested"
 msgstr "リクエスト済み"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:102
+#: src/components/routes/admin/DeletionRequests/index.tsx:115
 msgid "Requested by"
 msgstr "リクエスト者"
 
@@ -19697,17 +19971,17 @@ msgstr "リクエスト者"
 msgid "Require Billing Address"
 msgstr "請求先住所を必須にする"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:102
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:114
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:182
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:104
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:116
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:184
 msgid "Require single sign-on"
 msgstr "シングルサインオンを必須にする"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:207
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:209
 msgid "Require SSO"
 msgstr "SSOを必須にする"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:204
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:206
 msgid "Require SSO for {0}"
 msgstr "{0}にSSOを必須にする"
 
@@ -19832,6 +20106,7 @@ msgid "Resend ticket email"
 msgstr "チケットメールを再送信"
 
 #: src/components/common/OrdersTable/index.tsx:50
+#: src/components/common/OrderStatusBadge/index.tsx:20
 msgid "Reserved"
 msgstr "予約済み"
 
@@ -19857,7 +20132,7 @@ msgstr "予約期限"
 msgid "Reset"
 msgstr "リセット"
 
-#: src/components/common/AdminUsersTable/index.tsx:83
+#: src/components/common/AdminUsersTable/index.tsx:84
 #: src/components/routes/admin/Users/index.tsx:35
 msgid "Reset 2FA"
 msgstr "2FAをリセット"
@@ -19908,6 +20183,7 @@ msgid "Resold to a new buyer"
 msgstr "新しい購入者に再販されました"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:116
+#: src/components/modals/WebhookLogsModal/index.tsx:125
 msgid "Response"
 msgstr "レスポンス"
 
@@ -20000,11 +20276,11 @@ msgstr "イベントページに戻る"
 msgid "Returning"
 msgstr "リピーター"
 
-#: src/components/routes/oauth/Connect/index.tsx:79
+#: src/components/routes/oauth/Connect/index.tsx:81
 msgid "Returning you to {leavingTo}…"
 msgstr "{leavingTo} に戻っています…"
 
-#: src/components/routes/oauth/Connect/index.tsx:94
+#: src/components/routes/oauth/Connect/index.tsx:96
 msgid "Returns you to"
 msgstr "戻り先"
 
@@ -20039,7 +20315,7 @@ msgstr "このアカウント内の別の主催者のStripe接続を再利用し
 #: src/components/common/StatsCharts/index.tsx:70
 #: src/components/common/WidgetEditor/WidgetStats.tsx:18
 #: src/components/routes/admin/Attribution/index.tsx:134
-#: src/components/routes/organizer/Reports/index.tsx:43
+#: src/components/routes/organizer/Reports/index.tsx:45
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:193
 msgid "Revenue"
 msgstr "収益"
@@ -20048,7 +20324,12 @@ msgstr "収益"
 msgid "Revenue will appear here once orders are completed."
 msgstr "注文が完了すると、収益がここに表示されます。"
 
-#: src/components/common/TeamAccessFields/index.tsx:256
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:25
+msgctxt "Export file name"
+msgid "revenue_summary"
+msgstr "revenue_summary"
+
+#: src/components/common/TeamAccessFields/index.tsx:260
 msgid "Revenue, order totals, reports, payouts and payment settings."
 msgstr "売上、注文合計、レポート、入金、支払い設定。"
 
@@ -20111,8 +20392,8 @@ msgstr "右"
 msgid "Right wing"
 msgstr "右翼席"
 
-#: src/components/common/TeamAccessFields/index.tsx:175
-#: src/components/common/TeamAccessFields/index.tsx:177
+#: src/components/common/TeamAccessFields/index.tsx:179
+#: src/components/common/TeamAccessFields/index.tsx:181
 #: src/components/common/TeamAccessPanel/index.tsx:113
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:255
 #: src/components/routes/settings/Team/index.tsx:217
@@ -20190,11 +20471,16 @@ msgstr "進行表"
 msgid "Run sheet · {eventTitle}"
 msgstr "進行表 · {eventTitle}"
 
+#: src/utilites/lineup.ts:75
+msgctxt "Export file name"
+msgid "run-sheet"
+msgstr "run-sheet"
+
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1073
 msgid "Runs"
 msgstr "実行回数"
 
-#: src/components/common/TeamAccessFields/index.tsx:98
+#: src/components/common/TeamAccessFields/index.tsx:102
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "イベントを運営：商品、注文、参加者、メッセージ、チェックイン。"
 
@@ -20250,7 +20536,7 @@ msgstr "販売開始：{0}"
 msgid "Sale window"
 msgstr "販売期間"
 
-#: src/components/common/AdminEventsTable/index.tsx:68
+#: src/components/common/AdminEventsTable/index.tsx:83
 #: src/components/common/AffiliateTable/index.tsx:99
 #: src/components/common/AffiliateTable/index.tsx:100
 #: src/components/routes/admin/Dashboard/index.tsx:230
@@ -20324,11 +20610,11 @@ msgstr "このイベントの各開催回の売上、出席状況、チェック
 msgid "Sales, availability and check-in switch to the date you pick."
 msgstr "売上、空き状況、チェックインは、選択した日付に切り替わります。"
 
-#: src/components/routes/organizer/Reports/index.tsx:51
+#: src/components/routes/organizer/Reports/index.tsx:53
 msgid "Sales, orders and page views for every event, across all time."
 msgstr "全期間の各イベントの売上、注文、ページビュー。"
 
-#: src/components/routes/organizer/Reports/index.tsx:44
+#: src/components/routes/organizer/Reports/index.tsx:46
 msgid "Sales, refunds, tax and fees from completed orders across all your events, day by day. Days are counted in UTC."
 msgstr "すべてのイベントの完了した注文の売上、返金、税金、手数料(日別)。日付はUTC基準で集計されます。"
 
@@ -20367,6 +20653,8 @@ msgstr "土"
 msgid "Saturday"
 msgstr "土曜日"
 
+#: src/components/common/Editor/Editor.tsx:62
+#: src/components/common/Editor/Editor.tsx:67
 #: src/components/common/QuestionAndAnswerList/index.tsx:119
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
@@ -20481,7 +20769,7 @@ msgstr "テンプレートを保存"
 msgid "Save Template"
 msgstr "テンプレートを保存"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:85
+#: src/components/common/WidgetEditor/InstallPanel.tsx:86
 msgid "Save this as HiEventsWidget.jsx"
 msgstr "これをHiEventsWidget.jsxとして保存"
 
@@ -20658,7 +20946,7 @@ msgstr "メッセージを予約"
 msgid "Schedule preview"
 msgstr "スケジュールのプレビュー"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 msgid "Schedule set up next"
 msgstr "次にスケジュールを設定"
 
@@ -20672,7 +20960,7 @@ msgstr "スケジュールの開始日"
 
 #: src/components/common/MessageList/index.tsx:29
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:131
-#: src/components/routes/admin/Messages/index.tsx:271
+#: src/components/routes/admin/Messages/index.tsx:272
 #: src/components/routes/event/Lineup/LineupStats.tsx:43
 #: src/components/routes/event/messages.tsx:67
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:90
@@ -20688,7 +20976,7 @@ msgstr "予約済みキャンペーンは一時停止中です"
 msgid "Scheduled campaigns don't send while your licence is inactive."
 msgstr "ライセンスが無効の間、予約済みキャンペーンは送信されません。"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:121
+#: src/components/routes/admin/DeletionRequests/index.tsx:134
 msgid "Scheduled deletion"
 msgstr "削除予定"
 
@@ -20716,7 +21004,7 @@ msgid "Search attendees"
 msgstr "参加者を検索"
 
 #: src/components/routes/admin/Accounts/index.tsx:61
-#: src/components/routes/admin/DeletionRequests/index.tsx:176
+#: src/components/routes/admin/DeletionRequests/index.tsx:189
 msgid "Search by account name or email..."
 msgstr "アカウント名またはメールアドレスで検索..."
 
@@ -20795,7 +21083,7 @@ msgstr "注文ID、顧客名、メールアドレスで検索..."
 msgid "Search by subject or name"
 msgstr "件名または名前で検索"
 
-#: src/components/routes/admin/Messages/index.tsx:257
+#: src/components/routes/admin/Messages/index.tsx:258
 msgid "Search by subject, event, or account..."
 msgstr "件名、イベント、アカウントで検索..."
 
@@ -20859,7 +21147,7 @@ msgstr "注文を検索"
 msgid "Search organizers"
 msgstr "主催者を検索"
 
-#: src/components/common/TeamAccessFields/index.tsx:236
+#: src/components/common/TeamAccessFields/index.tsx:240
 msgid "Search organizers and events"
 msgstr "主催者とイベントを検索"
 
@@ -20912,6 +21200,7 @@ msgstr "季節限定"
 
 #: src/components/common/AttendeeTable/index.tsx:222
 #: src/components/common/AttendeeTicket/index.tsx:152
+#: src/components/layouts/AuthLayout/AuthShell.tsx:76
 #: src/components/modals/ManageAttendeeModal/index.tsx:175
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -21006,6 +21295,11 @@ msgstr "座席指定"
 msgid "Seating settings"
 msgstr "座席設定"
 
+#: src/ee/seating/components/routes/event/Reports/SeatingSalesReport/index.tsx:68
+msgctxt "Export file name"
+msgid "seating_sales_report"
+msgstr "seating_sales_report"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:72
 msgid "Seats"
 msgstr "座席"
@@ -21065,7 +21359,7 @@ msgstr "{label}のセクション設定"
 msgid "Sections"
 msgstr "セクション"
 
-#: src/components/common/InlineOrderSummary/index.tsx:237
+#: src/components/common/InlineOrderSummary/index.tsx:239
 msgid "Secure Checkout"
 msgstr "安全なチェックアウト"
 
@@ -21160,11 +21454,11 @@ msgstr "日付を選択"
 msgid "Select a message to view its contents"
 msgstr "メッセージを選択して内容を表示"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:258
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:259
 msgid "Select a tier"
 msgstr "ティアを選択"
 
-#: src/components/common/AdminUsersTable/index.tsx:112
+#: src/components/common/AdminUsersTable/index.tsx:113
 msgid "Select Account"
 msgstr "アカウントを選択"
 
@@ -21244,7 +21538,7 @@ msgstr "商品を選択"
 msgid "Select products..."
 msgstr "商品を選択..."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:254
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:255
 msgid "Select the messaging tier for this account. This controls message limits and link permissions."
 msgstr "このアカウントのメッセージ送信ティアを選択します。メッセージの送信上限とリンクの許可が制御されます。"
 
@@ -21541,7 +21835,7 @@ msgstr "送信"
 #: src/components/common/MessageList/index.tsx:27
 #: src/components/modals/MessageRecipientsModal/index.tsx:29
 #: src/components/routes/admin/EmailDelivery/index.tsx:73
-#: src/components/routes/admin/Messages/index.tsx:269
+#: src/components/routes/admin/Messages/index.tsx:270
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:42
 #: src/ee/crm/components/routes/AudienceCampaign/Report.tsx:29
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:91
@@ -21558,8 +21852,8 @@ msgstr "キャンペーンを受信"
 msgid "Sent at 10:00 in the event's timezone"
 msgstr "イベントのタイムゾーンで10:00に送信"
 
-#: src/components/routes/admin/Messages/index.tsx:195
-#: src/components/routes/admin/Messages/index.tsx:353
+#: src/components/routes/admin/Messages/index.tsx:196
+#: src/components/routes/admin/Messages/index.tsx:354
 msgid "Sent By"
 msgstr "送信者"
 
@@ -21716,6 +22010,10 @@ msgstr "日付ラベルを設定または削除"
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:170
 msgid "Set PIN"
 msgstr "PINを設定"
+
+#: src/components/common/Editor/Editor.tsx:68
+msgid "Set text color {color}"
+msgstr "文字色を{color}に設定"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:408
 msgid "Set the end time of each date to be this long after its start time."
@@ -22446,11 +22744,11 @@ msgstr "シングルサインオン"
 msgid "Single sign-on connections keep signing people in. They can be switched off or deleted, but not changed or switched back on without a licence."
 msgstr "シングルサインオンの接続では、引き続きサインインできます。接続をオフにしたり削除したりすることはできますが、ライセンスがなければ変更したり再度オンにしたりすることはできません。"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:72
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:74
 msgid "Single sign-on is no longer required"
 msgstr "シングルサインオンは必須ではなくなりました"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:59
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:61
 msgid "Single sign-on is now required"
 msgstr "シングルサインオンが必須になりました"
 
@@ -22583,6 +22881,7 @@ msgid "Sold out"
 msgstr "完売"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:128
+#: src/components/layouts/AuthLayout/AuthShell.tsx:121
 #: src/components/layouts/EventHomepage/index.tsx:133
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:221
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:34
@@ -22741,7 +23040,7 @@ msgstr "問題が発生しました！もう一度お試しください"
 msgid "Something went wrong."
 msgstr "問題が発生しました。"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:141
+#: src/components/modals/JoinWaitlistModal/index.tsx:142
 msgid "Something went wrong. Please try again later."
 msgstr "問題が発生しました。しばらくしてからもう一度お試しください。"
 
@@ -22749,7 +23048,7 @@ msgstr "問題が発生しました。しばらくしてからもう一度お試
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
 #: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:197
-#: src/components/routes/admin/DeletionRequests/index.tsx:69
+#: src/components/routes/admin/DeletionRequests/index.tsx:82
 #: src/components/routes/admin/Users/index.tsx:33
 #: src/components/routes/auth/AcceptInvitation/index.tsx:98
 #: src/components/routes/auth/AcceptInvitation/index.tsx:107
@@ -22757,8 +23056,8 @@ msgstr "問題が発生しました。しばらくしてからもう一度お試
 #: src/components/routes/auth/Register/index.tsx:85
 #: src/components/routes/event/Resale/ResaleSettings.tsx:29
 #: src/components/routes/my-tickets/index.tsx:229
-#: src/components/routes/oauth/Connect/index.tsx:65
-#: src/components/routes/oauth/Connect/index.tsx:72
+#: src/components/routes/oauth/Connect/index.tsx:67
+#: src/components/routes/oauth/Connect/index.tsx:74
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:33
@@ -22779,7 +23078,7 @@ msgstr "問題が発生しました。しばらくしてからもう一度お試
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:27
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:61
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:72
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:19
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:20
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:53
 #: src/hooks/useLoginSteps.ts:68
 #: src/hooks/useSubscriptionRedirect.ts:25
@@ -22806,6 +23105,14 @@ msgstr "並べ替え"
 #: src/ee/crm/components/routes/AudienceContacts/ContactStack.tsx:98
 msgid "Sort by"
 msgstr "並べ替え順"
+
+#: src/components/common/SortArrows/index.tsx:44
+msgid "Sort Down"
+msgstr "下へ移動"
+
+#: src/components/common/SortArrows/index.tsx:36
+msgid "Sort Up"
+msgstr "上へ移動"
 
 #: src/components/common/TanStackTable/sorting.tsx:37
 msgid "Sorted ascending"
@@ -22848,7 +23155,7 @@ msgstr "この主催者のどのイベントにも追加できるスピーカー
 msgid "Specific accounts"
 msgstr "特定のアカウント"
 
-#: src/components/common/TeamAccessFields/index.tsx:118
+#: src/components/common/TeamAccessFields/index.tsx:122
 msgid "Specific organizers and events"
 msgstr "特定の主催者とイベント"
 
@@ -22899,7 +23206,7 @@ msgstr "正方形、200 × 200px以上"
 
 #: src/components/routes/auth/Login/index.tsx:54
 #: src/components/routes/settings/Team/MemberRow.tsx:35
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:198
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:200
 msgid "SSO"
 msgstr "SSO"
 
@@ -23032,13 +23339,13 @@ msgstr "開始"
 msgid "Start check-in"
 msgstr "チェックインを開始"
 
-#: src/components/modals/CreateEventModal/index.tsx:388
+#: src/components/modals/CreateEventModal/index.tsx:389
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:35
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:55
 msgid "Start date"
 msgstr "開始日"
 
-#: src/components/common/AdminEventsTable/index.tsx:58
+#: src/components/common/AdminEventsTable/index.tsx:73
 #: src/components/modals/DuplicateEventModal/index.tsx:238
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:132
@@ -23049,7 +23356,7 @@ msgstr "開始日"
 msgid "Start date & time"
 msgstr "開始日時"
 
-#: src/components/modals/CreateEventModal/index.tsx:393
+#: src/components/modals/CreateEventModal/index.tsx:394
 msgid "Start date and time"
 msgstr "開始日時"
 
@@ -23155,8 +23462,8 @@ msgstr "統計は、アカウントの作成日に基づいています"
 msgid "Stats"
 msgstr "統計"
 
-#: src/components/common/AdminEventsTable/index.tsx:92
-#: src/components/common/AdminOrdersTable/index.tsx:76
+#: src/components/common/AdminEventsTable/index.tsx:107
+#: src/components/common/AdminOrdersTable/index.tsx:77
 #: src/components/common/AffiliateTable/index.tsx:90
 #: src/components/common/AttendeeTable/index.tsx:246
 #: src/components/common/CapacityAssignmentList/index.tsx:94
@@ -23174,10 +23481,10 @@ msgstr "統計"
 #: src/components/modals/ManageOrderModal/index.tsx:134
 #: src/components/routes/admin/Announcements/index.tsx:132
 #: src/components/routes/admin/Announcements/index.tsx:479
-#: src/components/routes/admin/DeletionRequests/index.tsx:133
-#: src/components/routes/admin/Messages/index.tsx:177
-#: src/components/routes/admin/Messages/index.tsx:266
-#: src/components/routes/admin/Messages/index.tsx:341
+#: src/components/routes/admin/DeletionRequests/index.tsx:146
+#: src/components/routes/admin/Messages/index.tsx:178
+#: src/components/routes/admin/Messages/index.tsx:267
+#: src/components/routes/admin/Messages/index.tsx:342
 #: src/components/routes/event/OccurrencesTab/index.tsx:354
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:61
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:46
@@ -23242,7 +23549,7 @@ msgstr "{organizer}からのマーケティングSMSを停止します。"
 msgid "Stop receiving emails that help you set up and run your events. Emails about your orders and account will still be sent."
 msgstr "イベントの設定や運営に役立つメールの受信を停止します。注文やアカウントに関するメールは引き続き送信されます。"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:75
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:77
 msgid "Stop requiring"
 msgstr "必須を解除"
 
@@ -23254,7 +23561,7 @@ msgstr "接続を削除する前に、シングルサインオンの必須化を
 msgid "Stop requiring single sign-on before removing a verified domain."
 msgstr "確認済みドメインを削除する前に、シングルサインオンの必須設定を解除してください。"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:70
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:72
 msgid "Stop requiring single sign-on? Members can sign in with their password again, or reset it if they never had one."
 msgstr "シングルサインオンの必須化を解除しますか？メンバーはパスワードで再びサインインできます。パスワード未設定の場合はリセットしてください。"
 
@@ -23355,11 +23662,11 @@ msgstr "Stripeはまだお支払いを確認していません。数分後にこ
 msgid "Stripe is not configured on this installation, so card readers are unavailable."
 msgstr "このインストールではStripeが設定されていないため、カードリーダーは利用できません。"
 
-#: src/components/routes/admin/Messages/index.tsx:113
+#: src/components/routes/admin/Messages/index.tsx:114
 msgid "Stripe Not Connected"
 msgstr "Stripeが未接続"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:90
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:92
 msgid "Stripe payment ID"
 msgstr "Stripe支払いID"
 
@@ -23391,8 +23698,8 @@ msgstr "スタジオ"
 #: src/components/modals/SendMessageModal/index.tsx:496
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:141
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:174
-#: src/components/routes/admin/Messages/index.tsx:146
-#: src/components/routes/admin/Messages/index.tsx:320
+#: src/components/routes/admin/Messages/index.tsx:147
+#: src/components/routes/admin/Messages/index.tsx:321
 #: src/ee/crm/components/routes/AudienceAutomations/ConfirmAutomationModal.tsx:125
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:482
 msgid "Subject"
@@ -23453,7 +23760,7 @@ msgstr "チケット未購入の購読者"
 msgid "Subscription"
 msgstr "サブスクリプション"
 
-#: src/components/common/InlineOrderSummary/index.tsx:156
+#: src/components/common/InlineOrderSummary/index.tsx:158
 #: src/components/common/OrderSummary/index.tsx:53
 msgid "Subtotal"
 msgstr "小計"
@@ -23467,6 +23774,10 @@ msgstr "成功"
 #: src/components/modals/InviteUserModal/index.tsx:43
 msgid "Success! {0} will receive an email shortly."
 msgstr "完了しました！{0}にまもなくメールが届きます。"
+
+#: src/hooks/useAttendeeActions.tsx:65
+#~ msgid "Successfully {0} attendee"
+#~ msgstr "参加者を正常に{0}しました"
 
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
@@ -23597,7 +23908,7 @@ msgstr "設定を更新しました"
 msgid "Successfully Updated Social Links"
 msgstr "ソーシャルリンクを更新しました"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:160
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:161
 msgid "Successfully Updated Tracking Settings"
 msgstr "トラッキング設定を更新しました"
 
@@ -23646,6 +23957,10 @@ msgstr "日"
 msgid "Sunday"
 msgstr "日曜日"
 
+#: src/components/common/TeamAccessFields/index.tsx:41
+msgid "Superadmin"
+msgstr "スーパー管理者"
+
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:59
 msgid "Support Email"
 msgstr "サポートメール"
@@ -23667,19 +23982,19 @@ msgstr "配信除外リストをインポートしました"
 msgid "Suspend {0}"
 msgstr "{0} を停止"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:407
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:438
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:408
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:439
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:72
 msgid "Suspend account"
 msgstr "アカウントを停止"
 
-#: src/components/common/AdminAccountsTable/index.tsx:66
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:162
+#: src/components/common/AdminAccountsTable/index.tsx:67
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:163
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:21
 msgid "Suspended"
 msgstr "停止中"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:411
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:412
 msgid "Suspended on {0}. Members can't sign in and its API keys are blocked."
 msgstr "{0} に停止されました。メンバーはサインインできず、APIキーはブロックされています。"
 
@@ -23818,7 +24133,7 @@ msgstr "対象ユーザー"
 msgid "Targeting attendees across {0} selected sessions."
 msgstr "選択した{0}件のセッションにわたる参加者を対象にしています。"
 
-#: src/components/common/AdminOrdersTable/index.tsx:70
+#: src/components/common/AdminOrdersTable/index.tsx:71
 #: src/components/common/OrdersTable/index.tsx:235
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:36
@@ -23827,7 +24142,7 @@ msgstr "選択した{0}件のセッションにわたる参加者を対象にし
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:28
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:42
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:67
-#: src/components/routes/organizer/Reports/index.tsx:57
+#: src/components/routes/organizer/Reports/index.tsx:59
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:31
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:31
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:91
@@ -23839,7 +24154,7 @@ msgstr "税金"
 msgid "Tax collected"
 msgstr "徴収税額"
 
-#: src/components/routes/organizer/Reports/index.tsx:58
+#: src/components/routes/organizer/Reports/index.tsx:60
 msgid "Tax collected on completed orders, by tax and event."
 msgstr "完了した注文で徴収された税金(税種別・イベント別)。"
 
@@ -23867,7 +24182,12 @@ msgstr "税率"
 msgid "Tax updated"
 msgstr "税金を更新しました"
 
-#: src/components/common/InlineOrderSummary/index.tsx:195
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:29
+msgctxt "Export file name"
+msgid "tax_summary"
+msgstr "tax_summary"
+
+#: src/components/common/InlineOrderSummary/index.tsx:197
 #: src/components/forms/ProductForm/index.tsx:500
 #: src/components/routes/settings/TaxesAndFees/index.tsx:123
 msgid "Taxes"
@@ -24025,6 +24345,10 @@ msgstr "テストSMSを送信しました"
 msgid "Text"
 msgstr "テキスト"
 
+#: src/components/common/Editor/Editor.tsx:46
+msgid "Text color"
+msgstr "フォントの色"
+
 #: src/components/routes/product-widget/CollectInformation/index.tsx:705
 msgid "Text me news and updates from {organizerName}"
 msgstr "{organizerName}からのニュースや最新情報をSMSで受け取る"
@@ -24147,11 +24471,11 @@ msgstr "終了しました"
 msgid "The \"Powered by Hi.Events\" notice is shown again until you renew."
 msgstr "\"Powered by Hi.Events\"の表示は、更新するまで再び表示されます。"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:454
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:455
 msgid "The account has completed orders, so it will be anonymised."
 msgstr "このアカウントには完了済みの注文があるため、匿名化されます。"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:168
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:170
 msgid "The account owner ({0}) can still sign in with their password and two-factor authentication, so you can recover access if {providerName} is unavailable. Every admin is emailed when that happens."
 msgstr "アカウントオーナー（{0}）は、パスワードと二要素認証でサインインできるため、{providerName}が利用できない場合でもアクセスを復旧できます。その際は、すべての管理者にメールで通知されます。"
 
@@ -24167,7 +24491,7 @@ msgstr "アカウントオーナーの役割とアクセス権は変更できま
 msgid "The account will be deleted as soon as the queue picks up the job."
 msgstr "キューがジョブを処理するとすぐに、アカウントは削除されます。"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:455
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:456
 msgid "The account will be permanently deleted."
 msgstr "アカウントは完全に削除されます。"
 
@@ -24244,7 +24568,7 @@ msgstr "最後にチェックインしたイベントの日付です。まだ参
 msgid "The date's own prices, product visibility, capacity and label will be removed. This can't be undone."
 msgstr "この日程の個別価格、商品の表示設定、定員、ラベルは削除されます。この操作は元に戻せません。"
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:187
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:184
 msgid "The day your calendars and date pickers start on."
 msgstr "カレンダーと日付選択の週の開始曜日です。"
 
@@ -24256,7 +24580,7 @@ msgstr "デフォルトはすべてのアカウントに適用されます。ア
 msgid "The default currency for your events."
 msgstr "イベントのデフォルト通貨。"
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:172
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:169
 msgid "The default timezone for your events."
 msgstr "イベントのデフォルトのタイムゾーン。"
 
@@ -24423,7 +24747,7 @@ msgstr "もう一方のアドレスは配信停止しています。{keptEmail}�
 msgid "The override is recorded in the order audit log."
 msgstr "上書きは、注文の監査ログに記録されます。"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:169
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:171
 msgid "The owner can connect {providerName} in their security settings to sign in with it day to day."
 msgstr "オーナーはセキュリティ設定で{providerName}を接続すると、普段のサインインに使用できます。"
 
@@ -24736,7 +25060,7 @@ msgstr "これらの詳細は、対象の日付にある既存の場所を置き
 msgid "These events are not available"
 msgstr "これらのイベントはご利用いただけません"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:139
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:141
 msgid "These figures are a guide. Your Stripe dashboard has the complete payment history, and a tax adviser can confirm what to use in your accounts."
 msgstr "これらの数値は目安です。支払い履歴の全容はStripeダッシュボードでご確認いただけます。会計処理で何を使うべきかは、税理士にご相談ください。"
 
@@ -25005,11 +25329,11 @@ msgstr "このチェックインリストは、キャンセルされたセッシ
 msgid "This code will be used to track sales. Only letters, numbers, hyphens, and underscores allowed."
 msgstr "このコードは売上の追跡に使用されます。使用できるのは、英字、数字、ハイフン、アンダースコアのみです。"
 
-#: src/components/routes/oauth/Connect/index.tsx:26
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "This connection link doesn't work"
 msgstr "この接続リンクは使用できません"
 
-#: src/components/routes/oauth/Connect/index.tsx:26
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "This connection request has expired"
 msgstr "この接続リクエストは有効期限が切れています"
 
@@ -25519,7 +25843,7 @@ msgstr "これにより、{loadedAffectedCount}件の日付が影響を受けま
 msgid "This will be used for notifications and communication with your users."
 msgstr "ユーザーへの通知やコミュニケーションに使用されます。"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:223
+#: src/components/routes/admin/DeletionRequests/index.tsx:236
 msgid "This will cancel the scheduled deletion and reactivate the account. The account owner will be notified by email."
 msgstr "予定されている削除をキャンセルし、アカウントを再有効化します。アカウント所有者にメールで通知されます。"
 
@@ -25527,7 +25851,7 @@ msgstr "予定されている削除をキャンセルし、アカウントを再
 msgid "This will not be visible to customers, but helps you identify the affiliate."
 msgstr "お客様には表示されませんが、アフィリエイトを識別するのに役立ちます。"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:224
+#: src/components/routes/admin/DeletionRequests/index.tsx:237
 msgid "This will permanently delete or anonymize the account immediately, without waiting for the scheduled date. This cannot be undone."
 msgstr "予定日を待たずに、アカウントを今すぐ完全に削除または匿名化します。この操作は元に戻せません。"
 
@@ -25653,8 +25977,8 @@ msgstr "{name}のチケット（ゲスト）"
 msgid "Ticket holders"
 msgstr "チケット保有者"
 
-#: src/components/routes/admin/Messages/index.tsx:126
-#: src/components/routes/admin/Messages/index.tsx:283
+#: src/components/routes/admin/Messages/index.tsx:127
+#: src/components/routes/admin/Messages/index.tsx:284
 msgid "Ticket Holders"
 msgstr "チケット保有者"
 
@@ -25970,15 +26294,15 @@ msgid "Timetable"
 msgstr "タイムテーブル"
 
 #: src/components/forms/OrganizerForm/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:428
 #: src/components/modals/CreateEventModal/index.tsx:429
+#: src/components/modals/CreateEventModal/index.tsx:430
 #: src/components/modals/CreateOrganizerModal/index.tsx:59
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:185
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:186
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:171
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:168
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:491
-#: src/components/routes/settings/Account/index.tsx:96
+#: src/components/routes/settings/Account/index.tsx:94
 #: src/components/routes/settings/Profile/index.tsx:243
 #: src/components/routes/welcome/FirstEventStep.tsx:276
 msgid "Timezone"
@@ -26120,8 +26444,8 @@ msgstr "売上上位のイベント"
 msgid "total"
 msgstr "合計"
 
-#: src/components/common/AdminOrdersTable/index.tsx:62
-#: src/components/common/InlineOrderSummary/index.tsx:225
+#: src/components/common/AdminOrdersTable/index.tsx:63
+#: src/components/common/InlineOrderSummary/index.tsx:227
 #: src/components/common/OrderSummary/index.tsx:104
 #: src/components/common/ReportView/index.tsx:152
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
@@ -26136,8 +26460,8 @@ msgstr "合計"
 msgid "Total Entries"
 msgstr "合計エントリー数"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:87
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:122
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:89
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:124
 msgid "Total fee"
 msgstr "手数料合計"
 
@@ -26191,12 +26515,12 @@ msgstr "ツアー"
 msgid "Track account growth and performance by attribution source"
 msgstr "アトリビューションソース別に、アカウントの成長とパフォーマンスを追跡します"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:92
+#: src/components/common/WidgetEditor/InstallPanel.tsx:93
 msgid "Track sales in your own analytics"
 msgstr "独自のアナリティクスで売上を計測"
 
 #: src/components/routes/organizer/Settings/index.tsx:127
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:172
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:173
 msgid "Tracking & Analytics"
 msgstr "トラッキングと分析"
 
@@ -26390,7 +26714,7 @@ msgstr "オンにする"
 msgid "Turn on \"{confirmingName}\"?"
 msgstr "「{confirmingName}」をオンにしますか?"
 
-#: src/components/common/TeamAccessFields/index.tsx:265
+#: src/components/common/TeamAccessFields/index.tsx:269
 msgid "Turn on Can see financials to allow refunds."
 msgstr "返金を許可するには「財務情報を閲覧できる」をオンにしてください。"
 
@@ -26402,7 +26726,7 @@ msgstr "追加のセクションをオンにし、ドラッグして並べ替え
 msgid "Turn on resale"
 msgstr "再販をオンにする"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:106
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:108
 msgid "Turn on sign-in with {providerName} and verify a domain first."
 msgstr "先に{providerName}でのサインインをオンにして、ドメインを確認してください。"
 
@@ -26520,9 +26844,9 @@ msgstr "2段階認証オン"
 #: src/components/forms/TaxAndFeeForm/index.tsx:39
 #: src/components/routes/admin/Announcements/index.tsx:127
 #: src/components/routes/admin/Attribution/index.tsx:225
-#: src/components/routes/admin/Messages/index.tsx:166
-#: src/components/routes/admin/Messages/index.tsx:280
-#: src/components/routes/admin/Messages/index.tsx:335
+#: src/components/routes/admin/Messages/index.tsx:167
+#: src/components/routes/admin/Messages/index.tsx:281
+#: src/components/routes/admin/Messages/index.tsx:336
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:89
 msgid "Type"
 msgstr "タイプ"
@@ -26625,7 +26949,7 @@ msgstr "参加者を取得できません"
 msgid "Unable to find seats. Check the connection and try again."
 msgstr "座席を見つけられません。接続を確認して、もう一度お試しください。"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:138
+#: src/components/modals/JoinWaitlistModal/index.tsx:139
 msgid "Unable to join waitlist"
 msgstr "キャンセル待ちに登録できません"
 
@@ -26702,6 +27026,10 @@ msgstr "「Credentials」でWebアプリケーション用のOAuthクライア�
 #: src/ee/sso/components/SingleSignOn/providers.tsx:52
 msgid "Under Token configuration, add the optional claims email and xms_edov to the ID token."
 msgstr "「Token configuration」で、オプションのクレームemailとxms_edovをID tokenに追加します。"
+
+#: src/components/common/Editor/Editor.tsx:44
+msgid "Underline"
+msgstr "下線"
 
 #: src/ee/crm/components/routes/AudienceContacts/useBulkContactActions.tsx:66
 #: src/ee/crm/components/routes/AudienceContacts/useBulkContactActions.tsx:73
@@ -26814,7 +27142,7 @@ msgstr "未払いの注文"
 msgid "Unpaid orders"
 msgstr "未払いの注文"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:477
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:478
 msgid "Unpublish all events and delete or anonymise this account and its users."
 msgstr "すべてのイベントを非公開にし、このアカウントとそのユーザーを削除または匿名化します。"
 
@@ -26875,15 +27203,15 @@ msgstr "配信停止済み"
 msgid "Unsubscribed before it reached them"
 msgstr "届く前に配信停止した"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:101
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:102
 msgid "Unsuspend"
 msgstr "停止を解除"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:423
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:424
 msgid "Unsuspend account"
 msgstr "アカウントの停止を解除"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:96
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:97
 msgid "Unsuspend this account? Its members can sign in again. Events and organizer pages stay in draft until they republish them."
 msgstr "このアカウントの停止を解除しますか？メンバーは再びサインインできます。イベントと主催者ページは再公開されるまで下書きのままです。"
 
@@ -26916,11 +27244,11 @@ msgstr "無題の商品"
 msgid "Untitled ticket"
 msgstr "無題のチケット"
 
-#: src/components/common/AdminAccountsTable/index.tsx:104
+#: src/components/common/AdminAccountsTable/index.tsx:105
 msgid "Untrusted"
 msgstr "未信頼"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:224
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:225
 msgid "Unverified"
 msgstr "未確認"
 
@@ -27052,6 +27380,10 @@ msgstr "スポンサーロゴをアップロード"
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:86
 msgid "Upload sponsor logos below."
 msgstr "下にスポンサーのロゴをアップロードしてください。"
+
+#: src/components/common/ImageUploadDropzone/index.tsx:159
+msgid "Uploaded preview"
+msgstr "アップロードした画像のプレビュー"
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:143
 msgid "Uploading image..."
@@ -27196,7 +27528,7 @@ msgstr "枠線、ハイライト、QRコードのスタイルに使用されま�
 msgid "Used for buttons, links and highlights"
 msgstr "ボタン、リンク、ハイライトに使用されます"
 
-#: src/components/routes/settings/Account/index.tsx:97
+#: src/components/routes/settings/Account/index.tsx:95
 msgid "Used for dates in account emails, like deletion notices."
 msgstr "削除通知など、アカウント関連メールの日付表示に使用されます。"
 
@@ -27224,15 +27556,36 @@ msgstr "広告の効果測定とパーソナライズに使用されます。"
 msgid "Used to sign in. Changing it sends a confirmation link to the new address."
 msgstr "ログインに使用します。変更すると、新しいアドレスに確認リンクが送信されます。"
 
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:69
+msgid "user_id"
+msgstr "ユーザーID"
+
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:47
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:54
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:57
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:62
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:67
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:74
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:77
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:78
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:83
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:97
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:101
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:102
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:103
+msgid "username"
+msgstr "ユーザー名"
+
 #: src/components/routes/admin/Dashboard/index.tsx:335
 msgid "users"
 msgstr "ユーザー"
 
-#: src/components/common/AdminAccountsTable/index.tsx:92
-#: src/components/common/AdminAccountsTable/index.tsx:112
+#: src/components/common/AdminAccountsTable/index.tsx:93
+#: src/components/common/AdminAccountsTable/index.tsx:113
 #: src/components/layouts/Admin/index.tsx:27
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:211
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:373
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:212
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:374
 #: src/components/routes/admin/Users/index.tsx:51
 msgid "Users"
 msgstr "ユーザー"
@@ -27266,7 +27619,7 @@ msgid "Using your key"
 msgstr "キーの使い方"
 
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:168
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:182
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:179
 msgid "UTC"
 msgstr "UTC"
 
@@ -27332,12 +27685,12 @@ msgstr "VAT番号の検証に失敗しました"
 msgid "VAT number validation failed. Please check your VAT number."
 msgstr "VAT番号の検証に失敗しました。VAT番号を確認してください。"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:86
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:121
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:88
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:123
 msgid "VAT on fee"
 msgstr "手数料のVAT"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:81
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:83
 msgid "VAT rate"
 msgstr "VAT率"
 
@@ -27374,11 +27727,11 @@ msgstr "VAT検証サービスは一時的に利用できません"
 msgid "VAT, GST or sales tax"
 msgstr "消費税、GST、売上税など"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:313
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:314
 msgid "VAT: {0}"
 msgstr "VAT：{0}"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:318
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:319
 msgid "VAT: not registered"
 msgstr "VAT：未登録"
 
@@ -27399,7 +27752,7 @@ msgstr "会場"
 msgid "Venue Name"
 msgstr "会場名"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:222
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:223
 msgid "Verification"
 msgstr "認証"
 
@@ -27412,15 +27765,15 @@ msgstr "認証コード"
 msgid "Verification email sent. Check your inbox."
 msgstr "確認メールを送信しました。受信トレイをご確認ください。"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:224
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:225
 #: src/components/routes/admin/Attribution/index.tsx:128
 #: src/components/routes/admin/Dashboard/index.tsx:308
-#: src/components/routes/oauth/Connect/index.tsx:99
+#: src/components/routes/oauth/Connect/index.tsx:101
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:17
 msgid "Verified"
 msgstr "認証済み"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:230
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:231
 msgid "Verified accounts can send messages to attendees and manage email templates. Connecting Stripe verifies an account automatically."
 msgstr "認証済みアカウントは、参加者へのメッセージ送信とメールテンプレートの管理ができます。Stripeを接続すると、アカウントが自動的に認証されます。"
 
@@ -27519,7 +27872,7 @@ msgstr "すべての機能を表示"
 msgid "View all check-in lists"
 msgstr "すべてのチェックインリストを表示"
 
-#: src/components/routes/admin/Messages/index.tsx:249
+#: src/components/routes/admin/Messages/index.tsx:250
 msgid "View all messages sent across the platform"
 msgstr "プラットフォーム全体で送信されたすべてのメッセージを表示します"
 
@@ -27547,7 +27900,7 @@ msgstr "データの閲覧とエクスポートができます。変更はでき
 msgid "View details"
 msgstr "詳細を表示"
 
-#: src/components/common/AdminAccountsTable/index.tsx:76
+#: src/components/common/AdminAccountsTable/index.tsx:77
 #: src/components/routes/admin/FailedJobs/index.tsx:159
 #: src/components/routes/admin/SpamEvents/index.tsx:233
 msgid "View Details"
@@ -27561,7 +27914,7 @@ msgstr "{0} {1}の詳細を表示"
 msgid "View event"
 msgstr "イベントを見る"
 
-#: src/components/common/AdminEventsTable/index.tsx:110
+#: src/components/common/AdminEventsTable/index.tsx:125
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:58
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 msgid "View Event"
@@ -27575,7 +27928,7 @@ msgstr "イベントページを表示"
 msgid "View Event Page"
 msgstr "イベントページを表示"
 
-#: src/components/routes/oauth/Connect/index.tsx:130
+#: src/components/routes/oauth/Connect/index.tsx:132
 msgid "View events, tickets and sales, without changing anything."
 msgstr "何も変更せずに、イベント、チケット、売上を閲覧します。"
 
@@ -27583,7 +27936,7 @@ msgstr "何も変更せずに、イベント、チケット、売上を閲覧し
 msgid "View logs"
 msgstr "ログを表示"
 
-#: src/components/routes/admin/Messages/index.tsx:235
+#: src/components/routes/admin/Messages/index.tsx:236
 msgid "View Message"
 msgstr "メッセージを表示"
 
@@ -27652,7 +28005,7 @@ msgid "View, edit, and export your registered attendees."
 msgstr "登録済みの参加者を表示、編集、エクスポートします。"
 
 #: src/components/common/TeamAccessFields/index.tsx:34
-#: src/components/common/TeamAccessFields/index.tsx:102
+#: src/components/common/TeamAccessFields/index.tsx:106
 msgid "Viewer"
 msgstr "閲覧者"
 
@@ -28333,11 +28686,11 @@ msgstr "リンクはあなたにもメールでお送りし、支払いが完了
 msgid "We'll email you to confirm. Unsubscribe anytime."
 msgstr "確認メールをお送りします。配信はいつでも停止できます。"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:113
+#: src/components/modals/JoinWaitlistModal/index.tsx:114
 msgid "We'll notify you by email if a spot becomes available for {productDisplayName} on {occurrenceDate}."
 msgstr "{occurrenceDate}の{productDisplayName}に空きが出た場合は、メールでお知らせします。"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:114
+#: src/components/modals/JoinWaitlistModal/index.tsx:115
 msgid "We'll notify you by email if a spot becomes available for {productDisplayName}."
 msgstr "{productDisplayName}に空きが出た場合は、メールでお知らせします。"
 
@@ -28506,7 +28859,7 @@ msgstr "このコードはどの商品に適用されますか？（デフォル
 msgid "What products should this capacity apply to?"
 msgstr "この定員はどの商品に適用しますか？"
 
-#: src/components/modals/CreateEventModal/index.tsx:351
+#: src/components/modals/CreateEventModal/index.tsx:352
 msgid "What should people expect?"
 msgstr "参加者に何を期待してもらいますか？"
 
@@ -28623,7 +28976,7 @@ msgstr "イベントがアーカイブされたとき"
 msgid "When an event is updated"
 msgstr "イベントが更新されたとき"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:94
+#: src/components/common/WidgetEditor/InstallPanel.tsx:95
 msgid "When an order completes, the widget fires an hievents:order-completed event on your page with the order total and currency. This example sends it to Google Analytics and Meta."
 msgstr "注文が完了すると、ウィジェットはページ上で注文合計と通貨を含む hievents:order-completed イベントを発生させます。この例では、それを Google Analytics と Meta に送信します。"
 
@@ -28731,7 +29084,7 @@ msgstr "イベントを公開したとき · {audience}"
 msgid "When: {conditionValues}"
 msgstr "条件：{conditionValues}"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:60
+#: src/components/common/WidgetEditor/InstallPanel.tsx:61
 msgid "Where is your website?"
 msgstr "ウェブサイトはどこにありますか？"
 
@@ -28795,7 +29148,7 @@ msgstr "出演者"
 msgid "Who's selling your tickets?"
 msgstr "チケットを売っているのは誰？"
 
-#: src/components/common/TeamAccessFields/index.tsx:112
+#: src/components/common/TeamAccessFields/index.tsx:116
 #: src/components/common/TeamAccessPanel/index.tsx:90
 #: src/components/routes/settings/Team/MemberRow.tsx:45
 msgid "Whole account"
@@ -28888,7 +29241,7 @@ msgstr "処理中"
 #: src/components/modals/CreatePromoCodeModal/index.tsx:59
 #: src/components/modals/EditProductCategoryModal/index.tsx:73
 #: src/components/modals/EditPromoCodeModal/index.tsx:87
-#: src/components/modals/JoinWaitlistModal/index.tsx:207
+#: src/components/modals/JoinWaitlistModal/index.tsx:208
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
 msgstr "処理中..."
@@ -28973,7 +29326,7 @@ msgstr "年"
 msgid "yes"
 msgstr "はい"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:279
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:280
 #: src/components/routes/admin/Dashboard/index.tsx:310
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:221
 #: src/components/routes/event/Questions/questionTemplates.ts:64
@@ -29077,10 +29430,10 @@ msgid "You can configure additional service fees and taxes in your account setti
 msgstr "追加のサービス手数料や税金は、アカウント設定で設定できます。"
 
 #: src/components/forms/ProductForm/index.tsx:618
-msgid "You can create a promo code which targets this product on the"
-msgstr "この商品を対象とするプロモーションコードを作成できます："
+msgid "You can create a promo code which targets this product on the <0>Promo Code page</0>"
+msgstr "<0>プロモーションコードページ</0>で、この商品を対象とするプロモーションコードを作成できます"
 
-#: src/components/routes/oauth/Connect/index.tsx:169
+#: src/components/routes/oauth/Connect/index.tsx:171
 msgid "You can disconnect it at any time from Settings → API keys."
 msgstr "いつでも [設定] → [API キー] から接続を解除できます。"
 
@@ -29215,7 +29568,7 @@ msgstr "このキーをまだコピーしていません。このウィンドウ
 msgid "You must acknowledge that this email is not promotional"
 msgstr "このメールが宣伝目的ではないことを確認する必要があります"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:145
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:146
 msgid "You must acknowledge your responsibilities before saving"
 msgstr "保存する前に、ご自身の責任を確認する必要があります"
 
@@ -29295,7 +29648,7 @@ msgstr "今後 {0} でサインインできなくなります。あなたのア�
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "今後これらのメールは届きません。注文やアカウントに関するメールは引き続き送信されます。"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:175
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:177
 msgid "You'll be signed out and will need to sign in again with {providerName}."
 msgstr "サインアウトされるため、{providerName}で再度サインインする必要があります。"
 
@@ -29335,7 +29688,7 @@ msgstr "次の画面でお支払い方法と金額が表示され、メールで
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "次の画面でお支払い方法と金額が表示されます。"
 
-#: src/components/modals/CreateEventModal/index.tsx:375
+#: src/components/modals/CreateEventModal/index.tsx:376
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "日付とスケジュールは、イベントの作成後に設定します。"
 
@@ -29347,11 +29700,11 @@ msgstr "セッション時間を変更しています"
 msgid "You're going to {0}!"
 msgstr "{0}に参加します！"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:174
+#: src/components/modals/JoinWaitlistModal/index.tsx:175
 msgid "You're joining the waitlist for {occurrenceDate}."
 msgstr "{occurrenceDate}のキャンセル待ちに登録しようとしています。"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:109
+#: src/components/modals/JoinWaitlistModal/index.tsx:110
 msgid "You're on the waitlist!"
 msgstr "キャンセル待ちに登録しました！"
 
@@ -29464,7 +29817,7 @@ msgstr "アカウントが有効ではありません"
 msgid "Your account isn't active. Ask the account owner to invite you again."
 msgstr "アカウントが有効ではありません。アカウントのオーナーに再度招待するよう依頼してください。"
 
-#: src/components/routes/settings/Account/index.tsx:71
+#: src/components/routes/settings/Account/index.tsx:69
 msgid "Your account name and its default currency and timezone."
 msgstr "アカウント名と、デフォルトの通貨およびタイムゾーン。"
 
@@ -29507,6 +29860,10 @@ msgstr "ブラウザーがコピーをブロックしました。キーを選択
 #: src/components/modals/CheckInListSuccessModal/index.tsx:23
 msgid "Your check-in list has been created successfully. Share the link below with your check-in staff."
 msgstr "チェックインリストを作成しました。下のリンクをチェックインスタッフと共有してください。"
+
+#: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:392
+msgid "Your Company Ltd"
+msgstr "株式会社サンプル"
 
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:73
 msgid "Your cover image is landscape, so it will look small here. Flyer works best with square or portrait artwork."
@@ -29719,7 +30076,7 @@ msgstr "パスワードがリセットされました。新しいパスワード
 msgid "Your payment is processing."
 msgstr "お支払いを処理中です。"
 
-#: src/components/common/InlineOrderSummary/index.tsx:239
+#: src/components/common/InlineOrderSummary/index.tsx:241
 msgid "Your payment is protected with bank-level encryption"
 msgstr "お支払いは、銀行レベルの暗号化で保護されています"
 

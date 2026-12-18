@@ -9,6 +9,7 @@ import {useGetOAuthAuthorizationRequest} from "../../../../queries/useGetOAuthAu
 import {ApiKeyAccess, OAuthConsent} from "../../../../types.ts";
 import {AuthShell} from "../../../layouts/AuthLayout/AuthShell.tsx";
 import {Callout} from "../../../common/Callout";
+import {getConfig} from "../../../../utilites/config.ts";
 import {ConfirmIdentityField, useIdentityConfirmation} from "../../../common/ConfirmIdentity";
 import loginClasses from "../../auth/Login/Login.module.scss";
 import classes from "./Connect.module.scss";
@@ -40,6 +41,7 @@ const ConnectForm = ({consent, requestId}: { consent: OAuthConsent, requestId: s
     const [chosenAccess, setAccess] = useState<ApiKeyAccess | null>(null);
     const access: ApiKeyAccess = canWrite ? (chosenAccess ?? 'READ_WRITE') : 'READ_ONLY';
     const destination = destinationLabel(consent);
+    const appName = getConfig("VITE_APP_NAME", "Hi.Events");
 
     const leave = (url: string) => {
         setLeavingTo(destination);
@@ -86,7 +88,7 @@ const ConnectForm = ({consent, requestId}: { consent: OAuthConsent, requestId: s
             <header className={loginClasses.challengeHeader}>
                 <div className={loginClasses.challengeIcon}><IconPlugConnected size={26} stroke={1.75}/></div>
                 <h2>{t`Connect ${consent.client_name}`}</h2>
-                <p>{t`${consent.client_name} wants to use your Hi.Events account ${consent.account_name}. It will act as you, with the access you choose below.`}</p>
+                <p>{t`${consent.client_name} wants to use your ${appName} account ${consent.account_name}. It will act as you, with the access you choose below.`}</p>
             </header>
 
             <div className={classes.details}>
@@ -107,7 +109,7 @@ const ConnectForm = ({consent, requestId}: { consent: OAuthConsent, requestId: s
                 <Callout variant="warning">
                     {consent.is_local
                         ? t`Only continue if you just started connecting from an app on this computer, such as Claude Code or Cursor.`
-                        : t`Hi.Events hasn't verified this app. Only continue if you started connecting it yourself and you trust it.`}
+                        : t`${appName} hasn't verified this app. Only continue if you started connecting it yourself and you trust it.`}
                 </Callout>
             )}
 
