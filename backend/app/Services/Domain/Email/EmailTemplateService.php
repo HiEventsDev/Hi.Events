@@ -156,10 +156,6 @@ class EmailTemplateService
         ];
     }
 
-    /**
-     * The organizer edits these, so the text comes in the language they use the dashboard in. The
-     * Liquid tokens are passed as placeholders to keep them out of the translations.
-     */
     private function getDefaultTemplates(): array
     {
         $event = '{{ event.title }}';
