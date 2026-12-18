@@ -5,15 +5,19 @@ namespace HiEvents\Services\Domain\TicketTransfer;
 use Carbon\Carbon;
 use HiEvents\DomainObjects\Enums\TicketTransferNotice;
 use HiEvents\DomainObjects\TicketTransferDomainObject;
+use HiEvents\Helper\DateHelper;
 use HiEvents\Helper\EmailMasker;
 use HiEvents\Helper\Url;
 use HiEvents\Mail\TicketTransfer\TicketTransferInvitationMail;
 use HiEvents\Mail\TicketTransfer\TicketTransferNoticeMail;
 use HiEvents\Services\Domain\TicketTransfer\DTO\TicketTransferContextDTO;
 use Illuminate\Contracts\Mail\Mailer;
+use Illuminate\Support\Traits\Localizable;
 
 class TicketTransferMailService
 {
+    use Localizable;
+
     public function __construct(
         private readonly Mailer $mailer,
     ) {}
@@ -30,9 +34,9 @@ class TicketTransferMailService
                 ticketTitle: $context->product->getTitle(),
                 maskedSenderEmail: EmailMasker::mask($transfer->getSenderEmail()),
                 claimUrl: sprintf(Url::getFrontEndUrlFromConfig(Url::TICKET_TRANSFER_CLAIM), $token),
-                expiresAtFormatted: Carbon::parse($transfer->getExpiresAt(), 'UTC')
-                    ->setTimezone($context->event->getTimezone())
-                    ->isoFormat('dddd, MMMM D · h:mm A'),
+                expiresAtFormatted: $this->withLocale($transfer->getLocale(), static fn () => DateHelper::formatWeekdayDateTime(
+                    Carbon::parse($transfer->getExpiresAt(), 'UTC')->setTimezone($context->event->getTimezone()),
+                )),
             ));
     }
 

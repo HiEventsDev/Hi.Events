@@ -5,7 +5,7 @@ import {IconInfoCircle} from "@tabler/icons-react";
 import {formatCurrency} from "../../../utilites/currency.ts";
 import {OrderSummary} from "../OrderSummary";
 import classes from "./OrderAmountPopover.module.scss";
-import {formatStatus} from "../../../utilites/helpers.ts";
+import {getOrderStatusLabel} from "../OrderStatusBadge";
 
 interface OrderAmountPopoverProps {
     event: Event;
@@ -41,7 +41,7 @@ export const OrderAmountPopover = ({event, order}: OrderAmountPopoverProps) => {
             </Popover.Target>
             <Popover.Dropdown style={{pointerEvents: 'none'}}>
                 <div className={classes.paymentStatus}>
-                    {formatStatus(String(order.payment_status))}
+                    {getOrderStatusLabel(String(order.payment_status))}
                 </div>
                 <OrderSummary event={event} order={order} showFreeWhenZeroTotal={false}/>
             </Popover.Dropdown>

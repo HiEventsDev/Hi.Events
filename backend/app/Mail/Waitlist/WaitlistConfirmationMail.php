@@ -10,6 +10,7 @@ use HiEvents\DomainObjects\OrganizerDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\WaitlistEntryDomainObject;
+use HiEvents\Helper\DateHelper;
 use HiEvents\Helper\Url;
 use HiEvents\Mail\BaseMail;
 use HiEvents\Mail\Concerns\ContainsEventContent;
@@ -67,9 +68,9 @@ class WaitlistConfirmationMail extends BaseMail implements ContainsEventContent
             return null;
         }
 
-        return Carbon::parse($this->occurrence->getStartDate(), 'UTC')
-            ->setTimezone($this->event->getTimezone())
-            ->isoFormat('dddd, MMMM D · h:mm A');
+        return DateHelper::formatWeekdayDateTime(
+            Carbon::parse($this->occurrence->getStartDate(), 'UTC')->setTimezone($this->event->getTimezone()),
+        );
     }
 
     private function buildProductName(): ?string

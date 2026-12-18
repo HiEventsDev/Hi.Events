@@ -45,7 +45,7 @@ const DailySalesReport = ({description}: { description: string }) => {
         <EventReport<DailySalesRow>
             description={description}
             event={event}
-            fileName="daily_sales_report.csv"
+            fileName={`${t({message: "daily_sales_report", context: "Export file name"})}.csv`}
             columns={columns}
             emptyMessage={t`Sales will appear here once orders are completed.`}
             summary={sum => [

@@ -218,7 +218,7 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
             ->get();
 
         return [
-            Attachment::fromData(static fn () => $calendar, 'event.ics')
+            Attachment::fromData(static fn () => $calendar, __('event').'.ics')
                 ->withMime('text/calendar'),
         ];
     }

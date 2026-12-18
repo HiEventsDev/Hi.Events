@@ -32,7 +32,7 @@ class ExportEventLineupAction extends BaseAction
                 $this->handler->handle($eventId, forPublic: false),
                 $event->getTimezone() ?? 'UTC',
             ),
-            Str::slug($event->getTitle()).'-run-sheet.xlsx',
+            Str::slug($event->getTitle()).'-'.__('run-sheet').'.xlsx',
         );
     }
 }

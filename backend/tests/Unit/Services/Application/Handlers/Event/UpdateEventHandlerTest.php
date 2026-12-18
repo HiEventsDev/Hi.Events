@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Services\Application\Handlers\Event;
 
+use HiEvents\DataTransferObjects\AttributesDTO;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\Events\Dispatcher;
@@ -312,6 +313,61 @@ class UpdateEventHandlerTest extends TestCase
             description: null,
             currency: 'USD',
         ));
+    }
+
+    public function test_update_persists_the_given_attributes(): void
+    {
+        $this->expectNotToPerformAssertions();
+
+        $existing = $this->liveEvent(title: 'Event', description: 'Existing description');
+
+        $this->expectUpdate($existing, fn ($attrs) => $attrs['attributes'] === [['name' => 'venue_type', 'value' => 'warehouse', 'is_public' => true]]);
+
+        $this->handler->handle(new UpdateEventDTO(
+            title: 'Event',
+            account_id: 5,
+            id: 1,
+            description_provided: false,
+            attributes: collect([new AttributesDTO(name: 'venue_type', value: 'warehouse', is_public: true)]),
+            currency: 'USD',
+        ));
+    }
+
+    public function test_update_without_attributes_leaves_the_stored_ones_alone(): void
+    {
+        $this->expectNotToPerformAssertions();
+
+        $existing = $this->liveEvent(title: 'Event', description: 'Existing description');
+
+        $this->expectUpdate($existing, fn ($attrs) => ! array_key_exists('attributes', $attrs));
+
+        $this->handler->handle(new UpdateEventDTO(
+            title: 'Event',
+            account_id: 5,
+            id: 1,
+            description_provided: false,
+            currency: 'USD',
+        ));
+    }
+
+    private function expectUpdate(EventDomainObject|MockInterface $existing, callable $attributesMatch): void
+    {
+        $reloaded = Mockery::mock(EventDomainObject::class);
+        $reloaded->shouldReceive('getId')->andReturn(1);
+
+        $this->eventRepository
+            ->shouldReceive('findFirstWhere')
+            ->andReturn($existing, $reloaded);
+
+        $this->eventRepository
+            ->shouldReceive('updateWhere')
+            ->once()
+            ->with(
+                Mockery::on($attributesMatch),
+                ['id' => 1, 'account_id' => 5],
+            );
+
+        $this->dispatcher->shouldReceive('dispatchEvent')->once();
     }
 
     public function test_does_not_dispatch_spam_check_when_event_is_a_draft(): void

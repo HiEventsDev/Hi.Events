@@ -1,4 +1,5 @@
 import {ActionIcon} from '@mantine/core';
+import {t} from "@lingui/macro";
 import {IconCaretDownFilled, IconCaretUpFilled} from '@tabler/icons-react';
 import {useAccess} from "../../../hooks/useAccess.ts";
 
@@ -32,7 +33,7 @@ export const SortArrows = ({
             <ActionIcon
                 onClick={upArrowEnabled ? onSortUp : undefined}
                 variant="transparent"
-                aria-label="Sort Up"
+                aria-label={t`Sort Up`}
                 color={upArrowEnabled ? 'currentColor' : '#ddd'}
             >
                 <IconCaretUpFilled size={18}/>
@@ -40,7 +41,7 @@ export const SortArrows = ({
             <ActionIcon
                 onClick={downArrowEnabled ? onSortDown : undefined}
                 variant="transparent"
-                aria-label="Sort Down"
+                aria-label={t`Sort Down`}
                 color={downArrowEnabled ? 'currentColor' : '#ddd'}
             >
                 <IconCaretDownFilled size={18}/>
