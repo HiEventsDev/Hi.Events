@@ -127,6 +127,28 @@ class GetOrganizerReportActionTest extends TestCase
         $this->assertSame('23%', $taxRow[4]);
     }
 
+    public function test_the_export_is_in_the_users_language(): void
+    {
+        DB::table('users')->where('id', $this->userId)->update(['locale' => 'es']);
+
+        $response = $this->get("/organizers/{$this->organizerId}/reports/tax_summary/export", $this->headers())
+            ->assertStatus(ResponseCodes::HTTP_OK);
+
+        $this->assertStringContainsString('filename="resumen_de_impuestos_', $response->headers->get('Content-Disposition'));
+        $this->assertStringContainsString('Nombre del evento', explode("\n", $response->streamedContent())[0]);
+    }
+
+    public function test_the_platform_fees_export_names_the_configured_app(): void
+    {
+        config(['app.name' => 'Acme Tickets']);
+
+        $csv = $this->get("/organizers/{$this->organizerId}/reports/platform_fees/export", $this->headers())
+            ->assertStatus(ResponseCodes::HTTP_OK)
+            ->streamedContent();
+
+        $this->assertContains('Acme Tickets Fee', str_getcsv(explode("\n", $csv)[0]));
+    }
+
     private function localDayReport(string $reportType, array $extra = []): array
     {
         $query = http_build_query([

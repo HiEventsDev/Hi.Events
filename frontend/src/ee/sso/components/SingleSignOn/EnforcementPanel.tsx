@@ -8,6 +8,7 @@ import {AccountSsoConnection, IdParam, SsoEnforcementMember} from "../../../../t
 import {confirmationDialog} from "../../../../utilites/confirmationDialog.tsx";
 import {showError, showSuccess} from "../../../../utilites/notifications.tsx";
 import {Callout} from "../../../../components/common/Callout";
+import {getConfig} from "../../../../utilites/config.ts";
 import {connectionProviderName} from "./providers.tsx";
 import classes from "./SingleSignOn.module.scss";
 
@@ -34,6 +35,7 @@ export const EnforcementPanel = ({accountId, connection, hasVerifiedDomain, setu
     const updateMutation = useUpdateSsoEnforcement();
     const memberMutation = useSetSsoMemberEnforced();
     const providerName = connectionProviderName(connection.type);
+    const appName = getConfig("VITE_APP_NAME", "Hi.Events");
     const canEnable = !setupLocked && connection.status === 'ACTIVE' && hasVerifiedDomain;
 
     const onDomainMembers = (preview?.members ?? []).filter(member => member.on_verified_domain && !member.is_account_owner);
@@ -44,7 +46,7 @@ export const EnforcementPanel = ({accountId, connection, hasVerifiedDomain, setu
     const meAffected = onDomainMembers.some(member => String(member.user_id) === String(me?.id) && willBeEnforced(member));
     const unavailableNote = (member: SsoEnforcementMember) => member.role === 'SUPERADMIN'
         ? t`Keeps signing in with a password. ${providerName} can't be used to sign this member in.`
-        : t`Owns another Hi.Events account, so keeps signing in with a password until they connect ${providerName} in their security settings.`;
+        : t`Owns another ${appName} account, so keeps signing in with a password until they connect ${providerName} in their security settings.`;
 
     const toggleExempt = (member: SsoEnforcementMember, isExempt: boolean) => {
         setExempt(current => isExempt

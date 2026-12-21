@@ -4,6 +4,7 @@ namespace Tests\Unit\Services\Domain\Email;
 
 use HiEvents\DomainObjects\EmailTemplateDomainObject;
 use HiEvents\DomainObjects\Enums\EmailTemplateType;
+use HiEvents\Locale;
 use HiEvents\Repository\Interfaces\EmailTemplateRepositoryInterface;
 use HiEvents\Services\Domain\Email\EmailContextHtmlEscaper;
 use HiEvents\Services\Domain\Email\EmailTemplateService;
@@ -12,6 +13,7 @@ use HiEvents\Services\Infrastructure\Email\LiquidTemplateRenderer;
 use HiEvents\Services\Infrastructure\HtmlPurifier\HtmlPurifierService;
 use HTMLPurifier;
 use Mockery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class EmailTemplateServiceTest extends TestCase
@@ -126,6 +128,36 @@ class EmailTemplateServiceTest extends TestCase
 
         $this->assertSame('Order placed: payment needed', $renderer->render($subject, ['order' => ['is_awaiting_offline_payment' => true]]));
         $this->assertSame('Your Order is Confirmed! 🎉', $renderer->render($subject, ['order' => ['is_awaiting_offline_payment' => false]]));
+    }
+
+    #[DataProvider('translatedLocales')]
+    public function test_default_templates_are_translated_and_keep_their_tokens(string $locale): void
+    {
+        $tokens = static function (array $template): array {
+            preg_match_all('/{{.*?}}|{%.*?%}/', $template['subject'].$template['body'], $matches);
+            sort($matches[0]);
+
+            return $matches[0];
+        };
+
+        foreach (EmailTemplateType::cases() as $type) {
+            app()->setLocale(Locale::EN->value);
+            $english = $this->emailTemplateService->getDefaultTemplate($type);
+
+            app()->setLocale($locale);
+            $translated = $this->emailTemplateService->getDefaultTemplate($type);
+
+            $this->assertNotSame($english['subject'], $translated['subject'], $type->value);
+            $this->assertNotSame($english['body'], $translated['body'], $type->value);
+            $this->assertSame($tokens($english), $tokens($translated), $type->value);
+        }
+    }
+
+    public static function translatedLocales(): array
+    {
+        $locales = array_diff(Locale::getSupportedLocales(), [Locale::EN->value]);
+
+        return array_combine($locales, array_map(static fn (string $locale) => [$locale], $locales));
     }
 
     public function test_gets_event_level_template_when_exists(): void

@@ -59,7 +59,7 @@ class ExportOrganizerReportAction extends BaseAction
             ? $reportData->data
             : $reportData;
 
-        $filename = $reportType.'_'.date('Y-m-d_H-i-s').'.csv';
+        $filename = $this->getFileBaseName($reportType).'_'.date('Y-m-d_H-i-s').'.csv';
 
         return new StreamedResponse(function () use ($data, $reportType) {
             $handle = fopen('php://output', 'w');
@@ -82,65 +82,77 @@ class ExportOrganizerReportAction extends BaseAction
         ]);
     }
 
+    private function getFileBaseName(string $reportType): string
+    {
+        return match ($reportType) {
+            OrganizerReportTypes::PLATFORM_FEES->value => __('platform_fees'),
+            OrganizerReportTypes::REVENUE_SUMMARY->value => __('revenue_summary'),
+            OrganizerReportTypes::EVENTS_PERFORMANCE->value => __('events_performance'),
+            OrganizerReportTypes::TAX_SUMMARY->value => __('tax_summary'),
+            OrganizerReportTypes::CHECK_IN_SUMMARY->value => __('check_in_summary'),
+            default => $reportType,
+        };
+    }
+
     private function getHeadersForReportType(string $reportType): array
     {
         return match ($reportType) {
             OrganizerReportTypes::PLATFORM_FEES->value => [
-                'Event',
-                'Payment Date',
-                'Order Reference',
-                'Amount Paid',
-                'Hi.Events Fee',
-                'VAT Rate',
-                'VAT on Fee',
-                'Total Fee',
-                'Currency',
-                'Stripe Payment ID',
+                __('Event'),
+                __('Payment Date'),
+                __('Order Reference'),
+                __('Amount Paid'),
+                __(':appName Fee', ['appName' => config('app.name')]),
+                __('VAT Rate'),
+                __('VAT on Fee'),
+                __('Total Fee'),
+                __('Currency'),
+                __('Stripe Payment ID'),
             ],
             OrganizerReportTypes::REVENUE_SUMMARY->value => [
-                'Date',
-                'Gross Sales',
-                'Net Revenue',
-                'Total Refunded',
-                'Total Tax',
-                'Total Fee',
-                'Order Count',
+                __('Date'),
+                __('Gross Sales'),
+                __('Net Revenue'),
+                __('Total Refunded'),
+                __('Total Tax'),
+                __('Total Fee'),
+                __('Order Count'),
             ],
             OrganizerReportTypes::EVENTS_PERFORMANCE->value => [
-                'Event ID',
-                'Event Name',
-                'Currency',
-                'Start Date',
-                'End Date',
-                'Status',
-                'Event State',
-                'Products Sold',
-                'Gross Revenue',
-                'Total Refunded',
-                'Net Revenue',
-                'Total Tax',
-                'Total Fee',
-                'Total Orders',
-                'Unique Customers',
-                'Page Views',
+                __('Event ID'),
+                __('Event Name'),
+                __('Currency'),
+                __('Start Date'),
+                __('End Date'),
+                __('Status'),
+                __('Event State'),
+                __('Products Sold'),
+                __('Gross Revenue'),
+                __('Total Refunded'),
+                __('Net Revenue'),
+                __('Total Tax'),
+                __('Total Fee'),
+                __('Total Orders'),
+                __('Unique Customers'),
+                __('Page Views'),
             ],
             OrganizerReportTypes::TAX_SUMMARY->value => [
-                'Event ID',
-                'Event Name',
-                'Currency',
-                'Tax Name',
-                'Tax Rate',
-                'Total Collected',
-                'Order Count',
+                __('Event ID'),
+                __('Event Name'),
+                __('Currency'),
+                __('Tax Name'),
+                __('Tax Rate'),
+                __('Total Collected'),
+                __('Order Count'),
             ],
             OrganizerReportTypes::CHECK_IN_SUMMARY->value => [
-                'Event ID',
-                'Event Name',
-                'Start Date',
-                'Total Attendees',
-                'Total Checked In',
-                'Check-in Rate (%)',
-                'Check-in Lists Count',
+                __('Event ID'),
+                __('Event Name'),
+                __('Start Date'),
+                __('Total Attendees'),
+                __('Total Checked In'),
+                __('Check-in Rate (%)'),
+                __('Check-in Lists Count'),
             ],
             default => [],
         };

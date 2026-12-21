@@ -75,7 +75,7 @@ const OccurrenceSummaryReport = ({description}: { description: string }) => {
         <EventReport<OccurrenceSummaryRow>
             description={description}
             event={event}
-            fileName="occurrence_summary_report.csv"
+            fileName={`${t({message: "occurrence_summary_report", context: "Export file name"})}.csv`}
             columns={columns}
             hasPeriod={false}
             hasOccurrenceFilter={false}

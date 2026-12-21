@@ -18,6 +18,7 @@ class UpdateCapacityAssignmentService
         private readonly CapacityAssignmentRepositoryInterface $capacityAssignmentRepository,
         private readonly EventProductValidationService $eventProductValidationService,
         private readonly CapacityAssignmentProductAssociationService $capacityAssignmentProductAssociationService,
+        private readonly CapacityAssignmentUsedCapacityService $capacityAssignmentUsedCapacityService,
     ) {}
 
     /**
@@ -69,6 +70,17 @@ class UpdateCapacityAssignmentService
                     capacityAssignmentId: $capacityAssignment->getId(),
                     productIds: $productIds,
                 );
+
+                if (! empty($productIds)) {
+                    $this->capacityAssignmentRepository->updateWhere(
+                        attributes: [
+                            CapacityAssignmentDomainObjectAbstract::USED_CAPACITY => $this->capacityAssignmentUsedCapacityService->getUsedCapacity($productIds),
+                        ],
+                        where: [
+                            CapacityAssignmentDomainObjectAbstract::ID => $capacityAssignment->getId(),
+                        ]
+                    );
+                }
             }
 
             return $this->capacityAssignmentRepository->findFirstWhere([

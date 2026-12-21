@@ -34,7 +34,7 @@ export const RecoveryCodesDisplay = ({codes, email, acknowledged, onAcknowledged
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
-        link.download = `${(getConfig("VITE_APP_NAME", "Hi.Events") ?? "hi-events").toLowerCase().replace(/[^a-z0-9]+/g, '-')}-recovery-codes.txt`;
+        link.download = `${(getConfig("VITE_APP_NAME", "Hi.Events") ?? "hi-events").toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${t({message: "recovery-codes", context: "Export file name"})}.txt`;
         link.click();
         URL.revokeObjectURL(url);
     };

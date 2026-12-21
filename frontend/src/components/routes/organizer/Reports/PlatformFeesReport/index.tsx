@@ -8,6 +8,7 @@ import {useGetOrganizerStripeConnect} from "../../../../../queries/useGetOrganiz
 import {useReportParams} from "../../../../../hooks/useReportFilters.ts";
 import {useAccess} from "../../../../../hooks/useAccess.ts";
 import {formatDateWithLocale} from "../../../../../utilites/dates.ts";
+import {getConfig} from "../../../../../utilites/config.ts";
 import {ReportColumn} from "../../../../common/ReportView";
 import {CellCopy, CellLink, CellText, EmptyCell} from "../../../../common/TanStackTable/cells.tsx";
 import {OrganizerReport} from "../OrganizerReport.tsx";
@@ -53,6 +54,7 @@ const PlatformFeesReport = ({description}: { description: string }) => {
     }
 
     const timezone = organizer.timezone || 'UTC';
+    const appName = getConfig("VITE_APP_NAME", "Hi.Events");
     const eventParam = param('event');
     const selectedEventId = eventParam && events.some(event => String(event.id) === eventParam) ? eventParam : null;
 
@@ -75,7 +77,7 @@ const PlatformFeesReport = ({description}: { description: string }) => {
         },
         {key: 'currency', label: t`Currency`},
         {key: 'amount_paid', label: t`Amount paid`, kind: 'money'},
-        {key: 'fee_amount', label: t`Hi.Events fee`, kind: 'money'},
+        {key: 'fee_amount', label: t`${appName} fee`, kind: 'money'},
         {
             key: 'vat_rate',
             label: t`VAT rate`,
@@ -117,7 +119,7 @@ const PlatformFeesReport = ({description}: { description: string }) => {
             emptyMessage={t`No platform fees were charged in this period.`}
             summary={sum => [
                 {label: t`Amount paid`, value: sum('amount_paid'), kind: 'money'},
-                {label: t`Hi.Events fee`, value: sum('fee_amount'), kind: 'money'},
+                {label: t`${appName} fee`, value: sum('fee_amount'), kind: 'money'},
                 {label: t`VAT on fee`, value: sum('vat_amount'), kind: 'money'},
                 {label: t`Total fee`, value: sum('total_fee'), kind: 'money'},
             ]}

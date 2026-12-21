@@ -2,7 +2,7 @@ import {useEffect} from "react";
 import {Select, TextInput} from "@mantine/core";
 import {useForm} from "@mantine/form";
 import {t} from "@lingui/macro";
-import {currencies} from "../../../../../data/currencies.ts";
+import {getCurrencyOptions} from "../../../../utilites/localizedNames.ts";
 import {timezones} from "../../../../../data/timezones.ts";
 import {useGetAccount} from "../../../../queries/useGetAccount.ts";
 import {useUpdateAccount} from "../../../../mutations/useUpdateAccount.ts";
@@ -20,8 +20,6 @@ import {DeleteAccountSection} from "./DeleteAccountSection.tsx";
 import {SingleSignOnSection} from "../../../../ee/sso/components/SingleSignOn";
 import {useLicensedFeature} from "../../../../ee/licensing/hooks/useLicensedFeature.ts";
 import {FeatureFlag} from "../../../../constants/featureFlags.ts";
-
-const currencyOptions = Object.entries(currencies).map(([label, value]) => ({value, label}));
 
 const AccountSettings = () => {
     const {data: account} = useGetAccount();
@@ -87,7 +85,7 @@ const AccountSettings = () => {
                             <Select
                                 id="account-currency"
                                 searchable
-                                data={currencyOptions}
+                                data={getCurrencyOptions()}
                                 allowDeselect={false}
                                 {...form.getInputProps('currency_code')}
                             />

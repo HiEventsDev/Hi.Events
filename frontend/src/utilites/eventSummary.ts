@@ -31,7 +31,7 @@ export const getEventStatusSummary = (event: Event): EventStatusSummary => {
         return {label: t`Draft`, status: 'draft', tone: 'warning'};
     }
     if (event.lifecycle_status === 'ONGOING') {
-        return {label: t`Live`, status: 'live', tone: 'success', pulse: true};
+        return {label: t({message: 'Live', context: 'Event happening now'}), status: 'live', tone: 'success', pulse: true};
     }
     return {label: t`On Sale`, status: 'onsale', tone: 'success'};
 };

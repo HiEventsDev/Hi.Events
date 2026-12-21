@@ -4,7 +4,7 @@ import {IconChevronDown, IconInfoCircle, IconShieldCheck, IconTag} from "@tabler
 import {t} from "@lingui/macro";
 import classNames from "classnames";
 import {Event, LocationType, Order} from "../../../types.ts";
-import {formatCurrency} from "../../../utilites/currency.ts";
+import {formatCurrency, getCurrencyCodeSuffix} from "../../../utilites/currency.ts";
 import {prettyDate} from "../../../utilites/dates.ts";
 import {resolveEventLocation} from "../../../utilites/effectiveLocation.ts";
 import classes from './InlineOrderSummary.module.scss';
@@ -27,6 +27,8 @@ export const InlineOrderSummary = ({
     const totalAmount = order.total_refunded
         ? order.total_gross - order.total_refunded
         : order.total_gross;
+    const formattedTotal = formatCurrency(totalAmount, order.currency);
+    const currencyCode = getCurrencyCodeSuffix(formattedTotal, order.currency);
 
     const coverImage = event?.images?.find((image) => image.type === 'EVENT_COVER');
     const orderOccurrence = order.order_items?.[0]?.event_occurrence;
@@ -66,7 +68,7 @@ export const InlineOrderSummary = ({
                 <span className={classes.headerTitle}>{t`Order Summary`}</span>
                 <div className={classes.headerRight}>
                     <span className={classes.headerTotal}>
-                        {formatCurrency(totalAmount, order.currency)} {order.currency}
+                        {formattedTotal} {currencyCode}
                     </span>
                     <IconChevronDown
                         size={20}
@@ -224,8 +226,8 @@ export const InlineOrderSummary = ({
                         <div className={classNames(classes.totalsRow, classes.totalsRowFinal)}>
                             <span className={classes.totalsFinalLabel}>{t`Total`}</span>
                             <span className={classes.totalsFinalValue}>
-                                {formatCurrency(totalAmount, order.currency)}
-                                <span className={classes.totalsCurrency}>{order.currency}</span>
+                                {formattedTotal}
+                                {currencyCode && <span className={classes.totalsCurrency}>{currencyCode}</span>}
                             </span>
                         </div>
                     </div>

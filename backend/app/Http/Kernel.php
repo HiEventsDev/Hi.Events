@@ -21,6 +21,7 @@ use HiEvents\Http\Middleware\LogImpersonationMiddleware;
 use HiEvents\Http\Middleware\PreventRequestForgery;
 use HiEvents\Http\Middleware\PreventRequestsDuringMaintenance;
 use HiEvents\Http\Middleware\RedirectIfAuthenticated;
+use HiEvents\Http\Middleware\RefuseCrossSiteCookieWrites;
 use HiEvents\Http\Middleware\RejectPublishedSecrets;
 use HiEvents\Http\Middleware\SetAccountContext;
 use HiEvents\Http\Middleware\SetUserLocaleMiddleware;
@@ -83,6 +84,7 @@ class Kernel extends HttpKernel
         ],
 
         'api' => [
+            RefuseCrossSiteCookieWrites::class,
             ThrottleRequests::class.':api',
             SubstituteBindings::class,
             EnsureTokenNotRevoked::class,

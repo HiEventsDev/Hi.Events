@@ -21,6 +21,19 @@ const statusTones: Record<AdminDeletionRequest['status'], StatusTone> = {
     COMPLETED: 'negative',
 };
 
+const deletionStatusLabel = (status: AdminDeletionRequest['status']): string => {
+    switch (status) {
+        case 'REQUESTED':
+            return t`Requested`;
+        case 'CANCELLED':
+            return t`Cancelled`;
+        case 'COMPLETED':
+            return t`Completed`;
+        default:
+            return status;
+    }
+};
+
 const formatDate = (dateString?: string | null) => dateString ? new Date(dateString).toLocaleDateString() : <EmptyCell/>;
 
 const DeletionRequests = () => {
@@ -132,7 +145,7 @@ const DeletionRequests = () => {
             id: 'status',
             header: t`Status`,
             cell: ({row: {original: request}}) => (
-                <StatusBadge tone={statusTones[request.status]}>{request.status}</StatusBadge>
+                <StatusBadge tone={statusTones[request.status]}>{deletionStatusLabel(request.status)}</StatusBadge>
             ),
         },
         {

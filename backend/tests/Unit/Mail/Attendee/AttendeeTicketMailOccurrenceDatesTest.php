@@ -90,6 +90,17 @@ class AttendeeTicketMailOccurrenceDatesTest extends TestCase
         $this->assertStringNotContainsString('DTEND', $this->icsFor($mail));
     }
 
+    public function test_dates_and_the_calendar_file_name_follow_the_recipients_language(): void
+    {
+        $occurrence = $this->occurrence(1, '2026-11-02 19:00:00', '2026-11-02 21:00:00');
+        $mail = $this->mail($occurrence, collect([$occurrence]))->locale('es');
+
+        $this->assertStringContainsString('lun., 2 de nov. de 2026 · 19:00 – 21:00', $mail->render());
+
+        app()->setLocale('es');
+        $this->assertSame('evento.ics', $mail->attachments()[0]->as);
+    }
+
     /**
      * @param  Collection<int, EventOccurrenceDomainObject>  $series
      */

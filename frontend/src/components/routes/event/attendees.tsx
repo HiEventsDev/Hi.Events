@@ -153,7 +153,7 @@ const Attendees = () => {
         await withLoadingNotification(async () => {
                 setDownloadPending(true);
                 const blob = await attendeesClient.export(eventId, occurrenceId);
-                downloadBinary(blob, 'attendees.xlsx');
+                downloadBinary(blob, `${t({message: "attendees", context: "Export file name"})}.xlsx`);
             },
             {
                 loading: {

@@ -132,26 +132,35 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
 
     public function getQuantityAvailable(): int
     {
-        $availableCount = $this->getProductPrices()
-            ->reject(fn (ProductPriceDomainObject $price) => $price->isLockedBehindEarlierTier())
+        if (! $this->getProductPrices() || $this->getProductPrices()->isEmpty()) {
+            return 0;
+        }
+
+        $purchasablePrices = $this->getProductPrices()
+            ->filter(fn (ProductPriceDomainObject $price) => $this->isPricePurchasableNow($price));
+
+        $availableCount = $purchasablePrices
             ->sum(fn (ProductPriceDomainObject $price) => $price->getQuantityAvailable());
 
         if ($this->quantityAvailable !== null) {
             return min($availableCount, $this->quantityAvailable);
         }
 
-        if (! $this->getProductPrices() || $this->getProductPrices()->isEmpty()) {
-            return 0;
-        }
-
-        // This is to address a case where prices have an unlimited quantity available and the user has
-        // enabled show_quantity_remaining.
         if ($this->getShowQuantityRemaining()
-            && $this->getProductPrices()->first(fn (ProductPriceDomainObject $price) => $price->getQuantityAvailable() === null)) {
+            && $purchasablePrices->first(fn (ProductPriceDomainObject $price) => $price->getQuantityAvailable() === null)) {
             return Constants::INFINITE;
         }
 
         return $availableCount;
+    }
+
+    private function isPricePurchasableNow(ProductPriceDomainObject $price): bool
+    {
+        if ($price->isLockedBehindEarlierTier()) {
+            return false;
+        }
+
+        return ! $this->isTieredType() || $price->isOnSale();
     }
 
     public function setQuantityAvailable(int $quantityAvailable): ProductDomainObject

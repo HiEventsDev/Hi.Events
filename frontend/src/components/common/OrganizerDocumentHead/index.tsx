@@ -2,6 +2,7 @@
 import {Helmet} from "react-helmet-async";
 import {Organizer} from "../../../types";
 import {organizerHomepageUrl} from "../../../utilites/urlHelper.ts";
+import {organizerSharePreview} from "../../../utilites/sharePreview.ts";
 import {htmlSafeJsonStringify} from "../../../utilites/safeScriptJson.js";
 
 interface OrganizerDocumentHeadProps {
@@ -10,9 +11,8 @@ interface OrganizerDocumentHeadProps {
 
 export const OrganizerDocumentHead = ({organizer}: OrganizerDocumentHeadProps) => {
     const organizerSettings = organizer.settings;
-    const title = organizerSettings?.seo_title || `${organizer.name} - Events`;
-    const description = organizerSettings?.seo_description || `Discover upcoming events by ${organizer.name}.`;
-    const keywords = organizerSettings?.seo_keywords || `${organizer.name}, events, tickets, concerts, sell tickets online`;
+    const {title, description} = organizerSharePreview(organizer);
+    const keywords = organizerSettings?.seo_keywords;
     const logoImage = organizer.images?.find(img => img.type === 'ORGANIZER_LOGO')?.url;
     const coverImage = organizer.images?.find(img => img.type === 'ORGANIZER_COVER')?.url;
     const image = coverImage || logoImage;

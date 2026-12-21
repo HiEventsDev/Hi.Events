@@ -94,6 +94,7 @@ class SendOccurrenceCancellationEmailJob implements ShouldQueue
                     organizer: $event->getOrganizer(),
                     eventSettings: $event->getEventSettings(),
                     refundOrders: $this->refundOrders,
+                    locale: $attendee->getLocale(),
                 );
 
                 $mailer
