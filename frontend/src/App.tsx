@@ -22,6 +22,7 @@ import {isSsr} from "./utilites/helpers.ts";
 import {StartupChecks} from "./StartupChecks.tsx";
 import {ThirdPartyScripts} from "./components/common/ThirdPartyScripts";
 import {getConfig} from "./utilites/config.ts";
+import {faviconMimeType} from "./utilites/favicon.ts";
 import {CookieConsentBanner} from "./components/common/CookieConsentBanner";
 import {isConsentBannerEnabled} from "./utilites/cookieConsent";
 
@@ -36,6 +37,7 @@ export const App: FC<
     }>
 > = (props) => {
     const [isLoadedOnBrowser, setIsLoadedOnBrowser] = React.useState(false);
+    const favicon = getConfig("VITE_APP_FAVICON", "/favicon.svg") as string;
     useEffect(() => {
         setIsLoadedOnBrowser(!isSsr());
     }, []);
@@ -80,8 +82,8 @@ export const App: FC<
                                     <Helmet>
                                         <title>{getConfig("VITE_APP_NAME", "Hi.Events")}</title>
                                         <link rel="icon"
-                                              type="image/svg+xml"
-                                              href={getConfig("VITE_APP_FAVICON", "/favicon.svg")}
+                                              type={faviconMimeType(favicon)}
+                                              href={favicon}
                                         />
                                     </Helmet>
                                     {props.children}

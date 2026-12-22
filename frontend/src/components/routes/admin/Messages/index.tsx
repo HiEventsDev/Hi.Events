@@ -1,20 +1,25 @@
 import {Container, Title, TextInput, Stack, Text, Badge, Group, List, Menu, Select, Modal, ScrollArea, ActionIcon, Tooltip, VisuallyHidden} from "@mantine/core";
 import {t, Trans} from "@lingui/macro";
-import {IconDotsVertical, IconSearch, IconEye, IconCheck} from "@tabler/icons-react";
+import {IconDotsVertical, IconSearch, IconEye, IconCheck, IconBan} from "@tabler/icons-react";
 import {useState, useEffect, useMemo} from "react";
 import {useGetAdminMessages} from "../../../../queries/useGetAdminMessages";
 import {useApproveMessage} from "../../../../mutations/useApproveMessage";
+import {useCancelAdminMessage} from "../../../../mutations/useCancelAdminMessage";
+import {confirmationDialog} from "../../../../utilites/confirmationDialog";
 import {relativeDate} from "../../../../utilites/dates";
 import {useDisclosure} from "@mantine/hooks";
 import {AdminMessage, AdminMessageAiReview} from "../../../../api/admin.client";
-import {showSuccess} from "../../../../utilites/notifications";
-import {IdParam} from "../../../../types";
+import {showError, showSuccess} from "../../../../utilites/notifications";
+import {IdParam, Message} from "../../../../types";
+import {messageStatusLabel} from "../../../common/MessageList";
 import {TanStackTable, TanStackTableColumn} from "../../../common/TanStackTable";
 import {CellText, EmptyCell} from "../../../common/TanStackTable/cells.tsx";
 import {StatusBadge, StatusTone} from "../../../common/StatusBadge";
 import {TableCard, TableCardFooter, TableCardSkeleton} from "../../../common/TableCard";
 import {ToolBar} from "../../../common/ToolBar";
 import tableStyles from "../../../../styles/admin-table.module.scss";
+
+const CANCELLABLE_STATUSES = ['PENDING_REVIEW', 'SCHEDULED'];
 
 const STATUS_TONES: Record<string, StatusTone> = {
     sent: 'positive',
@@ -76,6 +81,17 @@ const Messages = () => {
                 showSuccess(t`Message approved successfully`);
             },
         });
+    };
+
+    const cancelMutation = useCancelAdminMessage();
+
+    const handleCancel = (messageId: IdParam) => {
+        confirmationDialog(t`Cancel this message? It will not be sent.`, () => {
+            cancelMutation.mutate(messageId, {
+                onSuccess: () => showSuccess(t`Message cancelled`),
+                onError: (error: any) => showError(error?.response?.data?.errors?.status?.[0] ?? t`Failed to cancel message`),
+            });
+        }, {confirm: t`Cancel message`, cancel: t`Keep message`});
     };
 
     useEffect(() => {
@@ -176,7 +192,7 @@ const Messages = () => {
             id: 'status',
             header: t`Status`,
             cell: ({row: {original: message}}) => (
-                <StatusBadge tone={STATUS_TONES[message.status.toLowerCase()] ?? 'neutral'}>{message.status}</StatusBadge>
+                <StatusBadge tone={STATUS_TONES[message.status.toLowerCase()] ?? 'neutral'}>{messageStatusLabel(message.status.toUpperCase() as Message['status'])}</StatusBadge>
             ),
         },
         {
@@ -234,6 +250,16 @@ const Messages = () => {
                             <Menu.Item leftSection={<IconEye size={14}/>} onClick={() => handleViewMessage(message)}>
                                 {t`View Message`}
                             </Menu.Item>
+                            {CANCELLABLE_STATUSES.includes(message.status) && (
+                                <Menu.Item
+                                    color="red"
+                                    leftSection={<IconBan size={14}/>}
+                                    data-testid="admin-cancel-message-button"
+                                    onClick={() => handleCancel(message.id)}
+                                >
+                                    {t`Cancel Message`}
+                                </Menu.Item>
+                            )}
                         </Menu.Dropdown>
                     </Menu>
                 </Group>
@@ -340,7 +366,7 @@ const Messages = () => {
                             <div>
                                 <Text size="sm" fw={500} c="dimmed">{t`Status`}</Text>
                                 <Badge color={getStatusColor(selectedMessage.status)} variant="light">
-                                    {selectedMessage.status}
+                                    {messageStatusLabel(selectedMessage.status.toUpperCase() as Message['status'])}
                                 </Badge>
                             </div>
                             <div>

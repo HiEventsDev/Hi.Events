@@ -4,7 +4,7 @@ import {useNavigate} from "react-router";
 import {Modal, ModalFooter} from "../../common/Modal";
 import {InputGroup} from "../../common/InputGroup";
 import {GenericModalProps, Organizer} from "../../../types.ts";
-import {organizerCurrencyOptions, useCreateOrganizerForm} from "../../forms/OrganizerForm";
+import {getOrganizerCurrencyOptions, useCreateOrganizerForm} from "../../forms/OrganizerForm";
 import {timezones} from "../../../../data/timezones.ts";
 import classes from "./CreateOrganizerModal.module.scss";
 
@@ -46,7 +46,7 @@ export const CreateOrganizerModal = ({onClose}: GenericModalProps) => {
                             {...form.getInputProps('currency')}
                             searchable
                             allowDeselect={false}
-                            data={organizerCurrencyOptions}
+                            data={getOrganizerCurrencyOptions()}
                             label={t`Currency`}
                             placeholder={t`Select currency`}
                             required

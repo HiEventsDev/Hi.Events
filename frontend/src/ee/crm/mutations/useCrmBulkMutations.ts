@@ -1,3 +1,4 @@
+import {t} from "@lingui/macro";
 import {QueryClient, useMutation, useQueryClient} from "@tanstack/react-query";
 import {IdParam} from "../../../types.ts";
 import {downloadBinary} from "../../../utilites/download.ts";
@@ -43,6 +44,6 @@ export const useUndoCrmBulkOperation = () => {
 export const useExportSelectedCrmContacts = () => {
     return useMutation({
         mutationFn: ({organizerId, contactIds}: {organizerId: IdParam, contactIds: number[]}) => crmClient.exportSelectedContacts(organizerId, contactIds),
-        onSuccess: blob => downloadBinary(blob, 'contacts.csv'),
+        onSuccess: blob => downloadBinary(blob, `${t({message: "contacts", context: "Export file name"})}.csv`),
     });
 };

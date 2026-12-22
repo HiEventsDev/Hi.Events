@@ -4,7 +4,7 @@ import {Box, Checkbox, ComboboxItem, Group, MultiSelect, NativeSelect, Radio, Se
 import {IconCircleX} from "@tabler/icons-react";
 import {ReactNode} from "react";
 import {t} from "@lingui/macro";
-import countries from "../../../../data/countries.json";
+import {getCountryOptions} from "../../../utilites/localizedNames.ts";
 import {InputGroup} from "../InputGroup";
 import classes from "./CheckoutQuestion.module.scss";
 import {UserGeneratedContent} from "../UserGeneratedContent";
@@ -212,7 +212,7 @@ const AddressInput = ({question, name, form}: QuestionInputProps) => {
                            {...form.getInputProps(`${name}.zip_or_postal_code`)}
                            label={t`Zip or Postal Code`}/>
                 <NativeSelect withAsterisk={question.required}
-                              data={countries}
+                              data={getCountryOptions()}
                               {...form.getInputProps(`${name}.country`)}
                               label={t`Country`}/>
             </InputGroup>

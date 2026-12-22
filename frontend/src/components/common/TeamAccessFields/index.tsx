@@ -37,6 +37,10 @@ export const roleLabel = (role: UserRole | undefined) => {
     }
 };
 
+export const adminRoleLabel = (role: string | undefined) => role === 'SUPERADMIN'
+    ? t`Superadmin`
+    : roleLabel(role as UserRole | undefined);
+
 export const teamAccessInitialValues = (user?: Pick<User, 'role' | 'access'>): TeamAccessRequest => ({
     access_scope: user?.access?.scope ?? 'ACCOUNT',
     organizer_ids: user?.access?.organizer_ids ?? [],

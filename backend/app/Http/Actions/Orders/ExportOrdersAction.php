@@ -85,7 +85,7 @@ class ExportOrdersAction extends BaseAction
 
         return Excel::download(
             $this->export->withData($orders, $questions),
-            'orders.xlsx'
+            __('orders').'.xlsx'
         );
     }
 }

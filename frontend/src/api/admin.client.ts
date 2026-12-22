@@ -777,6 +777,11 @@ export const adminClient = {
         return response.data;
     },
 
+    cancelMessage: async (messageId: IdParam) => {
+        const response = await api.post(`admin/messages/${messageId}/cancel`);
+        return response.data;
+    },
+
     getAllAdminSpamEvents: async (params: GetAllAdminSpamEventsParams = {}) => {
         const response = await api.get<GenericPaginatedResponse<AdminSpamEvent>>('admin/spam-events', {
             params: {

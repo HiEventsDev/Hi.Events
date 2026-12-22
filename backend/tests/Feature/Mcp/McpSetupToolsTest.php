@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Mcp;
 
+use HiEvents\Mcp\Tools\AddAttendeeTool;
 use HiEvents\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
@@ -192,6 +193,35 @@ class McpSetupToolsTest extends TestCase
         }
 
         $this->assertSame(0, DB::table('attendee_check_ins')->where('attendee_id', $attendee['id'])->count());
+    }
+
+    public function test_a_resent_add_attendee_call_returns_the_attendee_already_added(): void
+    {
+        $this->useRealMailer();
+        $ticketId = $this->callTool($this->apiKey, 'create_ticket', [
+            'event_id' => $this->eventId, 'title' => 'Speaker pass', 'type' => 'FREE', 'quantity_available' => 2,
+        ])->json('result.structuredContent.ticket.id');
+        $jane = ['event_id' => $this->eventId, 'ticket_id' => $ticketId, 'first_name' => 'Jane', 'last_name' => 'Doe', 'email' => 'jane@example.com'];
+
+        $first = $this->callTool($this->apiKey, 'add_attendee', $jane)
+            ->assertJsonPath('result.structuredContent.already_added', false)
+            ->json('result.structuredContent.attendee');
+        $mailsAfterFirstCall = $this->mailsTo('jane@example.com');
+
+        $this->callTool($this->apiKey, 'add_attendee', ['email' => ' Jane@Example.com '] + $jane)
+            ->assertJsonPath('result.isError', false)
+            ->assertJsonPath('result.structuredContent.already_added', true)
+            ->assertJsonPath('result.structuredContent.attendee.id', $first['id']);
+
+        $this->assertSame(1, DB::table('attendees')->where('event_id', $this->eventId)->where('email', 'jane@example.com')->count());
+        $this->assertSame($mailsAfterFirstCall, $this->mailsTo('jane@example.com'));
+
+        $this->callTool($this->apiKey, 'add_attendee', ['email' => 'sam@example.com', 'first_name' => 'Sam'] + $jane)
+            ->assertJsonPath('result.isError', false)
+            ->assertJsonPath('result.structuredContent.already_added', false);
+
+        $this->travel(AddAttendeeTool::REPEAT_WINDOW_SECONDS + 1)->seconds();
+        $this->callTool($this->apiKey, 'add_attendee', $jane)->assertJsonPath('result.isError', true);
     }
 
     public function test_ticket_design_updates_keep_earlier_choices(): void

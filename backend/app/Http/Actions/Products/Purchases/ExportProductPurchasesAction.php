@@ -50,7 +50,7 @@ class ExportProductPurchasesAction extends BaseAction
             fclose($handle);
         }, 200, [
             'Content-Type' => 'text/csv; charset=UTF-8',
-            'Content-Disposition' => 'attachment; filename="product-purchases.csv"',
+            'Content-Disposition' => 'attachment; filename="'.__('product-purchases').'.csv"',
             'Cache-Control' => 'no-cache, no-store, must-revalidate',
         ]);
     }

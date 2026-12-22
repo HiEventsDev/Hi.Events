@@ -14,7 +14,7 @@ import {Editor} from "../../../../../common/Editor";
 import {utcToTz} from "../../../../../../utilites/dates.ts";
 import {showSuccess} from "../../../../../../utilites/notifications.tsx";
 import {useFormErrorResponseHandler} from "../../../../../../hooks/useFormErrorResponseHandler.tsx";
-import {currenciesMap} from "../../../../../../../data/currencies.ts";
+import {getCurrencyOptions} from "../../../../../../utilites/localizedNames.ts";
 import {timezones} from "../../../../../../../data/timezones.ts";
 import {getEventCategories} from "../../../../../../constants/eventCategories.ts";
 import {DateTimeField} from "../../../../../common/DateTimeField";
@@ -149,7 +149,7 @@ export const EventDetailsForm = () => {
                             <Select
                                 id="event-details-currency"
                                 searchable
-                                data={currenciesMap}
+                                data={getCurrencyOptions()}
                                 {...form.getInputProps('currency')}
                                 placeholder={t`EUR`}
                             />

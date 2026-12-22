@@ -164,7 +164,7 @@ export const ProductPurchasesModal = ({onClose, productId}: GenericModalProps & 
                 query: debouncedSearch || undefined,
                 ...viewFilters,
             });
-            downloadBinary(blob, 'product-purchases.csv');
+            downloadBinary(blob, `${t({message: "product-purchases", context: "Export file name"})}.csv`);
         } catch {
             showError(t`Failed to export purchases. Please try again.`);
         } finally {

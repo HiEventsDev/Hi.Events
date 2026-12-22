@@ -10,7 +10,7 @@ import {DayOfWeek} from "@mantine/dates";
 import {useGetOrganizer} from "../../../../../../queries/useGetOrganizer.ts";
 import {useGetOrganizerSettings} from "../../../../../../queries/useGetOrganizerSettings.ts";
 import {useUpdateOrganizerSettings} from "../../../../../../mutations/useUpdateOrganizerSettings.ts";
-import {currencies} from "../../../../../../../data/currencies.ts";
+import {getCurrencyOptions} from "../../../../../../utilites/localizedNames.ts";
 import {timezones} from "../../../../../../../data/timezones.ts";
 import {Editor} from "../../../../../common/Editor";
 import {useUpdateOrganizer} from "../../../../../../mutations/useUpdateOrganizer.ts";
@@ -160,10 +160,7 @@ const Settings = () => {
                                 {...form.getInputProps('currency')}
                                 searchable
                                 required
-                                data={Object.entries(currencies).map(([key, value]) => ({
-                                    value: value,
-                                    label: key,
-                                }))}
+                                data={getCurrencyOptions()}
                                 placeholder={t`EUR`}
                             />
                         </SettingsRow>

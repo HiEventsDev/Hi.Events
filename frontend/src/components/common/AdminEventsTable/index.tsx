@@ -25,6 +25,21 @@ const STATUS_TONES: Record<string, StatusTone> = {
     PENDING_MANUAL_REVIEW: 'waiting',
 };
 
+const eventStatusLabel = (status: string): string => {
+    switch (status.toUpperCase()) {
+        case 'LIVE':
+            return t`Live`;
+        case 'DRAFT':
+            return t`Draft`;
+        case 'ARCHIVED':
+            return t`Archived`;
+        case 'PENDING_MANUAL_REVIEW':
+            return t`Pending Review`;
+        default:
+            return status;
+    }
+};
+
 const formatDate = (dateString?: string | null) => dateString
     ? new Date(dateString).toLocaleDateString()
     : <EmptyCell/>;
@@ -91,7 +106,7 @@ const AdminEventsTable = ({events, sort, onViewEvent, onImpersonate, isImpersona
             id: 'status',
             header: t`Status`,
             cell: ({row: {original: event}}) => (
-                <StatusBadge tone={STATUS_TONES[event.status.toUpperCase()] ?? 'active'}>{event.status}</StatusBadge>
+                <StatusBadge tone={STATUS_TONES[event.status.toUpperCase()] ?? 'active'}>{eventStatusLabel(event.status)}</StatusBadge>
             ),
         },
         {
