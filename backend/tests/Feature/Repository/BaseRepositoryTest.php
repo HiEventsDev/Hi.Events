@@ -573,8 +573,8 @@ class BaseRepositoryTest extends TestCase
 
     public function test_consecutive_finds_do_not_leak_where_clauses(): void
     {
-        $a = $this->makeWidget(['is_active' => true]);
-        $b = $this->makeWidget(['is_active' => false]);
+        $this->makeWidget(['is_active' => true]);
+        $this->makeWidget(['is_active' => false]);
 
         $first = $this->repository->findWhere(['is_active' => true]);
         $this->assertCount(1, $first);

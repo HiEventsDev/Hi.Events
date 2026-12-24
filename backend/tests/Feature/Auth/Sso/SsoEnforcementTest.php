@@ -137,7 +137,7 @@ class SsoEnforcementTest extends TestCase
     public function test_an_enforced_member_cannot_sign_in_with_a_password_but_can_through_the_connection(): void
     {
         [, $accountId, $connection] = $this->enforcingAccount();
-        $member = $this->member($accountId, 'grace@acme.test', enforced: true);
+        $this->member($accountId, 'grace@acme.test', enforced: true);
 
         $this->postJson('/auth/login', ['email' => 'grace@acme.test', 'password' => self::PASSWORD])
             ->assertForbidden()
