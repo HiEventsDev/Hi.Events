@@ -14,7 +14,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class GetProductPurchasesHandler
 {
-    private const MAX_PER_PAGE = 100;
+    private const int MAX_PER_PAGE = 100;
 
     public function __construct(
         private readonly OrderItemRepositoryInterface $orderItemRepository,

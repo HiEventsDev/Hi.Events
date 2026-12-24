@@ -11,7 +11,7 @@ class TrustedDeviceService
 
     public const TRUST_DAYS = 30;
 
-    private const USER_AGENT_MAX_LENGTH = 512;
+    private const int USER_AGENT_MAX_LENGTH = 512;
 
     public function __construct(
         private readonly UserTrustedDeviceRepositoryInterface $trustedDeviceRepository,

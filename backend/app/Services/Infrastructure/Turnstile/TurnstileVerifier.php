@@ -9,7 +9,7 @@ use Psr\Log\LoggerInterface;
 
 class TurnstileVerifier
 {
-    private const VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+    private const string VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
     public function __construct(
         private readonly HttpClient $httpClient,

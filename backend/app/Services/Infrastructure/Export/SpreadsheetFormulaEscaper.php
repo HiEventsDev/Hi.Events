@@ -6,7 +6,7 @@ namespace HiEvents\Services\Infrastructure\Export;
 
 class SpreadsheetFormulaEscaper
 {
-    private const FORMULA_TRIGGERS = ['=', '+', '-', '@', "\t", "\r"];
+    private const array FORMULA_TRIGGERS = ['=', '+', '-', '@', "\t", "\r"];
 
     public function isFormulaTrigger(mixed $value): bool
     {

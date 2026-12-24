@@ -4,7 +4,7 @@ namespace HiEvents\Helper;
 
 class Url
 {
-    private const CDN_PROBE_PATH = '__cdn_probe__';
+    private const string CDN_PROBE_PATH = '__cdn_probe__';
 
     public const STRIPE_CONNECT_RETURN_URL = 'app.frontend_urls.stripe_connect_return_url';
 

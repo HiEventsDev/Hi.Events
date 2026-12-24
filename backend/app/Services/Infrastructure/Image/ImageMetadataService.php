@@ -9,9 +9,9 @@ use Psr\Log\LoggerInterface;
 
 class ImageMetadataService
 {
-    private const LQIP_MAX_DIMENSION = 16;
+    private const int LQIP_MAX_DIMENSION = 16;
 
-    private const LQIP_QUALITY = 60;
+    private const int LQIP_QUALITY = 60;
 
     public function __construct(
         private readonly LoggerInterface $logger,

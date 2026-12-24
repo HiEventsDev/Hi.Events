@@ -12,7 +12,7 @@ use Illuminate\Validation\ValidationException;
 
 class CancelMessageHandler
 {
-    private const CANCELLABLE_STATUSES = [
+    private const array CANCELLABLE_STATUSES = [
         MessageStatus::PENDING_REVIEW,
         MessageStatus::SCHEDULED,
     ];

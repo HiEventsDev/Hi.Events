@@ -13,9 +13,9 @@ use Illuminate\Support\Collection;
 
 class LineupHighlightSelector
 {
-    private const MAX_NAMES = 6;
+    private const int MAX_NAMES = 6;
 
-    private const MAX_SLOTS = 5;
+    private const int MAX_SLOTS = 5;
 
     /**
      * @param  Collection<int, EventLineupEntryDomainObject>  $entries

@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\DB;
  */
 class EventRepository extends BaseRepository implements EventRepositoryInterface
 {
-    private const SITEMAP_ENDED_EVENT_RETENTION_DAYS = 120;
+    private const int SITEMAP_ENDED_EVENT_RETENTION_DAYS = 120;
 
     protected function getModel(): string
     {

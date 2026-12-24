@@ -25,7 +25,7 @@ use Tests\TestCase;
 
 class EventStatisticsRefundServiceTest extends TestCase
 {
-    private const REFUND_DATE = '2026-07-20';
+    private const string REFUND_DATE = '2026-07-20';
 
     private EventStatisticsRefundService $service;
 

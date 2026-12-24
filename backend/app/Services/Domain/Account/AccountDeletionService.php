@@ -34,7 +34,7 @@ class AccountDeletionService
 {
     public const GRACE_PERIOD_DAYS = 30;
 
-    private const PENDING_DELETION_CACHE_TTL_SECONDS = 60;
+    private const int PENDING_DELETION_CACHE_TTL_SECONDS = 60;
 
     public function __construct(
         private readonly AccountDeletionRequestRepositoryInterface $deletionRequestRepository,

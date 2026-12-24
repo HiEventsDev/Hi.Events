@@ -10,7 +10,7 @@ use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 
 class GetCheckInListStatsPublicHandler
 {
-    private const RECENT_CHECK_INS_LIMIT = 20;
+    private const int RECENT_CHECK_INS_LIMIT = 20;
 
     public function __construct(
         private readonly CheckInListRepositoryInterface $checkInListRepository,

@@ -29,7 +29,7 @@ use Illuminate\Support\Collection;
  */
 class AccountLifecycleNudgeRepository extends BaseRepository implements AccountLifecycleNudgeRepositoryInterface
 {
-    private const QUIET_PERIOD_DAYS = 3;
+    private const int QUIET_PERIOD_DAYS = 3;
 
     protected function getModel(): string
     {

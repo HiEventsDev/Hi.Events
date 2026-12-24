@@ -14,9 +14,9 @@ use Tests\TestCase;
 
 class SmsWebhookThrottleTest extends TestCase
 {
-    private const FIRST_CONNECTION = 'smsc_aaaaaaaaaaaaaaaaaaaaaaaa';
+    private const string FIRST_CONNECTION = 'smsc_aaaaaaaaaaaaaaaaaaaaaaaa';
 
-    private const SECOND_CONNECTION = 'smsc_bbbbbbbbbbbbbbbbbbbbbbbb';
+    private const string SECOND_CONNECTION = 'smsc_bbbbbbbbbbbbbbbbbbbbbbbb';
 
     public function test_each_twilio_connection_has_its_own_webhook_allowance_whatever_address_twilio_calls_from(): void
     {

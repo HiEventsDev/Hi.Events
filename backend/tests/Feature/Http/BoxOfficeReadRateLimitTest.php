@@ -10,9 +10,9 @@ use Tests\TestCase;
 
 class BoxOfficeReadRateLimitTest extends TestCase
 {
-    private const PER_BOX_OFFICE = 60;
+    private const int PER_BOX_OFFICE = 60;
 
-    private const PER_IP = 600;
+    private const int PER_IP = 600;
 
     protected function setUp(): void
     {

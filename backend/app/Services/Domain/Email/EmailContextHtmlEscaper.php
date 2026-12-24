@@ -4,7 +4,7 @@ namespace HiEvents\Services\Domain\Email;
 
 class EmailContextHtmlEscaper
 {
-    private const PURIFIED_HTML_PATHS = [
+    private const array PURIFIED_HTML_PATHS = [
         'event.description',
         'settings.post_checkout_message',
         'settings.offline_payment_instructions',

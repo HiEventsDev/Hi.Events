@@ -15,7 +15,7 @@ use Tests\TestCase;
 
 class FakeSmsProviderTest extends TestCase
 {
-    private const ACCOUNT_SID = 'AC00000000000000000000000000000001';
+    private const string ACCOUNT_SID = 'AC00000000000000000000000000000001';
 
     private CacheRepository $cache;
 

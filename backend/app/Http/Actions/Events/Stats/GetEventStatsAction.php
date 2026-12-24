@@ -18,7 +18,7 @@ use Illuminate\Validation\ValidationException;
 
 class GetEventStatsAction extends BaseAction
 {
-    private const MAX_RANGE_DAYS = 370;
+    private const int MAX_RANGE_DAYS = 370;
 
     public function __construct(
         private readonly GetEventStatsHandler $eventStatsHandler

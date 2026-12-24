@@ -24,9 +24,9 @@ use Tests\TestCase;
 
 class RefundOrderHandlerTest extends TestCase
 {
-    private const EVENT_ID = 10;
+    private const int EVENT_ID = 10;
 
-    private const ORDER_ID = 20;
+    private const int ORDER_ID = 20;
 
     private OrderRepositoryInterface|MockInterface $orderRepository;
 

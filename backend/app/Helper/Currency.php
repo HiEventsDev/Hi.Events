@@ -6,7 +6,7 @@ use NumberFormatter;
 
 class Currency
 {
-    private const ZERO_DECIMAL_CURRENCIES = [
+    private const array ZERO_DECIMAL_CURRENCIES = [
         'BIF',
         'CLP',
         'DJF',

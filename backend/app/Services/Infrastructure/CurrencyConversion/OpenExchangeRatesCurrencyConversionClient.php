@@ -17,9 +17,9 @@ class OpenExchangeRatesCurrencyConversionClient implements CurrencyConversionCli
 {
     private string $apiKey;
 
-    private const CACHE_TTL = 43200; // 12 hours in seconds
+    private const int CACHE_TTL = 43200; // 12 hours in seconds
 
-    private const API_URL = 'https://openexchangerates.org/api/latest.json';
+    private const string API_URL = 'https://openexchangerates.org/api/latest.json';
 
     public function __construct(
         string $apiKey,

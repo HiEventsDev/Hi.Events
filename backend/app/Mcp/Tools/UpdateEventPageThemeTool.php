@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 #[IsDestructive]
 class UpdateEventPageThemeTool extends WriteApiTool
 {
-    private const THEME_FIELDS = ['layout', 'accent', 'background', 'mode', 'background_type', 'font_family'];
+    private const array THEME_FIELDS = ['layout', 'accent', 'background', 'mode', 'background_type', 'font_family'];
 
     public function schema(JsonSchema $schema): array
     {

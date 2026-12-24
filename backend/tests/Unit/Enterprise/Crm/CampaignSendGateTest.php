@@ -21,9 +21,9 @@ use Tests\TestCase;
 
 class CampaignSendGateTest extends TestCase
 {
-    private const ACCOUNT_ID = 7;
+    private const int ACCOUNT_ID = 7;
 
-    private const ORGANIZER_ID = 11;
+    private const int ORGANIZER_ID = 11;
 
     public static function decisions(): array
     {

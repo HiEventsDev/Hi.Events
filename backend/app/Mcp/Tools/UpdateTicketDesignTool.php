@@ -26,9 +26,9 @@ use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 #[IsOpenWorld]
 class UpdateTicketDesignTool extends WriteApiTool
 {
-    private const DESIGN_FIELDS = ['enabled', 'accent_color', 'footer_text', 'layout_type', 'date_display_mode'];
+    private const array DESIGN_FIELDS = ['enabled', 'accent_color', 'footer_text', 'layout_type', 'date_display_mode'];
 
-    private const LAYOUT_TYPES = ['default', 'modern'];
+    private const array LAYOUT_TYPES = ['default', 'modern'];
 
     public function __construct(
         ApiRouteDispatcher $api,

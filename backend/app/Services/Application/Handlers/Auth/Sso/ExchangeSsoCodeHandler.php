@@ -41,7 +41,7 @@ use Throwable;
 
 class ExchangeSsoCodeHandler
 {
-    private const REAUTH_MAX_AGE_SECONDS = 300;
+    private const int REAUTH_MAX_AGE_SECONDS = 300;
 
     public function __construct(
         private readonly SsoTicketService $ticketService,

@@ -6,9 +6,9 @@ namespace HiEvents\Services\Infrastructure\Ai;
 
 class UntrustedPromptText
 {
-    private const LINK_MAX_LENGTH = 300;
+    private const int LINK_MAX_LENGTH = 300;
 
-    private const MAX_LINKS = 40;
+    private const int MAX_LINKS = 40;
 
     public function clip(string $text, int $maxLength): string
     {

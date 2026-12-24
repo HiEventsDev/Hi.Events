@@ -27,9 +27,9 @@ class GetOrganizerReportTool extends ApiTool
 
     public const PLATFORM_FEES_PER_PAGE = 100;
 
-    private const UTC_COLUMNS = ['start_date', 'end_date', 'payment_date'];
+    private const array UTC_COLUMNS = ['start_date', 'end_date', 'payment_date'];
 
-    private const ALL_TIME_REPORTS = [OrganizerReportTypes::EVENTS_PERFORMANCE, OrganizerReportTypes::CHECK_IN_SUMMARY];
+    private const array ALL_TIME_REPORTS = [OrganizerReportTypes::EVENTS_PERFORMANCE, OrganizerReportTypes::CHECK_IN_SUMMARY];
 
     public function schema(JsonSchema $schema): array
     {

@@ -6,13 +6,13 @@ use HiEvents\Services\Domain\Mail\DTO\EmailAccentColorDTO;
 
 class EmailAccentColorService
 {
-    private const DARK_TEXT = '#111111';
+    private const string DARK_TEXT = '#111111';
 
-    private const LIGHT_TEXT = '#ffffff';
+    private const string LIGHT_TEXT = '#ffffff';
 
-    private const MIN_BUTTON_CONTRAST_ON_WHITE = 1.5;
+    private const float MIN_BUTTON_CONTRAST_ON_WHITE = 1.5;
 
-    private const MIN_LINK_CONTRAST_ON_WHITE = 4.5;
+    private const float MIN_LINK_CONTRAST_ON_WHITE = 4.5;
 
     public function fromAccent(?string $accent): ?EmailAccentColorDTO
     {

@@ -17,9 +17,9 @@ use Tests\TestCase;
 
 class PublicApiUrlTest extends TestCase
 {
-    private const APP_URL_FALLBACK = 'http://localhost:5173';
+    private const string APP_URL_FALLBACK = 'http://localhost:5173';
 
-    private const API_URL_FALLBACK = 'https://localhost:8443';
+    private const string API_URL_FALLBACK = 'https://localhost:8443';
 
     public static function installs(): array
     {

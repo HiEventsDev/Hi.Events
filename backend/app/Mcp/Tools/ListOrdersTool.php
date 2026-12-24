@@ -26,7 +26,7 @@ class ListOrdersTool extends ApiTool
 {
     public const PER_PAGE = 50;
 
-    private const LISTED_STATUSES = [OrderStatus::COMPLETED->name, OrderStatus::AWAITING_OFFLINE_PAYMENT->name, OrderStatus::CANCELLED->name];
+    private const array LISTED_STATUSES = [OrderStatus::COMPLETED->name, OrderStatus::AWAITING_OFFLINE_PAYMENT->name, OrderStatus::CANCELLED->name];
 
     public function schema(JsonSchema $schema): array
     {

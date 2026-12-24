@@ -22,15 +22,15 @@ use Illuminate\Support\Str;
 
 class ScrambleServiceProvider extends ServiceProvider
 {
-    private const UNDOCUMENTED_ACTION_NAMESPACES = [
+    private const array UNDOCUMENTED_ACTION_NAMESPACES = [
         'HiEvents\\Enterprise\\Licensing\\',
         'HiEvents\\Http\\Actions\\Accounts\\Subscription\\',
         'HiEvents\\Http\\Actions\\OAuth\\',
     ];
 
-    private const ACTION_NAMESPACE_PATTERN = '/^HiEvents\\\\(Enterprise\\\\(\w+)\\\\)?Http\\\\Actions\\\\/';
+    private const string ACTION_NAMESPACE_PATTERN = '/^HiEvents\\\\(Enterprise\\\\(\w+)\\\\)?Http\\\\Actions\\\\/';
 
-    private const UNDOCUMENTED_PROPERTIES = [
+    private const array UNDOCUMENTED_PROPERTIES = [
         'OrganizerResourcePublic' => ['branding_removed'],
     ];
 

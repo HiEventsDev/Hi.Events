@@ -29,7 +29,7 @@ use Tests\TestCase;
 
 class EventSpamCheckJobTest extends TestCase
 {
-    private const CONTENT_HASH = 'matching-hash';
+    private const string CONTENT_HASH = 'matching-hash';
 
     private EventRepositoryInterface|MockInterface $eventRepository;
 

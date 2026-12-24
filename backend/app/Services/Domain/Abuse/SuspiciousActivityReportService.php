@@ -13,7 +13,7 @@ use Psr\Log\LoggerInterface;
 
 class SuspiciousActivityReportService
 {
-    private const REPORTED_TTL_SECONDS = 86400;
+    private const int REPORTED_TTL_SECONDS = 86400;
 
     public function __construct(
         private readonly SuspiciousActivityDetector $detector,

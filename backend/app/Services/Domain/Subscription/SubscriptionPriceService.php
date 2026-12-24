@@ -13,11 +13,11 @@ use Stripe\Price;
 
 class SubscriptionPriceService
 {
-    private const CACHE_KEY = 'account_subscription_price_catalog';
+    private const string CACHE_KEY = 'account_subscription_price_catalog';
 
-    private const CACHE_TTL_SECONDS = 3600;
+    private const int CACHE_TTL_SECONDS = 3600;
 
-    private const EMPTY_CACHE_TTL_SECONDS = 300;
+    private const int EMPTY_CACHE_TTL_SECONDS = 300;
 
     public function __construct(
         private readonly StripeClientFactory $stripeClientFactory,

@@ -13,7 +13,7 @@ use HiEvents\Services\Domain\TicketTransfer\TicketTransferInitiationService;
 
 class OrganizerAttendeeIdentityChangeService
 {
-    private const IDENTITY_FIELDS = [
+    private const array IDENTITY_FIELDS = [
         AttendeeDomainObjectAbstract::FIRST_NAME,
         AttendeeDomainObjectAbstract::LAST_NAME,
         AttendeeDomainObjectAbstract::EMAIL,

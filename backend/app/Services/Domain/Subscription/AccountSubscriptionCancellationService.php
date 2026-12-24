@@ -16,7 +16,7 @@ use Stripe\Subscription;
 
 class AccountSubscriptionCancellationService
 {
-    private const SUBSCRIPTION_LIST_LIMIT = 100;
+    private const int SUBSCRIPTION_LIST_LIMIT = 100;
 
     public function __construct(
         private readonly AccountSubscriptionRepositoryInterface $accountSubscriptionRepository,

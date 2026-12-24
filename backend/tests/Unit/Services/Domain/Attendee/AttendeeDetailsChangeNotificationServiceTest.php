@@ -21,9 +21,9 @@ use Tests\TestCase;
 
 class AttendeeDetailsChangeNotificationServiceTest extends TestCase
 {
-    private const ATTENDEE_ID = 456;
+    private const int ATTENDEE_ID = 456;
 
-    private const EVENT_ID = 789;
+    private const int EVENT_ID = 789;
 
     private MockInterface|AttendeeRepositoryInterface $attendeeRepository;
 

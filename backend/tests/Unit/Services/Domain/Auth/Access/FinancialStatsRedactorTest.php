@@ -15,7 +15,7 @@ use Tests\TestCase;
 
 class FinancialStatsRedactorTest extends TestCase
 {
-    private const NON_FINANCIAL_FLOATS = ['total_views'];
+    private const array NON_FINANCIAL_FLOATS = ['total_views'];
 
     public static function statsDtos(): array
     {

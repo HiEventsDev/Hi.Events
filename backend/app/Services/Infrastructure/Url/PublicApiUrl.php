@@ -8,9 +8,9 @@ use Illuminate\Contracts\Config\Repository;
 
 class PublicApiUrl
 {
-    private const API_PATH_BEHIND_THE_FRONTEND = '/api';
+    private const string API_PATH_BEHIND_THE_FRONTEND = '/api';
 
-    private const DEFAULT_PORTS = ['http' => 80, 'https' => 443];
+    private const array DEFAULT_PORTS = ['http' => 80, 'https' => 443];
 
     public function __construct(
         private readonly Repository $config,

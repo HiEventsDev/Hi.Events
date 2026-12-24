@@ -16,7 +16,7 @@ use Tests\TestCase;
 
 class PostmarkEmailDeliveryWebhookReceiverTest extends TestCase
 {
-    private const SECRET = 'postmark-secret';
+    private const string SECRET = 'postmark-secret';
 
     protected function setUp(): void
     {

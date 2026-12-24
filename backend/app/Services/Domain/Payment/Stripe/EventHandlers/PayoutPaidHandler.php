@@ -15,7 +15,7 @@ use Throwable;
 
 class PayoutPaidHandler
 {
-    private const PAGE_LIMIT = 100;
+    private const int PAGE_LIMIT = 100;
 
     public function __construct(
         private readonly StripePaymentsRepository $stripePaymentsRepository,

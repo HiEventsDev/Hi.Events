@@ -34,11 +34,11 @@ use Tests\TestCase;
 
 class MarkOrderAsPaidServiceTest extends TestCase
 {
-    private const ORDER_ID = 100;
+    private const int ORDER_ID = 100;
 
-    private const EVENT_ID = 200;
+    private const int EVENT_ID = 200;
 
-    private const AFFILIATE_ID = 300;
+    private const int AFFILIATE_ID = 300;
 
     private OrderRepositoryInterface|MockInterface $orderRepository;
 

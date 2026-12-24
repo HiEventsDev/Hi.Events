@@ -17,7 +17,7 @@ use Illuminate\Support\Collection;
 
 class TicketResaleClosureService
 {
-    private const SELLER_NOTICES = [
+    private const array SELLER_NOTICES = [
         TicketResaleCloseReason::CUTOFF_PASSED->value => TicketResaleNotice::UNSOLD_FOR_SELLER,
         TicketResaleCloseReason::RESALE_TURNED_OFF->value => TicketResaleNotice::UNSOLD_FOR_SELLER,
         TicketResaleCloseReason::TICKET_CANCELLED->value => TicketResaleNotice::CLOSED_FOR_SELLER,
@@ -26,7 +26,7 @@ class TicketResaleClosureService
         TicketResaleCloseReason::CLOSED_BY_ORGANIZER->value => TicketResaleNotice::CLOSED_FOR_SELLER,
     ];
 
-    private const HOLDER_NOTICES = [
+    private const array HOLDER_NOTICES = [
         TicketResaleCloseReason::WITHDRAWN->value => TicketResaleNotice::RETURNED_FOR_HOLDER,
         TicketResaleCloseReason::CUTOFF_PASSED->value => TicketResaleNotice::RETURNED_FOR_HOLDER,
         TicketResaleCloseReason::RESALE_TURNED_OFF->value => TicketResaleNotice::RETURNED_FOR_HOLDER,

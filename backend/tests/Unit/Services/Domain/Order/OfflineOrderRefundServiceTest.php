@@ -20,7 +20,7 @@ use Tests\TestCase;
 
 class OfflineOrderRefundServiceTest extends TestCase
 {
-    private const ORDER_ID = 900;
+    private const int ORDER_ID = 900;
 
     private OrderRepositoryInterface|MockInterface $orderRepository;
 

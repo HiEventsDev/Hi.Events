@@ -18,7 +18,7 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 class ExportOrganizerReportAction extends BaseAction
 {
-    private const MAX_EXPORT_ROWS = 15000;
+    private const int MAX_EXPORT_ROWS = 15000;
 
     public function __construct(
         private readonly GetOrganizerReportHandler $reportHandler,

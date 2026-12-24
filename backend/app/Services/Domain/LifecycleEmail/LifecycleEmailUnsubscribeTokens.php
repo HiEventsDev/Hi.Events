@@ -10,7 +10,7 @@ use Illuminate\Contracts\Config\Repository as ConfigRepository;
 
 class LifecycleEmailUnsubscribeTokens
 {
-    private const PURPOSE = 'lifecycle-email-unsubscribe';
+    private const string PURPOSE = 'lifecycle-email-unsubscribe';
 
     public function __construct(
         private readonly ConfigRepository $config,

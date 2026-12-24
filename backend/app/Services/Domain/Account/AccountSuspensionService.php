@@ -24,7 +24,7 @@ use Throwable;
 
 class AccountSuspensionService
 {
-    private const SUSPENDED_CACHE_TTL_SECONDS = 60;
+    private const int SUSPENDED_CACHE_TTL_SECONDS = 60;
 
     public function __construct(
         private readonly AccountRepositoryInterface $accountRepository,

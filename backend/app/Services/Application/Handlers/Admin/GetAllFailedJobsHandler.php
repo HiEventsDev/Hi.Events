@@ -8,7 +8,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class GetAllFailedJobsHandler
 {
-    private const ALLOWED_SORT_COLUMNS = ['failed_at', 'queue', 'connection'];
+    private const array ALLOWED_SORT_COLUMNS = ['failed_at', 'queue', 'connection'];
 
     public function handle(GetAllFailedJobsDTO $dto): LengthAwarePaginator
     {

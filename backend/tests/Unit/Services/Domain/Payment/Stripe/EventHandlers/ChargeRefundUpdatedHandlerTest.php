@@ -36,15 +36,15 @@ use Tests\TestCase;
 
 class ChargeRefundUpdatedHandlerTest extends TestCase
 {
-    private const ORDER_ID = 500;
+    private const int ORDER_ID = 500;
 
-    private const ORDER_SHORT_ID = 'o_refund_test';
+    private const string ORDER_SHORT_ID = 'o_refund_test';
 
-    private const EVENT_ID = 50;
+    private const int EVENT_ID = 50;
 
-    private const PAYMENT_INTENT_ID = 'pi_test_123';
+    private const string PAYMENT_INTENT_ID = 'pi_test_123';
 
-    private const REFUND_ID = 're_test_456';
+    private const string REFUND_ID = 're_test_456';
 
     private OrderRepositoryInterface|MockInterface $orderRepository;
 

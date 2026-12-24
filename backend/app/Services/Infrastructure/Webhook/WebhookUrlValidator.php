@@ -11,25 +11,25 @@ use Illuminate\Support\Facades\Config;
 
 class WebhookUrlValidator
 {
-    private const ALLOWED_SCHEMES = ['http', 'https'];
+    private const array ALLOWED_SCHEMES = ['http', 'https'];
 
-    private const DEFAULT_PORTS = ['http' => 80, 'https' => 443];
+    private const array DEFAULT_PORTS = ['http' => 80, 'https' => 443];
 
-    private const BLOCKED_HOSTS = [
+    private const array BLOCKED_HOSTS = [
         'localhost',
         '127.0.0.1',
         '::1',
         '0.0.0.0',
     ];
 
-    private const BLOCKED_TLDS = [
+    private const array BLOCKED_TLDS = [
         '.localhost',
         '.local',
         '.internal',
         '.intranet',
     ];
 
-    private const CLOUD_METADATA_HOSTS = [
+    private const array CLOUD_METADATA_HOSTS = [
         '169.254.169.254',
         'metadata.google.internal',
         'metadata.goog',

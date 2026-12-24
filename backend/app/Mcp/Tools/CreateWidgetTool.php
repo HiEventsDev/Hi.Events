@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 #[IsDestructive]
 class CreateWidgetTool extends WriteApiTool
 {
-    private const SETTINGS = [
+    private const array SETTINGS = [
         'button_text',
         'primary_color',
         'primary_text_color',

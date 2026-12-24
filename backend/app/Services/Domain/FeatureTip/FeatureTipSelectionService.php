@@ -40,15 +40,15 @@ use Illuminate\Support\Collection;
 
 class FeatureTipSelectionService
 {
-    private const NEARLY_SOLD_OUT_RATIO = 0.8;
+    private const float NEARLY_SOLD_OUT_RATIO = 0.8;
 
-    private const CHECK_IN_LIST_MAX_DAYS_AHEAD = 7;
+    private const int CHECK_IN_LIST_MAX_DAYS_AHEAD = 7;
 
-    private const REMINDER_MIN_DAYS_AHEAD = 2;
+    private const int REMINDER_MIN_DAYS_AHEAD = 2;
 
-    private const REMINDER_MAX_DAYS_AHEAD = 14;
+    private const int REMINDER_MAX_DAYS_AHEAD = 14;
 
-    private const AUDIENCE_MIN_PUBLISHED_EVENTS = 2;
+    private const int AUDIENCE_MIN_PUBLISHED_EVENTS = 2;
 
     private EventDomainObject $event;
 

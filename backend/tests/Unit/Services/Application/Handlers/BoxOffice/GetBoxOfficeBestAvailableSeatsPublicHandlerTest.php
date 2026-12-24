@@ -19,11 +19,11 @@ use Tests\TestCase;
 
 class GetBoxOfficeBestAvailableSeatsPublicHandlerTest extends TestCase
 {
-    private const ADULT = 1;
+    private const int ADULT = 1;
 
-    private const CHILD = 2;
+    private const int CHILD = 2;
 
-    private const STANDARD = 3;
+    private const int STANDARD = 3;
 
     private EventSeatMapLookupService|MockInterface $lookupService;
 

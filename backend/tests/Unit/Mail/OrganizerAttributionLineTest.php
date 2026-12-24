@@ -22,7 +22,7 @@ use Tests\TestCase;
 
 class OrganizerAttributionLineTest extends TestCase
 {
-    private const LINE = 'This message is from Acme Events, not from';
+    private const string LINE = 'This message is from Acme Events, not from';
 
     protected function setUp(): void
     {

@@ -17,9 +17,9 @@ use Tests\TestCase;
 
 class ResendAttendeeTicketHandlerTest extends TestCase
 {
-    private const EVENT_ID = 10;
+    private const int EVENT_ID = 10;
 
-    private const ATTENDEE_ID = 20;
+    private const int ATTENDEE_ID = 20;
 
     private SendAttendeeTicketService|MockInterface $sendAttendeeTicketService;
 

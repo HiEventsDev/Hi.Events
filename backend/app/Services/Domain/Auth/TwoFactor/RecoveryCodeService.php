@@ -10,9 +10,9 @@ class RecoveryCodeService
 {
     public const CODE_COUNT = 10;
 
-    private const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
+    private const string ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
 
-    private const SEGMENT_LENGTH = 5;
+    private const int SEGMENT_LENGTH = 5;
 
     public function __construct(
         private readonly UserRepositoryInterface $userRepository,

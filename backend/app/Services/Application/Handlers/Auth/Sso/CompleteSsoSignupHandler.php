@@ -25,9 +25,9 @@ use Throwable;
 
 class CompleteSsoSignupHandler
 {
-    private const MAX_CODE_ATTEMPTS = 5;
+    private const int MAX_CODE_ATTEMPTS = 5;
 
-    private const LOCK_SECONDS = 30;
+    private const int LOCK_SECONDS = 30;
 
     public function __construct(
         private readonly SsoTicketService $ticketService,

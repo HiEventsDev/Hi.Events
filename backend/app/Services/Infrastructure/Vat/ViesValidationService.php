@@ -12,11 +12,11 @@ use Psr\Log\LoggerInterface;
 
 class ViesValidationService
 {
-    private const VIES_API_URL = 'https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number';
+    private const string VIES_API_URL = 'https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number';
 
-    private const TIMEOUT_SECONDS = 15;
+    private const int TIMEOUT_SECONDS = 15;
 
-    private const TRANSIENT_ERRORS = [
+    private const array TRANSIENT_ERRORS = [
         'MS_MAX_CONCURRENT_REQ',
         'MS_UNAVAILABLE',
         'TIMEOUT',
