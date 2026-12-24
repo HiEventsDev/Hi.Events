@@ -23,7 +23,7 @@ use Illuminate\Support\Collection;
 
 class GetEventFeatureTipHandler
 {
-    private const DAYS_BETWEEN_TIPS = 3;
+    private const int DAYS_BETWEEN_TIPS = 3;
 
     public function __construct(
         private readonly ConfigRepository $config,

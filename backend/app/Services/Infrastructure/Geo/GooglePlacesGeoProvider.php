@@ -18,15 +18,15 @@ class GooglePlacesGeoProvider implements GeoProviderInterface
 {
     public const PROVIDER_NAME = 'google';
 
-    private const AUTOCOMPLETE_URL = 'https://places.googleapis.com/v1/places:autocomplete';
+    private const string AUTOCOMPLETE_URL = 'https://places.googleapis.com/v1/places:autocomplete';
 
-    private const PLACE_DETAILS_URL = 'https://places.googleapis.com/v1/places/';
+    private const string PLACE_DETAILS_URL = 'https://places.googleapis.com/v1/places/';
 
-    private const AUTOCOMPLETE_FIELD_MASK = 'suggestions.placePrediction.placeId,suggestions.placePrediction.text,suggestions.placePrediction.structuredFormat';
+    private const string AUTOCOMPLETE_FIELD_MASK = 'suggestions.placePrediction.placeId,suggestions.placePrediction.text,suggestions.placePrediction.structuredFormat';
 
-    private const PLACE_DETAILS_FIELD_MASK = 'id,formattedAddress,addressComponents,location,displayName,types';
+    private const string PLACE_DETAILS_FIELD_MASK = 'id,formattedAddress,addressComponents,location,displayName,types';
 
-    private const REQUEST_TIMEOUT_SECONDS = 8;
+    private const int REQUEST_TIMEOUT_SECONDS = 8;
 
     private const PLACE_DETAILS_CACHE_TTL_SECONDS = 86400 * 7;
 

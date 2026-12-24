@@ -26,7 +26,7 @@ use Tests\TestCase;
 
 class ProductFilterServiceTest extends TestCase
 {
-    private const EVENT_ID = 10;
+    private const int EVENT_ID = 10;
 
     private AvailableProductQuantitiesFetchService|MockInterface $fetchAvailableProductQuantitiesService;
 

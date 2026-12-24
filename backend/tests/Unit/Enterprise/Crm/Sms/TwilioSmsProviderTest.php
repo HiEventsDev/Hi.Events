@@ -16,7 +16,7 @@ use Tests\TestCase;
 
 class TwilioSmsProviderTest extends TestCase
 {
-    private const CREDENTIALS = ['account_sid' => 'AC00000000000000000000000000000001', 'auth_token' => 'secret', 'messaging_service_sid' => 'MG00000000000000000000000000000001'];
+    private const array CREDENTIALS = ['account_sid' => 'AC00000000000000000000000000000001', 'auth_token' => 'secret', 'messaging_service_sid' => 'MG00000000000000000000000000000001'];
 
     public function test_a_message_is_sent_through_the_messaging_service(): void
     {

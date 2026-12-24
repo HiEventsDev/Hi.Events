@@ -15,7 +15,7 @@ use Tests\TestCase;
 
 class CancelMessageHandlerTest extends TestCase
 {
-    private const CANCELLABLE_CONDITION = ['status', 'in', ['PENDING_REVIEW', 'SCHEDULED']];
+    private const array CANCELLABLE_CONDITION = ['status', 'in', ['PENDING_REVIEW', 'SCHEDULED']];
 
     private MessageRepositoryInterface|MockInterface $messageRepository;
 

@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 #[IsDestructive]
 class UpdateTicketTool extends WriteApiTool
 {
-    private const PRODUCT_FIELDS = ['title', 'description', 'sale_start_date', 'sale_end_date', 'min_per_order', 'max_per_order', 'is_hidden'];
+    private const array PRODUCT_FIELDS = ['title', 'description', 'sale_start_date', 'sale_end_date', 'min_per_order', 'max_per_order', 'is_hidden'];
 
     public function schema(JsonSchema $schema): array
     {

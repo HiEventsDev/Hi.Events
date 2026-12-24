@@ -10,7 +10,7 @@ use Laravel\Sanctum\Events\TokenAuthenticated;
 
 class RecordApiKeyUsageListener
 {
-    private const RECORD_INTERVAL_MINUTES = 5;
+    private const int RECORD_INTERVAL_MINUTES = 5;
 
     public function __construct(
         private readonly PersonalAccessTokenRepositoryInterface $apiKeyRepository,

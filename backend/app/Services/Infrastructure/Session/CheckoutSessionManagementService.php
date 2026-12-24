@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Cookie as SymfonyCookie;
 
 class CheckoutSessionManagementService
 {
-    private const SESSION_IDENTIFIER = 'session_identifier';
+    private const string SESSION_IDENTIFIER = 'session_identifier';
 
     private ?string $sessionId = null;
 

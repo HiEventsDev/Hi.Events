@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 class DeletedContactHasherTest extends TestCase
 {
-    private const EMAIL = 'ada@example.com';
+    private const string EMAIL = 'ada@example.com';
 
     public function test_the_hash_is_stable_for_the_same_organizer_and_email(): void
     {

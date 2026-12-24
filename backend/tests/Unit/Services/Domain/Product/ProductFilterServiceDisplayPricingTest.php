@@ -46,9 +46,9 @@ use Tests\TestCase;
 
 class ProductFilterServiceDisplayPricingTest extends TestCase
 {
-    private const EVENT_ID = 10;
+    private const int EVENT_ID = 10;
 
-    private const OCCURRENCE_ID = 7;
+    private const int OCCURRENCE_ID = 7;
 
     private array $overridePrices = [];
 

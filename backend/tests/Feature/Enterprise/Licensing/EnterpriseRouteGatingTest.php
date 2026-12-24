@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 class EnterpriseRouteGatingTest extends TestCase
 {
-    private const UNGATED_ENTERPRISE_ROUTES = [
+    private const array UNGATED_ENTERPRISE_ROUTES = [
         'DELETE accounts/{account_id}/sso/connection',
         'DELETE accounts/{account_id}/sso/domains/{domain_id}',
         'DELETE events/{event_id}/box-offices/{box_office_id}',

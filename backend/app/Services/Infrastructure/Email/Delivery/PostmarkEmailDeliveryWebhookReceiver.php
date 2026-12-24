@@ -14,7 +14,7 @@ use Throwable;
 
 class PostmarkEmailDeliveryWebhookReceiver implements EmailDeliveryWebhookReceiverInterface
 {
-    private const RECORD_TYPES = [
+    private const array RECORD_TYPES = [
         'Delivery' => [EmailDeliveryEventType::DELIVERED, 'DeliveredAt'],
         'Bounce' => [EmailDeliveryEventType::BOUNCED, 'BouncedAt'],
         'SpamComplaint' => [EmailDeliveryEventType::SPAM_COMPLAINT, 'BouncedAt'],
@@ -22,7 +22,7 @@ class PostmarkEmailDeliveryWebhookReceiver implements EmailDeliveryWebhookReceiv
         'Click' => [EmailDeliveryEventType::CLICKED, 'ReceivedAt'],
     ];
 
-    private const NON_FAILURE_BOUNCE_TYPES = [
+    private const array NON_FAILURE_BOUNCE_TYPES = [
         'AutoResponder',
         'AddressChange',
         'Subscribe',

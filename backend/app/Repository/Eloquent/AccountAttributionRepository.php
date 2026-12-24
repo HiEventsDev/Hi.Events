@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\DB;
  */
 class AccountAttributionRepository extends BaseRepository implements AccountAttributionRepositoryInterface
 {
-    private const NOT_SET = '(not set)';
+    private const string NOT_SET = '(not set)';
 
     protected function getModel(): string
     {

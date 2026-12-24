@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Cache;
 
 class GetSitemapIndexHandler
 {
-    private const CACHE_KEY = 'sitemap:index';
+    private const string CACHE_KEY = 'sitemap:index';
 
-    private const MIN_PAGES = 1;
+    private const int MIN_PAGES = 1;
 
     public function __construct(
         private readonly EventRepositoryInterface $eventRepository,

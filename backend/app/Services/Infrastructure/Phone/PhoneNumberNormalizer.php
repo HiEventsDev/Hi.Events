@@ -11,12 +11,12 @@ use libphonenumber\PhoneNumberUtil;
 
 class PhoneNumberNormalizer
 {
-    private const MOBILE_CAPABLE_TYPES = [
+    private const array MOBILE_CAPABLE_TYPES = [
         PhoneNumberType::MOBILE,
         PhoneNumberType::FIXED_LINE_OR_MOBILE,
     ];
 
-    private const MIN_SEARCH_DIGITS = 6;
+    private const int MIN_SEARCH_DIGITS = 6;
 
     public static function searchDigits(string $query): ?string
     {

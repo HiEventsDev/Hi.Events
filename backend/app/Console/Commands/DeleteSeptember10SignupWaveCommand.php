@@ -13,13 +13,13 @@ use Throwable;
 
 class DeleteSeptember10SignupWaveCommand extends Command
 {
-    private const SIGNUP_DAY_START = '2026-09-10 00:00:00';
+    private const string SIGNUP_DAY_START = '2026-09-10 00:00:00';
 
-    private const SIGNUP_DAY_END = '2026-09-11 00:00:00';
+    private const string SIGNUP_DAY_END = '2026-09-11 00:00:00';
 
-    private const OWNER_TIMEZONE_PREFIX = 'Asia/';
+    private const string OWNER_TIMEZONE_PREFIX = 'Asia/';
 
-    private const ACCOUNT_IDS = [
+    private const array ACCOUNT_IDS = [
         9874, 9875, 9876, 9877, 9878, 9879, 9880, 9881, 9882, 9883, 9884, 9885, 9886, 9887, 9888,
         9889, 9890, 9891, 9892, 9893, 9894, 9895, 9896, 9897, 9898, 9899, 9900, 9901, 9902, 9903,
         9904, 9905, 9906, 9907, 9908, 9909, 9910, 9911, 9912, 9913, 9914, 9915, 9916, 9917, 9918,

@@ -9,7 +9,7 @@ use Illuminate\Support\Collection;
 
 class QuestionVisibilityService
 {
-    private const MAX_CONDITION_DEPTH = 10;
+    private const int MAX_CONDITION_DEPTH = 10;
 
     /**
      * @param  Collection<int, QuestionDomainObject>  $questions

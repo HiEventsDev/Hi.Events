@@ -26,7 +26,7 @@ use HiEvents\Services\Domain\TicketResale\ResaleOccurrenceAvailabilityService;
 
 class GetPublicEventOccurrencesHandler
 {
-    private const MAX_RANGE_DAYS = 45;
+    private const int MAX_RANGE_DAYS = 45;
 
     public function __construct(
         private readonly EventRepositoryInterface $eventRepository,

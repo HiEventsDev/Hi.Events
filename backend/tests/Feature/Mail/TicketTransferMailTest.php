@@ -12,7 +12,7 @@ use Tests\TestCase;
 
 class TicketTransferMailTest extends TestCase
 {
-    private const CLAIM_URL = 'https://example.test/transfer/tt_token';
+    private const string CLAIM_URL = 'https://example.test/transfer/tt_token';
 
     public function test_the_invitation_names_the_event_and_ticket_links_to_the_claim_page_and_greets_no_one(): void
     {

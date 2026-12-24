@@ -28,9 +28,9 @@ use Illuminate\Support\Collection;
 
 class EmailLineupHighlightsService
 {
-    private const SPEAKER_CATEGORIES = ['BUSINESS', 'TECH', 'EDUCATION'];
+    private const array SPEAKER_CATEGORIES = ['BUSINESS', 'TECH', 'EDUCATION'];
 
-    private const HOST_CATEGORIES = ['WORKSHOP', 'WELLNESS', 'SPIRITUALITY', 'SPORTS', 'HOBBIES'];
+    private const array HOST_CATEGORIES = ['WORKSHOP', 'WELLNESS', 'SPIRITUALITY', 'SPORTS', 'HOBBIES'];
 
     public function __construct(
         private readonly EventLineupEntryRepositoryInterface $lineupEntryRepository,

@@ -12,7 +12,7 @@ class PaymentIntentFailureGuard
 {
     public const MAX_FAILED_ATTEMPTS = 5;
 
-    private const FAILURE_WINDOW_SECONDS = 86400;
+    private const int FAILURE_WINDOW_SECONDS = 86400;
 
     public function __construct(
         private readonly CacheRepository $cache,

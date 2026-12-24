@@ -39,9 +39,9 @@ use Tests\TestCase;
 
 class FeatureTipSelectionServiceTest extends TestCase
 {
-    private const EDITOR = [Permission::EDIT];
+    private const array EDITOR = [Permission::EDIT];
 
-    private const EDITOR_WITH_REFUNDS = [Permission::EDIT, Permission::ISSUE_REFUNDS];
+    private const array EDITOR_WITH_REFUNDS = [Permission::EDIT, Permission::ISSUE_REFUNDS];
 
     private MockInterface|EventOccurrenceRepositoryInterface $occurrenceRepository;
 

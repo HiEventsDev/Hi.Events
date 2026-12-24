@@ -8,8 +8,6 @@ final class Constants
 {
     /**
      * Used as a return type when an integer can be infinite
-     *
-     * @var int
      */
-    public const INFINITE = 999999999;
+    public const int INFINITE = 999999999;
 }

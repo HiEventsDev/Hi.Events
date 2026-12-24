@@ -8,7 +8,7 @@ use Tests\TestCase;
 
 class ExportFileNamesTest extends TestCase
 {
-    private const FILE_NAMES = [
+    private const array FILE_NAMES = [
         'affiliates',
         'attendees',
         'check_in_summary',

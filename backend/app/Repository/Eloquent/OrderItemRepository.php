@@ -23,7 +23,7 @@ use Illuminate\Support\LazyCollection;
  */
 class OrderItemRepository extends BaseRepository implements OrderItemRepositoryInterface
 {
-    private const PRODUCT_PURCHASE_ORDERING = 'ORDER BY order_created_at DESC, order_id DESC, product_id, occurrence_start_date NULLS LAST, product_price_id';
+    private const string PRODUCT_PURCHASE_ORDERING = 'ORDER BY order_created_at DESC, order_id DESC, product_id, occurrence_start_date NULLS LAST, product_price_id';
 
     protected function getModel(): string
     {

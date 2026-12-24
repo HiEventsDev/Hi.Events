@@ -39,19 +39,19 @@ use Tests\TestCase;
 
 class PartialEditAttendeeHandlerTest extends TestCase
 {
-    private const EVENT_ID = 10;
+    private const int EVENT_ID = 10;
 
-    private const ORDER_ID = 20;
+    private const int ORDER_ID = 20;
 
-    private const ATTENDEE_ID = 30;
+    private const int ATTENDEE_ID = 30;
 
-    private const PRODUCT_ID = 40;
+    private const int PRODUCT_ID = 40;
 
-    private const PRODUCT_PRICE_ID = 41;
+    private const int PRODUCT_PRICE_ID = 41;
 
-    private const OCCURRENCE_ID = 50;
+    private const int OCCURRENCE_ID = 50;
 
-    private const ORDER_CREATED_AT = '2026-08-20 10:00:00';
+    private const string ORDER_CREATED_AT = '2026-08-20 10:00:00';
 
     private AttendeeRepositoryInterface|MockInterface $attendeeRepository;
 

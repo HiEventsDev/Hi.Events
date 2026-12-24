@@ -21,7 +21,7 @@ use Illuminate\Database\DatabaseManager;
 
 class IssueOAuthTokenHandler
 {
-    private const CODE_VERIFIER_PATTERN = '/^[A-Za-z0-9\-._~]{43,128}$/';
+    private const string CODE_VERIFIER_PATTERN = '/^[A-Za-z0-9\-._~]{43,128}$/';
 
     public function __construct(
         private readonly OauthClientRepositoryInterface $clientRepository,

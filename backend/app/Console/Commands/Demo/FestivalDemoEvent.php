@@ -34,9 +34,9 @@ class FestivalDemoEvent
 {
     public const KEY = 'festival';
 
-    private const SITE_CAPACITY = 4000;
+    private const int SITE_CAPACITY = 4000;
 
-    private const CAMPSITE_CAPACITY = 1200;
+    private const int CAMPSITE_CAPACITY = 1200;
 
     public function __construct(
         private readonly DemoSeedContext $ctx,

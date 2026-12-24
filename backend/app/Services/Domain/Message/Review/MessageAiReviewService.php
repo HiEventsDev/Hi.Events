@@ -14,11 +14,11 @@ use Illuminate\Config\Repository;
 
 class MessageAiReviewService
 {
-    private const SUBJECT_MAX_LENGTH = 500;
+    private const int SUBJECT_MAX_LENGTH = 500;
 
-    private const MESSAGE_MAX_LENGTH = 12000;
+    private const int MESSAGE_MAX_LENGTH = 12000;
 
-    private const NAME_MAX_LENGTH = 200;
+    private const int NAME_MAX_LENGTH = 200;
 
     public function __construct(
         private readonly Repository $config,

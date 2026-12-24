@@ -11,15 +11,15 @@ use Tests\TestCase;
 
 class ApiKeyRouteExposureTest extends TestCase
 {
-    private const SESSION_ONLY_GUARD = 'auth:api';
+    private const string SESSION_ONLY_GUARD = 'auth:api';
 
-    private const API_KEY_GUARDS = 'auth:api,sanctum';
+    private const string API_KEY_GUARDS = 'auth:api,sanctum';
 
-    private const API_KEY_ONLY_GUARD = 'auth:sanctum';
+    private const string API_KEY_ONLY_GUARD = 'auth:sanctum';
 
-    private const API_KEY_ONLY_ROUTES = ['POST mcp'];
+    private const array API_KEY_ONLY_ROUTES = ['POST mcp'];
 
-    private const SESSION_ONLY_ROUTES = [
+    private const array SESSION_ONLY_ROUTES = [
         'DELETE accounts/deletion-request',
         'DELETE accounts/{account_id}/sso/connection',
         'DELETE accounts/{account_id}/sso/domains/{domain_id}',
@@ -175,7 +175,7 @@ class ApiKeyRouteExposureTest extends TestCase
         'PUT users/{user_id}',
     ];
 
-    private const PERMISSIONS_KEYS_CANNOT_USE = [
+    private const array PERMISSIONS_KEYS_CANNOT_USE = [
         Permission::MANAGE_TEAM,
         Permission::MANAGE_ACCOUNT,
         Permission::MANAGE_PAYMENTS,

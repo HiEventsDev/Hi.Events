@@ -28,7 +28,7 @@ use Tests\TestCase;
 
 class SendEventEmailMessagesServiceTest extends TestCase
 {
-    private const SENDER_EMAIL = 'organizer@example.com';
+    private const string SENDER_EMAIL = 'organizer@example.com';
 
     private OrderRepositoryInterface|MockInterface $orderRepository;
 

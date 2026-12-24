@@ -11,7 +11,7 @@ use Illuminate\Http\Response;
 
 class GetSitemapOrganizersAction extends BaseAction
 {
-    private const CONTENT_TYPE_XML = 'application/xml';
+    private const string CONTENT_TYPE_XML = 'application/xml';
 
     public function __construct(
         private readonly GetSitemapOrganizersHandler $handler,

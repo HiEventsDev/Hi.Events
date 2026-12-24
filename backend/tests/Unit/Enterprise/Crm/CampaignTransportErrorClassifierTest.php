@@ -22,7 +22,7 @@ use Tests\TestCase;
 
 class CampaignTransportErrorClassifierTest extends TestCase
 {
-    private const AT = '[2026-11-18T10:00:00.000000+00:00] ';
+    private const string AT = '[2026-11-18T10:00:00.000000+00:00] ';
 
     public static function transportErrors(): array
     {

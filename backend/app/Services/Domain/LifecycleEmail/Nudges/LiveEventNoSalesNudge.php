@@ -17,7 +17,7 @@ use Illuminate\Support\Collection;
 
 class LiveEventNoSalesNudge implements LifecycleNudgeInterface
 {
-    private const MIN_AGE_DAYS = 7;
+    private const int MIN_AGE_DAYS = 7;
 
     public function __construct(
         private readonly AccountLifecycleNudgeRepositoryInterface $nudgeRepository,

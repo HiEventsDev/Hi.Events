@@ -25,11 +25,11 @@ use Tests\TestCase;
 
 class DeleteSpamEventHandlerTest extends TestCase
 {
-    private const EVENT_ID = 1;
+    private const int EVENT_ID = 1;
 
-    private const ACCOUNT_ID = 7;
+    private const int ACCOUNT_ID = 7;
 
-    private const REVIEWER_ID = 99;
+    private const int REVIEWER_ID = 99;
 
     private EventRepositoryInterface|MockInterface $eventRepository;
 

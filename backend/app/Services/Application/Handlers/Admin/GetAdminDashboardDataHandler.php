@@ -18,7 +18,7 @@ use Illuminate\Support\Str;
 
 class GetAdminDashboardDataHandler
 {
-    private const UPCOMING_WINDOW_DAYS = 7;
+    private const int UPCOMING_WINDOW_DAYS = 7;
 
     public function handle(GetAdminDashboardDataDTO $dto): AdminDashboardResponseDTO
     {

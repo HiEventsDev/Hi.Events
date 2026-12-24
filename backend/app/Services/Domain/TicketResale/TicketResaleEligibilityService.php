@@ -11,7 +11,7 @@ use HiEvents\Services\Domain\TicketResale\DTO\TicketResaleContextDTO;
 
 class TicketResaleEligibilityService
 {
-    private const RESELLABLE_PRICE_TYPES = [
+    private const array RESELLABLE_PRICE_TYPES = [
         ProductPriceType::PAID,
         ProductPriceType::TIERED,
     ];
