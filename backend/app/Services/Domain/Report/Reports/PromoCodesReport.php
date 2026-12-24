@@ -10,7 +10,6 @@ class PromoCodesReport extends AbstractReportService
 {
     protected function getSqlQuery(Carbon $startDate, Carbon $endDate, ?int $occurrenceId = null): string
     {
-        $reservedString = OrderStatus::RESERVED->name;
         $completedStatus = OrderStatus::COMPLETED->name;
         $occurrenceFilter = $occurrenceId !== null
             ? 'AND oi.event_occurrence_id = :occurrence_id'

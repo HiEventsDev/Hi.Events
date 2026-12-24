@@ -73,7 +73,6 @@ class UpdatePromoCodeHandlerTest extends TestCase
     public function test_handle_verifies_promo_code_belongs_to_event(): void
     {
         $promoCodeId = 1;
-        $eventIdFromRequest = 2;
         $attackerEventId = 999;
 
         $dto = new UpsertPromoCodeDTO(
