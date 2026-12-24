@@ -28,11 +28,11 @@ use Tests\TestCase;
 
 class OrganizerSpamCheckJobTest extends TestCase
 {
-    private const ORGANIZER_ID = 7;
+    private const int ORGANIZER_ID = 7;
 
-    private const ACCOUNT_ID = 3;
+    private const int ACCOUNT_ID = 3;
 
-    private const CONTENT_HASH = 'matching-hash';
+    private const string CONTENT_HASH = 'matching-hash';
 
     private OrganizerRepositoryInterface|MockInterface $organizerRepository;
 

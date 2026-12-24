@@ -22,7 +22,7 @@ use Tests\TestCase;
 
 class TicketTransferEligibilityServiceTest extends TestCase
 {
-    private const NOW = '2026-11-25 12:00:00';
+    private const string NOW = '2026-11-25 12:00:00';
 
     private TicketTransferEligibilityService $service;
 

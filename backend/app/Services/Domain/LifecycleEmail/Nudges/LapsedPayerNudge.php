@@ -17,9 +17,9 @@ use Illuminate\Support\Collection;
 
 class LapsedPayerNudge implements LifecycleNudgeInterface
 {
-    private const LAPSED_FOR_DAYS = 60;
+    private const int LAPSED_FOR_DAYS = 60;
 
-    private const LOOKBACK_MONTHS = 18;
+    private const int LOOKBACK_MONTHS = 18;
 
     public function __construct(
         private readonly AccountLifecycleNudgeRepositoryInterface $nudgeRepository,

@@ -13,7 +13,7 @@ use Tests\TestCase;
 
 class CampaignTokenRendererTest extends TestCase
 {
-    private const VALUES = [
+    private const array VALUES = [
         'event_title' => 'Rock & <b>Roll</b> "Live"',
         'event_date' => 'June 5, 2027',
         'organizer_name' => "Jazz & Blues <script>alert('x')</script>",

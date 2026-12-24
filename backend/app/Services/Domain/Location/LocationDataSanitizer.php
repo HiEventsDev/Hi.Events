@@ -8,7 +8,7 @@ use HiEvents\Services\Infrastructure\Geo\GeoProviderInterface;
 
 class LocationDataSanitizer
 {
-    private const CONTROL_CHARACTERS_PATTERN = '/[\x{0000}-\x{001F}\x{007F}-\x{009F}\x{2028}\x{2029}]+/u';
+    private const string CONTROL_CHARACTERS_PATTERN = '/[\x{0000}-\x{001F}\x{007F}-\x{009F}\x{2028}\x{2029}]+/u';
 
     public function __construct(
         private readonly GeoProviderInterface $geoProvider,

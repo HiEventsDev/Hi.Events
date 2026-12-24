@@ -20,9 +20,9 @@ use Tests\TestCase;
 
 class CreateApiKeyHandlerTest extends TestCase
 {
-    private const USER_ID = 7;
+    private const int USER_ID = 7;
 
-    private const ACCOUNT_ID = 3;
+    private const int ACCOUNT_ID = 3;
 
     private UserRepositoryInterface|MockInterface $userRepository;
 

@@ -25,7 +25,7 @@ use Tests\TestCase;
 
 class IncomingWebhookSubscriptionEventsTest extends TestCase
 {
-    private const BILLING_SECRET = 'whsec_billing_test';
+    private const string BILLING_SECRET = 'whsec_billing_test';
 
     private AccountSubscriptionSyncService|MockInterface $syncService;
 

@@ -11,9 +11,9 @@ use HiEvents\Services\Domain\Event\EventSpamCheckContentService;
 
 class OrganizerSpamCheckContentService
 {
-    private const NAME_LABEL = 'organizer name';
+    private const string NAME_LABEL = 'organizer name';
 
-    private const DESCRIPTION_LABEL = 'organizer description';
+    private const string DESCRIPTION_LABEL = 'organizer description';
 
     public function __construct(
         private readonly OrganizerRepositoryInterface $organizerRepository,

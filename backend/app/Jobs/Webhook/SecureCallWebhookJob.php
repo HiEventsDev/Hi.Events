@@ -14,9 +14,9 @@ use Spatie\WebhookServer\CallWebhookJob;
 
 class SecureCallWebhookJob extends CallWebhookJob
 {
-    private const MAX_REDIRECTS = 3;
+    private const int MAX_REDIRECTS = 3;
 
-    private const REDIRECT_STATUS_CODES = [301, 302, 303, 307, 308];
+    private const array REDIRECT_STATUS_CODES = [301, 302, 303, 307, 308];
 
     /**
      * @throws UnsafeWebhookUrlException

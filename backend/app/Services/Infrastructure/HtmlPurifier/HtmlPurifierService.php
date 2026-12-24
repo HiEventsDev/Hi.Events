@@ -8,9 +8,9 @@ use Illuminate\Support\Facades\File;
 
 class HtmlPurifierService
 {
-    private const ENCODED_LIQUID_TOKEN = '/%7B%7B((?:%20|%7C|[A-Za-z0-9_.\-])*)%7D%7D/i';
+    private const string ENCODED_LIQUID_TOKEN = '/%7B%7B((?:%20|%7C|[A-Za-z0-9_.\-])*)%7D%7D/i';
 
-    private const DECODABLE = [
+    private const array DECODABLE = [
         '%20' => ' ',
         '%7C' => '|',
         '%7c' => '|',

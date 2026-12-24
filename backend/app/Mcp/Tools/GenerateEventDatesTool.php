@@ -25,7 +25,7 @@ class GenerateEventDatesTool extends WriteApiTool
 
     public const POLL_INTERVAL_SECONDS = 2;
 
-    private const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+    private const array DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
     public function schema(JsonSchema $schema): array
     {

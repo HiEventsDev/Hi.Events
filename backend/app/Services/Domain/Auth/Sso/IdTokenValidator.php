@@ -25,11 +25,11 @@ use Psr\Clock\ClockInterface;
 
 class IdTokenValidator
 {
-    private const GOOGLE_ISSUERS = ['https://accounts.google.com', 'accounts.google.com'];
+    private const array GOOGLE_ISSUERS = ['https://accounts.google.com', 'accounts.google.com'];
 
-    private const LEEWAY_SECONDS = 60;
+    private const int LEEWAY_SECONDS = 60;
 
-    private const ALGORITHMS = [
+    private const array ALGORITHMS = [
         'RS256' => ['kty' => 'RSA', 'crv' => null],
         'RS384' => ['kty' => 'RSA', 'crv' => null],
         'RS512' => ['kty' => 'RSA', 'crv' => null],

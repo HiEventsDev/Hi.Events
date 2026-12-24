@@ -6,9 +6,9 @@ use Illuminate\Http\Request;
 
 final class AuthCookieSameSite
 {
-    public const LAX = 'Lax';
+    public const string LAX = 'Lax';
 
-    public const NONE = 'None';
+    public const string NONE = 'None';
 
     public static function forRequest(Request $request): string
     {

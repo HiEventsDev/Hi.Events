@@ -14,7 +14,7 @@ use Tests\TestCase;
 
 class FeatureFlagServiceTest extends TestCase
 {
-    private const ALL_LICENSED = [LicensedFeature::SEATING, LicensedFeature::BOX_OFFICE, LicensedFeature::ENTERPRISE_SSO, LicensedFeature::CRM];
+    private const array ALL_LICENSED = [LicensedFeature::SEATING, LicensedFeature::BOX_OFFICE, LicensedFeature::ENTERPRISE_SSO, LicensedFeature::CRM];
 
     public function test_licensed_flags_follow_the_licence_alone_off_hi_events_cloud(): void
     {

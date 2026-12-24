@@ -24,7 +24,7 @@ class QuestionPayload
         'disqualification_message',
     ];
 
-    private const LINKED_FIELDS = [
+    private const array LINKED_FIELDS = [
         ['condition_question_id', 'condition_values'],
         ['disqualifying_options', 'disqualification_message'],
     ];

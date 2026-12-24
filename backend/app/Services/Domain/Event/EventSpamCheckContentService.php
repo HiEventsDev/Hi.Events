@@ -30,7 +30,7 @@ class EventSpamCheckContentService
 {
     public const TICKET_EMAIL_LABEL_PREFIX = 'ticket email ';
 
-    private const LINEUP_TIER_RANKS = [
+    private const array LINEUP_TIER_RANKS = [
         LineupBillingTier::HEADLINER->value => 0,
         LineupBillingTier::FEATURED->value => 1,
         LineupBillingTier::STANDARD->value => 2,

@@ -18,7 +18,7 @@ use Tests\TestCase;
 
 class OidcDiscoveryClientTest extends TestCase
 {
-    private const ISSUER = 'https://idp.example.test';
+    private const string ISSUER = 'https://idp.example.test';
 
     private Factory $http;
 

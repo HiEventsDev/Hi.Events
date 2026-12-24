@@ -4,9 +4,9 @@ namespace HiEvents\Helper;
 
 final class CloudflareIpRanges
 {
-    public const KEYWORD = 'cloudflare';
+    public const string KEYWORD = 'cloudflare';
 
-    public const RANGES = [
+    public const array RANGES = [
         '173.245.48.0/20',
         '103.21.244.0/22',
         '103.22.200.0/22',

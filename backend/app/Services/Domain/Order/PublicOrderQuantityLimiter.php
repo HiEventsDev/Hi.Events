@@ -17,7 +17,7 @@ class PublicOrderQuantityLimiter
 {
     private const TRACKING_SECONDS = 30 * 86400;
 
-    private const LOCK_SECONDS = 10;
+    private const int LOCK_SECONDS = 10;
 
     public function __construct(
         private readonly CacheRepository $cache,

@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
 
 class MailBrandingService
 {
-    private const MAX_SENDER_NAME_LENGTH = 70;
+    private const int MAX_SENDER_NAME_LENGTH = 70;
 
     public function __construct(
         private readonly AccountSubscriptionAccessService $accountSubscriptionAccessService,

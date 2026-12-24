@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Cache;
 
 class GetSitemapOrganizersHandler
 {
-    private const CACHE_KEY_PREFIX = 'sitemap:organizers:';
+    private const string CACHE_KEY_PREFIX = 'sitemap:organizers:';
 
-    private const MIN_PAGE = 1;
+    private const int MIN_PAGE = 1;
 
     public function __construct(
         private readonly OrganizerRepositoryInterface $organizerRepository,

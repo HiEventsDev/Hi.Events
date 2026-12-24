@@ -13,7 +13,7 @@ use Tests\TestCase;
 
 class UpdateOrganizerConfigurationHandlerTest extends TestCase
 {
-    private const APPLICATION_FEES = ['percentage' => 2.5, 'fixed' => 1.0, 'currency' => 'USD'];
+    private const array APPLICATION_FEES = ['percentage' => 2.5, 'fixed' => 1.0, 'currency' => 'USD'];
 
     private UpdateOrganizerConfigurationHandler $handler;
 

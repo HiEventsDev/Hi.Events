@@ -13,7 +13,7 @@ use HiEvents\Services\Domain\Auth\OAuth\OAuthRedirectUriPolicy;
 
 class StartOAuthAuthorizationHandler
 {
-    private const CODE_CHALLENGE_PATTERN = '/^[A-Za-z0-9\-._~]{43,128}$/';
+    private const string CODE_CHALLENGE_PATTERN = '/^[A-Za-z0-9\-._~]{43,128}$/';
 
     public function __construct(
         private readonly OauthClientRepositoryInterface $clientRepository,

@@ -23,7 +23,7 @@ use Tests\TestCase;
 
 class MessageAutoReviewServiceTest extends TestCase
 {
-    private const PENDING_REVIEW = ['id' => 1, 'status' => 'PENDING_REVIEW'];
+    private const array PENDING_REVIEW = ['id' => 1, 'status' => 'PENDING_REVIEW'];
 
     private MessageRepositoryInterface|MockInterface $messageRepository;
 

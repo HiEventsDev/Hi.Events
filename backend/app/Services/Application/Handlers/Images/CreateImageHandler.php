@@ -19,9 +19,9 @@ use Illuminate\Validation\ValidationException;
 
 class CreateImageHandler
 {
-    private const MAX_PROFILE_IMAGES = 8;
+    private const int MAX_PROFILE_IMAGES = 8;
 
-    private const IMAGES_TYPES_WITH_ONLY_ONE_IMAGE_ALLOWED = [
+    private const array IMAGES_TYPES_WITH_ONLY_ONE_IMAGE_ALLOWED = [
         ImageType::ORGANIZER_LOGO,
         ImageType::ORGANIZER_COVER,
         ImageType::EVENT_COVER,

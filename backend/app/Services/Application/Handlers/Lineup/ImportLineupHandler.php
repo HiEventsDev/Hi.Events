@@ -40,9 +40,9 @@ use Throwable;
 
 class ImportLineupHandler
 {
-    private const MAX_LINKS = 12;
+    private const int MAX_LINKS = 12;
 
-    private const PERFORMER_INSERT_CHUNK = 500;
+    private const int PERFORMER_INSERT_CHUNK = 500;
 
     private EventDomainObject $event;
 

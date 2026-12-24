@@ -35,7 +35,7 @@ use Tests\TestCase;
 
 class EventSpamCheckPromptBudgetTest extends TestCase
 {
-    private const PHISHING = 'Call +1 805 555 0100 to cancel your $364 charge';
+    private const string PHISHING = 'Call +1 805 555 0100 to cancel your $364 charge';
 
     private EventSpamCheckContentService $contentService;
 

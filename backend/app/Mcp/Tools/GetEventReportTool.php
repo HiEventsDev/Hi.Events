@@ -24,9 +24,9 @@ class GetEventReportTool extends ApiTool
 {
     public const MAX_ROWS = 500;
 
-    private const UTC_COLUMNS = ['first_used_at', 'last_used_at', 'expiry_date', 'start_date', 'end_date'];
+    private const array UTC_COLUMNS = ['first_used_at', 'last_used_at', 'expiry_date', 'start_date', 'end_date'];
 
-    private const ALL_TIME_REPORTS = [ReportTypes::OCCURRENCE_SUMMARY, ReportTypes::SEATING_SALES];
+    private const array ALL_TIME_REPORTS = [ReportTypes::OCCURRENCE_SUMMARY, ReportTypes::SEATING_SALES];
 
     public function schema(JsonSchema $schema): array
     {

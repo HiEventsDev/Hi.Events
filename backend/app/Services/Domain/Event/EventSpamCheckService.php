@@ -17,25 +17,25 @@ class EventSpamCheckService
         EventStatus::ARCHIVED->name,
     ];
 
-    private const TITLE_MAX_LENGTH = 500;
+    private const int TITLE_MAX_LENGTH = 500;
 
-    private const DESCRIPTION_MAX_LENGTH = 4000;
+    private const int DESCRIPTION_MAX_LENGTH = 4000;
 
-    private const SUPPLEMENTARY_MAX_LENGTH = 4000;
+    private const int SUPPLEMENTARY_MAX_LENGTH = 4000;
 
-    private const SUPPLEMENTARY_ITEM_MAX_LENGTH = 500;
+    private const int SUPPLEMENTARY_ITEM_MAX_LENGTH = 500;
 
-    private const LABEL_MAX_LENGTH = 100;
+    private const int LABEL_MAX_LENGTH = 100;
 
-    private const EMAIL_TEMPLATE_SOURCE_ITEM_MAX_LENGTH = 6000;
+    private const int EMAIL_TEMPLATE_SOURCE_ITEM_MAX_LENGTH = 6000;
 
-    private const EMAIL_TEMPLATE_RENDERED_ITEM_MAX_LENGTH = 3000;
+    private const int EMAIL_TEMPLATE_RENDERED_ITEM_MAX_LENGTH = 3000;
 
-    private const LINK_MAX_LENGTH = 300;
+    private const int LINK_MAX_LENGTH = 300;
 
-    private const MAX_LINKS = 30;
+    private const int MAX_LINKS = 30;
 
-    private const EMAIL_FIRST_LABEL_PATTERNS = [
+    private const array EMAIL_FIRST_LABEL_PATTERNS = [
         '/^organizer name$/',
         '/^'.EventSpamCheckContentService::TICKET_EMAIL_LABEL_PREFIX.'/',
         '/^product \d+ title$/',

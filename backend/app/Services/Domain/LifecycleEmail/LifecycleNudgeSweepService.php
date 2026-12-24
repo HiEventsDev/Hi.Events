@@ -17,9 +17,9 @@ use Throwable;
 
 class LifecycleNudgeSweepService
 {
-    private const BATCH_LIMIT = 25;
+    private const int BATCH_LIMIT = 25;
 
-    private const HTTP_TOO_MANY_REQUESTS = 429;
+    private const int HTTP_TOO_MANY_REQUESTS = 429;
 
     public function __construct(
         private readonly AccountLifecycleNudgeRepositoryInterface $nudgeRepository,

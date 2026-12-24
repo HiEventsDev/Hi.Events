@@ -8,7 +8,7 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class GetAllMessagesForAdminHandler
 {
-    private const ALLOWED_SORT_COLUMNS = ['created_at', 'sent_at', 'subject', 'status', 'type'];
+    private const array ALLOWED_SORT_COLUMNS = ['created_at', 'sent_at', 'subject', 'status', 'type'];
 
     public function handle(GetAllMessagesForAdminDTO $dto): LengthAwarePaginator
     {

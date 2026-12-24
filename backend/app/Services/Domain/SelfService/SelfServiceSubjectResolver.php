@@ -13,7 +13,7 @@ use HiEvents\Services\Domain\SelfService\DTO\SelfServiceSubjectDTO;
 
 class SelfServiceSubjectResolver
 {
-    private const MANAGEABLE_ORDER_STATUSES = [
+    private const array MANAGEABLE_ORDER_STATUSES = [
         OrderStatus::COMPLETED->name,
         OrderStatus::AWAITING_OFFLINE_PAYMENT->name,
     ];

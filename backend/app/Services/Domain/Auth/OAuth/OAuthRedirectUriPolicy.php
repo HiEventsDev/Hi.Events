@@ -13,9 +13,9 @@ class OAuthRedirectUriPolicy
         'chat.openai.com',
     ];
 
-    private const LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]', '::1'];
+    private const array LOOPBACK_HOSTS = ['localhost', '127.0.0.1', '[::1]', '::1'];
 
-    private const BLOCKED_SCHEMES = ['javascript', 'data', 'file', 'vbscript', 'blob', 'about', 'ftp', 'ws', 'wss'];
+    private const array BLOCKED_SCHEMES = ['javascript', 'data', 'file', 'vbscript', 'blob', 'about', 'ftp', 'ws', 'wss'];
 
     public function isAllowed(string $uri): bool
     {

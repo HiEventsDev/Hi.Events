@@ -14,9 +14,9 @@ use Tests\TestCase;
 
 class SignupFormThrottleTest extends TestCase
 {
-    private const FIRST_FORM = 'sf_aaaaaaaaaaaaaaaa';
+    private const string FIRST_FORM = 'sf_aaaaaaaaaaaaaaaa';
 
-    private const SECOND_FORM = 'sf_bbbbbbbbbbbbbbbb';
+    private const string SECOND_FORM = 'sf_bbbbbbbbbbbbbbbb';
 
     public function test_people_sharing_a_connection_have_a_separate_allowance_for_each_form(): void
     {

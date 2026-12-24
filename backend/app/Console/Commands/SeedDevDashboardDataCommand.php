@@ -16,15 +16,15 @@ class SeedDevDashboardDataCommand extends Command
 
     protected $description = 'Seed dummy historical orders and daily statistics so the dashboard renders with realistic data. Idempotent — re-running replaces previously seeded rows for the event.';
 
-    private const SEED_NOTE = '[dev-seed]';
+    private const string SEED_NOTE = '[dev-seed]';
 
-    private const FIRST_NAMES = [
+    private const array FIRST_NAMES = [
         'Sarah', 'Liam', 'Aoife', 'Noah', 'Mia', 'Oisin', 'Emma', 'Conor',
         'Sophie', 'Sean', 'Ella', 'Cian', 'Ava', 'Patrick', 'Saoirse', 'Diarmuid',
         'Niamh', 'Eoin', 'Caoimhe', 'Ciaran',
     ];
 
-    private const LAST_NAMES = [
+    private const array LAST_NAMES = [
         'O\'Connor', 'Murphy', 'Kelly', 'Byrne', 'Walsh', 'O\'Brien', 'Ryan',
         'O\'Sullivan', 'Doyle', 'Kennedy', 'Lynch', 'Quinn', 'McCarthy', 'Brady',
         'Reilly',

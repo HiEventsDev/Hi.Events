@@ -16,7 +16,7 @@ use Illuminate\Support\Collection;
 
 class GetTicketHistoryHandler
 {
-    private const MAX_ENTRIES = 200;
+    private const int MAX_ENTRIES = 200;
 
     public function __construct(
         private readonly OrderAuditLogRepositoryInterface $orderAuditLogRepository,
