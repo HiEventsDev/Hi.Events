@@ -39,8 +39,8 @@ readonly class UpdateEventHandler
         private OrderRepositoryInterface $orderRepository,
         private HtmlPurifierService $purifier,
         private EventOccurrenceRepositoryInterface $occurrenceRepository,
-        private readonly EventSpamCheckDispatchService $eventSpamCheckDispatchService,
-        private readonly TransactionLockService $transactionLockService,
+        private EventSpamCheckDispatchService $eventSpamCheckDispatchService,
+        private TransactionLockService $transactionLockService,
     ) {}
 
     /**
