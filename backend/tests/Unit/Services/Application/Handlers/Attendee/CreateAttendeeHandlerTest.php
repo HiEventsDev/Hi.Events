@@ -279,7 +279,7 @@ class CreateAttendeeHandlerTest extends TestCase
         $this->givenSingleEvent();
         $this->occurrenceEligibilityService->shouldReceive('assertOccurrencePurchasable')
             ->once()
-            ->withArgs(fn (int $eventId, int $occurrenceId, int $additionalQuantity, bool $overrideCapacity): bool => $overrideCapacity === true);
+            ->withArgs(fn (int $eventId, int $occurrenceId, int $additionalQuantity, bool $overrideCapacity): bool => $overrideCapacity);
         $this->occurrenceEligibilityService->shouldReceive('assertProductsVisibleOnOccurrence')->once();
         $this->givenTicketProduct();
         $this->givenHappyPathPersistence();
