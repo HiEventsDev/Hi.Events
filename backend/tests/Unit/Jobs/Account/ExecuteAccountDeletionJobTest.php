@@ -15,6 +15,6 @@ class ExecuteAccountDeletionJobTest extends TestCase
         $job = new ExecuteAccountDeletionJob(42);
 
         $this->assertInstanceOf(ShouldBeUnique::class, $job);
-        $this->assertSame('42', (string) $job->uniqueId());
+        $this->assertSame('42', $job->uniqueId());
     }
 }

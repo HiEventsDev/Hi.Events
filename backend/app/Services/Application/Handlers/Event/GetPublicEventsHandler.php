@@ -51,7 +51,7 @@ class GetPublicEventsHandler
         $isOrganizersOwnView = $dto->authenticatedAccountId !== null
             && $this->accessService->currentMemberCanAccessOrganizer($organizer);
 
-        return $this->fetchEvents($dto, (bool) $isOrganizersOwnView, $organizer->getOrganizerConfiguration());
+        return $this->fetchEvents($dto, $isOrganizersOwnView, $organizer->getOrganizerConfiguration());
     }
 
     private function fetchEvents(
