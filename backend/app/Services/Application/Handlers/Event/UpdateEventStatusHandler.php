@@ -29,7 +29,7 @@ readonly class UpdateEventStatusHandler
         private AccountRepositoryInterface $accountRepository,
         private LoggerInterface $logger,
         private DatabaseManager $databaseManager,
-        private readonly EventSpamCheckDispatchService $eventSpamCheckDispatchService,
+        private EventSpamCheckDispatchService $eventSpamCheckDispatchService,
     ) {}
 
     /**
