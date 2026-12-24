@@ -52,12 +52,12 @@ final readonly class RecordingRefundExpiredOrderService extends StripeRefundExpi
 
     public function refundExpiredOrder(PaymentIntent $paymentIntent, StripePaymentDomainObject $stripePayment, OrderDomainObject $order, bool $notifyBuyer = true): NotCompletableOrderRefundDTO
     {
-        $this->log->orderIds[] = (int) $order->getId();
+        $this->log->orderIds[] = $order->getId();
         $this->log->notifyBuyer[] = $notifyBuyer;
         $this->log->steps[] = 'refund';
 
         return new NotCompletableOrderRefundDTO(
-            orderId: (int) $order->getId(),
+            orderId: $order->getId(),
             refundId: 're_test',
             amount: 10.0,
             currency: 'EUR',

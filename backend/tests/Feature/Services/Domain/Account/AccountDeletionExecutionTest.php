@@ -64,7 +64,7 @@ class AccountDeletionExecutionTest extends TestCase
         $this->assertNull($order->address);
         $this->assertNull($order->session_id);
         $this->assertNotSame('pub-order-1', $order->public_id);
-        $this->assertSame('25.00', (string) number_format((float) $order->total_gross, 2));
+        $this->assertSame('25.00', number_format((float) $order->total_gross, 2));
         $this->assertSame('COMPLETED', $order->status);
         $this->assertNull($order->deleted_at);
 
