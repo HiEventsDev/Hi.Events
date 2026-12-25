@@ -19,6 +19,7 @@ class PromoCodesReport extends AbstractReportService
         $translatedStringMap = [
             'Expired' => __('Expired'),
             'Limit Reached' => __('Limit Reached'),
+            'Scheduled' => __('Scheduled'),
             'Deleted' => __('Deleted'),
             'Active' => __('Active'),
         ];
@@ -72,6 +73,7 @@ class PromoCodesReport extends AbstractReportService
                          END as remaining_uses,
                      CASE
                          WHEN pc.expiry_date < CURRENT_TIMESTAMP THEN '{$translatedStringMap['Expired']}'
+                         WHEN pc.start_date > CURRENT_TIMESTAMP THEN '{$translatedStringMap['Scheduled']}'
                          WHEN pc.max_allowed_usages IS NOT NULL AND COUNT(ot.order_id) >= pc.max_allowed_usages THEN '{$translatedStringMap['Limit Reached']}'
                          WHEN pc.deleted_at IS NOT NULL THEN '{$translatedStringMap['Deleted']}'
                          ELSE '{$translatedStringMap['Active']}'
@@ -87,6 +89,7 @@ class PromoCodesReport extends AbstractReportService
                      pc.discount,
                      pc.discount_type,
                      pc.max_allowed_usages,
+                     pc.start_date,
                      pc.expiry_date,
                      pc.deleted_at
              )

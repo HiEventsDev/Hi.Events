@@ -77,6 +77,15 @@ class PromoCodesReportTest extends TestCase
         $this->assertEqualsWithDelta(210.00, (float) $row['total_gross_sales'], 0.001);
     }
 
+    public function test_a_code_that_has_not_started_is_reported_as_scheduled(): void
+    {
+        DB::table('promo_codes')->where('id', $this->promoCodeId)->update(['start_date' => now()->addDay()]);
+        $this->assertSame('Scheduled', $this->promoRow()['status']);
+
+        DB::table('promo_codes')->where('id', $this->promoCodeId)->update(['start_date' => now()->subDay()]);
+        $this->assertSame('Active', $this->promoRow()['status']);
+    }
+
     private function insertPromoOrder(array $lines): void
     {
         $orderId = $this->insertOrder(OrderStatus::COMPLETED->name);

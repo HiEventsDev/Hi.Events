@@ -18,6 +18,7 @@ export const CreatePromoCodeModal = ({onClose}: GenericModalProps) => {
             code: '',
             discount: undefined,
             applicable_product_ids: [],
+            start_date: undefined,
             expiry_date: undefined,
             discount_type: PromoCodeDiscountType.None,
             discount_applies_to: PromoCodeDiscountAppliesTo.Order,

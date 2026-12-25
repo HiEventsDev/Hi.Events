@@ -13,6 +13,7 @@ class PromoCode extends BaseModel
     {
         return [
             PromoCodeDomainObjectAbstract::DISCOUNT => 'float',
+            PromoCodeDomainObjectAbstract::START_DATE => 'datetime',
             PromoCodeDomainObjectAbstract::EXPIRY_DATE => 'datetime',
             PromoCodeDomainObjectAbstract::APPLICABLE_PRODUCT_IDS => 'array',
         ];
@@ -26,6 +27,7 @@ class PromoCode extends BaseModel
             PromoCodeDomainObjectAbstract::DISCOUNT_TYPE,
             PromoCodeDomainObjectAbstract::DISCOUNT_APPLIES_TO,
             PromoCodeDomainObjectAbstract::APPLICABLE_PRODUCT_IDS,
+            PromoCodeDomainObjectAbstract::START_DATE,
             PromoCodeDomainObjectAbstract::EXPIRY_DATE,
             PromoCodeDomainObjectAbstract::EVENT_ID,
             PromoCodeDomainObjectAbstract::MAX_ALLOWED_USAGES,
