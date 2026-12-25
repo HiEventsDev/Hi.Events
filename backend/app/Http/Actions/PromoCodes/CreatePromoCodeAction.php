@@ -39,6 +39,7 @@ class CreatePromoCodeAction extends BaseAction
                 applicable_product_ids: $request->input('applicable_product_ids'),
                 discount_type: PromoCodeDiscountTypeEnum::fromName($request->input('discount_type')),
                 discount: $request->float('discount'),
+                start_date: $request->input('start_date'),
                 expiry_date: $request->input('expiry_date'),
                 max_allowed_usages: $request->input('max_allowed_usages'),
                 discount_applies_to: PromoCodeDiscountAppliesToEnum::fromName(

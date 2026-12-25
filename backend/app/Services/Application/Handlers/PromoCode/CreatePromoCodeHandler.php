@@ -27,6 +27,7 @@ readonly class CreatePromoCodeHandler
                 ->setCode($promoCodeDTO->code)
                 ->setDiscountType($promoCodeDTO->discount_type->name)
                 ->setDiscount($promoCodeDTO->discount)
+                ->setStartDate($promoCodeDTO->start_date)
                 ->setExpiryDate($promoCodeDTO->expiry_date)
                 ->setMaxAllowedUsages($promoCodeDTO->max_allowed_usages)
                 ->setApplicableProductIds($promoCodeDTO->applicable_product_ids)

@@ -512,6 +512,7 @@ class DuplicateEventService
                     ->setApplicableProductIds($mappedProductIds)
                     ->setDiscountType($promoCode->getDiscountType())
                     ->setDiscount($promoCode->getDiscount())
+                    ->setStartDate($promoCode->getStartDate())
                     ->setExpiryDate($promoCode->getExpiryDate())
                     ->setMaxAllowedUsages($promoCode->getMaxAllowedUsages())
                     ->setDiscountAppliesTo($promoCode->getDiscountAppliesTo()),

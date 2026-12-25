@@ -14,6 +14,7 @@ class PromoCodePayload
         'discount',
         'discount_applies_to',
         'applicable_product_ids',
+        'start_date',
         'expiry_date',
         'max_allowed_usages',
     ];
@@ -26,6 +27,7 @@ class PromoCodePayload
             'discount' => $schema->number()->description('Percentage (up to 100) or amount off.'),
             'discount_applies_to' => $schema->string()->enum(PromoCodeDiscountAppliesToEnum::valuesArray())->description('EACH_PRODUCT takes the discount off every ticket; ORDER takes it once off the order.'),
             'applicable_product_ids' => $schema->array()->items($schema->integer())->description('Tickets the code works for. An empty list means all tickets.'),
+            'start_date' => $schema->string()->nullable()->description('When the code starts working. Null to start right away. '.McpPresenter::LOCAL_DATE_DESCRIPTION),
             'expiry_date' => $schema->string()->nullable()->description('When the code stops working. '.McpPresenter::LOCAL_DATE_DESCRIPTION),
             'max_allowed_usages' => $schema->integer()->nullable()->description('How many times it can be used. Null for unlimited.'),
         ];
@@ -39,6 +41,7 @@ class PromoCodePayload
             'discount' => $promoCode['discount'] ?? 0,
             'discount_applies_to' => $promoCode['discount_applies_to'] ?? PromoCodeDiscountAppliesToEnum::EACH_PRODUCT->name,
             'applicable_product_ids' => $promoCode['applicable_product_ids'] ?? [],
+            'start_date' => McpPresenter::localInputDate($promoCode['start_date'] ?? null, $timezone),
             'expiry_date' => McpPresenter::localInputDate($promoCode['expiry_date'] ?? null, $timezone),
             'max_allowed_usages' => $promoCode['max_allowed_usages'] ?? null,
         ];
@@ -53,6 +56,7 @@ class PromoCodePayload
             'discount' => $promoCode['discount'] ?? 0,
             'discount_applies_to' => $promoCode['discount_applies_to'] ?? null,
             'applicable_product_ids' => $promoCode['applicable_product_ids'] ?? [],
+            'start_date' => McpPresenter::localDate($promoCode['start_date'] ?? null, $timezone),
             'expiry_date' => McpPresenter::localDate($promoCode['expiry_date'] ?? null, $timezone),
             'max_allowed_usages' => $promoCode['max_allowed_usages'] ?? null,
             'order_usage_count' => $promoCode['order_usage_count'] ?? 0,

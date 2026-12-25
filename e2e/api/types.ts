@@ -266,6 +266,7 @@ export interface CreatePromoCodePayload {
   discount?: number;
   discount_applies_to?: 'ORDER' | 'EACH_PRODUCT';
   applicable_product_ids?: number[];
+  start_date?: string;
   expiry_date?: string;
   max_allowed_usages?: number;
 }

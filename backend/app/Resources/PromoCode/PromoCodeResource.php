@@ -22,6 +22,7 @@ class PromoCodeResource extends JsonResource
             'discount_applies_to' => $this->getDiscountAppliesTo(),
             'created_at' => $this->getCreatedAt(),
             'updated_at' => $this->getUpdatedAt(),
+            'start_date' => $this->getStartDate(),
             'expiry_date' => $this->getExpiryDate(),
             'attendee_usage_count' => $this->getAttendeeUsageCount(),
             'order_usage_count' => $this->getOrderUsageCount(),
