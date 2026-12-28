@@ -615,10 +615,10 @@ export const ProductForm = ({form, product, initialOpenRow}: ProductFormProps) =
                 >
                     <div className={classes.switchStack}>
                         <Switch
-                            description={<>{t`You can create a promo code which targets this product on the`}
-                                <NavLink
-                                    target={'_blank'}
-                                    to={'../promo-codes'}>{t`Promo Code page`}</NavLink></>}
+                            description={<Trans>
+                                You can create a promo code which targets this product on the <NavLink
+                                target={'_blank'} to={'../promo-codes'}>Promo Code page</NavLink>
+                            </Trans>}
                             {...form.getInputProps('is_hidden_without_promo_code', {type: 'checkbox'})}
                             label={t`Hide product unless user has applicable promo code`}
                         />

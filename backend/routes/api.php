@@ -207,6 +207,7 @@ use HiEvents\Http\Actions\Admin\LifecycleEmails\PreviewLifecycleEmailAction;
 use HiEvents\Http\Actions\Admin\LifecycleEmails\SendTestLifecycleEmailAction;
 use HiEvents\Http\Actions\Admin\LifecycleEmails\UpdateLifecycleEmailAction;
 use HiEvents\Http\Actions\Admin\Messages\ApproveMessageAction;
+use HiEvents\Http\Actions\Admin\Messages\CancelMessageAction as AdminCancelMessageAction;
 use HiEvents\Http\Actions\Admin\Messages\GetAllMessagesAction as GetAllAdminMessagesAction;
 use HiEvents\Http\Actions\Admin\Orders\GetAllOrdersAction;
 use HiEvents\Http\Actions\Admin\Organizers\AssignOrganizerConfigurationAction;
@@ -1092,6 +1093,7 @@ $router->prefix('/admin')->middleware(['auth:api'])->group(
         // Messages
         $router->get('/messages', GetAllAdminMessagesAction::class);
         $router->post('/messages/{message_id}/approve', ApproveMessageAction::class);
+        $router->post('/messages/{message_id}/cancel', AdminCancelMessageAction::class);
 
         $router->get('/crm/campaigns/pending-review', GetCampaignsPendingReviewAction::class);
         $router->post('/crm/campaigns/{campaign_id}/approve', ApproveCampaignAction::class)->whereNumber('campaign_id')->middleware('ee.licensed:crm');

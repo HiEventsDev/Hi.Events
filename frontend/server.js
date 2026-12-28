@@ -251,7 +251,11 @@ Sitemap: ${frontendUrl}/sitemap.xml
                 .map((file) => `<link rel="stylesheet" crossorigin href="${base}${file}">`)
                 .join("");
 
-            const html = template
+            const pageTemplate = process.env.VITE_APP_FAVICON
+                ? template.replace(/<link rel="(?:shortcut )?icon"[^>]*>\s*/g, '')
+                : template;
+
+            const html = pageTemplate
                 .replace('<html lang="en">', () => `<html lang="${htmlLang}">`)
                 .replace("</head>", () => `${stylesheetLinks}</head>`)
                 .replace("<!--head-snippets-->", () => headSnippets.join("\n"))

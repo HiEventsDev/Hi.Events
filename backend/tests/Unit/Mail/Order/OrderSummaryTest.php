@@ -32,6 +32,17 @@ class OrderSummaryTest extends TestCase
         $this->assertStringNotContainsString('October 1, 2026', $html);
     }
 
+    public function test_the_date_is_in_the_buyers_language(): void
+    {
+        $html = $this->mailFor([
+            $this->occurrence(2, '2026-11-12 18:00:00'),
+        ])->locale('es')->render();
+
+        $this->assertStringContainsString('12 de noviembre de 2026', $html);
+        $this->assertStringContainsString('18:00', $html);
+        $this->assertStringNotContainsString('November', $html);
+    }
+
     public function test_an_unpaid_offline_order_shows_the_order_reference_as_the_payment_reference(): void
     {
         $html = $this->mailFor([], OrderStatus::AWAITING_OFFLINE_PAYMENT, orderReferenceEnabled: true)->render();

@@ -94,7 +94,7 @@ class ExportAttendeesAction extends BaseAction
                 $orderQuestions,
                 $this->eventSeatMapLookupService->existsForEvent($eventId),
             ),
-            'attendees.xlsx'
+            __('attendees').'.xlsx'
         );
     }
 }

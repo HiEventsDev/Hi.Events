@@ -1,5 +1,6 @@
 import {Container, Title, Stack, Card, Text, Group, Button, Badge, Skeleton, Select, Switch} from "@mantine/core";
 import {t} from "@lingui/macro";
+import {adminRoleLabel} from "../../../../common/TeamAccessFields";
 import {useParams, useNavigate, useSearchParams} from "react-router";
 import {useState} from "react";
 import {useGetAdminAccount} from "../../../../../queries/useGetAdminAccount";
@@ -381,7 +382,7 @@ const AccountDetail = () => {
                                                 <Text size="xs" c="dimmed">{user.email}</Text>
                                             </div>
                                             <Group gap="xs">
-                                                <Badge size="sm">{user.role}</Badge>
+                                                <Badge size="sm">{adminRoleLabel(user.role)}</Badge>
                                                 {user.role !== 'SUPERADMIN' && (
                                                     <Button
                                                         variant="light"

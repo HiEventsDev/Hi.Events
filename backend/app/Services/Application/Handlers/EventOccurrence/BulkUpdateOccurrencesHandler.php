@@ -21,6 +21,7 @@ use HiEvents\Enterprise\BoxOffice\Repository\Interfaces\BoxOfficeRepositoryInter
 use HiEvents\Enterprise\Seating\Repository\Interfaces\SeatClaimRepositoryInterface;
 use HiEvents\Exceptions\InvalidOccurrenceDatesException;
 use HiEvents\Exceptions\ResourceNotFoundException;
+use HiEvents\Helper\DateHelper;
 use HiEvents\Jobs\Occurrence\BulkCancelOccurrencesJob;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventOccurrenceRepositoryInterface;
@@ -382,7 +383,7 @@ class BulkUpdateOccurrencesHandler
         if ($end !== null && Carbon::parse($end, 'UTC')->lessThanOrEqualTo(Carbon::parse($start, 'UTC'))) {
             throw new InvalidOccurrenceDatesException(
                 __('This update would make the occurrence starting :start end before it starts. Adjust the time shift or duration.', [
-                    'start' => Carbon::parse($occurrence->getStartDate(), 'UTC')->setTimezone($timezone)->format('M j, Y g:i A'),
+                    'start' => DateHelper::formatLocalized(Carbon::parse($occurrence->getStartDate(), 'UTC')->setTimezone($timezone), 'll LT'),
                 ]),
             );
         }

@@ -36,10 +36,6 @@ export const getProductFromEvent = (productId: number, event?: Event) => {
     return getProductsFromEvent(event)?.find(product => product.id === productId);
 }
 
-export const formatStatus = (status: string) => {
-    return status.replaceAll('_', ' ').toLowerCase();
-}
-
 export const addQueryStringToUrl = (key: string, value: string): void => {
     const currentUrl = new URL(window?.location.href);
 

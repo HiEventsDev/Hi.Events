@@ -3,7 +3,7 @@ import {Order} from "../../../types.ts";
 import {getStatusColor} from "../../../utilites/helpers.ts";
 import {t} from "@lingui/macro";
 
-const getStatusLabel = (status: string): string => {
+export const getOrderStatusLabel = (status: string): string => {
     const labels: Record<string, string> = {
         'COMPLETED': t`Completed`,
         'CANCELLED': t`Cancelled`,
@@ -16,8 +16,11 @@ const getStatusLabel = (status: string): string => {
         'REFUNDED': t`Refunded`,
         'PARTIALLY_REFUNDED': t`Partially Refunded`,
         'REFUND_PENDING': t`Refund Pending`,
+        'REFUND_FAILED': t`Refund Failed`,
+        'RESERVED': t`Reserved`,
+        'ABANDONED': t`Abandoned`,
     };
-    return labels[status] || status.replace('_', ' ');
+    return labels[status] || status.replaceAll('_', ' ');
 };
 
 export const OrderStatusBadge = ({order, variant = 'outline'}: { order: Order, variant?: BadgeVariant }) => {
@@ -26,23 +29,23 @@ export const OrderStatusBadge = ({order, variant = 'outline'}: { order: Order, v
 
     if (order.status === 'CANCELLED') {
         color = getStatusColor(order.status);
-        title = getStatusLabel(order.status);
+        title = getOrderStatusLabel(order.status);
     } else if (order.status === 'AWAITING_OFFLINE_PAYMENT' && order.offline_payment_reported_at) {
         color = 'teal';
-        title = getStatusLabel('PAYMENT_REPORTED');
+        title = getOrderStatusLabel('PAYMENT_REPORTED');
     } else if (order.status === 'AWAITING_OFFLINE_PAYMENT') {
         color = getStatusColor('AWAITING_PAYMENT');
-        title = getStatusLabel(order.status);
+        title = getOrderStatusLabel(order.status);
     } else if (order.refund_status) {
         color = getStatusColor(order.refund_status);
-        title = getStatusLabel(order.refund_status);
+        title = getOrderStatusLabel(order.refund_status);
     } else if (order.payment_status && order.payment_status !== 'PAYMENT_RECEIVED'
         && order.payment_status !== 'NO_PAYMENT_REQUIRED') {
         color = getStatusColor(order.payment_status);
-        title = getStatusLabel(order.payment_status);
+        title = getOrderStatusLabel(order.payment_status);
     } else {
         color = getStatusColor(order.status);
-        title = getStatusLabel(order.status);
+        title = getOrderStatusLabel(order.status);
     }
 
     return <Badge color={color} variant={variant}>{title}</Badge>

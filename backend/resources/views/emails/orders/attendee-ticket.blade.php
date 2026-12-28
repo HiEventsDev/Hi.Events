@@ -11,10 +11,10 @@
     $tz = $event->getTimezone();
 
     $formatDateTime = static fn(?string $utc) => $utc
-        ? (new Carbon(DateHelper::convertFromUTC($utc, $tz)))->format('D, M j, Y · g:i A')
+        ? DateHelper::formatLocalized(new Carbon(DateHelper::convertFromUTC($utc, $tz)), 'ddd, ll · LT')
         : null;
     $formatTime = static fn(?string $utc) => $utc
-        ? (new Carbon(DateHelper::convertFromUTC($utc, $tz)))->format('g:i A')
+        ? DateHelper::formatTime(new Carbon(DateHelper::convertFromUTC($utc, $tz)))
         : null;
 @endphp
 

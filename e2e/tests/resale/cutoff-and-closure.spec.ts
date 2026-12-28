@@ -130,7 +130,7 @@ test.describe('when a listed ticket can no longer be resold', () => {
     const attendees = new AttendeePage(page);
     await attendees.goto(event.eventId);
     await attendees.cancelTicket(cancelled.buyerLastName);
-    await expect(page.getByText('Successfully cancelled attendee')).toBeVisible();
+    await expect(page.getByText('Attendee cancelled', { exact: true })).toBeVisible();
     expect(listingFor(cancelled.attendees[0].shortId)).toMatchObject({ status: 'CLOSED', closedReason: 'TICKET_CANCELLED' });
     await mailpit.waitForMessage(cancelled.buyerEmail, { subjectContains: CLOSED_SUBJECT });
 

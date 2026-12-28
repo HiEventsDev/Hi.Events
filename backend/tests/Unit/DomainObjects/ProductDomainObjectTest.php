@@ -165,6 +165,30 @@ class ProductDomainObjectTest extends TestCase
         $this->assertSame(7, $product->getQuantityAvailable());
     }
 
+    public function test_quantity_available_excludes_tiers_outside_their_sale_window(): void
+    {
+        $product = $this->createTieredProduct(sequential: false, prices: [
+            $this->createPrice(id: 1, order: 1, initialQuantity: 137, sold: 72)->setQuantityAvailable(65),
+            $this->createPrice(id: 2, order: 2, initialQuantity: 350, sold: 0)->setQuantityAvailable(350)
+                ->setSaleStartDate(Carbon::now()->addWeek()->toDateTimeString()),
+            $this->createPrice(id: 3, order: 3, initialQuantity: 100, sold: 40)->setQuantityAvailable(60)
+                ->setSaleEndDate(Carbon::now()->subDay()->toDateTimeString()),
+        ]);
+
+        $this->assertSame(65, $product->getQuantityAvailable());
+    }
+
+    public function test_quantity_available_is_not_unlimited_because_of_a_tier_that_is_not_on_sale(): void
+    {
+        $product = $this->createTieredProduct(sequential: false, prices: [
+            $this->createPrice(id: 1, order: 1, initialQuantity: 10, sold: 3)->setQuantityAvailable(7),
+            $this->createPrice(id: 2, order: 2, initialQuantity: null, sold: 0)
+                ->setSaleStartDate(Carbon::now()->addWeek()->toDateTimeString()),
+        ])->setShowQuantityRemaining(true);
+
+        $this->assertSame(7, $product->getQuantityAvailable());
+    }
+
     private function createTieredProduct(bool $sequential, array $prices): ProductDomainObject
     {
         return (new ProductDomainObject)

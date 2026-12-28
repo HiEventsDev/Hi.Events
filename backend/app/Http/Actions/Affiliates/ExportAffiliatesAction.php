@@ -35,7 +35,7 @@ class ExportAffiliatesAction extends BaseAction
 
         return Excel::download(
             $this->export->withData($affiliates),
-            'affiliates.xlsx'
+            __('affiliates').'.xlsx'
         );
     }
 }

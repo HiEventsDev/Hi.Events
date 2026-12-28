@@ -143,7 +143,7 @@ const CheckIn = () => {
                             {t`This check-in list is not yet active and is not available for check-ins.`}
                         </p>
                         <p>
-                            Check-in list will activate in{" "}<br/>
+                            {t`Check-in list will activate in`}{" "}<br/>
                             <b>
                                 <Countdown
                                     targetDate={checkInList.activates_at as string}

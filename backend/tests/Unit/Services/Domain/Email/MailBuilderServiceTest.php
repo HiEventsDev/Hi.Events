@@ -18,6 +18,7 @@ use HiEvents\Services\Domain\Email\EmailTokenContextBuilder;
 use HiEvents\Services\Domain\Email\MailBuilderService;
 use HiEvents\Services\Domain\Lineup\EmailLineupHighlightsService;
 use HiEvents\Services\Domain\Order\OfflinePaymentInstructionsRenderService;
+use HiEvents\Services\Infrastructure\Email\LiquidTemplateRenderer;
 use Mockery as m;
 use Tests\TestCase;
 
@@ -182,6 +183,57 @@ class MailBuilderServiceTest extends TestCase
 
         $this->assertCount(1, $mails);
         $this->assertSame('🎟️ Your Ticket for Summer Session', $mails[0]->envelope()->subject);
+    }
+
+    public function test_custom_template_dates_keep_a_format_the_date_filter_can_read_in_every_language(): void
+    {
+        $contexts = [];
+        $emailTemplateService = m::mock(EmailTemplateService::class);
+        $emailTemplateService->shouldReceive('getTemplateByType')->andReturn(new EmailTemplateDomainObject);
+        $emailTemplateService->shouldReceive('renderTemplate')
+            ->andReturnUsing(function ($template, array $context) use (&$contexts) {
+                $contexts[] = $context;
+
+                return new RenderedEmailTemplateDTO(subject: '', body: '', cta: null);
+            });
+
+        [$order, $event, $settings, $organizer] = $this->ticketFixtures();
+        $order->setLocale('de');
+        $occurrence = (new EventOccurrenceDomainObject)->setId(1)->setStartDate('2026-11-05 18:00:00');
+        $attendee = $this->attendee(1, $occurrence)->setLocale('pl');
+        $builder = $this->builder($emailTemplateService);
+
+        $builder->buildOrderSummaryMail($order, $event, $settings, $organizer);
+        $builder->buildAttendeeTicketMails(collect([$attendee]), $order, $event, $settings, $organizer);
+        $builder->buildOccurrenceCancellationMail($event, $occurrence, $organizer, $settings, locale: 'fr');
+
+        [$orderContext, $ticketContext, $cancellationContext] = $contexts;
+        $this->assertSame('August 1, 2026', $orderContext['order']['date']);
+        $this->assertSame('November 5, 2026', $ticketContext['occurrence']['start_date']);
+        $this->assertSame('6:00 PM', $ticketContext['occurrence']['start_time']);
+        $this->assertSame('November 5, 2026', $cancellationContext['occurrence']['start_date']);
+        $this->assertSame(
+            '05.11.2026 18:00',
+            (new LiquidTemplateRenderer)->render('{{ occurrence.start_date | date: "%d.%m.%Y" }} {{ occurrence.start_time | date: "%H:%M" }}', $ticketContext),
+        );
+        $this->assertSame('en', app()->getLocale());
+    }
+
+    public function test_the_built_in_cancellation_email_gives_the_date_in_the_recipients_language(): void
+    {
+        $emailTemplateService = m::mock(EmailTemplateService::class);
+        $emailTemplateService->shouldReceive('getTemplateByType')->andReturn(null);
+
+        [, $event, $settings, $organizer] = $this->ticketFixtures();
+        $event->setTimezone('America/New_York');
+        $occurrence = (new EventOccurrenceDomainObject)->setId(1)->setStartDate('2026-11-05 18:00:00');
+        $dateFor = fn (?string $locale) => $this->builder($emailTemplateService)
+            ->buildOccurrenceCancellationMail($event, $occurrence, $organizer, $settings, locale: $locale)
+            ->content()->with['formattedDate'];
+
+        $this->assertSame('November 5, 2026 1:00 PM', $dateFor('en'));
+        $this->assertSame('5 de noviembre de 2026 13:00', $dateFor('es'));
+        $this->assertSame('November 5, 2026 1:00 PM', $dateFor(null));
     }
 
     private function builder(EmailTemplateService $emailTemplateService): MailBuilderService

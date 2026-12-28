@@ -14,6 +14,7 @@ import {
 } from "./embedCode.ts";
 import {InstallPlatform, installGuides} from "./installGuides.ts";
 import {Snippet} from "./Snippet.tsx";
+import {getConfig} from "../../../utilites/config.ts";
 import classes from './WidgetEditor.module.scss';
 
 interface InstallPanelProps {
@@ -37,7 +38,7 @@ export const InstallPanel = ({type, attributes, scriptUrl, platform, onPlatformC
             icon={<IconCode/>}
             title={t`Add to your site`}
             action={(
-                <MantineCopyButton value={agentInstructions(type, attributes, scriptUrl)} timeout={2000}>
+                <MantineCopyButton value={agentInstructions(type, attributes, scriptUrl, getConfig("VITE_APP_NAME", "Hi.Events"))} timeout={2000}>
                     {({copied, copy}) => (
                         <Tooltip label={t`Copies step-by-step instructions to paste into ChatGPT, Claude, Cursor or your site builder's AI assistant`} multiline w={240} withArrow>
                             <Button

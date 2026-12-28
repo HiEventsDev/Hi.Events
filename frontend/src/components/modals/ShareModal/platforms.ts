@@ -9,6 +9,7 @@ import {
     IconMail,
 } from "@tabler/icons-react";
 import {ComponentType} from "react";
+import {t} from "@lingui/macro";
 
 export interface SharePlatform {
     name: string;
@@ -21,7 +22,7 @@ export interface SharePlatform {
 
 export const X_POST_CAPTION_LIMIT = 257;
 
-export const SHARE_PLATFORMS: SharePlatform[] = [
+export const getSharePlatforms = (): SharePlatform[] => [
     {
         name: 'X',
         icon: IconBrandX,
@@ -72,7 +73,7 @@ export const SHARE_PLATFORMS: SharePlatform[] = [
         shareUrl: (_caption, url) => `https://pinterest.com/pin/create/button/?url=${url}`,
     },
     {
-        name: 'Email',
+        name: t`Email`,
         icon: IconMail,
         color: '#4b5563',
         carriesCaption: true,

@@ -144,8 +144,3 @@ export const currencies = {
     "Yemeni Rial": "YER",
     "Zambian Kwacha": "ZMW"
 };
-
-export const currenciesMap = Object.entries(currencies).map(([k, v]) => ({
-    value: v,
-    label: k,
-}));

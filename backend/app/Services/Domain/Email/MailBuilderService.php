@@ -121,7 +121,10 @@ class MailBuilderService
         );
 
         if (! $renderedTemplate) {
-            $this->offlinePaymentInstructionsRenderService->render($order, $event, $organizer, $eventSettings);
+            $this->withLocale(
+                $order->getLocale(),
+                fn () => $this->offlinePaymentInstructionsRenderService->render($order, $event, $organizer, $eventSettings),
+            );
         }
 
         return new OrderSummary(
@@ -204,14 +207,14 @@ class MailBuilderService
         OrganizerDomainObject $organizer,
         ?EventOccurrenceDomainObject $occurrence = null,
     ): RenderedEmailTemplateDTO {
-        $context = $this->tokenContextBuilder->buildAttendeeTicketContext(
+        $context = $this->withLocale($attendee->getLocale(), fn () => $this->tokenContextBuilder->buildAttendeeTicketContext(
             $attendee,
             $order,
             $event,
             $organizer,
             $eventSettings,
             $occurrence,
-        );
+        ));
         $context['lineup'] = $this->lineupHighlightsService->toTemplateContext(
             $this->lineupHighlights($event, $eventSettings, $occurrence, $attendee->getLocale()),
         );
@@ -236,12 +239,12 @@ class MailBuilderService
             return null;
         }
 
-        $context = $this->tokenContextBuilder->buildOrderConfirmationContext(
+        $context = $this->withLocale($order->getLocale(), fn () => $this->tokenContextBuilder->buildOrderConfirmationContext(
             $order,
             $event,
             $organizer,
             $eventSettings,
-        );
+        ));
         $context['lineup'] = $this->lineupHighlightsService->toTemplateContext(
             $this->lineupHighlights($event, $eventSettings, $order->getSingleEventOccurrence(), $order->getLocale()),
         );
@@ -255,6 +258,7 @@ class MailBuilderService
         OrganizerDomainObject $organizer,
         EventSettingDomainObject $eventSettings,
         bool $refundOrders = false,
+        ?string $locale = null,
     ): OccurrenceCancellationMail {
         $renderedTemplate = $this->renderOccurrenceCancellationTemplate(
             $event,
@@ -262,10 +266,11 @@ class MailBuilderService
             $eventSettings,
             $organizer,
             $refundOrders,
+            $locale,
         );
 
-        $startDate = DateHelper::convertFromUTC($occurrence->getStartDate(), $event->getTimezone());
-        $formattedDate = (new Carbon($startDate))->format('F j, Y g:i A');
+        $startDate = new Carbon(DateHelper::convertFromUTC($occurrence->getStartDate(), $event->getTimezone()));
+        $formattedDate = $this->withLocale($locale, fn () => DateHelper::formatLocalized($startDate, 'LL LT'));
 
         return new OccurrenceCancellationMail(
             event: $event,
@@ -284,6 +289,7 @@ class MailBuilderService
         EventSettingDomainObject $eventSettings,
         OrganizerDomainObject $organizer,
         bool $refundOrders = false,
+        ?string $locale = null,
     ): ?RenderedEmailTemplateDTO {
         $template = $this->emailTemplateService->getTemplateByType(
             type: EmailTemplateType::OCCURRENCE_CANCELLATION,
@@ -296,13 +302,13 @@ class MailBuilderService
             return null;
         }
 
-        $context = $this->tokenContextBuilder->buildOccurrenceCancellationContext(
+        $context = $this->withLocale($locale, fn () => $this->tokenContextBuilder->buildOccurrenceCancellationContext(
             $event,
             $occurrence,
             $organizer,
             $eventSettings,
             $refundOrders,
-        );
+        ));
 
         return $this->emailTemplateService->renderTemplate($template, $context);
     }

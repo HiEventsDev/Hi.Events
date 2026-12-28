@@ -2,10 +2,13 @@
 
 namespace HiEvents\Mcp\Tools;
 
+use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Http\Actions\Attendees\CreateAttendeeAction;
+use HiEvents\Http\Actions\Attendees\GetAttendeeAction;
 use HiEvents\Locale;
 use HiEvents\Mcp\Tools\Support\SalesPresenter;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\Rule;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
@@ -18,12 +21,14 @@ use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 
 #[Name('add_attendee')]
 #[Title('Add complimentary attendee')]
-#[Description('Adds a complimentary attendee to an event, e.g. a guest-list name or a speaker pass, as a free manual order. Uses up one of the ticket\'s available places and never oversells. By default the attendee is emailed their ticket and order summary; an email address gets at most 5 emails from these tools every 10 minutes. Tiered tickets use their first tier unless a tier is given. Seated tickets can only be added from the dashboard.')]
+#[Description('Adds a complimentary attendee to an event, e.g. a guest-list name or a speaker pass, as a free manual order. Uses up one of the ticket\'s available places and never oversells. By default the attendee is emailed their ticket and order summary; an email address gets at most 5 emails from these tools every 10 minutes. Tiered tickets use their first tier unless a tier is given. Repeating an identical call within 2 minutes returns the attendee already added, with already_added true, instead of adding a second one. Seated tickets can only be added from the dashboard.')]
 #[IsDestructive]
 #[IsOpenWorld]
 class AddAttendeeTool extends WriteApiTool
 {
     public const DEFAULT_LOCALE = 'en';
+
+    public const REPEAT_WINDOW_SECONDS = 120;
 
     public function schema(JsonSchema $schema): array
     {
@@ -55,6 +60,11 @@ class AddAttendeeTool extends WriteApiTool
         ]);
 
         $sendTicket = (bool) ($validated['send_ticket'] ?? true);
+        $repeatKey = $this->repeatKey($request, $validated);
+
+        if ($alreadyAdded = $this->alreadyAddedResponse($repeatKey, (int) $validated['event_id'])) {
+            return $alreadyAdded;
+        }
 
         if ($sendTicket && $overBudget = $this->emailBudgetResponse($validated['email'])) {
             return $overBudget;
@@ -92,8 +102,47 @@ class AddAttendeeTool extends WriteApiTool
             $this->spendEmailBudget($validated['email']);
         }
 
+        Cache::put($repeatKey, $response->data()['id'], self::REPEAT_WINDOW_SECONDS);
+
         return Response::structured([
             'attendee' => SalesPresenter::attendee($response->data(), $event->data()['timezone']),
+            'already_added' => false,
         ]);
+    }
+
+    private function alreadyAddedResponse(string $repeatKey, int $eventId): Response|ResponseFactory|null
+    {
+        $attendeeId = Cache::get($repeatKey);
+
+        if ($attendeeId === null) {
+            return null;
+        }
+
+        $attendee = $this->api->get(GetAttendeeAction::class, ['event_id' => $eventId, 'attendee_id' => (int) $attendeeId]);
+        $event = $this->getEvent($eventId);
+
+        if (! $attendee->isSuccessful() || ! $event->isSuccessful() || ($attendee->data()['status'] ?? null) === AttendeeStatus::CANCELLED->name) {
+            return null;
+        }
+
+        return Response::structured([
+            'attendee' => SalesPresenter::attendee($attendee->data(), $event->data()['timezone']),
+            'already_added' => true,
+        ]);
+    }
+
+    private function repeatKey(Request $request, array $validated): string
+    {
+        return 'mcp-add-attendee:'.hash('sha256', json_encode([
+            $request->user()?->getAuthIdentifier(),
+            $request->user()?->currentAccessToken()?->getKey(),
+            (int) $validated['event_id'],
+            (int) $validated['ticket_id'],
+            $validated['tier_id'] ?? null,
+            $validated['date_id'] ?? null,
+            mb_strtolower(trim($validated['first_name'])),
+            mb_strtolower(trim($validated['last_name'])),
+            mb_strtolower(trim($validated['email'])),
+        ]));
     }
 }

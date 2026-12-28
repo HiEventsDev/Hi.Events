@@ -1,3 +1,4 @@
+import {t} from "@lingui/macro";
 import {useMutation} from "@tanstack/react-query";
 import {IdParam, QueryFilters} from "../../../types.ts";
 import {downloadBinary} from "../../../utilites/download.ts";
@@ -12,6 +13,6 @@ export const useExportCrmContacts = () => {
             segment?: CrmSegmentReference,
         }) => crmClient.exportContacts(organizerId, pagination, segment),
 
-        onSuccess: blob => downloadBinary(blob, 'contacts.csv'),
+        onSuccess: blob => downloadBinary(blob, `${t({message: "contacts", context: "Export file name"})}.csv`),
     });
 };

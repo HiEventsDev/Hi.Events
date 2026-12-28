@@ -12,7 +12,7 @@ export const useStopImpersonation = () => {
             if (response.token) {
                 setAuthToken(response.token);
             }
-            queryClient.invalidateQueries({queryKey: [GET_ME_QUERY_KEY]});
+            return queryClient.invalidateQueries({queryKey: [GET_ME_QUERY_KEY]});
         }
     });
 };
