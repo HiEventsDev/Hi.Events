@@ -188,7 +188,12 @@ export class ApiClient {
     return unwrap<Record<string, unknown>>(this.request.get(`organizers/${organizerId}/settings`, { headers: jsonHeaders }));
   }
 
-  updateOrganizerSettings(organizerId: number, settings: { first_day_of_week?: number; facebook_handle?: string }): Promise<void> {
+  updateOrganizerSettings(organizerId: number, settings: {
+    first_day_of_week?: number;
+    facebook_handle?: string;
+    tracking_consent_acknowledged?: boolean;
+    tracking_pixels?: { provider: string; pixel_id: string; enabled: boolean }[];
+  }): Promise<void> {
     return check(this.request.patch(`organizers/${organizerId}/settings`, { headers: jsonHeaders, data: settings }));
   }
 
