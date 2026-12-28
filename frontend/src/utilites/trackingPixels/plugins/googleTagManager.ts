@@ -39,7 +39,7 @@ export const googleTagManagerPlugin: TrackingPixelPlugin = {
             event: eventMap[data.eventName] || data.eventName,
             value: data.value,
             currency: data.currency,
-            transaction_id: data.transactionId ? String(data.transactionId) : undefined,
+            transaction_id: data.transactionId,
             item_name: data.contentName,
             item_id: data.contentId ? String(data.contentId) : undefined,
         });
