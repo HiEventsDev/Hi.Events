@@ -25,7 +25,8 @@ import {PoweredByFooter} from "../../common/PoweredByFooter";
 import {detectMode} from "../../../utilites/themeUtils.ts";
 import {CheckoutThemeProvider} from "./CheckoutThemeProvider.tsx";
 import {useOrganizerTrackingPixels} from "../../../hooks/useOrganizerTrackingPixels";
-import {trackPixelEvent, hasActivePixels} from "../../../utilites/trackingPixels";
+import {hasActivePixels, trackPixelEvent, trackPurchase} from "../../../utilites/trackingPixels";
+import {claimPurchase, purchaseFromOrder} from "../../../utilites/trackingPixels/purchase";
 import {CookieSettingsLink} from "../../common/CookieSettingsLink";
 import {useGetEventPublic} from "../../../queries/useGetEventPublic.ts";
 
@@ -304,40 +305,30 @@ const Checkout = () => {
         }
     }, [blocker.state]);
 
-    const {pixelsReady} = useOrganizerTrackingPixels(
+    const {pixelsReady, withheldProviders} = useOrganizerTrackingPixels(
         publicEvent?.organizer?.settings?.tracking_pixels
     );
 
     useEffect(() => {
-        if (event && orderIsReserved && pixelsReady && hasActivePixels()) {
+        if (event && order && orderIsReserved && pixelsReady && hasActivePixels()) {
             trackPixelEvent({
                 eventName: 'InitiateCheckout',
+                value: Number(order.total_gross) || undefined,
+                currency: order.currency,
                 contentName: event.title,
                 contentId: event.id,
             });
         }
     }, [event?.id, orderIsReserved, pixelsReady]);
 
+    const purchase = purchaseFromOrder(order);
+
     useEffect(() => {
-        if (!event || !order || !pixelsReady || !hasActivePixels()) return;
-        if (!orderIsCompleted && !orderIsAwaitingOfflinePayment) return;
+        if (!event || !purchase) return;
 
-        const key = `purchase_tracked_${order.short_id}`;
-        if (typeof sessionStorage !== 'undefined' && sessionStorage.getItem(key)) return;
-
-        trackPixelEvent({
-            eventName: 'Purchase',
-            value: Number(order.total_gross) || 0,
-            currency: order.currency || 'USD',
-            contentName: event.title,
-            contentId: event.id,
-            transactionId: order.short_id,
-        });
-
-        if (typeof sessionStorage !== 'undefined') {
-            sessionStorage.setItem(key, '1');
-        }
-    }, [order?.status, order?.short_id, pixelsReady]);
+        withheldProviders.forEach((provider) => claimPurchase(provider, purchase.orderId));
+        trackPurchase(purchase, {contentName: event.title, contentId: event.id});
+    }, [event?.id, purchase?.orderId, pixelsReady, withheldProviders.join()]);
 
     const homepageSettings = event?.settings?.homepage_theme_settings;
     const accentColor = homepageSettings?.accent || DEFAULT_ACCENT;

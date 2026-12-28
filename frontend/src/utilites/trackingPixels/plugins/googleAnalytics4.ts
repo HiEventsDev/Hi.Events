@@ -1,10 +1,22 @@
 import {TrackingPixelPlugin, PageViewData, TrackingEventData} from '../types';
+import {trackingUrl} from '../trackingUrl';
 
 declare global {
     interface Window {
         gtag?: (...args: unknown[]) => void;
         dataLayer?: unknown[];
     }
+}
+
+let configured: {measurementId: string; pageLocation: string} | null = null;
+
+function configure(measurementId: string, pageLocation: string) {
+    window.gtag?.('config', measurementId, {
+        send_page_view: false,
+        page_location: pageLocation,
+        page_referrer: trackingUrl(document.referrer),
+    });
+    configured = {measurementId, pageLocation};
 }
 
 export const googleAnalytics4Plugin: TrackingPixelPlugin = {
@@ -23,7 +35,7 @@ export const googleAnalytics4Plugin: TrackingPixelPlugin = {
             };
         }
         window.gtag('js', new Date());
-        window.gtag('config', measurementId, {send_page_view: false});
+        configure(measurementId, trackingUrl(window.location.href));
 
         const script = document.createElement('script');
         script.async = true;
@@ -40,6 +52,10 @@ export const googleAnalytics4Plugin: TrackingPixelPlugin = {
         });
     },
 
+    urlChanged(url: string) {
+        if (configured && configured.pageLocation !== url) configure(configured.measurementId, url);
+    },
+
     trackEvent(data: TrackingEventData) {
         const eventMap: Record<string, string> = {
             'ViewContent': 'view_item',
@@ -50,7 +66,7 @@ export const googleAnalytics4Plugin: TrackingPixelPlugin = {
         window.gtag?.('event', gaEvent, {
             value: data.value,
             currency: data.currency,
-            transaction_id: data.transactionId ? String(data.transactionId) : undefined,
+            transaction_id: data.transactionId,
             items: data.contentId ? [{item_id: String(data.contentId), item_name: data.contentName}] : undefined,
         });
     },
