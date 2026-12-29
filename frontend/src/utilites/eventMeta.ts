@@ -13,7 +13,7 @@ const descriptionPreview = (html: string | null | undefined): string => {
         : text;
 };
 
-export const eventPlaceName = (event: Event): string | null => {
+const eventPlaceName = (event: Event): string | null => {
     const locationSummary = summariseEventLocations(event);
     const effective = locationSummary.kind === 'single' ? locationSummary.eventLocation : null;
 
