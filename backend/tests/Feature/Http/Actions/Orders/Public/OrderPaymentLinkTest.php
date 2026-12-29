@@ -397,6 +397,47 @@ class OrderPaymentLinkTest extends TestCase
         $this->assertSame('buyer@example.test', DB::table('orders')->where('id', $this->orderId)->value('email'));
     }
 
+    public function test_the_person_paying_does_not_see_the_attendees(): void
+    {
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $this->occurrenceId);
+        $this->placeAsPayLater();
+        DB::table('orders')->where('id', $this->orderId)->update(['payment_link_created_at' => now()->startOfSecond()]);
+
+        $this->getJson($this->orderUrl().'?session_identifier='.$this->token())
+            ->assertOk()
+            ->assertJsonPath('data.is_payment_link_payer', true)
+            ->assertJsonMissingPath('data.attendees');
+    }
+
+    public function test_the_emails_of_an_order_with_a_payment_link_cannot_be_changed_from_the_order_page(): void
+    {
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $this->occurrenceId);
+        $this->placeAsPayLater();
+        DB::table('event_settings')->where('event_id', $this->eventId)->update(['allow_attendee_self_edit' => true]);
+        DB::table('orders')->where('id', $this->orderId)->update(['payment_link_created_at' => now()->startOfSecond()]);
+        $attendee = DB::table('attendees')->where('order_id', $this->orderId)->first();
+
+        $this->patchJson($this->orderUrl(), ['email' => 'payer@example.test'])->assertConflict();
+        $this->patchJson($this->orderUrl().'/attendees/'.$attendee->short_id, ['email' => 'payer@example.test'])->assertConflict();
+
+        $this->assertSame('buyer@example.test', DB::table('orders')->where('id', $this->orderId)->value('email'));
+        $this->assertSame($attendee->public_id, DB::table('attendees')->where('id', $attendee->id)->value('public_id'));
+    }
+
+    public function test_changing_a_tickets_email_replaces_its_qr_code(): void
+    {
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $this->occurrenceId);
+        $this->placeAsPayLater();
+        DB::table('event_settings')->where('event_id', $this->eventId)->update(['allow_attendee_self_edit' => true]);
+        $attendee = DB::table('attendees')->where('order_id', $this->orderId)->first();
+
+        $this->patchJson($this->orderUrl().'/attendees/'.$attendee->short_id, ['email' => 'guest@example.test'])->assertOk();
+
+        $updated = DB::table('attendees')->where('id', $attendee->id)->first();
+        $this->assertSame('guest@example.test', $updated->email);
+        $this->assertNotSame($attendee->public_id, $updated->public_id);
+    }
+
     public function test_starting_another_order_does_not_discard_an_order_waiting_on_a_payment_link(): void
     {
         $this->postAsOwner($this->linkUrl())->assertOk();

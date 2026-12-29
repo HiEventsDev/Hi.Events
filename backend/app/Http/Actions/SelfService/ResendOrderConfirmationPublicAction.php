@@ -2,8 +2,10 @@
 
 namespace HiEvents\Http\Actions\SelfService;
 
+use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Http\Actions\BaseAction;
+use HiEvents\Http\ResponseCodes;
 use HiEvents\Services\Application\Handlers\SelfService\DTO\ResendEmailPublicDTO;
 use HiEvents\Services\Application\Handlers\SelfService\ResendOrderConfirmationPublicHandler;
 use Illuminate\Http\JsonResponse;
@@ -33,6 +35,8 @@ class ResendOrderConfirmationPublicAction extends BaseAction
             return $this->jsonResponse([
                 'message' => __('Order confirmation resent successfully'),
             ]);
+        } catch (ResourceConflictException $e) {
+            return $this->errorResponse($e->getMessage(), ResponseCodes::HTTP_CONFLICT);
         } catch (SelfServiceDisabledException $e) {
             return $this->errorResponse($e->getMessage(), $e->getCode());
         } catch (ResourceNotFoundException $e) {

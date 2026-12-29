@@ -20,7 +20,8 @@ class OrderResourcePublic extends BaseResource
 {
     public function toArray(Request $request): array
     {
-        $includePostCheckoutData = $this->getStatus() === OrderStatus::COMPLETED->name;
+        $viewedByPayer = $this->isAccessedViaPaymentLink();
+        $includePostCheckoutData = $this->getStatus() === OrderStatus::COMPLETED->name && ! $viewedByPayer;
 
         return [
             'short_id' => $this->getShortId(),
@@ -75,7 +76,7 @@ class OrderResourcePublic extends BaseResource
                 )
             ),
             'attendees' => $this->when(
-                ! is_null($this->getAttendees()),
+                ! is_null($this->getAttendees()) && ! $viewedByPayer,
                 fn () => $this->getAttendees()->map(
                     fn ($attendee) => new AttendeeResourcePublic($attendee, $includePostCheckoutData),
                 )

@@ -9,6 +9,7 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\CancelOrderDTO;
 use HiEvents\Services\Application\Handlers\Order\DTO\RefundOrderDTO;
 use HiEvents\Services\Domain\Order\OrderCancelService;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Database\DatabaseManager;
 use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 use Throwable;
@@ -20,6 +21,7 @@ class CancelOrderHandler
         private readonly OrderRepositoryInterface $orderRepository,
         private readonly DatabaseManager $databaseManager,
         private readonly RefundOrderHandler $refundOrderHandler,
+        private readonly TransactionLockService $transactionLockService,
     ) {}
 
     /**
@@ -29,6 +31,8 @@ class CancelOrderHandler
     public function handle(CancelOrderDTO $cancelOrderDTO): OrderDomainObject
     {
         return $this->databaseManager->transaction(function () use ($cancelOrderDTO) {
+            $this->transactionLockService->lockEvent($cancelOrderDTO->eventId);
+
             $order = $this->orderRepository
                 ->findFirstWhere([
                     OrderDomainObjectAbstract::EVENT_ID => $cancelOrderDTO->eventId,

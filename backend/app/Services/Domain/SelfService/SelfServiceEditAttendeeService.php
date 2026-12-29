@@ -69,6 +69,7 @@ class SelfServiceEditAttendeeService
             if ($emailChanged) {
                 $newShortId = IdHelper::shortId(IdHelper::ATTENDEE_PREFIX);
                 $updateData['short_id'] = $newShortId;
+                $updateData['public_id'] = IdHelper::publicId(IdHelper::ATTENDEE_PREFIX);
                 $shortIdChanged = true;
 
                 $oldValues['short_id'] = $attendee->getShortId();

@@ -15,12 +15,14 @@ use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Exceptions\CannotCheckInException;
 use HiEvents\Helper\IdHelper;
 use HiEvents\Repository\Interfaces\AttendeeCheckInRepositoryInterface;
+use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
 use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\CheckInList\Public\DTO\AttendeeAndActionDTO;
 use HiEvents\Services\Domain\CheckInList\DTO\CheckInResultDTO;
 use HiEvents\Services\Domain\CheckInList\DTO\CreateAttendeeCheckInsResponseDTO;
 use HiEvents\Services\Domain\Order\MarkOrderAsPaidService;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Collection;
@@ -36,6 +38,8 @@ class CreateAttendeeCheckInService
         private readonly MarkOrderAsPaidService $markOrderAsPaidService,
         private readonly CheckInListActivityValidator $checkInListActivityValidator,
         private readonly OrderRepositoryInterface $orderRepository,
+        private readonly AttendeeRepositoryInterface $attendeeRepository,
+        private readonly TransactionLockService $transactionLockService,
     ) {}
 
     /**
@@ -208,7 +212,16 @@ class CreateAttendeeCheckInService
         }
 
         try {
-            return $this->db->transaction(function () use ($attendee, $checkInList, $checkInAction, $checkInUserIpAddress) {
+            return $this->db->transaction(function () use ($attendee, $checkInList, $checkInAction, $checkInUserIpAddress, $eventSettings, $orderAwaitsOfflinePayment) {
+                if ($checkInAction === AttendeeCheckInActionType::CHECK_IN_AND_MARK_ORDER_AS_PAID) {
+                    $this->transactionLockService->lockEvent($attendee->getEventId());
+                    $attendee = $this->attendeeRepository->findById($attendee->getId());
+
+                    if ($error = $this->validateAttendeeStatus($attendee, $checkInAction, $eventSettings, $orderAwaitsOfflinePayment)) {
+                        return new CheckInResultDTO(error: $error);
+                    }
+                }
+
                 $checkIn = $this->createCheckIn($attendee, $checkInList, $checkInUserIpAddress);
 
                 if ($checkInAction->value === AttendeeCheckInActionType::CHECK_IN_AND_MARK_ORDER_AS_PAID->value

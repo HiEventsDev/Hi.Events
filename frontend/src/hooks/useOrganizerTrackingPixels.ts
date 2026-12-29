@@ -1,16 +1,19 @@
 import {useEffect, useMemo} from 'react';
+import {useLocation} from 'react-router';
 import {TrackingPixelConfig} from '../types';
-import {cleanup, initializeTrackingPixels, pixelConsentCategory, trackPageView} from '../utilites/trackingPixels';
+import {cleanup, initializeTrackingPixels, pixelConsentCategory, reportUrlChange, trackPageView} from '../utilites/trackingPixels';
 import {useCookieConsent} from './useCookieConsent';
 
 interface UseOrganizerTrackingPixelsReturn {
     pixelsReady: boolean;
+    withheldProviders: string[];
 }
 
 export function useOrganizerTrackingPixels(
     trackingPixels: TrackingPixelConfig[] | undefined
 ): UseOrganizerTrackingPixelsReturn {
     const prefs = useCookieConsent();
+    const {pathname} = useLocation();
 
     const allowedKey = JSON.stringify((trackingPixels ?? []).filter((pixel) => {
         const category = pixelConsentCategory[pixel.provider];
@@ -30,5 +33,15 @@ export function useOrganizerTrackingPixels(
         };
     }, [allowed]);
 
-    return {pixelsReady: allowed.length > 0};
+    useEffect(() => {
+        reportUrlChange();
+    }, [pathname]);
+
+    const withheldProviders = prefs === undefined
+        ? []
+        : (trackingPixels ?? [])
+            .filter((pixel) => pixel.enabled && !allowed.some(({provider}) => provider === pixel.provider))
+            .map(({provider}) => provider);
+
+    return {pixelsReady: allowed.length > 0, withheldProviders};
 }

@@ -3,6 +3,7 @@
 namespace HiEvents\Services\Application\Handlers\Order\Public;
 
 use Carbon\Carbon;
+use HiEvents\DomainObjects\Enums\OrderCheckoutAccess;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
@@ -14,6 +15,7 @@ use HiEvents\Repository\Eloquent\Value\Relationship;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Domain\Mail\TeamOrderNotificationRecipientService;
+use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Contracts\Mail\Mailer;
 use Illuminate\Database\DatabaseManager;
@@ -28,6 +30,7 @@ class ReportOfflinePaymentPublicHandler
         private readonly TransactionLockService $transactionLockService,
         private readonly DatabaseManager $databaseManager,
         private readonly Mailer $mailer,
+        private readonly OrderCheckoutAccessService $checkoutAccessService,
     ) {}
 
     /**
@@ -61,7 +64,9 @@ class ReportOfflinePaymentPublicHandler
 
             $this->notifyOrganizer($order, $event);
 
-            return $order;
+            return $order->setAccessedViaPaymentLink(
+                $this->checkoutAccessService->resolve($order) === OrderCheckoutAccess::PAYMENT_LINK
+            );
         });
     }
 

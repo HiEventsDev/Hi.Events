@@ -11,6 +11,8 @@ use HiEvents\Enterprise\BoxOffice\Services\Domain\BoxOfficeOrderLookupService;
 use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Domain\SelfService\OrderAuditLogService;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
+use Illuminate\Database\DatabaseManager;
 use Mockery;
 use Mockery\MockInterface;
 use Tests\TestCase;
@@ -23,6 +25,8 @@ class CancelBoxOfficeOrderPublicHandlerTest extends TestCase
 
     private MockInterface|OrderAuditLogService $auditLog;
 
+    private MockInterface|TransactionLockService $lock;
+
     private CancelBoxOfficeOrderPublicHandler $handler;
 
     protected function setUp(): void
@@ -33,7 +37,13 @@ class CancelBoxOfficeOrderPublicHandlerTest extends TestCase
         $this->cancelService = Mockery::mock(OrderCancelService::class);
         $this->auditLog = Mockery::mock(OrderAuditLogService::class);
 
-        $this->handler = new CancelBoxOfficeOrderPublicHandler($this->lookup, $this->cancelService, $this->auditLog);
+        $this->lock = Mockery::mock(TransactionLockService::class);
+        $this->lock->shouldReceive('lockEvent')->byDefault();
+
+        $databaseManager = Mockery::mock(DatabaseManager::class);
+        $databaseManager->shouldReceive('transaction')->andReturnUsing(fn (callable $callback) => $callback());
+
+        $this->handler = new CancelBoxOfficeOrderPublicHandler($this->lookup, $this->cancelService, $this->auditLog, $databaseManager, $this->lock);
     }
 
     protected function tearDown(): void
@@ -68,6 +78,22 @@ class CancelBoxOfficeOrderPublicHandlerTest extends TestCase
         $result = $this->handler->handle($this->boxOffice(), 'o_1', 'Sam', '127.0.0.1', null);
 
         $this->assertSame(5, $result->getId());
+    }
+
+    public function test_a_sale_voided_while_this_request_waited_is_not_voided_again(): void
+    {
+        $status = OrderStatus::COMPLETED->name;
+        $this->lock->shouldReceive('lockEvent')->once()->with(7)->andReturnUsing(function () use (&$status) {
+            $status = OrderStatus::CANCELLED->name;
+        });
+        $this->lookup->shouldReceive('findOrFail')->andReturnUsing(function () use (&$status) {
+            return $this->order(BoxOfficeTender::CASH->value, 5, $status);
+        });
+        $this->cancelService->shouldNotReceive('cancelOrder');
+
+        $this->expectException(ResourceConflictException::class);
+
+        $this->handler->handle($this->boxOffice(), 'o_1', 'Sam', '127.0.0.1', null);
     }
 
     public function test_refuses_card_sales(): void

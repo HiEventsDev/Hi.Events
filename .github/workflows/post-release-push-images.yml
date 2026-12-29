@@ -37,7 +37,8 @@ jobs:
           images: daveearley/hi.events-all-in-one
           tags: |
             type=ref,event=tag
-            type=raw,value=latest,enable=${{ github.event.release.prerelease == false }}
+          flavor: |
+            latest=false
 
       - name: Build and push All-in-one Docker image
         uses: docker/build-push-action@v5
@@ -59,7 +60,8 @@ jobs:
           images: daveearley/hi.events-backend
           tags: |
             type=ref,event=tag
-            type=raw,value=latest,enable=${{ github.event.release.prerelease == false }}
+          flavor: |
+            latest=false
 
       - name: Build and push Backend Docker image
         uses: docker/build-push-action@v3
@@ -78,7 +80,8 @@ jobs:
           images: daveearley/hi.events-frontend
           tags: |
             type=ref,event=tag
-            type=raw,value=latest,enable=${{ github.event.release.prerelease == false }}
+          flavor: |
+            latest=false
 
       - name: Build and push Frontend Docker image
         uses: docker/build-push-action@v3

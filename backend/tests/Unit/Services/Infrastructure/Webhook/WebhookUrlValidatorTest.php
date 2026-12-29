@@ -3,8 +3,10 @@
 namespace Tests\Unit\Services\Infrastructure\Webhook;
 
 use HiEvents\Exceptions\UnsafeWebhookUrlException;
+use HiEvents\Services\Infrastructure\Network\HostAddressLookup;
 use HiEvents\Services\Infrastructure\Webhook\DTO\WebhookTargetDTO;
 use HiEvents\Services\Infrastructure\Webhook\WebhookUrlValidator;
+use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -18,7 +20,7 @@ class WebhookUrlValidatorTest extends TestCase
 
         config(['app.allowed_internal_webhook_hosts' => '']);
 
-        $this->validator = new WebhookUrlValidator;
+        $this->validator = new WebhookUrlValidator(new HostAddressLookup);
     }
 
     #[DataProvider('blockedUrlProvider')]
@@ -133,5 +135,37 @@ class WebhookUrlValidatorTest extends TestCase
         $target = $this->validator->validate('http://10.0.0.5/hook');
 
         $this->assertSame('10.0.0.5', $target->host);
+    }
+
+    public function test_a_host_is_only_pinned_to_the_allowed_internal_addresses_it_resolves_to(): void
+    {
+        config(['app.allowed_internal_webhook_hosts' => '10.0.0.5']);
+
+        $target = $this->validatorResolvingTo(['10.0.0.5', '10.0.0.9', 'fd00::9'])->validate('http://hooks.example.com/hook');
+
+        $this->assertSame(['10.0.0.5'], $target->ipAddresses);
+    }
+
+    public function test_an_allowed_host_name_keeps_every_address_it_resolves_to(): void
+    {
+        config(['app.allowed_internal_webhook_hosts' => 'n8n.internal']);
+
+        $target = $this->validatorResolvingTo(['10.0.0.5', 'fd00::5'])->validate('http://n8n.internal/hook');
+
+        $this->assertSame(['10.0.0.5', 'fd00::5'], $target->ipAddresses);
+    }
+
+    public function test_a_host_resolving_to_an_internal_address_that_is_not_allowed_is_rejected(): void
+    {
+        config(['app.allowed_internal_webhook_hosts' => '10.0.0.5']);
+
+        $this->expectException(UnsafeWebhookUrlException::class);
+
+        $this->validatorResolvingTo(['10.0.0.9'])->validate('http://hooks.example.com/hook');
+    }
+
+    private function validatorResolvingTo(array $addresses): WebhookUrlValidator
+    {
+        return new WebhookUrlValidator(Mockery::mock(HostAddressLookup::class, ['lookup' => $addresses]));
     }
 }

@@ -2,9 +2,11 @@
 
 namespace HiEvents\Http\Actions\SelfService;
 
+use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\SelfService\EditOrderPublicRequest;
+use HiEvents\Http\ResponseCodes;
 use HiEvents\Services\Application\Handlers\SelfService\DTO\EditOrderPublicDTO;
 use HiEvents\Services\Application\Handlers\SelfService\EditOrderPublicHandler;
 use Illuminate\Http\JsonResponse;
@@ -41,6 +43,8 @@ class EditOrderPublicAction extends BaseAction
             }
 
             return $this->jsonResponse($response);
+        } catch (ResourceConflictException $e) {
+            return $this->errorResponse($e->getMessage(), ResponseCodes::HTTP_CONFLICT);
         } catch (SelfServiceDisabledException $e) {
             return $this->errorResponse($e->getMessage(), $e->getCode());
         } catch (ResourceNotFoundException $e) {

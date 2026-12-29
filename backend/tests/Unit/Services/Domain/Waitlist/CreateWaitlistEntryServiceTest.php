@@ -14,6 +14,7 @@ use HiEvents\Helper\EmailHelper;
 use HiEvents\Jobs\Waitlist\SendWaitlistConfirmationEmailJob;
 use HiEvents\Repository\Interfaces\WaitlistEntryRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Waitlist\DTO\CreateWaitlistEntryDTO;
+use HiEvents\Services\Domain\Product\HiddenCategoryProductService;
 use HiEvents\Services\Domain\Waitlist\CreateWaitlistEntryService;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Facades\Bus;
@@ -51,6 +52,7 @@ class CreateWaitlistEntryServiceTest extends TestCase
             waitlistEntryRepository: $this->waitlistEntryRepository,
             databaseManager: $this->databaseManager,
             seatedProductLookup: $this->seatedProductLookup,
+            hiddenCategoryProductService: Mockery::mock(HiddenCategoryProductService::class, ['isInHiddenCategory' => false]),
         );
     }
 
