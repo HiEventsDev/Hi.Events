@@ -46,7 +46,7 @@ class EmailAccentColorService
         $hex = strtolower($matches[1]);
 
         if (strlen($hex) <= 4) {
-            $hex = implode('', array_map(fn (string $digit) => $digit.$digit, str_split(substr($hex, 0, 3))));
+            $hex = implode('', array_map(fn (string $digit): string => $digit.$digit, str_split(substr($hex, 0, 3))));
         }
 
         return substr($hex, 0, 6);

@@ -25,10 +25,10 @@ class TaxAndFeeCalculationService
         $this->taxRollupService->resetRollUp();
 
         $fees = $product->getFees()
-            ?->sum(fn ($taxOrFee) => $this->calculateFee($taxOrFee, $price, $quantity)) ?: 0.00;
+            ?->sum(fn ($taxOrFee): float => $this->calculateFee($taxOrFee, $price, $quantity)) ?: 0.00;
 
         $taxFees = $product->getTaxRates()
-            ?->sum(fn ($taxOrFee) => $this->calculateFee($taxOrFee, $price + $fees, $quantity));
+            ?->sum(fn ($taxOrFee): float => $this->calculateFee($taxOrFee, $price + $fees, $quantity));
 
         return new TaxCalculationResponse(
             feeTotal: $fees ? ($fees * $quantity) : 0.00,

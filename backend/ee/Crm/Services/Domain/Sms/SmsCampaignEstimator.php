@@ -42,7 +42,7 @@ class SmsCampaignEstimator
         return new SmsCampaignEstimateDTO(
             countries: $countries,
             recipients: array_sum($recipientsByCountry),
-            message_parts: array_sum(array_map(static fn (SmsCountryEstimateDTO $country) => $country->recipients * $country->parts, $countries)),
+            message_parts: array_sum(array_map(static fn (SmsCountryEstimateDTO $country): int => $country->recipients * $country->parts, $countries)),
         );
     }
 

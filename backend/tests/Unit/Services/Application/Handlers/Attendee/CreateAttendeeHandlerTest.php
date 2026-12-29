@@ -176,7 +176,7 @@ class CreateAttendeeHandlerTest extends TestCase
 
         $this->domainEventDispatcherService->shouldReceive('dispatch')
             ->once()
-            ->with(Mockery::on(fn (OrderEvent $event) => $event->type === DomainEventType::ORDER_CREATED
+            ->with(Mockery::on(fn (OrderEvent $event): bool => $event->type === DomainEventType::ORDER_CREATED
                 && $event->orderId === self::ORDER_ID));
 
         $this->orderAuditLogService->shouldNotReceive('logManualAttendeeCapacityOverride');
@@ -187,7 +187,7 @@ class CreateAttendeeHandlerTest extends TestCase
 
         Event::assertDispatched(
             OrderStatusChangedEvent::class,
-            fn (OrderStatusChangedEvent $event) => $event->order->getId() === self::ORDER_ID
+            fn (OrderStatusChangedEvent $event): bool => $event->order->getId() === self::ORDER_ID
                 && $event->order->isOrderCompleted()
                 && $event->sendEmails === true
         );

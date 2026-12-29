@@ -18,14 +18,14 @@ class QuestionOrderService
         $questions = $this->questionRepository
             ->findWhere([QuestionDomainObjectAbstract::EVENT_ID => $eventId])
             ->sortBy([
-                fn (QuestionDomainObject $a, QuestionDomainObject $b) => $a->getOrder() <=> $b->getOrder(),
-                fn (QuestionDomainObject $a, QuestionDomainObject $b) => $a->getId() <=> $b->getId(),
+                fn (QuestionDomainObject $a, QuestionDomainObject $b): int => $a->getOrder() <=> $b->getOrder(),
+                fn (QuestionDomainObject $a, QuestionDomainObject $b): int => $a->getId() <=> $b->getId(),
             ])
             ->values();
 
         $orderedIds = $this->orderWithFollowUpsAfterParents($questions);
-        $currentIds = $questions->map(fn (QuestionDomainObject $question) => $question->getId())->all();
-        $isAlreadyNumbered = $questions->every(fn (QuestionDomainObject $question, int $index) => $question->getOrder() === $index + 1);
+        $currentIds = $questions->map(fn (QuestionDomainObject $question): int => $question->getId())->all();
+        $isAlreadyNumbered = $questions->every(fn (QuestionDomainObject $question, int $index): bool => $question->getOrder() === $index + 1);
 
         if ($orderedIds === $currentIds && $isAlreadyNumbered) {
             return;
@@ -40,7 +40,7 @@ class QuestionOrderService
      */
     private function orderWithFollowUpsAfterParents(Collection $questions): array
     {
-        $questionsById = $questions->keyBy(fn (QuestionDomainObject $question) => $question->getId());
+        $questionsById = $questions->keyBy(fn (QuestionDomainObject $question): int => $question->getId());
         $followUpsByParentId = [];
         $roots = [];
 

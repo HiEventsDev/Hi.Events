@@ -65,7 +65,7 @@ class EventResourcePublic extends BaseResource
             'timezone' => $this->getTimezone(),
             'event_location' => $this->when(
                 condition: $this->getEventLocation() !== null,
-                value: fn () => new EventLocationResourcePublic($this->getEventLocation(), $this->includePostCheckoutData),
+                value: fn (): EventLocationResourcePublic => new EventLocationResourcePublic($this->getEventLocation(), $this->includePostCheckoutData),
             ),
             'product_categories' => $this->when(
                 condition: ! is_null($this->getProductCategories()) && $this->getProductCategories()->isNotEmpty(),
@@ -73,7 +73,7 @@ class EventResourcePublic extends BaseResource
             ),
             'settings' => $this->when(
                 condition: ! is_null($this->getEventSettings()),
-                value: fn () => new EventSettingsResourcePublic(
+                value: fn (): EventSettingsResourcePublic => new EventSettingsResourcePublic(
                     $this->getEventSettings(),
                     $this->includePostCheckoutData,
                     app(CheckoutSmsOptInService::class)->isOffered($this->getEventSettings()),
@@ -86,14 +86,14 @@ class EventResourcePublic extends BaseResource
             ),
             'attributes' => $this->when(
                 condition: ! is_null($this->getAttributes()),
-                value: fn () => collect($this->getAttributes())->reject(fn ($attribute) => ! $attribute['is_public'])),
+                value: fn () => collect($this->getAttributes())->reject(fn ($attribute): bool => ! $attribute['is_public'])),
             'images' => $this->when(
                 condition: ! is_null($this->getImages()),
                 value: fn () => ImageResource::collection($this->getImages())
             ),
             'organizer' => $this->when(
                 condition: ! is_null($this->getOrganizer()),
-                value: fn () => new OrganizerResourcePublic($this->getOrganizer()),
+                value: fn (): OrganizerResourcePublic => new OrganizerResourcePublic($this->getOrganizer()),
             ),
             'occurrences' => $this->when(
                 condition: ! is_null($this->getEventOccurrences()) && $this->getEventOccurrences()->isNotEmpty(),
@@ -101,10 +101,10 @@ class EventResourcePublic extends BaseResource
                     $showCapacity = $this->getEventSettings()?->getShowAvailableOccurrenceCapacity() ?? false;
 
                     return $this->getEventOccurrences()
-                        ->filter(fn (EventOccurrenceDomainObject $occ) => ! $occ->isCancelled() && (! $isRecurring || ! $occ->isPast()))
-                        ->sortBy(fn (EventOccurrenceDomainObject $occ) => $occ->getStartDate())
+                        ->filter(fn (EventOccurrenceDomainObject $occ): bool => ! $occ->isCancelled() && (! $isRecurring || ! $occ->isPast()))
+                        ->sortBy(fn (EventOccurrenceDomainObject $occ): string => $occ->getStartDate())
                         ->values()
-                        ->map(fn (EventOccurrenceDomainObject $occ) => new EventOccurrenceResourcePublic($occ, $showCapacity));
+                        ->map(fn (EventOccurrenceDomainObject $occ): EventOccurrenceResourcePublic => new EventOccurrenceResourcePublic($occ, $showCapacity));
                 },
             ),
         ];

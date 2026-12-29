@@ -82,9 +82,9 @@ class CrmHttpTest extends TestCase
     {
         Bus::fake();
         $headers = match ($outsider) {
-            'event_grant' => fn () => $this->memberHeaders($this->addRestrictedAccountUserOnce(eventIds: [$this->eventId])),
-            'other_organizer_grant' => fn () => $this->memberHeaders($this->addRestrictedAccountUserOnce(organizerIds: [$this->otherOrganizerId])),
-            'other_account' => fn () => $this->otherAccountHeaders(),
+            'event_grant' => fn (): array => $this->memberHeaders($this->addRestrictedAccountUserOnce(eventIds: [$this->eventId])),
+            'other_organizer_grant' => fn (): array => $this->memberHeaders($this->addRestrictedAccountUserOnce(organizerIds: [$this->otherOrganizerId])),
+            'other_account' => fn (): array => $this->otherAccountHeaders(),
         };
         $before = $this->crmState();
 
@@ -146,7 +146,7 @@ class CrmHttpTest extends TestCase
 
     public function test_members_who_can_view_financials_see_spend_amounts_and_revenue(): void
     {
-        $headers = fn () => $this->ownerHeaders();
+        $headers = fn (): array => $this->ownerHeaders();
 
         $this->crm('GET', 'contacts?query=ada', [], $headers())
             ->assertOk()
@@ -174,7 +174,7 @@ class CrmHttpTest extends TestCase
     {
         $member = $this->addAccountUser($this->accountId);
         $this->setPermissionOverrides($member, $this->accountId, ['VIEW_FINANCIALS' => false]);
-        $headers = fn () => $this->memberHeaders($member);
+        $headers = fn (): array => $this->memberHeaders($member);
 
         $listed = $this->crm('GET', 'contacts?query=ada', [], $headers())->assertOk()->json('data.0');
         $this->assertSame('ada@example.com', $listed['email']);
@@ -206,7 +206,7 @@ class CrmHttpTest extends TestCase
     {
         $member = $this->addAccountUser($this->accountId);
         $this->setPermissionOverrides($member, $this->accountId, ['VIEW_FINANCIALS' => false]);
-        $headers = fn () => $this->memberHeaders($member);
+        $headers = fn (): array => $this->memberHeaders($member);
         $spendSegmentId = $this->insertSegment($this->organizerId, 'Big spenders', $this->spendDefinition()['rules']);
         $query = http_build_query(['definition' => $this->spendDefinition()]);
 
@@ -303,7 +303,7 @@ class CrmHttpTest extends TestCase
 
     public function test_a_contact_can_be_created_edited_tagged_noted_unsubscribed_and_deleted(): void
     {
-        $headers = fn () => $this->ownerHeaders();
+        $headers = fn (): array => $this->ownerHeaders();
 
         $created = $this->crm('POST', 'contacts', ['email' => '  Grace@Example.com ', 'first_name' => 'Grace', 'last_name' => 'Hopper'], $headers())
             ->assertCreated()
@@ -421,7 +421,7 @@ class CrmHttpTest extends TestCase
 
     public function test_merge_split_and_primary_email_work_over_http(): void
     {
-        $headers = fn () => $this->ownerHeaders();
+        $headers = fn (): array => $this->ownerHeaders();
         $contact = "contacts/{$this->contactId}";
 
         $this->crm('POST', "$contact/merge", ['source_contact_id' => $this->contactId], $headers())->assertStatus(409);
@@ -471,7 +471,7 @@ class CrmHttpTest extends TestCase
 
     public function test_the_contact_list_searches_sorts_paginates_and_filters_by_segment(): void
     {
-        $headers = fn () => $this->ownerHeaders();
+        $headers = fn (): array => $this->ownerHeaders();
         DB::table('crm_contact_tags')->insert(['contact_id' => $this->secondContactId, 'tag_id' => $this->tagId]);
 
         $this->crm('GET', 'contacts?sort_by=email&sort_direction=asc', [], $headers())
@@ -505,7 +505,7 @@ class CrmHttpTest extends TestCase
 
     public function test_segments_can_be_created_listed_updated_and_deleted(): void
     {
-        $headers = fn () => $this->ownerHeaders();
+        $headers = fn (): array => $this->ownerHeaders();
         $definition = ['match' => 'any', 'rules' => [['field' => 'orders_count', 'operator' => 'gte', 'value' => '1']]];
 
         $segmentId = $this->crm('POST', 'segments', ['name' => '  Buyers again ', 'description' => 'Anyone who bought', 'definition' => $definition], $headers())
@@ -611,10 +611,10 @@ class CrmHttpTest extends TestCase
     public function test_the_tag_and_segment_limits_are_enforced(): void
     {
         $now = now();
-        DB::table('crm_tags')->insert(array_map(fn (int $index) => [
+        DB::table('crm_tags')->insert(array_map(fn (int $index): array => [
             'account_id' => $this->accountId, 'organizer_id' => $this->organizerId, 'name' => "Tag $index", 'created_at' => $now, 'updated_at' => $now,
         ], range(1, UpsertTagHandler::MAX_TAGS_PER_ORGANIZER - 1)));
-        DB::table('crm_segments')->insert(array_map(fn (int $index) => [
+        DB::table('crm_segments')->insert(array_map(fn (int $index): array => [
             'account_id' => $this->accountId, 'organizer_id' => $this->organizerId, 'name' => "Segment $index", 'definition' => '{"match":"all","rules":[]}', 'created_at' => $now, 'updated_at' => $now,
         ], range(1, UpsertSegmentHandler::MAX_SEGMENTS_PER_ORGANIZER - 1)));
 
@@ -713,7 +713,7 @@ class CrmHttpTest extends TestCase
     {
         Bus::fake();
         $this->setFeatureFlagOverride($this->accountId, FeatureFlag::CRM, false);
-        $headers = fn () => $this->ownerHeaders();
+        $headers = fn (): array => $this->ownerHeaders();
         $removals = ['POST crm/contacts/{contact_id}/unsubscribe', 'POST crm/campaigns/{campaign_id}/cancel', 'POST crm/campaigns/{campaign_id}/end-early-access', 'POST crm/contacts/bulk/unsubscribe', 'POST crm/contacts/bulk/delete', 'POST crm/automations/{automation_id}/disable'];
         $before = $this->crmState();
 

@@ -44,7 +44,7 @@ class DeleteSsoIdentityHandler
         $usableProviders = array_keys($this->providerRegistry->all());
         $remaining = $this->userIdentityRepository
             ->findWhere(['user_id' => $user->getId()])
-            ->filter(fn (UserIdentityDomainObject $other) => $other->getId() !== $identity->getId()
+            ->filter(fn (UserIdentityDomainObject $other): bool => $other->getId() !== $identity->getId()
                 && $this->canSignInWith($other, $usableProviders))
             ->count();
 

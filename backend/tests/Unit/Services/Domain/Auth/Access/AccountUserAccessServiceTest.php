@@ -182,7 +182,7 @@ class AccountUserAccessServiceTest extends TestCase
 
         $this->assertTrue($this->service->isWithheldFromCurrentUser(Permission::VIEW_FINANCIALS));
         $this->assertFalse($this->service->withoutMemberRestrictions(
-            fn () => $this->service->isWithheldFromCurrentUser(Permission::VIEW_FINANCIALS),
+            fn (): bool => $this->service->isWithheldFromCurrentUser(Permission::VIEW_FINANCIALS),
         ));
         $this->assertTrue($this->service->isWithheldFromCurrentUser(Permission::VIEW_FINANCIALS));
     }

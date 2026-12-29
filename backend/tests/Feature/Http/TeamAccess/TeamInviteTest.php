@@ -122,7 +122,7 @@ class TeamInviteTest extends TestCase
             'role' => Role::ORGANIZER->value,
             'access_scope' => 'RESTRICTED',
             'organizer_ids' => array_fill(0, 20000, 'x'),
-            'permissions' => array_fill_keys(array_map(fn ($i) => "P$i", range(1, 20000)), 'x'),
+            'permissions' => array_fill_keys(array_map(fn ($i): string => "P$i", range(1, 20000)), 'x'),
         ], $this->ownerHeaders())
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['organizer_ids', 'permissions']);

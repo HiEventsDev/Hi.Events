@@ -100,7 +100,7 @@ class RecurrenceRuleExclusionServiceTest extends TestCase
         $this->eventRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->with(1, Mockery::on(fn ($attrs) => $attrs[EventDomainObjectAbstract::RECURRENCE_RULE]['excluded_occurrences']
+            ->with(1, Mockery::on(fn ($attrs): bool => $attrs[EventDomainObjectAbstract::RECURRENCE_RULE]['excluded_occurrences']
                 === ['2026-06-15 10:00', '2026-07-20 14:00']));
 
         $this->service->addExclusions(1, ['2026-07-20 14:00:00']);
@@ -121,7 +121,7 @@ class RecurrenceRuleExclusionServiceTest extends TestCase
         $this->eventRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->with(1, Mockery::on(fn ($attrs) => $attrs[EventDomainObjectAbstract::RECURRENCE_RULE]['excluded_occurrences']
+            ->with(1, Mockery::on(fn ($attrs): bool => $attrs[EventDomainObjectAbstract::RECURRENCE_RULE]['excluded_occurrences']
                 === ['2026-08-01 09:00']));
 
         $this->service->addExclusions(1, ['2026-08-01 09:00:00']);
@@ -142,7 +142,7 @@ class RecurrenceRuleExclusionServiceTest extends TestCase
         $this->eventRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->with(1, Mockery::on(fn ($attrs) => $attrs[EventDomainObjectAbstract::RECURRENCE_RULE]['excluded_occurrences']
+            ->with(1, Mockery::on(fn ($attrs): bool => $attrs[EventDomainObjectAbstract::RECURRENCE_RULE]['excluded_occurrences']
                 === ['2026-06-15 10:00']));
 
         $this->service->addExclusions(1, ['2026-06-15 10:00:00', '2026-06-15 10:00:00']);

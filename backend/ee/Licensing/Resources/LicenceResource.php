@@ -20,7 +20,7 @@ class LicenceResource extends JsonResource
             /** @var 'ACTIVE'|'GRACE'|'LAPSED'|'NONE'|'DEV' */
             'status' => $this->status->value,
             /** @var string[] */
-            'features' => array_map(static fn (LicensedFeature $feature) => $feature->value, $this->features),
+            'features' => array_map(static fn (LicensedFeature $feature): string => $feature->value, $this->features),
             'lid' => $this->licence?->lid,
             'customer' => $this->licence?->customer,
             'plan' => $this->licence?->plan->value,

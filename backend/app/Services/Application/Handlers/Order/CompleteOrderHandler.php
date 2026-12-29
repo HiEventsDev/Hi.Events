@@ -182,12 +182,12 @@ class CompleteOrderHandler
             : collect();
         $orderHasSeatClaims = $unassignedSeatClaims->isNotEmpty();
         $unseatedRemainingByItem = $order->getOrderItems()
-            ->mapWithKeys(fn (OrderItemDomainObject $item) => [$item->getId() => $item->getQuantity()
-                - $unassignedSeatClaims->filter(fn (SeatClaimDomainObject $claim) => $claim->getOrderItemId() === $item->getId())->count()]);
+            ->mapWithKeys(fn (OrderItemDomainObject $item): array => [$item->getId() => $item->getQuantity()
+                - $unassignedSeatClaims->filter(fn (SeatClaimDomainObject $claim): bool => $claim->getOrderItemId() === $item->getId())->count()]);
 
         foreach ($orderProducts as $attendee) {
             $productId = $productsPrices->first(
-                fn (ProductPriceDomainObject $productPrice) => $productPrice->getId() === $attendee->product_price_id)
+                fn (ProductPriceDomainObject $productPrice): bool => $productPrice->getId() === $attendee->product_price_id)
                 ->getProductId();
             $productType = $this->getProductTypeFromPriceId($attendee->product_price_id, $order->getOrderItems());
 
@@ -203,7 +203,7 @@ class CompleteOrderHandler
             $seatClaim = $this->takeSeatClaim($unassignedSeatClaims, $attendee);
             $orderItem = $seatClaim === null
                 ? $this->takeUnseatedOrderItem($order, $unseatedRemainingByItem, $attendee->product_price_id)
-                : $order->getOrderItems()->first(fn (OrderItemDomainObject $item) => $item->getId() === $seatClaim->getOrderItemId());
+                : $order->getOrderItems()->first(fn (OrderItemDomainObject $item): bool => $item->getId() === $seatClaim->getOrderItemId());
 
             if ($orderItem === null) {
                 throw new ResourceConflictException(__('The selected seats do not match the tickets in this order'));
@@ -265,7 +265,7 @@ class CompleteOrderHandler
     private function takeSeatClaim(Collection $unassignedSeatClaims, CompleteOrderProductDataDTO $attendee): ?SeatClaimDomainObject
     {
         $key = $unassignedSeatClaims->search(
-            fn (SeatClaimDomainObject $claim) => $claim->getProductPriceId() === $attendee->product_price_id
+            fn (SeatClaimDomainObject $claim): bool => $claim->getProductPriceId() === $attendee->product_price_id
                 && ($attendee->seat_uid === null || $claim->getSeatUid() === $attendee->seat_uid)
         );
 
@@ -286,7 +286,7 @@ class CompleteOrderHandler
     private function takeUnseatedOrderItem(OrderDomainObject $order, Collection $unseatedRemainingByItem, int $productPriceId): ?OrderItemDomainObject
     {
         $orderItem = $order->getOrderItems()->first(
-            fn (OrderItemDomainObject $item) => $item->getProductPriceId() === $productPriceId
+            fn (OrderItemDomainObject $item): bool => $item->getProductPriceId() === $productPriceId
                 && $unseatedRemainingByItem->get($item->getId(), 0) > 0
         );
 
@@ -346,11 +346,11 @@ class CompleteOrderHandler
             }
 
             $productId = $productPrices->first(
-                fn (ProductPriceDomainObject $productPrice) => $productPrice->getId() === $productRequestData->product_price_id
+                fn (ProductPriceDomainObject $productPrice): bool => $productPrice->getId() === $productRequestData->product_price_id
             )->getProductId();
 
             $insertedAttendee = $newAttendees->first(
-                fn (AttendeeDomainObject $attendee) => $attendee->getShortId() === $createdAttendee->shortId,
+                fn (AttendeeDomainObject $attendee): bool => $attendee->getShortId() === $createdAttendee->shortId,
             );
 
             $attendeeAnswers = $this->answersByQuestionId($productRequestData->questions);
@@ -386,7 +386,7 @@ class CompleteOrderHandler
     {
         return $this->questionVisibilityService->answersByQuestionId(
             ($questions ?? collect())
-                ->map(fn (OrderQuestionsDTO $question) => [
+                ->map(fn (OrderQuestionsDTO $question): array => [
                     'question_id' => $question->question_id,
                     'response' => $question->response,
                 ])
@@ -501,9 +501,9 @@ class CompleteOrderHandler
     private function validateProductPriceIdsMatchOrder(OrderDomainObject $order, Collection $productsPrices): void
     {
         $orderProductPriceIds = $order->getOrderItems()
-            ?->map(fn (OrderItemDomainObject $orderItem) => $orderItem->getProductPriceId())->toArray();
+            ?->map(fn (OrderItemDomainObject $orderItem): int => $orderItem->getProductPriceId())->toArray();
 
-        $productsPricesIds = $productsPrices->map(fn (ProductPriceDomainObject $productPrice) => $productPrice->getId());
+        $productsPricesIds = $productsPrices->map(fn (ProductPriceDomainObject $productPrice): int => $productPrice->getId());
 
         if ($productsPricesIds->diff($orderProductPriceIds)->isNotEmpty()) {
             throw new ResourceConflictException(__('There is an unexpected product price ID in the order'));
@@ -518,17 +518,17 @@ class CompleteOrderHandler
         $orderItems = $order->getOrderItems() ?? collect();
 
         $orderTicketCountsByPriceId = $orderItems
-            ->filter(fn (OrderItemDomainObject $orderItem) => $orderItem->getProductType() === ProductType::TICKET->name)
-            ->groupBy(fn (OrderItemDomainObject $orderItem) => $orderItem->getProductPriceId())
-            ->map(fn (Collection $items) => $items->sum(fn (OrderItemDomainObject $item) => $item->getQuantity()));
+            ->filter(fn (OrderItemDomainObject $orderItem): bool => $orderItem->getProductType() === ProductType::TICKET->name)
+            ->groupBy(fn (OrderItemDomainObject $orderItem): int => $orderItem->getProductPriceId())
+            ->map(fn (Collection $items) => $items->sum(fn (OrderItemDomainObject $item): int => $item->getQuantity()));
 
         $attendeeTicketCountsByPriceId = $attendees
             ->filter(
-                fn (CompleteOrderProductDataDTO $attendee) => $this->getProductTypeFromPriceId(
+                fn (CompleteOrderProductDataDTO $attendee): bool => $this->getProductTypeFromPriceId(
                     $attendee->product_price_id,
                     $orderItems
                 ) === ProductType::TICKET->name)
-            ->countBy(fn (CompleteOrderProductDataDTO $attendee) => $attendee->product_price_id);
+            ->countBy(fn (CompleteOrderProductDataDTO $attendee): int => $attendee->product_price_id);
 
         foreach ($orderTicketCountsByPriceId as $priceId => $expectedCount) {
             if (($attendeeTicketCountsByPriceId[$priceId] ?? 0) !== $expectedCount) {
@@ -541,7 +541,7 @@ class CompleteOrderHandler
 
     private function getProductTypeFromPriceId(int $priceId, Collection $orderItems): string
     {
-        return $orderItems->first(fn (OrderItemDomainObject $orderItem) => $orderItem->getProductPriceId() === $priceId)
+        return $orderItems->first(fn (OrderItemDomainObject $orderItem): bool => $orderItem->getProductPriceId() === $priceId)
             ->getProductType();
     }
 }

@@ -74,7 +74,7 @@ class AccountAnonymizationService
         $this->deleteImageFiles($context->imageFiles);
 
         $manifest = $results
-            ->map(fn (EntityAnonymizationResult $result) => $result->toArray())
+            ->map(fn (EntityAnonymizationResult $result): array => $result->toArray())
             ->all();
 
         $this->logger->info('Account anonymized', [

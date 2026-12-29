@@ -23,20 +23,20 @@ class SsoExchangeResource extends JsonResource
             'status' => $this->status->value,
             'provider_name' => $this->providerName,
             'return_path' => $this->returnPath,
-            $this->mergeWhen($this->status === SsoExchangeStatus::AUTHENTICATED, fn () => [
+            $this->mergeWhen($this->status === SsoExchangeStatus::AUTHENTICATED, fn (): array => [
                 'token' => $loginResponse?->token,
                 'user' => new UserResource($loginResponse?->user),
             ]),
-            $this->mergeWhen(in_array($this->status, [SsoExchangeStatus::AUTHENTICATED, SsoExchangeStatus::CHOOSE_ACCOUNT], true), fn () => [
+            $this->mergeWhen(in_array($this->status, [SsoExchangeStatus::AUTHENTICATED, SsoExchangeStatus::CHOOSE_ACCOUNT], true), fn (): array => [
                 'accounts' => AccountResource::collection($loginResponse?->accounts ?? collect()),
             ]),
-            $this->mergeWhen($this->status === SsoExchangeStatus::TWO_FACTOR_REQUIRED, fn () => [
+            $this->mergeWhen($this->status === SsoExchangeStatus::TWO_FACTOR_REQUIRED, fn (): array => [
                 'two_factor_challenge_token' => $loginResponse?->twoFactorChallengeToken,
             ]),
-            $this->mergeWhen($this->status === SsoExchangeStatus::CHOOSE_ACCOUNT, fn () => [
+            $this->mergeWhen($this->status === SsoExchangeStatus::CHOOSE_ACCOUNT, fn (): array => [
                 'login_ticket' => $this->loginTicket,
             ]),
-            $this->mergeWhen($this->status === SsoExchangeStatus::SIGNUP_REQUIRED, fn () => [
+            $this->mergeWhen($this->status === SsoExchangeStatus::SIGNUP_REQUIRED, fn (): array => [
                 'signup' => [
                     'ticket' => $this->signupTicket,
                     'email' => $this->email,
@@ -45,10 +45,10 @@ class SsoExchangeResource extends JsonResource
                     'last_name' => $this->lastName,
                 ],
             ]),
-            $this->mergeWhen($this->status === SsoExchangeStatus::REAUTHENTICATED, fn () => [
+            $this->mergeWhen($this->status === SsoExchangeStatus::REAUTHENTICATED, fn (): array => [
                 'reauth_proof' => $this->reauthProof,
             ]),
-            $this->mergeWhen($this->status === SsoExchangeStatus::TESTED, fn () => [
+            $this->mergeWhen($this->status === SsoExchangeStatus::TESTED, fn (): array => [
                 'test' => $this->testResult,
             ]),
         ];

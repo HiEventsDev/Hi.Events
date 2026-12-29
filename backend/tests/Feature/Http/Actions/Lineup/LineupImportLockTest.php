@@ -37,7 +37,7 @@ class LineupImportLockTest extends TestCase
 
         $eventRowLocks = array_filter(
             $queries,
-            static fn (string $sql) => preg_match('/from "events".*\bfor (update|no key update|share)\b/is', $sql) === 1,
+            static fn (string $sql): bool => preg_match('/from "events".*\bfor (update|no key update|share)\b/is', $sql) === 1,
         );
         $this->assertSame([], array_values($eventRowLocks));
 

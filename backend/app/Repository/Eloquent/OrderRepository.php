@@ -93,7 +93,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
     {
         $productIds = array_values(array_filter(
             array_map('intval', explode(',', $value)),
-            static fn (int $productId) => $productId > 0,
+            static fn (int $productId): bool => $productId > 0,
         ));
 
         $this->model = $this->model->where(static function (Builder $builder) use ($productIds) {
@@ -386,7 +386,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
             array_merge($boxOfficeIds, [OrderStatus::COMPLETED->name]),
         );
 
-        return collect($rows)->map(static fn ($row) => new BoxOfficeSalesCountDTO(
+        return collect($rows)->map(static fn ($row): BoxOfficeSalesCountDTO => new BoxOfficeSalesCountDTO(
             boxOfficeId: (int) $row->box_office_id,
             salesCount: (int) $row->sales_count,
             grossSales: (float) $row->gross_sales,
@@ -420,7 +420,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
             ],
         );
 
-        return collect($rows)->map(static fn ($row) => new SalesByCurrencyDTO(
+        return collect($rows)->map(static fn ($row): SalesByCurrencyDTO => new SalesByCurrencyDTO(
             currency: (string) $row->currency,
             amount: (float) $row->net_sales,
         ));
@@ -465,7 +465,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
             $bindings,
         );
 
-        return collect($rows)->map(static fn ($row) => new BoxOfficeSummaryRowDTO(
+        return collect($rows)->map(static fn ($row): BoxOfficeSummaryRowDTO => new BoxOfficeSummaryRowDTO(
             tender: (string) $row->tender,
             operatorName: (string) $row->operator_name,
             day: (string) $row->day,

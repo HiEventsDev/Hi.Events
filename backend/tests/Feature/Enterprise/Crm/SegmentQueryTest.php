@@ -335,7 +335,7 @@ class SegmentQueryTest extends TestCase
 
         $this->assertSame(self::FLAKY, collect($sorted->items())->first()->getEmail());
         $this->assertSame(3, $sorted->total());
-        $this->assertSame([self::FLAKY], collect($searched->items())->map(static fn (CrmContactDomainObject $contact) => $contact->getEmail())->all());
+        $this->assertSame([self::FLAKY], collect($searched->items())->map(static fn (CrmContactDomainObject $contact): string => $contact->getEmail())->all());
         $this->assertSame(0, $wildcard->total());
     }
 
@@ -459,6 +459,6 @@ class SegmentQueryTest extends TestCase
             $segment,
         );
 
-        return collect($contacts->items())->map(static fn (CrmContactDomainObject $contact) => $contact->getEmail())->all();
+        return collect($contacts->items())->map(static fn (CrmContactDomainObject $contact): string => $contact->getEmail())->all();
     }
 }

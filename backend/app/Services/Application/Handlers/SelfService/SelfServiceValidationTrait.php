@@ -75,10 +75,10 @@ trait SelfServiceValidationTrait
             ]))
             ->findById($order->getId())
             ->getOrderItems()
-            ?->map(fn (OrderItemDomainObject $item) => $item->getEventOccurrence())
+            ?->map(fn (OrderItemDomainObject $item): ?EventOccurrenceDomainObject => $item->getEventOccurrence())
             ->filter();
 
-        if ($dates?->isNotEmpty() && $dates->every(fn (EventOccurrenceDomainObject $date) => $date->isCancelled())) {
+        if ($dates?->isNotEmpty() && $dates->every(fn (EventOccurrenceDomainObject $date): bool => $date->isCancelled())) {
             throw new ResourceConflictException(__('This event date has been cancelled'));
         }
     }

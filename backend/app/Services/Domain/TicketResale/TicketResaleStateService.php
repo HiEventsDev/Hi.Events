@@ -36,12 +36,12 @@ class TicketResaleStateService
         }
 
         $states = $this->statesFor(
-            $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->values()->all(),
+            $attendees->map(fn (AttendeeDomainObject $attendee): int => $attendee->getId())->values()->all(),
             $event,
             $viewerHoldsOrderLink,
         );
 
-        $attendees->each(fn (AttendeeDomainObject $attendee) => $attendee->setResaleState($states->get($attendee->getId())));
+        $attendees->each(fn (AttendeeDomainObject $attendee): AttendeeDomainObject => $attendee->setResaleState($states->get($attendee->getId())));
     }
 
     /**
@@ -56,9 +56,9 @@ class TicketResaleStateService
         $listingsByAttendee = $this->listingRepository
             ->findWhereIn(
                 TicketResaleListingDomainObjectAbstract::ATTENDEE_ID,
-                $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->values()->all(),
+                $attendees->map(fn (AttendeeDomainObject $attendee): int => $attendee->getId())->values()->all(),
             )
-            ->groupBy(fn (TicketResaleListingDomainObject $listing) => $listing->getAttendeeId());
+            ->groupBy(fn (TicketResaleListingDomainObject $listing): int => $listing->getAttendeeId());
 
         $effectiveListings = $this->listingRepository->findEffectiveForAttendees(
             $listingsByAttendee
@@ -74,9 +74,9 @@ class TicketResaleStateService
         $replacementOrders = $this->orderRepository
             ->findWhereIn(
                 OrderDomainObjectAbstract::ID,
-                $soldListings->map(fn (TicketResaleListingDomainObject $listing) => $listing->getSoldOrderId())->filter()->values()->all(),
+                $soldListings->map(fn (TicketResaleListingDomainObject $listing): ?int => $listing->getSoldOrderId())->filter()->values()->all(),
             )
-            ->keyBy(fn (OrderDomainObject $order) => $order->getId());
+            ->keyBy(fn (OrderDomainObject $order): int => $order->getId());
 
         $attendees->each(function (AttendeeDomainObject $attendee) use ($effectiveListings, $soldListings, $replacementOrders): void {
             $soldListing = $soldListings->get($attendee->getId());
@@ -109,7 +109,7 @@ class TicketResaleStateService
     {
         $listingsByAttendee = $this->listingRepository
             ->findWhereIn(TicketResaleListingDomainObjectAbstract::ATTENDEE_ID, $attendeeIds)
-            ->groupBy(fn (TicketResaleListingDomainObject $listing) => $listing->getAttendeeId());
+            ->groupBy(fn (TicketResaleListingDomainObject $listing): int => $listing->getAttendeeId());
 
         $effectiveListings = $this->listingRepository->findEffectiveForAttendees(
             $listingsByAttendee
@@ -145,7 +145,7 @@ class TicketResaleStateService
 
     private function hasStatus(TicketResaleListingStatus $status): callable
     {
-        return fn (TicketResaleListingDomainObject $listing) => $listing->getStatus() === $status->name;
+        return fn (TicketResaleListingDomainObject $listing): bool => $listing->getStatus() === $status->name;
     }
 
     private function heldUntil(TicketResaleListingDomainObject $listing): ?string

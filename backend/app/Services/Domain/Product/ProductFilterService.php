@@ -64,10 +64,10 @@ class ProductFilterService
         }
 
         $products = $productsCategories
-            ->flatMap(fn (ProductCategoryDomainObject $category) => $category->getProducts());
+            ->flatMap(fn (ProductCategoryDomainObject $category): ?Collection => $category->getProducts());
 
         $filteredCategories = $hideHiddenCategories
-            ? $productsCategories->reject(fn (ProductCategoryDomainObject $category) => $category->getIsHidden())
+            ? $productsCategories->reject(fn (ProductCategoryDomainObject $category): bool => $category->getIsHidden())
             : $productsCategories;
 
         if ($products->isEmpty()) {
@@ -86,7 +86,7 @@ class ProductFilterService
         return $filteredCategories
             ->each(fn (ProductCategoryDomainObject $category) => $category->setProducts(
                 $filteredProducts->where(
-                    static fn (ProductDomainObject $product) => $product->getProductCategoryId() === $category->getId()
+                    static fn (ProductDomainObject $product): bool => $product->getProductCategoryId() === $category->getId()
                 )
             ));
     }
@@ -123,8 +123,8 @@ class ProductFilterService
             );
 
         $filteredProducts = $products
-            ->map(fn (ProductDomainObject $product) => $this->processProduct($product, $productQuantities->productQuantities, $promoCode, $eventOccurrenceId))
-            ->reject(fn (ProductDomainObject $product) => $this->filterProduct($product, $promoCode, $hideSoldOutProducts))
+            ->map(fn (ProductDomainObject $product): ProductDomainObject => $this->processProduct($product, $productQuantities->productQuantities, $promoCode, $eventOccurrenceId))
+            ->reject(fn (ProductDomainObject $product): bool => $this->filterProduct($product, $promoCode, $hideSoldOutProducts))
             ->each(fn (ProductDomainObject $product) => $this->processProductPrices($product, $hideSoldOutProducts));
 
         if ($eventOccurrenceId !== null) {
@@ -236,12 +236,12 @@ class ProductFilterService
         });
 
         $ownQuantities = $productQuantities
-            ->filter(fn (AvailableProductQuantitiesDTO $quantity) => $quantity->product_id === $product->getId());
+            ->filter(fn (AvailableProductQuantitiesDTO $quantity): bool => $quantity->product_id === $product->getId());
 
         $productTotal = $ownQuantities
-            ->flatMap(fn (AvailableProductQuantitiesDTO $quantity) => array_merge(
+            ->flatMap(fn (AvailableProductQuantitiesDTO $quantity): array => array_merge(
                 ($quantity->capacities ?? collect())
-                    ->map(fn (CapacityAssignmentDomainObject $capacity) => $capacity->getAvailableCapacity())
+                    ->map(fn (CapacityAssignmentDomainObject $capacity): int => $capacity->getAvailableCapacity())
                     ->all(),
                 $quantity->seats_available === null ? [] : [$quantity->seats_available],
             ))
@@ -327,14 +327,14 @@ class ProductFilterService
     {
         $links = $this->seatedProductLookup
             ->linksForEvent($product->getEventId())
-            ->filter(fn (EventSeatMapBandProductDomainObject $link) => $link->getProductId() === $product->getId());
+            ->filter(fn (EventSeatMapBandProductDomainObject $link): bool => $link->getProductId() === $product->getId());
 
         if ($links->isEmpty()) {
             return;
         }
 
-        $product->getProductPrices()?->each(fn (ProductPriceDomainObject $price) => $price->setBandPrices(
-            $links->mapWithKeys(fn (EventSeatMapBandProductDomainObject $link) => [
+        $product->getProductPrices()?->each(fn (ProductPriceDomainObject $price): ProductPriceDomainObject => $price->setBandPrices(
+            $links->mapWithKeys(fn (EventSeatMapBandProductDomainObject $link): array => [
                 $link->getBandKey() => $this->priceIncludingTaxesAndFees(
                     $product,
                     $this->productPriceService->getPrice(
@@ -380,7 +380,7 @@ class ProductFilterService
         $existingTaxesAndFees = $product->getTaxAndFees() ?? collect();
 
         $hasPlatformFee = $existingTaxesAndFees->contains(
-            fn (TaxAndFeesDomainObject $fee) => $fee->getId() === OrderPlatformFeePassThroughService::PLATFORM_FEE_ID
+            fn (TaxAndFeesDomainObject $fee): bool => $fee->getId() === OrderPlatformFeePassThroughService::PLATFORM_FEE_ID
         );
 
         if (! $hasPlatformFee) {
@@ -441,7 +441,7 @@ class ProductFilterService
         $product->setProductPrices(
             $product->getProductPrices()
                 ?->each(fn (ProductPriceDomainObject $price) => $this->processProductPrice($product, $price))
-                ->reject(fn (ProductPriceDomainObject $price) => $this->filterProductPrice($product, $price, $hideSoldOutProducts))
+                ->reject(fn (ProductPriceDomainObject $price): bool => $this->filterProductPrice($product, $price, $hideSoldOutProducts))
         );
     }
 

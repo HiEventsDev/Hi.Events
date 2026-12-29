@@ -114,7 +114,7 @@ class OrganizerDomainObject extends Generated\OrganizerDomainObjectAbstract
         }
 
         return $this->stripePlatforms
-            ->filter(fn ($platform) => $platform->getStripeSetupCompletedAt() !== null)
+            ->filter(fn ($platform): bool => $platform->getStripeSetupCompletedAt() !== null)
             ->sortByDesc(fn ($platform) => $platform->getCreatedAt())
             ->first();
     }
@@ -126,7 +126,7 @@ class OrganizerDomainObject extends Generated\OrganizerDomainObjectAbstract
         }
 
         return $this->stripePlatforms
-            ->filter(fn ($platform) => $platform->getStripeConnectPlatform() === $platformType?->value)
+            ->filter(fn ($platform): bool => $platform->getStripeConnectPlatform() === $platformType?->value)
             ->first();
     }
 

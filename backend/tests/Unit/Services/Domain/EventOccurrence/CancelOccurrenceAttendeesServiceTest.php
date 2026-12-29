@@ -137,7 +137,7 @@ class CancelOccurrenceAttendeesServiceTest extends TestCase
         $this->domainEventDispatcherService
             ->shouldReceive('dispatch')
             ->times(3)
-            ->with(Mockery::on(fn (AttendeeEvent $e) => $e->type === DomainEventType::ATTENDEE_CANCELLED
+            ->with(Mockery::on(fn (AttendeeEvent $e): bool => $e->type === DomainEventType::ATTENDEE_CANCELLED
                 && in_array($e->attendeeId, [101, 102, 103], true)));
 
         $this->seatClaimService
@@ -157,11 +157,11 @@ class CancelOccurrenceAttendeesServiceTest extends TestCase
 
         Event::assertDispatched(
             CapacityChangedEvent::class,
-            fn (CapacityChangedEvent $e) => $e->productId === 7 && $e->direction === CapacityChangeDirection::INCREASED,
+            fn (CapacityChangedEvent $e): bool => $e->productId === 7 && $e->direction === CapacityChangeDirection::INCREASED,
         );
         Event::assertDispatched(
             CapacityChangedEvent::class,
-            fn (CapacityChangedEvent $e) => $e->productId === 8 && $e->direction === CapacityChangeDirection::INCREASED,
+            fn (CapacityChangedEvent $e): bool => $e->productId === 8 && $e->direction === CapacityChangeDirection::INCREASED,
         );
     }
 
@@ -345,7 +345,7 @@ class CancelOccurrenceAttendeesServiceTest extends TestCase
             ->once()
             ->with(
                 'Failed to decrement attendee statistics during occurrence cancellation',
-                Mockery::on(fn (array $ctx) => ($ctx['order_id'] ?? null) === 5000),
+                Mockery::on(fn (array $ctx): bool => ($ctx['order_id'] ?? null) === 5000),
             );
 
         $this->service->cancelForOccurrence(1, 10);

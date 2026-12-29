@@ -36,7 +36,7 @@ class ClearBounceHandler
 
             $contact = $this->contactRepository->findFirstWhere(['id' => $dto->contact_id, 'organizer_id' => $dto->organizer_id]);
             $email = $contact === null ? null : $this->contactRepository->findEmails($contact->getId())
-                ->first(static fn (object $row) => (int) $row->id === $dto->contact_email_id);
+                ->first(static fn (object $row): bool => (int) $row->id === $dto->contact_email_id);
 
             if ($email === null) {
                 throw new ResourceNotFoundException(__('Email address not found'));

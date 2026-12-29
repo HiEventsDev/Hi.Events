@@ -35,9 +35,9 @@ class TwoFactorRequirementService
                 'user_id' => $userId,
                 'status' => UserStatus::ACTIVE->name,
             ])
-            ->map(fn (AccountUserDomainObject $accountUser) => $accountUser->getAccount())
-            ->filter(fn (?AccountDomainObject $account) => $account?->getRequireTwoFactorAuthentication() === true)
-            ->map(fn (AccountDomainObject $account) => $account->getName())
+            ->map(fn (AccountUserDomainObject $accountUser): ?AccountDomainObject => $accountUser->getAccount())
+            ->filter(fn (?AccountDomainObject $account): bool => $account?->getRequireTwoFactorAuthentication() === true)
+            ->map(fn (AccountDomainObject $account): string => $account->getName())
             ->values();
     }
 }

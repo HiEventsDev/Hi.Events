@@ -177,9 +177,9 @@ class EventStatisticsRefundService
     private function updateOccurrenceStatisticsForRefund(array $itemsByOccurrence, float $refundProportion): void
     {
         foreach ($itemsByOccurrence as $occurrenceId => $items) {
-            $occurrenceGross = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalGross() ?? 0, $items));
-            $occurrenceTax = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalTax() ?? 0, $items));
-            $occurrenceFee = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalServiceFee() ?? 0, $items));
+            $occurrenceGross = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalGross() ?? 0, $items));
+            $occurrenceTax = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalTax() ?? 0, $items));
+            $occurrenceFee = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalServiceFee() ?? 0, $items));
 
             $grossDelta = $this->formatDelta($occurrenceGross * $refundProportion);
             $taxDelta = $this->formatDelta($occurrenceTax * $refundProportion);
@@ -206,9 +206,9 @@ class EventStatisticsRefundService
     private function updateOccurrenceDailyStatisticsForRefund(int $eventId, array $itemsByOccurrence, float $refundProportion, string $refundDate): void
     {
         foreach ($itemsByOccurrence as $occurrenceId => $items) {
-            $occurrenceGross = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalGross() ?? 0, $items));
-            $occurrenceTax = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalTax() ?? 0, $items));
-            $occurrenceFee = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalServiceFee() ?? 0, $items));
+            $occurrenceGross = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalGross() ?? 0, $items));
+            $occurrenceTax = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalTax() ?? 0, $items));
+            $occurrenceFee = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalServiceFee() ?? 0, $items));
 
             $grossRefund = $occurrenceGross * $refundProportion;
 

@@ -161,7 +161,7 @@ class GetAdminDashboardDataHandlerTest extends TestCase
         $this->createPlatformFee($this->createOrder($eventId, now()->subDays(20), 100.00), now()->subDays(20), gross: 50.00, net: 40.00);
 
         $row = collect($this->handle(AdminDashboardPeriod::LAST_7_DAYS)->top_accounts_by_commission)
-            ->first(fn (array $row) => $row['id'] === $this->accountId && $row['currency'] === self::TEST_CURRENCY);
+            ->first(fn (array $row): bool => $row['id'] === $this->accountId && $row['currency'] === self::TEST_CURRENCY);
 
         $this->assertNotNull($row);
         $this->assertSame(2, $row['orders_count']);

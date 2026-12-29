@@ -37,7 +37,7 @@ class EventLocationResourcePublic extends BaseResource
             ),
             'location' => $this->when(
                 condition: $this->getLocation() !== null,
-                value: fn () => new LocationPublicResource($this->getLocation()),
+                value: fn (): LocationPublicResource => new LocationPublicResource($this->getLocation()),
             ),
         ];
     }

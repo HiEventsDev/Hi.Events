@@ -112,7 +112,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->with($occurrenceId, Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true))
+            ->with($occurrenceId, Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true))
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 
         $this->exclusionService
@@ -146,7 +146,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->with($occurrenceId, Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true))
+            ->with($occurrenceId, Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true))
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 
         $result = $this->handler->handle($occurrenceId, $dto);
@@ -175,7 +175,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->with($occurrenceId, Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true))
+            ->with($occurrenceId, Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true))
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 
         $result = $this->handler->handle($occurrenceId, $dto);
@@ -204,7 +204,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->with($occurrenceId, Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === false))
+            ->with($occurrenceId, Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === false))
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 
         $result = $this->handler->handle($occurrenceId, $dto);
@@ -233,7 +233,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->with($occurrenceId, Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true))
+            ->with($occurrenceId, Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true))
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 
         $result = $this->handler->handle($occurrenceId, $dto);
@@ -267,7 +267,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->with($occurrenceId, Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === false))
+            ->with($occurrenceId, Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === false))
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 
         $result = $this->handler->handle($occurrenceId, $dto);
@@ -303,7 +303,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
             ->once()
             ->with(
                 $occurrenceId,
-                Mockery::on(fn (array $attrs) => ! array_key_exists(EventOccurrenceDomainObjectAbstract::STATUS, $attrs)),
+                Mockery::on(fn (array $attrs): bool => ! array_key_exists(EventOccurrenceDomainObjectAbstract::STATUS, $attrs)),
             )
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 
@@ -339,7 +339,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
             ->once()
             ->with(
                 $occurrenceId,
-                Mockery::on(fn (array $attrs) => ! array_key_exists(EventOccurrenceDomainObjectAbstract::STATUS, $attrs)
+                Mockery::on(fn (array $attrs): bool => ! array_key_exists(EventOccurrenceDomainObjectAbstract::STATUS, $attrs)
                     && $attrs[EventOccurrenceDomainObjectAbstract::CAPACITY] === 50),
             )
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
@@ -376,7 +376,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
             ->once()
             ->with(
                 $occurrenceId,
-                Mockery::on(fn (array $attrs) => ! array_key_exists(EventOccurrenceDomainObjectAbstract::STATUS, $attrs)),
+                Mockery::on(fn (array $attrs): bool => ! array_key_exists(EventOccurrenceDomainObjectAbstract::STATUS, $attrs)),
             )
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 
@@ -434,7 +434,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
             ->once()
             ->with(
                 $occurrenceId,
-                Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID] === 500
+                Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID] === 500
                     && $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true),
             )
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
@@ -496,7 +496,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
             ->once()
             ->with(
                 $occurrenceId,
-                Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID] === $existingEventLocationId),
+                Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID] === $existingEventLocationId),
             )
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 
@@ -535,7 +535,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
             ->once()
             ->with(
                 $occurrenceId,
-                Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID] === null
+                Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID] === null
                     && $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true),
             )
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
@@ -577,7 +577,7 @@ class UpdateEventOccurrenceHandlerTest extends TestCase
             ->once()
             ->with(
                 $occurrenceId,
-                Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID] === null),
+                Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID] === null),
             )
             ->andReturn(Mockery::mock(EventOccurrenceDomainObject::class));
 

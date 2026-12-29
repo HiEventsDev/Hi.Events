@@ -400,7 +400,7 @@ class SeatClaimServiceTest extends TestCase
 
         $this->expectException(SeatSelectionInvalidException::class);
 
-        $this->service->claimForOrder($order, collect([self::SEAT, 'e3.0.0'])->map(fn (string $seatUid) => new SeatSelectionDTO(
+        $this->service->claimForOrder($order, collect([self::SEAT, 'e3.0.0'])->map(fn (string $seatUid): SeatSelectionDTO => new SeatSelectionDTO(
             seat_uid: $seatUid,
             event_occurrence_id: $this->occurrenceId,
             product_id: $this->productId,
@@ -411,7 +411,7 @@ class SeatClaimServiceTest extends TestCase
 
     private function claim(OrderDomainObject $order, array $seatUids, ?int $occurrenceId = null, bool $enforceSelectionRules = false): void
     {
-        $this->service->claimForOrder($order, collect($seatUids)->map(fn (string $seatUid) => new SeatSelectionDTO(
+        $this->service->claimForOrder($order, collect($seatUids)->map(fn (string $seatUid): SeatSelectionDTO => new SeatSelectionDTO(
             seat_uid: $seatUid,
             event_occurrence_id: $occurrenceId ?? $this->occurrenceId,
             product_id: $this->productId,

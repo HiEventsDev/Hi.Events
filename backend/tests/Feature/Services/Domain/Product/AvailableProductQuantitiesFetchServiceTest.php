@@ -490,7 +490,7 @@ class AvailableProductQuantitiesFetchServiceTest extends TestCase
         return $this->service
             ->getAvailableProductQuantities($this->eventId, ignoreCache: true, eventOccurrenceId: $occurrenceId)
             ->productQuantities
-            ->first(fn (AvailableProductQuantitiesDTO $dto) => $dto->price_id === $priceId);
+            ->first(fn (AvailableProductQuantitiesDTO $dto): bool => $dto->price_id === $priceId);
     }
 
     private function availableFor(int $priceId, ?int $occurrenceId): int

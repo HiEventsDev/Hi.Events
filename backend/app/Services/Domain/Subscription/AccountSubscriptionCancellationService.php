@@ -38,7 +38,7 @@ class AccountSubscriptionCancellationService
         $stripeClient = $this->stripeClientFactory->createForBilling();
         $renewing = array_filter(
             $this->openSubscriptions($stripeClient, $accountSubscription),
-            fn (Subscription $subscription) => ! $subscription->cancel_at_period_end,
+            fn (Subscription $subscription): bool => ! $subscription->cancel_at_period_end,
         );
 
         foreach ($renewing as $subscription) {

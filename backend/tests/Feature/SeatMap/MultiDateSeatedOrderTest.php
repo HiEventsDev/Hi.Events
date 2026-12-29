@@ -58,8 +58,8 @@ class MultiDateSeatedOrderTest extends TestCase
 
         $layout = $this->seatMapFixture('club');
         $layout['areas'][0]['elements'] = collect($layout['areas'][0]['elements'])
-            ->filter(fn (array $element) => $element['id'] === self::ZONE)
-            ->map(fn (array $element) => [...$element, 'capacity' => 3])
+            ->filter(fn (array $element): bool => $element['id'] === self::ZONE)
+            ->map(fn (array $element): array => [...$element, 'capacity' => 3])
             ->values()
             ->all();
         $this->insertEventSeatMap($layout, ['b_premium' => [$this->productId]]);
@@ -81,7 +81,7 @@ class MultiDateSeatedOrderTest extends TestCase
     private function createOrder(array $quantityByDate): int
     {
         return app(CreateOrderHandler::class)->handle($this->eventId, new CreateOrderPublicDTO(
-            products: collect($quantityByDate)->map(fn (int $quantity, int $occurrenceId) => new ProductOrderDetailsDTO(
+            products: collect($quantityByDate)->map(fn (int $quantity, int $occurrenceId): ProductOrderDetailsDTO => new ProductOrderDetailsDTO(
                 product_id: $this->productId,
                 quantities: collect([new OrderProductPriceDTO(
                     quantity: $quantity,

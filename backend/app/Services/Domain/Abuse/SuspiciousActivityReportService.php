@@ -30,7 +30,7 @@ class SuspiciousActivityReportService
     {
         $newFindings = $this->detector
             ->detect()
-            ->reject(fn (SuspiciousActivityFindingDTO $finding) => $this->cache->has($this->reportedKey($finding)))
+            ->reject(fn (SuspiciousActivityFindingDTO $finding): bool => $this->cache->has($this->reportedKey($finding)))
             ->values();
 
         if ($newFindings->isEmpty()) {
@@ -38,10 +38,10 @@ class SuspiciousActivityReportService
         }
 
         $this->logger->warning('Suspicious activity detected', [
-            'findings' => $newFindings->map(fn (SuspiciousActivityFindingDTO $finding) => [
+            'findings' => $newFindings->map(fn (SuspiciousActivityFindingDTO $finding): array => [
                 'type' => $finding->type,
                 'summary' => $finding->summary,
-                'items' => array_map(fn (SuspiciousActivityItemDTO $item) => $item->label, $finding->items),
+                'items' => array_map(fn (SuspiciousActivityItemDTO $item): string => $item->label, $finding->items),
             ])->all(),
         ]);
 

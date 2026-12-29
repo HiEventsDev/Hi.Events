@@ -32,7 +32,7 @@ class GetAccountDeletionStatusAction extends BaseAction
                 'cannot_delete_reason' => $status->cannotDeleteReason,
                 'expected_outcome' => $status->expectedOutcome,
                 'blocking_events' => array_map(
-                    static fn (AccountDeletionBlockingEventDTO $event) => $event->toArray(),
+                    static fn (AccountDeletionBlockingEventDTO $event): array => $event->toArray(),
                     $status->blockingEvents,
                 ),
             ],

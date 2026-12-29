@@ -11,6 +11,7 @@ use HiEvents\DomainObjects\Enums\CrmAutomationTrigger;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Generated\CrmAutomationDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\CrmCampaignDomainObjectAbstract;
+use HiEvents\DomainObjects\Interfaces\DomainObjectInterface;
 use HiEvents\DomainObjects\Status\CrmCampaignStatus;
 use HiEvents\Enterprise\Crm\Exceptions\AutomationNotRunnableException;
 use HiEvents\Enterprise\Crm\Exceptions\CampaignNotSendableException;
@@ -199,7 +200,7 @@ class AutomationRunner
     private function createDraft(array $attributes): ?CrmCampaignDomainObject
     {
         try {
-            return $this->databaseManager->transaction(fn () => $this->campaignRepository->create($attributes));
+            return $this->databaseManager->transaction(fn (): DomainObjectInterface => $this->campaignRepository->create($attributes));
         } catch (UniqueConstraintViolationException) {
             return null;
         }

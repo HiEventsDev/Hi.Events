@@ -4,6 +4,7 @@ namespace HiEvents\Services\Domain\Product;
 
 use HiEvents\DomainObjects\Enums\ProductQuantityAppliesTo;
 use HiEvents\DomainObjects\EventDomainObject;
+use HiEvents\DomainObjects\Interfaces\DomainObjectInterface;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\Helper\DateHelper;
 use HiEvents\Repository\Eloquent\ProductPriceRepository;
@@ -20,7 +21,7 @@ class ProductPriceCreateService
         Collection $prices,
         EventDomainObject $event,
     ): Collection {
-        return new Collection($prices->map(fn (ProductPriceDomainObject $price, int $index) => $this->productPriceRepository->create([
+        return new Collection($prices->map(fn (ProductPriceDomainObject $price, int $index): DomainObjectInterface => $this->productPriceRepository->create([
             'product_id' => $productId,
             'price' => $price->getPrice(),
             'label' => $price->getLabel(),

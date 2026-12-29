@@ -53,7 +53,7 @@ class UpdateMeHandlerTest extends TestCase
         $this->encryptedPayloadService = Mockery::mock(EncryptedPayloadService::class);
 
         $hasher = Mockery::mock(Hasher::class);
-        $hasher->shouldReceive('check')->andReturnUsing(fn (string $value, ?string $hash) => $value === 'secret' && $hash === 'hashed');
+        $hasher->shouldReceive('check')->andReturnUsing(fn (string $value, ?string $hash): bool => $value === 'secret' && $hash === 'hashed');
         $this->ticketService = new SsoTicketService(new Repository(new ArrayStore));
         $this->ssoEnforcementService = Mockery::mock(SsoEnforcementService::class);
         $this->ssoEnforcementService->shouldReceive('assertEmailChangeAllowed')->byDefault();
@@ -81,7 +81,7 @@ class UpdateMeHandlerTest extends TestCase
         $this->arrangeUser(emailVerifiedAt: null);
         $this->userRepository->shouldReceive('findFirstWhere')->andReturnNull();
         $this->userRepository->shouldReceive('updateWhere')->once()->with(
-            Mockery::on(fn (array $attributes) => $attributes['pending_email'] === 'new@example.com'),
+            Mockery::on(fn (array $attributes): bool => $attributes['pending_email'] === 'new@example.com'),
             ['id' => 1],
         );
         $this->encryptedPayloadService
@@ -92,7 +92,7 @@ class UpdateMeHandlerTest extends TestCase
 
         $this->handler->handle($this->dto('new@example.com'));
 
-        Mail::assertQueued(ConfirmEmailChangeMail::class, fn (ConfirmEmailChangeMail $mail) => $mail->hasTo('new@example.com')
+        Mail::assertQueued(ConfirmEmailChangeMail::class, fn (ConfirmEmailChangeMail $mail): bool => $mail->hasTo('new@example.com')
             && ! $mail->hasTo('old@example.com'));
         Mail::assertNotQueued(EmailChangeRequestedMail::class);
     }
@@ -106,7 +106,7 @@ class UpdateMeHandlerTest extends TestCase
 
         $this->handler->handle($this->dto('new@example.com'));
 
-        Mail::assertQueued(EmailChangeRequestedMail::class, fn (EmailChangeRequestedMail $mail) => $mail->hasTo('old@example.com')
+        Mail::assertQueued(EmailChangeRequestedMail::class, fn (EmailChangeRequestedMail $mail): bool => $mail->hasTo('old@example.com')
             && ! $mail->hasTo('new@example.com'));
     }
 
@@ -164,7 +164,7 @@ class UpdateMeHandlerTest extends TestCase
     {
         $this->arrangeUser(emailVerifiedAt: null);
         $this->userRepository->shouldReceive('updateWhere')->once()->with(
-            Mockery::on(fn (array $attributes) => ! array_key_exists('pending_email', $attributes)),
+            Mockery::on(fn (array $attributes): bool => ! array_key_exists('pending_email', $attributes)),
             ['id' => 1],
         );
 
@@ -248,7 +248,7 @@ class UpdateMeHandlerTest extends TestCase
     private function passwordLoginPolicy(): PasswordLoginPolicy
     {
         $policy = Mockery::mock(PasswordLoginPolicy::class);
-        $policy->shouldReceive('canConfirmWithPassword')->andReturnUsing(fn (UserDomainObject $user) => $user->getPassword() !== null);
+        $policy->shouldReceive('canConfirmWithPassword')->andReturnUsing(fn (UserDomainObject $user): bool => $user->getPassword() !== null);
 
         return $policy;
     }

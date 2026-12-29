@@ -96,7 +96,7 @@ class CampaignDeliveryTest extends TestCase
         app(CampaignDispatchService::class)->dispatch($campaignId);
 
         $this->assertSame(['ada@example.com', 'grace@example.com'], $this->recipientEmails($campaignId));
-        $this->assertSame([$this->adaId, $this->graceId], DB::table('crm_campaign_recipients')->where('campaign_id', $campaignId)->orderBy('email')->pluck('contact_id')->map(static fn ($id) => (int) $id)->all());
+        $this->assertSame([$this->adaId, $this->graceId], DB::table('crm_campaign_recipients')->where('campaign_id', $campaignId)->orderBy('email')->pluck('contact_id')->map(static fn ($id): int => (int) $id)->all());
         $campaign = $this->campaign($campaignId);
         $this->assertSame(2, (int) $campaign->recipients_count);
         $this->assertNotNull($campaign->sent_at);
@@ -212,7 +212,7 @@ class CampaignDeliveryTest extends TestCase
 
         $this->assertSame(['ada@example.com', 'grace@example.com'], $this->recipientEmails($campaignId));
         Bus::assertDispatchedTimes(SendCampaignEmailJob::class, 1);
-        Bus::assertDispatched(SendCampaignEmailJob::class, static fn (SendCampaignEmailJob $job) => $job->recipientId === $pendingId);
+        Bus::assertDispatched(SendCampaignEmailJob::class, static fn (SendCampaignEmailJob $job): bool => $job->recipientId === $pendingId);
     }
 
     public function test_a_campaign_is_delivered_to_every_recipient_and_then_marked_sent(): void
@@ -399,13 +399,13 @@ class CampaignDeliveryTest extends TestCase
         $skipped = array_map(static fn (int $id) => $repository->markRecipientSkipped($id, CrmRecipientFailureReason::CAMPAIGN_STOPPED), $ids);
 
         $this->assertSame(['PENDING' => true, 'SENDING' => false, 'SENT' => false, 'FAILED' => false, 'SKIPPED' => false], $skipped);
-        $this->assertSame(['SKIPPED', 'SENDING', 'SENT', 'FAILED', 'SKIPPED'], array_values(array_map(fn (int $id) => $this->recipientStatus($id), $ids)));
+        $this->assertSame(['SKIPPED', 'SENDING', 'SENT', 'FAILED', 'SKIPPED'], array_values(array_map(fn (int $id): string => $this->recipientStatus($id), $ids)));
 
         DB::table('crm_campaign_recipients')->where('id', $ids['PENDING'])->update(['status' => 'PENDING']);
         $failed = array_map(static fn (int $id) => $repository->markRecipientFailed($id, CrmRecipientFailureReason::SEND_ERROR), $ids);
 
         $this->assertSame(['PENDING' => true, 'SENDING' => true, 'SENT' => false, 'FAILED' => false, 'SKIPPED' => false], $failed);
-        $this->assertSame(['FAILED', 'FAILED', 'SENT', 'FAILED', 'SKIPPED'], array_values(array_map(fn (int $id) => $this->recipientStatus($id), $ids)));
+        $this->assertSame(['FAILED', 'FAILED', 'SENT', 'FAILED', 'SKIPPED'], array_values(array_map(fn (int $id): string => $this->recipientStatus($id), $ids)));
     }
 
     public function test_a_launch_that_finds_nobody_left_to_snapshot_changes_nothing(): void
@@ -441,7 +441,7 @@ class CampaignDeliveryTest extends TestCase
         $this->assertSame(['CANCELLED', CampaignDispatchService::REASON_ORGANIZER_DELETED], [$campaign->status, $campaign->status_reason]);
         $this->assertSame(
             [['SKIPPED', 'CAMPAIGN_STOPPED'], ['SKIPPED', 'CAMPAIGN_STOPPED']],
-            array_map(fn (int $id) => [$this->recipientStatus($id), $this->failureReason($id)], [$firstId, $secondId]),
+            array_map(fn (int $id): array => [$this->recipientStatus($id), $this->failureReason($id)], [$firstId, $secondId]),
         );
         $this->assertCount(0, $this->sentEmails());
     }
@@ -568,7 +568,7 @@ class CampaignDeliveryTest extends TestCase
         $campaignId = $this->insertCampaign(['status' => 'SENDING', 'sent_at' => now()->subMinute()]);
         $recipientId = $this->insertRecipient($campaignId, $this->adaId, 'ada@example.com');
         $this->insertRecipient($campaignId, $this->graceId, 'grace@example.com', ['status' => 'SENT']);
-        $this->useCampaignTransportThatThrows(static fn () => new HttpTransportException(
+        $this->useCampaignTransportThatThrows(static fn (): HttpTransportException => new HttpTransportException(
             'Unable to send an email: inactive recipient (code 406).',
             (new MockHttpClient(new MockResponse('{"ErrorCode":406,"Message":"inactive recipient"}', ['http_code' => 422])))->request('POST', 'https://api.postmarkapp.com/email'),
         ));
@@ -587,7 +587,7 @@ class CampaignDeliveryTest extends TestCase
     {
         return [
             'an api rejection of the message' => [
-                static fn () => new HttpTransportException(
+                static fn (): HttpTransportException => new HttpTransportException(
                     'Unable to send an email: invalid sender (code 400).',
                     (new MockHttpClient(new MockResponse('{"ErrorCode":400,"Message":"invalid sender"}', ['http_code' => 422])))->request('POST', 'https://api.postmarkapp.com/email'),
                 ),
@@ -595,17 +595,17 @@ class CampaignDeliveryTest extends TestCase
                 'SUBSCRIBED',
             ],
             'an smtp server that refuses the sender' => [
-                static fn () => self::smtpRefusal('550 5.7.1 Sender address rejected: not owned by user', []),
+                static fn (): UnexpectedResponseException => self::smtpRefusal('550 5.7.1 Sender address rejected: not owned by user', []),
                 'PROVIDER_REJECTED',
                 'SUBSCRIBED',
             ],
             'an smtp server that refuses the message content' => [
-                static fn () => self::smtpRefusal('554 5.7.1 Message rejected as spam', [250, 250, 354]),
+                static fn (): UnexpectedResponseException => self::smtpRefusal('554 5.7.1 Message rejected as spam', [250, 250, 354]),
                 'PROVIDER_REJECTED',
                 'SUBSCRIBED',
             ],
             'an smtp server that says the mailbox does not exist' => [
-                static fn () => self::smtpRefusal('550 5.1.1 The email account that you tried to reach does not exist', [250]),
+                static fn (): UnexpectedResponseException => self::smtpRefusal('550 5.1.1 The email account that you tried to reach does not exist', [250]),
                 'PROVIDER_SUPPRESSED',
                 'BOUNCED',
             ],
@@ -634,7 +634,7 @@ class CampaignDeliveryTest extends TestCase
     public static function errorsAfterTheMessageLeft(): array
     {
         return [
-            'the api answered with a server error' => [static fn () => new HttpTransportException(
+            'the api answered with a server error' => [static fn (): HttpTransportException => new HttpTransportException(
                 'Unable to send an email: Internal Server Error (code 0).',
                 (new MockHttpClient(new MockResponse('{}', ['http_code' => 500])))->request('POST', 'https://api.postmarkapp.com/email'),
             )],
@@ -666,11 +666,11 @@ class CampaignDeliveryTest extends TestCase
     public static function temporaryRefusals(): array
     {
         return [
-            'the api is rate limiting' => [static fn () => new HttpTransportException(
+            'the api is rate limiting' => [static fn (): HttpTransportException => new HttpTransportException(
                 'Unable to send an email: Too many requests (code 0).',
                 (new MockHttpClient(new MockResponse('{}', ['http_code' => 429])))->request('POST', 'https://api.postmarkapp.com/email'),
             )],
-            'the smtp server asks to try again later' => [static fn () => self::smtpRefusal('451 4.7.1 Greylisted, try again later', [250])],
+            'the smtp server asks to try again later' => [static fn (): UnexpectedResponseException => self::smtpRefusal('451 4.7.1 Greylisted, try again later', [250])],
             'the smtp login is refused before any message is named' => [static function () {
                 $exception = new TransportException('Failed to authenticate on SMTP server with username "mailer".', 535);
                 $exception->appendDebug("[2026-11-18T10:00:00.000000+00:00] < 220 smtp.example.test ESMTP\r\n[2026-11-18T10:00:00.000000+00:00] > EHLO app\r\n[2026-11-18T10:00:00.000000+00:00] < 250 OK\r\n");
@@ -727,7 +727,7 @@ class CampaignDeliveryTest extends TestCase
     {
         $campaignId = $this->insertCampaign(['status' => 'SENDING', 'sent_at' => now()->subMinute()]);
         $recipientId = $this->insertRecipient($campaignId, $this->adaId, 'ada@example.com');
-        $this->useCampaignTransportThatThrows(static fn () => new TransportException(
+        $this->useCampaignTransportThatThrows(static fn (): TransportException => new TransportException(
             'Could not reach the remote Postmark server.',
             0,
             new TransportException('Idle timeout reached for "https://api.postmarkapp.com/email".'),
@@ -744,7 +744,7 @@ class CampaignDeliveryTest extends TestCase
     {
         $campaignId = $this->insertCampaign(['status' => 'SENDING', 'sent_at' => now()->subMinute()]);
         $recipientId = $this->insertRecipient($campaignId, $this->adaId, 'ada@example.com');
-        $this->useCampaignTransportThatThrows(static fn () => new TransportException('Connection could not be established with host "smtp.example.test:587": stream_socket_client(): Unable to connect to smtp.example.test:587 (Connection refused)'));
+        $this->useCampaignTransportThatThrows(static fn (): TransportException => new TransportException('Connection could not be established with host "smtp.example.test:587": stream_socket_client(): Unable to connect to smtp.example.test:587 (Connection refused)'));
         $withinWindow = Mockery::mock(QueueJob::class);
         $withinWindow->shouldReceive('attempts')->andReturn(3);
         $withinWindow->shouldReceive('retryUntil')->andReturn(now()->addHour()->getTimestamp());
@@ -770,7 +770,7 @@ class CampaignDeliveryTest extends TestCase
     {
         $campaignId = $this->insertCampaign(['status' => 'SENDING', 'sent_at' => now()->subMinute()]);
         $recipientId = $this->insertRecipient($campaignId, $this->adaId, 'ada@example.com');
-        $this->useCampaignTransportThatThrows(static fn () => new TransportException('Connection could not be established with host "smtp.example.test:587": stream_socket_client(): Unable to connect to smtp.example.test:587 (Connection refused)'));
+        $this->useCampaignTransportThatThrows(static fn (): TransportException => new TransportException('Connection could not be established with host "smtp.example.test:587": stream_socket_client(): Unable to connect to smtp.example.test:587 (Connection refused)'));
         $queueJob = Mockery::mock(QueueJob::class);
         $queueJob->shouldReceive('attempts')->andReturn(1, 2);
         $queueJob->shouldReceive('retryUntil')->andReturn(now()->addHour()->getTimestamp());
@@ -807,7 +807,7 @@ class CampaignDeliveryTest extends TestCase
     {
         $campaignId = $this->insertCampaign(['status' => 'SENDING', 'sent_at' => now()->subMinute()]);
         $recipientId = $this->insertRecipient($campaignId, $this->adaId, 'ada@example.com');
-        $this->useCampaignTransportThatThrows(static fn () => new HttpTransportException(
+        $this->useCampaignTransportThatThrows(static fn (): HttpTransportException => new HttpTransportException(
             'Unable to send an email: inactive recipient (code 406).',
             (new MockHttpClient(new MockResponse('{"ErrorCode":406}', ['http_code' => 422])))->request('POST', 'https://api.postmarkapp.com/email'),
         ));
@@ -820,7 +820,7 @@ class CampaignDeliveryTest extends TestCase
 
     private function useCampaignTransportThatThrows(callable $makeException): void
     {
-        app('mail.manager')->extend('throwing', static fn () => new class($makeException) extends AbstractTransport
+        app('mail.manager')->extend('throwing', static fn (): object => new class($makeException) extends AbstractTransport
         {
             private $makeException;
 
@@ -879,7 +879,7 @@ class CampaignDeliveryTest extends TestCase
         $this->assertSame(['PAUSED', CampaignDispatchService::REASON_ACCOUNT_SUSPENDED], [$campaign->status, $campaign->status_reason]);
         $this->assertSame(
             [['SKIPPED', 'CAMPAIGN_STOPPED'], ['SKIPPED', 'CAMPAIGN_STOPPED']],
-            array_map(fn (int $id) => [$this->recipientStatus($id), $this->failureReason($id)], [$firstId, $secondId]),
+            array_map(fn (int $id): array => [$this->recipientStatus($id), $this->failureReason($id)], [$firstId, $secondId]),
         );
         $this->assertCount(0, $this->sentEmails());
     }
@@ -964,7 +964,7 @@ class CampaignDeliveryTest extends TestCase
 
         SendScheduledCampaignsJob::dispatchSync();
 
-        $dispatched = Bus::dispatched(DispatchCampaignJob::class)->map(static fn (DispatchCampaignJob $job) => $job->campaignId)->sort()->values()->all();
+        $dispatched = Bus::dispatched(DispatchCampaignJob::class)->map(static fn (DispatchCampaignJob $job): int => $job->campaignId)->sort()->values()->all();
         $this->assertSame([$stalledId, $neverDispatchedId], $dispatched);
     }
 
@@ -996,7 +996,7 @@ class CampaignDeliveryTest extends TestCase
         SendScheduledCampaignsJob::dispatchSync();
 
         Bus::assertDispatchedTimes(DispatchCampaignJob::class, 1);
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === $campaignId);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === $campaignId);
 
         DB::table('crm_campaigns')->where('id', $campaignId)->update(['updated_at' => $stalledSince]);
         SendScheduledCampaignsJob::dispatchSync();
@@ -1024,10 +1024,10 @@ class CampaignDeliveryTest extends TestCase
         $retryAfter = (int) config('queue.connections.redis.retry_after');
         $jobs = array_filter(
             array_map(
-                static fn (string $path) => 'HiEvents\\Enterprise\\Crm\\Jobs\\'.basename($path, '.php'),
+                static fn (string $path): string => 'HiEvents\\Enterprise\\Crm\\Jobs\\'.basename($path, '.php'),
                 glob(base_path('ee/Crm/Jobs/*.php')),
             ),
-            static fn (string $class) => class_exists($class),
+            static fn (string $class): bool => class_exists($class),
         );
 
         $this->assertGreaterThan(15, count($jobs));
@@ -1233,7 +1233,7 @@ class CampaignDeliveryTest extends TestCase
         $events = DB::table('crm_consent_events')->where('source_type', 'CAMPAIGN')->orderBy('contact_id')->get();
         $this->assertSame(
             [[$this->adaId, 'BOUNCED', $bouncedRecipientId], [$this->graceId, 'COMPLAINED', $complainedRecipientId]],
-            $events->map(static fn (object $event) => [(int) $event->contact_id, $event->action, (int) $event->source_id])->all(),
+            $events->map(static fn (object $event): array => [(int) $event->contact_id, $event->action, (int) $event->source_id])->all(),
         );
 
         $nextId = $this->insertCampaign();
@@ -1245,7 +1245,7 @@ class CampaignDeliveryTest extends TestCase
     {
         $count = 501;
         $campaignId = $this->insertCampaign(['status' => 'SENT', 'sent_at' => now()->subHour()]);
-        $this->insertContactRows(array_map(fn (int $index) => [
+        $this->insertContactRows(array_map(fn (int $index): array => [
             'account_id' => $this->accountId,
             'organizer_id' => $this->organizerId,
             'email' => "bulk$index@example.com",
@@ -1255,7 +1255,7 @@ class CampaignDeliveryTest extends TestCase
             'updated_at' => now(),
         ], range(1, $count)));
         $contactIds = DB::table('crm_contacts')->where('organizer_id', $this->organizerId)->where('email', 'like', 'bulk%')->pluck('id', 'email');
-        DB::table('crm_campaign_recipients')->insert($contactIds->map(fn (int $contactId, string $email) => [
+        DB::table('crm_campaign_recipients')->insert($contactIds->map(fn (int $contactId, string $email): array => [
             'campaign_id' => $campaignId,
             'organizer_id' => $this->organizerId,
             'contact_id' => $contactId,
@@ -1265,7 +1265,7 @@ class CampaignDeliveryTest extends TestCase
             'created_at' => now(),
             'updated_at' => now(),
         ])->values()->all());
-        DB::table('email_deliveries')->insert($contactIds->keys()->map(static fn (string $email) => [
+        DB::table('email_deliveries')->insert($contactIds->keys()->map(static fn (string $email): array => [
             'provider_message_id' => "m-$email",
             'complained_at' => now(),
             'created_at' => now(),
@@ -1388,7 +1388,7 @@ class CampaignDeliveryTest extends TestCase
 
         $this->assertSame(
             [$newRecipientId],
-            DB::table('crm_consent_events')->where('source_type', 'CAMPAIGN')->pluck('source_id')->map(static fn ($id) => (int) $id)->all(),
+            DB::table('crm_consent_events')->where('source_type', 'CAMPAIGN')->pluck('source_id')->map(static fn ($id): int => (int) $id)->all(),
         );
         $this->assertSame(1, app(CrmCampaignRepositoryInterface::class)->findUnrecordedFeedback(now()->subDays(3), 10)->count());
         $this->assertSame(0, app(CrmCampaignRepositoryInterface::class)->findUnrecordedFeedback(now()->subHours(2), 10)->count());
@@ -1404,7 +1404,7 @@ class CampaignDeliveryTest extends TestCase
 
         SendScheduledCampaignsJob::dispatchSync();
 
-        $launched = Bus::dispatched(LaunchScheduledCampaignJob::class)->map(static fn (LaunchScheduledCampaignJob $job) => $job->campaignId);
+        $launched = Bus::dispatched(LaunchScheduledCampaignJob::class)->map(static fn (LaunchScheduledCampaignJob $job): int => $job->campaignId);
         $this->assertSame([$firstId, $secondId], $launched->intersect([$firstId, $secondId, $futureId, $draftId])->sort()->values()->all());
         $this->assertSame(['SCHEDULED', 'SCHEDULED'], [$this->campaign($firstId)->status, $this->campaign($secondId)->status]);
     }
@@ -1421,7 +1421,7 @@ class CampaignDeliveryTest extends TestCase
             $build();
             DB::disableQueryLog();
 
-            return collect(DB::getQueryLog())->filter(static fn (array $query) => preg_match('/"(events|event_occurrences|promo_codes)"/', $query['query']) === 1)->count();
+            return collect(DB::getQueryLog())->filter(static fn (array $query): bool => preg_match('/"(events|event_occurrences|promo_codes)"/', $query['query']) === 1)->count();
         };
 
         $first = $eventQueries(fn () => app(CampaignMailFactory::class)->make($campaign, $adaRecipientId)->render());
@@ -1460,7 +1460,7 @@ class CampaignDeliveryTest extends TestCase
             $this->assertNotEmpty($campaign->status_reason);
         }
         Bus::assertDispatchedTimes(DispatchCampaignJob::class, 1);
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === $dueId);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === $dueId);
     }
 
     public function test_a_scheduled_campaign_that_cannot_be_sent_returns_to_draft_and_tells_its_creator(): void
@@ -1704,7 +1704,7 @@ class CampaignDeliveryTest extends TestCase
 
         SendScheduledCampaignsJob::dispatchSync();
 
-        $picked = Bus::dispatched(LaunchScheduledCampaignJob::class)->map(static fn (LaunchScheduledCampaignJob $job) => $job->campaignId)->all();
+        $picked = Bus::dispatched(LaunchScheduledCampaignJob::class)->map(static fn (LaunchScheduledCampaignJob $job): int => $job->campaignId)->all();
         $this->assertSame([$missedId], $picked);
 
         Mail::fake();
@@ -1974,6 +1974,6 @@ class CampaignDeliveryTest extends TestCase
     private function sentEmails(): Collection
     {
         return app('mail.manager')->mailer()->getSymfonyTransport()->messages()
-            ->mapWithKeys(static fn (SentMessage $message) => [$message->getOriginalMessage()->getTo()[0]->getAddress() => $message->getOriginalMessage()]);
+            ->mapWithKeys(static fn (SentMessage $message): array => [$message->getOriginalMessage()->getTo()[0]->getAddress() => $message->getOriginalMessage()]);
     }
 }

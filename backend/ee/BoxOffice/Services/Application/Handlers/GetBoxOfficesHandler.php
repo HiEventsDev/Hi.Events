@@ -37,7 +37,7 @@ class GetBoxOfficesHandler
         }
 
         $salesCounts = $this->orderRepository->getBoxOfficeSalesCountsByIds(
-            $boxOffices->map(fn (BoxOfficeDomainObject $boxOffice) => $boxOffice->getId())->toArray(),
+            $boxOffices->map(fn (BoxOfficeDomainObject $boxOffice): int => $boxOffice->getId())->toArray(),
         );
 
         $boxOffices->each(function (BoxOfficeDomainObject $boxOffice) use ($salesCounts) {

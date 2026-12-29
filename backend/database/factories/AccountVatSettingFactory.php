@@ -34,7 +34,7 @@ class AccountVatSettingFactory extends Factory
         $countryCode = fake()->randomElement(['IE', 'DE', 'FR', 'ES', 'NL', 'IT']);
         $vatNumber = $countryCode.fake()->numerify('########');
 
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'vat_registered' => true,
             'vat_number' => $vatNumber,
             'vat_country_code' => $countryCode,
@@ -46,7 +46,7 @@ class AccountVatSettingFactory extends Factory
         $countryCode = fake()->randomElement(['IE', 'DE', 'FR', 'ES', 'NL', 'IT']);
         $vatNumber = $countryCode.fake()->numerify('########');
 
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'vat_registered' => true,
             'vat_number' => $vatNumber,
             'vat_validated' => true,
@@ -59,7 +59,7 @@ class AccountVatSettingFactory extends Factory
 
     public function notRegistered(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'vat_registered' => false,
             'vat_number' => null,
             'vat_validated' => false,

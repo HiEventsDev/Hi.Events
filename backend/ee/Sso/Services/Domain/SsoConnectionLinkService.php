@@ -64,7 +64,7 @@ class SsoConnectionLinkService
         $accountNames = $this->accountUserRepository
             ->loadRelation(new Relationship(AccountDomainObject::class, name: 'account'))
             ->findWhere(['user_id' => $userId, 'status' => UserStatus::ACTIVE->name])
-            ->mapWithKeys(fn (AccountUserDomainObject $accountUser) => [$accountUser->getAccountId() => (string) $accountUser->getAccount()?->getName()]);
+            ->mapWithKeys(fn (AccountUserDomainObject $accountUser): array => [$accountUser->getAccountId() => (string) $accountUser->getAccount()?->getName()]);
 
         if ($accountNames->isEmpty()) {
             return collect();
@@ -78,7 +78,7 @@ class SsoConnectionLinkService
                 ],
                 orderAndDirections: [new OrderAndDirection('id', 'asc')],
             )
-            ->map(fn (AccountSsoConnectionDomainObject $connection) => new LinkableSsoConnection(
+            ->map(fn (AccountSsoConnectionDomainObject $connection): LinkableSsoConnection => new LinkableSsoConnection(
                 key: $connection->getProviderKey(),
                 name: $connection->getConnectionType()->label(),
                 type: $connection->getConnectionType()->providerType(),

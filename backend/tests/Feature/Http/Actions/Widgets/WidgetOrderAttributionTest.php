@@ -97,7 +97,7 @@ class WidgetOrderAttributionTest extends TestCase
                 'event_occurrence_id' => $this->occurrenceId,
                 'quantities' => [['price_id' => $this->priceId, 'quantity' => 1]],
             ]],
-        ], static fn ($value) => $value !== null));
+        ], static fn ($value): bool => $value !== null));
     }
 
     private function insertWidget(string $shortId, int $organizerId, ?int $eventId, bool $deleted = false): int

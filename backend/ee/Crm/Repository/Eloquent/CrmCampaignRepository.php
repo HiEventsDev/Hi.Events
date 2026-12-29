@@ -16,6 +16,7 @@ use HiEvents\DomainObjects\Enums\EmailBounceType;
 use HiEvents\DomainObjects\Enums\ImageType;
 use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\Generated\CrmCampaignDomainObjectAbstract;
+use HiEvents\DomainObjects\Interfaces\DomainObjectInterface;
 use HiEvents\DomainObjects\Status\CrmCampaignRecipientStatus;
 use HiEvents\DomainObjects\Status\CrmCampaignStatus;
 use HiEvents\DomainObjects\Status\CrmEmailMarketingStatus;
@@ -71,7 +72,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
         }
 
         $this->model = $this->model
-            ->where(fn ($query) => $this->listed($query, $source))
+            ->where(fn ($query): EloquentBuilder|Builder => $this->listed($query, $source))
             ->orderByDesc(CrmCampaignDomainObjectAbstract::ID);
 
         return $this->paginateWhere(
@@ -85,7 +86,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
     {
         $byStatus = $this->runQuery(fn () => $this->db->table('crm_campaigns')
             ->where('organizer_id', $organizerId)
-            ->where(fn ($query) => $this->listed($query, null))
+            ->where(fn ($query): EloquentBuilder|Builder => $this->listed($query, null))
             ->groupBy('status')
             ->selectRaw('status, (automation_id IS NOT NULL) AS is_automated, count(*) AS total')
             ->groupByRaw('automation_id IS NOT NULL')
@@ -95,7 +96,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
         foreach ($this->folders() as $folder => $statuses) {
             $counts[$folder] = (int) $byStatus->whereIn('status', $this->values($statuses))->sum('total');
         }
-        $counts['automated'] = (int) $byStatus->filter(static fn (object $row) => (bool) $row->is_automated)->sum('total');
+        $counts['automated'] = (int) $byStatus->filter(static fn (object $row): bool => (bool) $row->is_automated)->sum('total');
 
         return $counts;
     }
@@ -154,7 +155,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
             ->orderBy(CrmCampaignDomainObjectAbstract::ID)
             ->limit($limit)
             ->pluck(CrmCampaignDomainObjectAbstract::ID)
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -176,14 +177,14 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
 
     public function findForLaunch(int $campaignId): ?CrmCampaignDomainObject
     {
-        return $this->runQuery(fn () => $this->handleSingleResult(
+        return $this->runQuery(fn (): ?DomainObjectInterface => $this->handleSingleResult(
             $this->model->newQuery()->whereKey($campaignId)->lockForUpdate()->first(),
         ));
     }
 
     public function transitionStatus(int $campaignId, array $fromStatuses, array $attributes, ?CarbonInterface $onlyIfScheduledBy = null, ?CarbonInterface $onlyIfLastUpdatedAt = null): bool
     {
-        return $this->runQuery(fn () => $this->model->newQuery()
+        return $this->runQuery(fn (): bool => $this->model->newQuery()
             ->where(CrmCampaignDomainObjectAbstract::ID, $campaignId)
             ->whereIn(CrmCampaignDomainObjectAbstract::STATUS, $fromStatuses)
             ->when($onlyIfScheduledBy !== null, static fn ($query) => $query->where(CrmCampaignDomainObjectAbstract::SCHEDULED_AT, '<=', $onlyIfScheduledBy))
@@ -193,7 +194,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
 
     public function updateIfEditable(int $campaignId, array $attributes): bool
     {
-        return $this->runQuery(fn () => $this->model->newQuery()
+        return $this->runQuery(fn (): bool => $this->model->newQuery()
             ->where(CrmCampaignDomainObjectAbstract::ID, $campaignId)
             ->whereIn(CrmCampaignDomainObjectAbstract::STATUS, CrmCampaignStatus::editableValues())
             ->update($this->encoded($attributes)) === 1);
@@ -206,7 +207,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
 
     public function touchIfStatus(int $campaignId, CrmCampaignStatus $status): bool
     {
-        return $this->runQuery(fn () => $this->model->newQuery()
+        return $this->runQuery(fn (): bool => $this->model->newQuery()
             ->where(CrmCampaignDomainObjectAbstract::ID, $campaignId)
             ->where(CrmCampaignDomainObjectAbstract::STATUS, $status->value)
             ->update([CrmCampaignDomainObjectAbstract::UPDATED_AT => now()->toDateTimeString()]) === 1);
@@ -214,7 +215,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
 
     public function recordAiReview(int $campaignId, array $verdict, CarbonInterface $reviewedVersion): bool
     {
-        return $this->runQuery(fn () => $this->model->newQuery()
+        return $this->runQuery(fn (): bool => $this->model->newQuery()
             ->where(CrmCampaignDomainObjectAbstract::ID, $campaignId)
             ->where(CrmCampaignDomainObjectAbstract::STATUS, CrmCampaignStatus::PENDING_REVIEW->value)
             ->where(CrmCampaignDomainObjectAbstract::UPDATED_AT, $reviewedVersion->copy()->utc()->toDateTimeString())
@@ -353,7 +354,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
             ->orderBy('id')
             ->limit($limit)
             ->pluck('id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -393,7 +394,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
 
     public function markRecipientSkipped(int $recipientId, CrmRecipientFailureReason $reason): bool
     {
-        return $this->runQuery(fn () => $this->db->table('crm_campaign_recipients')
+        return $this->runQuery(fn (): bool => $this->db->table('crm_campaign_recipients')
             ->where('id', $recipientId)
             ->where('status', CrmCampaignRecipientStatus::PENDING->value)
             ->update([
@@ -405,7 +406,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
 
     public function markRecipientFailed(int $recipientId, CrmRecipientFailureReason $reason): bool
     {
-        return $this->runQuery(fn () => $this->db->table('crm_campaign_recipients')
+        return $this->runQuery(fn (): bool => $this->db->table('crm_campaign_recipients')
             ->where('id', $recipientId)
             ->whereIn('status', $this->values(self::UNFINISHED_RECIPIENT_STATUSES))
             ->update([
@@ -474,7 +475,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
 
     public function claimRecipient(int $recipientId): bool
     {
-        return $this->runQuery(fn () => $this->db->table('crm_campaign_recipients')
+        return $this->runQuery(fn (): bool => $this->db->table('crm_campaign_recipients')
             ->where('id', $recipientId)
             ->where('status', CrmCampaignRecipientStatus::PENDING->value)
             ->update(['status' => CrmCampaignRecipientStatus::SENDING->value, 'updated_at' => now()]) === 1);
@@ -504,7 +505,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
             ->orderBy('c.id')
             ->limit($limit)
             ->pluck('c.id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -770,7 +771,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
             ->groupBy('r.campaign_id')
             ->selectRaw('r.campaign_id, count(*) AS recipients')
             ->pluck('recipients', 'campaign_id')
-            ->map(static fn ($count) => (int) $count)
+            ->map(static fn ($count): int => (int) $count)
             ->all());
     }
 
@@ -788,7 +789,7 @@ class CrmCampaignRepository extends BaseRepository implements CrmCampaignReposit
         $this->runQuery(function () use ($campaignId, $contactIds): void {
             foreach (array_chunk(array_values(array_unique($contactIds)), 1000) as $chunk) {
                 $this->db->table('crm_campaign_audience_contacts')->insertOrIgnore(array_map(
-                    static fn (int $contactId) => ['campaign_id' => $campaignId, 'contact_id' => $contactId],
+                    static fn (int $contactId): array => ['campaign_id' => $campaignId, 'contact_id' => $contactId],
                     $chunk,
                 ));
             }

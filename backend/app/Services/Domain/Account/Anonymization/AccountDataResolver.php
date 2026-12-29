@@ -85,7 +85,7 @@ class AccountDataResolver
                 }
             })
             ->get(['id', 'disk', 'path'])
-            ->map(fn ($image) => ['id' => $image->id, 'disk' => $image->disk, 'path' => $image->path])
+            ->map(fn ($image): array => ['id' => $image->id, 'disk' => $image->disk, 'path' => $image->path])
             ->all();
 
         return new AnonymizationContext(

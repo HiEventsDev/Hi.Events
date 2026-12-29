@@ -30,7 +30,7 @@ class DeleteTagHandler
 
             if ($usages !== []) {
                 throw new ResourceConflictException(__('This tag is still used in segment or campaign rules: :names. Remove it from those rules first.', [
-                    'names' => implode(', ', array_map(static fn (string $name) => '"'.$name.'"', $usages)),
+                    'names' => implode(', ', array_map(static fn (string $name): string => '"'.$name.'"', $usages)),
                 ]));
             }
 

@@ -24,13 +24,13 @@ class GetActiveAnnouncementsHandler
         $eligible = $this->announcementRepository->findActiveForUser($dto->userId, $dto->accountId);
 
         $announcements = collect([
-            $eligible->first(fn (AnnouncementDomainObject $announcement) => $announcement->getDisplayType() === AnnouncementDisplayType::BANNER->name),
-            $eligible->first(fn (AnnouncementDomainObject $announcement) => $announcement->getDisplayType() === AnnouncementDisplayType::MODAL->name),
+            $eligible->first(fn (AnnouncementDomainObject $announcement): bool => $announcement->getDisplayType() === AnnouncementDisplayType::BANNER->name),
+            $eligible->first(fn (AnnouncementDomainObject $announcement): bool => $announcement->getDisplayType() === AnnouncementDisplayType::MODAL->name),
         ])->filter()->values();
 
         if ($announcements->isNotEmpty()) {
             $this->announcementUserRepository->markSeen(
-                $announcements->map(fn (AnnouncementDomainObject $announcement) => $announcement->getId())->all(),
+                $announcements->map(fn (AnnouncementDomainObject $announcement): int => $announcement->getId())->all(),
                 $dto->userId,
             );
         }

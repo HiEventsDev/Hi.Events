@@ -194,7 +194,7 @@ class BestAvailableSeatRulesTest extends TestCase
         return collect($layout['areas'])
             ->flatMap(fn (array $area) => $area['elements'])
             ->flatMap(fn (array $element) => $element['seats'] ?? [])
-            ->filter(fn (array $seat) => $seat['acc'] && $seat['band'] === $bandKey)
+            ->filter(fn (array $seat): bool => $seat['acc'] && $seat['band'] === $bandKey)
             ->pluck('uid')
             ->values()
             ->all();
@@ -228,7 +228,7 @@ class BestAvailableSeatRulesTest extends TestCase
             'y' => 0,
             'rotation' => 0,
             'label' => strtoupper($elementId),
-            'seats' => array_map(fn (array $seat, int $index) => [
+            'seats' => array_map(fn (array $seat, int $index): array => [
                 'uid' => "$elementId.0.$index",
                 'label' => strtoupper($elementId).'-'.($index + 1),
                 'band' => $seat[0],

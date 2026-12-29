@@ -37,7 +37,7 @@ class ProductPriceResourcePublic extends BaseResource
             'is_locked_behind_earlier_tier' => $this->isLockedBehindEarlierTier(),
             /** @var array<string, float>|null */
             'band_prices' => $this->getBandPrices() === null ? null : (object) $this->getBandPrices(),
-            $this->mergeWhen($this->getAdditionalDataByKey(self::SHOW_QUANTITY_AVAILABLE), fn () => [
+            $this->mergeWhen($this->getAdditionalDataByKey(self::SHOW_QUANTITY_AVAILABLE), fn (): array => [
                 'quantity_remaining' => $this->getQuantityAvailable(),
             ]),
         ];

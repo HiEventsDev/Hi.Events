@@ -39,7 +39,7 @@ class StripeOnboardingIncompleteNudge implements LifecycleNudgeInterface
                 excludedTimezones: $this->stripeConnectTimezones->unsupported(),
                 limit: $limit,
             )
-            ->map(static fn (StripeOnboardingNudgeCandidateDTO $candidate) => new LifecycleNudgeCandidateDTO(
+            ->map(static fn (StripeOnboardingNudgeCandidateDTO $candidate): LifecycleNudgeCandidateDTO => new LifecycleNudgeCandidateDTO(
                 accountId: $candidate->accountId,
                 email: $candidate->email,
                 recipient: new LifecycleEmailRecipientDTO(

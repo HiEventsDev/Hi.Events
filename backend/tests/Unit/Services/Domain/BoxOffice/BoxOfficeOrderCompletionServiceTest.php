@@ -104,7 +104,7 @@ class BoxOfficeOrderCompletionServiceTest extends TestCase
         $this->orderRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => $id === self::ORDER_ID
+            ->withArgs(fn (int $id, array $attributes): bool => $id === self::ORDER_ID
                 && $attributes[OrderDomainObjectAbstract::STATUS] === OrderStatus::COMPLETED->name
                 && $attributes[OrderDomainObjectAbstract::PAYMENT_STATUS] === OrderPaymentStatus::PAYMENT_RECEIVED->name
                 && $attributes[OrderDomainObjectAbstract::PAYMENT_PROVIDER] === PaymentProviders::OFFLINE->value
@@ -131,7 +131,7 @@ class BoxOfficeOrderCompletionServiceTest extends TestCase
         $this->orderItemRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => $id === 7
+            ->withArgs(fn (int $id, array $attributes): bool => $id === 7
                 && $attributes['price'] === 0
                 && $attributes['price_before_discount'] === 25.0
                 && $attributes['total_gross'] === 0);
@@ -141,7 +141,7 @@ class BoxOfficeOrderCompletionServiceTest extends TestCase
         $this->orderRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => $attributes[OrderDomainObjectAbstract::BOX_OFFICE_TENDER] === BoxOfficeTender::COMP->value
+            ->withArgs(fn (int $id, array $attributes): bool => $attributes[OrderDomainObjectAbstract::BOX_OFFICE_TENDER] === BoxOfficeTender::COMP->value
                 && $attributes[OrderDomainObjectAbstract::PAYMENT_STATUS] === OrderPaymentStatus::NO_PAYMENT_REQUIRED->name
                 && $attributes[OrderDomainObjectAbstract::PAYMENT_PROVIDER] === null)
             ->andReturn($zeroed);
@@ -162,7 +162,7 @@ class BoxOfficeOrderCompletionServiceTest extends TestCase
         $this->orderRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => $attributes[OrderDomainObjectAbstract::BOX_OFFICE_TENDER] === BoxOfficeTender::FREE->value
+            ->withArgs(fn (int $id, array $attributes): bool => $attributes[OrderDomainObjectAbstract::BOX_OFFICE_TENDER] === BoxOfficeTender::FREE->value
                 && $attributes[OrderDomainObjectAbstract::PAYMENT_STATUS] === OrderPaymentStatus::NO_PAYMENT_REQUIRED->name)
             ->andReturn($order);
 

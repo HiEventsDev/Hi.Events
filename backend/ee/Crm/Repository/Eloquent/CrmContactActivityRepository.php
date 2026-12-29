@@ -39,27 +39,27 @@ class CrmContactActivityRepository extends BaseRepository implements CrmContactA
             $activities = collect($paginator->items());
 
             $events = $this->db->table('events')
-                ->whereIn('id', $activities->map(static fn (Activity $activity) => $activity->getEventId())->filter()->unique()->all())
+                ->whereIn('id', $activities->map(static fn (Activity $activity): ?int => $activity->getEventId())->filter()->unique()->all())
                 ->get(['id', 'title', 'timezone'])
                 ->keyBy('id');
 
             $products = $this->db->table('products')
-                ->whereIn('id', $activities->map(static fn (Activity $activity) => $activity->getProductId())->filter()->unique()->all())
+                ->whereIn('id', $activities->map(static fn (Activity $activity): ?int => $activity->getProductId())->filter()->unique()->all())
                 ->pluck('title', 'id');
 
             $occurrences = $this->db->table('event_occurrences')
-                ->whereIn('id', $activities->map(static fn (Activity $activity) => $activity->getEventOccurrenceId())->filter()->unique()->all())
+                ->whereIn('id', $activities->map(static fn (Activity $activity): ?int => $activity->getEventOccurrenceId())->filter()->unique()->all())
                 ->pluck('start_date', 'id');
 
             $campaignChannels = $this->db->table('crm_campaign_recipients')
                 ->join('crm_campaigns', 'crm_campaigns.id', '=', 'crm_campaign_recipients.campaign_id')
                 ->whereIn('crm_campaign_recipients.id', $activities
-                    ->filter(static fn (Activity $activity) => $activity->getSourceType() === CrmActivitySource::CAMPAIGN_RECIPIENT->value)
-                    ->map(static fn (Activity $activity) => $activity->getSourceId())
+                    ->filter(static fn (Activity $activity): bool => $activity->getSourceType() === CrmActivitySource::CAMPAIGN_RECIPIENT->value)
+                    ->map(static fn (Activity $activity): int => $activity->getSourceId())
                     ->all())
                 ->pluck('crm_campaigns.channel', 'crm_campaign_recipients.id');
 
-            $activities->each(static fn (Activity $activity) => $activity
+            $activities->each(static fn (Activity $activity): Activity => $activity
                 ->setEventTitle($events[$activity->getEventId()]->title ?? null)
                 ->setEventTimezone($events[$activity->getEventId()]->timezone ?? null)
                 ->setProductTitle($products[$activity->getProductId()] ?? null)

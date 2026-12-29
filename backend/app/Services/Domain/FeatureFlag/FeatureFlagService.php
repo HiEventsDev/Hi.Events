@@ -39,7 +39,7 @@ class FeatureFlagService
 
         $stored = $this->featureFlagRepository->findForAccount($accountId)->keyBy('key');
 
-        return collect($configurable)->mapWithKeys(static fn (FeatureFlag $flag) => [
+        return collect($configurable)->mapWithKeys(static fn (FeatureFlag $flag): array => [
             $flag->value => $stored->get($flag->value) ?? new AccountFeatureFlagDTO(
                 key: $flag->value,
                 enabledByDefault: false,
@@ -56,7 +56,7 @@ class FeatureFlagService
         $configured = $this->getFlagsForAccount($accountId);
 
         return collect(FeatureFlag::cases())
-            ->mapWithKeys(fn (FeatureFlag $flag) => [
+            ->mapWithKeys(fn (FeatureFlag $flag): array => [
                 $flag->value => $this->isLicensed($flag) && ($configured->get($flag->value)?->isEnabled() ?? true),
             ])
             ->all();

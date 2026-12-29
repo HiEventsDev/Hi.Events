@@ -31,7 +31,7 @@ class AccountHardDeletionService
             'stripe_account_ids' => $context->stripeAccountIds,
         ]);
 
-        $manifest = $this->databaseManager->transaction(fn () => $this->deleteAccountData($context));
+        $manifest = $this->databaseManager->transaction(fn (): array => $this->deleteAccountData($context));
 
         $this->deleteImageFiles($context->imageFiles);
 

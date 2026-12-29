@@ -98,7 +98,7 @@ class SuspiciousActivityDetector
 
         $items = $this->repository
             ->findRecentAccountNamesAndEmailDomains($since, self::LIST_LIMIT)
-            ->map(fn (object $row) => new SuspiciousActivityItemDTO(
+            ->map(fn (object $row): SuspiciousActivityItemDTO => new SuspiciousActivityItemDTO(
                 label: sprintf('%dx "%s" (@%s)', $row->total, $row->name, $row->email_domain),
                 accountSearch: $row->name,
             ))
@@ -129,7 +129,7 @@ class SuspiciousActivityDetector
             'account' => $this->repository->findAccountsWithSuspiciousNames($since, self::SUSPICIOUS_NAME_PATTERN, self::LIST_LIMIT),
             'organizer' => $this->repository->findOrganizersWithSuspiciousNames($since, self::SUSPICIOUS_TITLE_PATTERN, self::LIST_LIMIT),
             'event' => $this->repository->findEventsWithSuspiciousTitles($since, self::SUSPICIOUS_TITLE_PATTERN, self::LIST_LIMIT),
-        ])->flatMap(fn (Collection $matches, string $kind) => $matches->map(fn (object $row) => [
+        ])->flatMap(fn (Collection $matches, string $kind) => $matches->map(fn (object $row): array => [
             'key' => $kind.':'.$row->id,
             'item' => new SuspiciousActivityItemDTO(
                 label: sprintf('%s %d: "%s"', ucfirst($kind), $row->id, $row->name),
@@ -164,7 +164,7 @@ class SuspiciousActivityDetector
         return new SuspiciousActivityFindingDTO(
             type: 'invite_burst',
             summary: sprintf('Accounts sent %d or more team invitations in the last hour.', self::INVITE_THRESHOLD),
-            items: $rows->map(fn (object $row) => new SuspiciousActivityItemDTO(
+            items: $rows->map(fn (object $row): SuspiciousActivityItemDTO => new SuspiciousActivityItemDTO(
                 label: sprintf('%d invitations', $row->total),
                 accountId: (int) $row->account_id,
             ))->all(),
@@ -188,7 +188,7 @@ class SuspiciousActivityDetector
         return new SuspiciousActivityFindingDTO(
             type: 'unpublished_event_attendees',
             summary: 'Attendees are being created in bulk on events that are not live.',
-            items: $rows->map(fn (object $row) => new SuspiciousActivityItemDTO(
+            items: $rows->map(fn (object $row): SuspiciousActivityItemDTO => new SuspiciousActivityItemDTO(
                 label: $this->eventLabel($row->event_id, $row->title),
                 facts: [
                     $row->status,
@@ -215,7 +215,7 @@ class SuspiciousActivityDetector
         return new SuspiciousActivityFindingDTO(
             type: 'failed_payment_burst',
             summary: 'Possible card testing: many failed payments on one event in the last hour.',
-            items: $rows->map(fn (object $row) => new SuspiciousActivityItemDTO(
+            items: $rows->map(fn (object $row): SuspiciousActivityItemDTO => new SuspiciousActivityItemDTO(
                 label: $this->eventLabel($row->event_id, $row->title),
                 facts: [$row->status, sprintf('%d orders with failed payments', $row->total)],
                 accountId: (int) $row->account_id,
@@ -239,7 +239,7 @@ class SuspiciousActivityDetector
         return new SuspiciousActivityFindingDTO(
             type: 'waitlist_burst',
             summary: 'Unusually many waitlist sign-ups on one event in the last hour.',
-            items: $rows->map(fn (object $row) => new SuspiciousActivityItemDTO(
+            items: $rows->map(fn (object $row): SuspiciousActivityItemDTO => new SuspiciousActivityItemDTO(
                 label: $this->eventLabel($row->event_id, $row->title),
                 facts: [$row->status, sprintf('%d waitlist entries', $row->total)],
                 accountId: (int) $row->account_id,
@@ -268,7 +268,7 @@ class SuspiciousActivityDetector
         return new SuspiciousActivityFindingDTO(
             type: 'unchecked_live_events',
             summary: 'Live events have no spam check result after 30 minutes. The spam check job may be failing.',
-            items: $rows->map(fn (object $row) => new SuspiciousActivityItemDTO(
+            items: $rows->map(fn (object $row): SuspiciousActivityItemDTO => new SuspiciousActivityItemDTO(
                 label: $this->eventLabel($row->id, $row->title),
                 accountId: (int) $row->account_id,
             ))->all(),
@@ -287,17 +287,17 @@ class SuspiciousActivityDetector
         $stats = $this->repository->findEmailCategoryStats($now->subMinutes(self::ACTIVITY_WINDOW_MINUTES));
         $hour = $now->format('Y-m-d-H');
 
-        $deliveryProblems = $stats->filter(fn (object $row) => $row->complained >= self::EMAIL_COMPLAINT_THRESHOLD
+        $deliveryProblems = $stats->filter(fn (object $row): bool => $row->complained >= self::EMAIL_COMPLAINT_THRESHOLD
             || ($row->total >= self::EMAIL_MINIMUM_VOLUME && $row->bounced / $row->total >= self::EMAIL_BOUNCE_RATE_THRESHOLD));
 
-        $volumeSpikes = $stats->filter(fn (object $row) => $row->total >= self::EMAIL_VOLUME_THRESHOLD
+        $volumeSpikes = $stats->filter(fn (object $row): bool => $row->total >= self::EMAIL_VOLUME_THRESHOLD
             && in_array($row->category, self::VOLUME_SENSITIVE_EMAIL_CATEGORIES, true));
 
         return array_values(array_filter([
             $deliveryProblems->isEmpty() ? null : new SuspiciousActivityFindingDTO(
                 type: 'email_bounces_or_complaints',
                 summary: 'High bounce or complaint numbers in the last hour.',
-                items: $deliveryProblems->map(fn (object $row) => new SuspiciousActivityItemDTO(
+                items: $deliveryProblems->map(fn (object $row): SuspiciousActivityItemDTO => new SuspiciousActivityItemDTO(
                     label: $row->category,
                     facts: [sprintf('%d sent, %d bounced, %d complaints', $row->total, $row->bounced, $row->complained)],
                 ))->values()->all(),
@@ -309,7 +309,7 @@ class SuspiciousActivityDetector
             $volumeSpikes->isEmpty() ? null : new SuspiciousActivityFindingDTO(
                 type: 'email_volume_spike',
                 summary: sprintf('%d or more account, invite or contact emails of one type sent in the last hour.', self::EMAIL_VOLUME_THRESHOLD),
-                items: $volumeSpikes->map(fn (object $row) => new SuspiciousActivityItemDTO(
+                items: $volumeSpikes->map(fn (object $row): SuspiciousActivityItemDTO => new SuspiciousActivityItemDTO(
                     label: $row->category,
                     facts: [sprintf('%d sent', $row->total)],
                 ))->values()->all(),
@@ -328,8 +328,8 @@ class SuspiciousActivityDetector
     private function attachAccounts(Collection $findings): Collection
     {
         $accountIds = $findings
-            ->flatMap(fn (SuspiciousActivityFindingDTO $finding) => $finding->items)
-            ->map(fn (SuspiciousActivityItemDTO $item) => $item->accountId)
+            ->flatMap(fn (SuspiciousActivityFindingDTO $finding): array => $finding->items)
+            ->map(fn (SuspiciousActivityItemDTO $item): ?int => $item->accountId)
             ->filter()
             ->unique()
             ->values()
@@ -340,7 +340,7 @@ class SuspiciousActivityDetector
         }
 
         $accounts = $this->repository->findAccountContexts($accountIds)
-            ->map(fn (object $row) => new SuspiciousActivityAccountDTO(
+            ->map(fn (object $row): SuspiciousActivityAccountDTO => new SuspiciousActivityAccountDTO(
                 id: (int) $row->id,
                 name: $row->name,
                 email: $row->email,
@@ -351,8 +351,8 @@ class SuspiciousActivityDetector
                 isSuspended: $row->suspended_at !== null,
             ));
 
-        return $findings->map(fn (SuspiciousActivityFindingDTO $finding) => $finding->withItems(array_map(
-            fn (SuspiciousActivityItemDTO $item) => $item->withAccount($accounts->get($item->accountId)),
+        return $findings->map(fn (SuspiciousActivityFindingDTO $finding): SuspiciousActivityFindingDTO => $finding->withItems(array_map(
+            fn (SuspiciousActivityItemDTO $item): SuspiciousActivityItemDTO => $item->withAccount($accounts->get($item->accountId)),
             $finding->items,
         )));
     }

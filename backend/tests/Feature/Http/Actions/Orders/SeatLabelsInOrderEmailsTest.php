@@ -68,11 +68,11 @@ class SeatLabelsInOrderEmailsTest extends TestCase
     private function assertSeatsInEmailTo(string $address): void
     {
         $bodies = app('mail.manager')->mailer()->getSymfonyTransport()->messages()
-            ->filter(fn (SentMessage $message) => collect($message->getOriginalMessage()->getTo())->contains(fn ($to) => $to->getAddress() === $address))
+            ->filter(fn (SentMessage $message) => collect($message->getOriginalMessage()->getTo())->contains(fn ($to): bool => $to->getAddress() === $address))
             ->map(fn (SentMessage $message) => $message->getOriginalMessage()->getHtmlBody());
 
         $this->assertNotEmpty($bodies);
-        $this->assertTrue($bodies->contains(fn (?string $html) => str_contains((string) $html, e(self::SEAT_LABEL))));
+        $this->assertTrue($bodies->contains(fn (?string $html): bool => str_contains((string) $html, e(self::SEAT_LABEL))));
     }
 
     private function authHeaders(): array

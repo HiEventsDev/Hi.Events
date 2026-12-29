@@ -75,7 +75,7 @@ class UpdateBoxOfficeServiceTest extends TestCase
         $this->boxOfficeRepository
             ->shouldReceive('updateWhere')
             ->once()
-            ->withArgs(fn (array $attributes) => $attributes[BoxOfficeDomainObjectAbstract::NAME] === 'Door'
+            ->withArgs(fn (array $attributes): bool => $attributes[BoxOfficeDomainObjectAbstract::NAME] === 'Door'
                 && ! array_key_exists(BoxOfficeDomainObjectAbstract::PIN_HASH, $attributes));
         $this->productAssociation->shouldReceive('addBoxOfficeToProducts')->once()->with(3, [4]);
 

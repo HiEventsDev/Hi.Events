@@ -31,7 +31,7 @@ class GetUsersAction extends BaseAction
             ->loadRelation(new Relationship(domainObject: AccountUserDomainObject::class, name: 'currentAccountUser'))
             ->findUsersByAccountId($this->getAuthenticatedAccountId());
 
-        $this->accessService->preload($users->map(fn (UserDomainObject $user) => $user->getCurrentAccountUser()));
+        $this->accessService->preload($users->map(fn (UserDomainObject $user): ?AccountUserDomainObject => $user->getCurrentAccountUser()));
         $this->ssoEnforcementService->annotateSignInRequirements($this->getAuthenticatedAccountId(), $users);
 
         return $this->resourceResponse(UserResource::class, $users);

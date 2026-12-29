@@ -94,7 +94,7 @@ class LifecycleEmailTemplateServiceTest extends TestCase
         ]));
 
         $stale = $this->service->findAll()
-            ->first(fn ($template) => $template->nudgeType === LifecycleNudgeType::EVENT_DRAFT_STALE);
+            ->first(fn ($template): bool => $template->nudgeType === LifecycleNudgeType::EVENT_DRAFT_STALE);
 
         $this->assertSame('Saved subject', $stale->subject);
         $this->assertSame('2026-10-01 00:00:00', $stale->enabledAt);
@@ -117,7 +117,7 @@ class LifecycleEmailTemplateServiceTest extends TestCase
         $saved = $this->savedTemplate(LifecycleNudgeType::EVENT_DRAFT_STALE, enabledAt: '2026-10-01 00:00:00');
         $this->repository->shouldReceive('findFirstWhere')->andReturn($saved);
         $this->repository->shouldReceive('updateWhere')->once()->with(
-            Mockery::on(fn (array $attributes) => $attributes['enabled_at'] === '2026-10-01 00:00:00'),
+            Mockery::on(fn (array $attributes): bool => $attributes['enabled_at'] === '2026-10-01 00:00:00'),
             ['nudge_type' => 'EVENT_DRAFT_STALE'],
         );
 
@@ -129,7 +129,7 @@ class LifecycleEmailTemplateServiceTest extends TestCase
         $saved = $this->savedTemplate(LifecycleNudgeType::EVENT_DRAFT_STALE, enabledAt: '2026-10-01 00:00:00');
         $this->repository->shouldReceive('findFirstWhere')->andReturn($saved);
         $this->repository->shouldReceive('updateWhere')->once()->with(
-            Mockery::on(fn (array $attributes) => $attributes['enabled_at'] === null),
+            Mockery::on(fn (array $attributes): bool => $attributes['enabled_at'] === null),
             Mockery::any(),
         );
 
@@ -140,7 +140,7 @@ class LifecycleEmailTemplateServiceTest extends TestCase
     {
         $this->repository->shouldReceive('findFirstWhere')->andReturn(null, $this->savedTemplate(LifecycleNudgeType::EVENT_DRAFT_STALE));
         $this->repository->shouldReceive('create')->once()->with(Mockery::on(
-            fn (array $attributes) => ! str_contains($attributes['body'], '<script')
+            fn (array $attributes): bool => ! str_contains($attributes['body'], '<script')
                 && str_contains($attributes['body'], '{{ first_name }}'),
         ));
 

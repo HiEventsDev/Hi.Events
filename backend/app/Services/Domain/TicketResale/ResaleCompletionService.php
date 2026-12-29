@@ -64,14 +64,14 @@ class ResaleCompletionService
         $listings = $this->listingRepository->findListedClaimedByOrderLocked($buyerOrder->getId());
 
         $sellerOrders = $this->orderRepository
-            ->findWhereIn('id', $listings->map(fn (TicketResaleListingDomainObject $listing) => $listing->getOrderId())->unique()->values()->all())
-            ->sortBy(fn (OrderDomainObject $order) => $order->getId())
-            ->keyBy(fn (OrderDomainObject $order) => $order->getId());
+            ->findWhereIn('id', $listings->map(fn (TicketResaleListingDomainObject $listing): int => $listing->getOrderId())->unique()->values()->all())
+            ->sortBy(fn (OrderDomainObject $order): int => $order->getId())
+            ->keyBy(fn (OrderDomainObject $order): int => $order->getId());
 
         $sellerOrders->each(fn (OrderDomainObject $order) => $this->transactionLockService->lockOrder($order->getShortId()));
 
         return $listings
-            ->map(fn (TicketResaleListingDomainObject $listing) => $this->complete(
+            ->map(fn (TicketResaleListingDomainObject $listing): ?TicketResaleListingDomainObject => $this->complete(
                 $listing,
                 $buyerOrder,
                 $sellerOrders->get($listing->getOrderId()),

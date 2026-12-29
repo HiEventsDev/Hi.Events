@@ -81,7 +81,7 @@ class TwoFactorAuthenticationServiceTest extends TestCase
         $this->userRepository
             ->shouldReceive('updateWhere')
             ->once()
-            ->withArgs(fn (array $attributes) => $attributes['two_factor_last_used_timestep'] === $this->google2fa->getTimestamp())
+            ->withArgs(fn (array $attributes): bool => $attributes['two_factor_last_used_timestep'] === $this->google2fa->getTimestamp())
             ->andReturn(1);
 
         $this->assertTrue($this->service->verifyCode($this->enabledUser(), $this->google2fa->getCurrentOtp($this->secret)));

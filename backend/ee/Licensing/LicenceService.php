@@ -181,7 +181,7 @@ class LicenceService
     {
         return array_values(array_filter(
             LicensedFeature::cases(),
-            static fn (LicensedFeature $feature) => $feature !== LicensedFeature::WHITE_LABEL,
+            static fn (LicensedFeature $feature): bool => $feature !== LicensedFeature::WHITE_LABEL,
         ));
     }
 

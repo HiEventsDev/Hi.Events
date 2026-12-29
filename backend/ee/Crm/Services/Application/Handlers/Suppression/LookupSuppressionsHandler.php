@@ -33,7 +33,7 @@ class LookupSuppressionsHandler
         $contacts = $this->suppressionRepository->findContactsByEmail($organizerId, $emails);
         $details = $this->suppressionRepository->findDetailsForContacts(
             $organizerId,
-            $contacts->map(static fn (CrmContactDomainObject $contact) => $contact->getId())->unique()->values()->all(),
+            $contacts->map(static fn (CrmContactDomainObject $contact): int => $contact->getId())->unique()->values()->all(),
         );
         $deleted = $this->suppressionRepository->findTombstoneSuppressions(
             $organizerId,

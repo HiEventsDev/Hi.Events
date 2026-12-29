@@ -63,7 +63,7 @@ class CreateProductCategoryServiceTest extends TestCase
             ->shouldReceive('create')
             ->once()
             ->with(Mockery::on(
-                static fn (array $attributes) => $attributes['event_id'] === 100
+                static fn (array $attributes): bool => $attributes['event_id'] === 100
                     && $attributes['name'] === $expectedName
                     && $attributes['no_products_message'] === $expectedNoProductsMessage
             ))

@@ -31,11 +31,11 @@ class CrmContactNoteRepository extends BaseRepository implements CrmContactNoteR
             $notes = $this->handleResults($this->model->where('contact_id', $contactId)->orderByDesc('id')->limit(200)->get());
 
             $authors = $this->db->table('users')
-                ->whereIn('id', $notes->map(static fn (CrmContactNoteDomainObject $note) => $note->getUserId())->filter()->unique()->all())
+                ->whereIn('id', $notes->map(static fn (CrmContactNoteDomainObject $note): ?int => $note->getUserId())->filter()->unique()->all())
                 ->selectRaw("id, trim(concat_ws(' ', first_name, last_name)) AS name")
                 ->pluck('name', 'id');
 
-            return $notes->each(static fn (CrmContactNoteDomainObject $note) => $note->setAuthorName($authors[$note->getUserId()] ?? null));
+            return $notes->each(static fn (CrmContactNoteDomainObject $note): CrmContactNoteDomainObject => $note->setAuthorName($authors[$note->getUserId()] ?? null));
         });
     }
 }

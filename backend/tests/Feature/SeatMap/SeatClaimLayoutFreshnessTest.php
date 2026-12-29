@@ -50,9 +50,9 @@ class SeatClaimLayoutFreshnessTest extends TestCase
 
     public function test_a_seat_removed_after_validation_is_refused_at_claim_time(): void
     {
-        $this->changeSeatBehindTheCache(fn (array $seats) => array_values(array_filter(
+        $this->changeSeatBehindTheCache(fn (array $seats): array => array_values(array_filter(
             $seats,
-            fn (array $seat) => $seat['uid'] !== self::SEAT,
+            fn (array $seat): bool => $seat['uid'] !== self::SEAT,
         )));
 
         try {
@@ -67,8 +67,8 @@ class SeatClaimLayoutFreshnessTest extends TestCase
 
     public function test_a_seat_renamed_after_validation_is_claimed_with_its_new_label(): void
     {
-        $this->changeSeatBehindTheCache(fn (array $seats) => array_map(
-            fn (array $seat) => $seat['uid'] === self::SEAT ? [...$seat, 'label' => 'Z-99'] : $seat,
+        $this->changeSeatBehindTheCache(fn (array $seats): array => array_map(
+            fn (array $seat): array => $seat['uid'] === self::SEAT ? [...$seat, 'label' => 'Z-99'] : $seat,
             $seats,
         ));
 

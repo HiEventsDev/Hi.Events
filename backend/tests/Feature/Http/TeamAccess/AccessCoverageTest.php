@@ -235,10 +235,10 @@ class AccessCoverageTest extends TestCase
         $this->assertGreaterThan(150, count($actions));
 
         $unaccounted = collect($actions)
-            ->reject(fn (string $action) => preg_match(self::ENTITY_CHECKS, file_get_contents((new ReflectionClass($action))->getFileName())) === 1)
-            ->reject(fn (string $action) => in_array($action, self::SELF_SERVICE_OR_STATIC, true))
-            ->reject(fn (string $action) => in_array($action, self::SCOPE_FILTERED_OR_CHECKED_INLINE, true))
-            ->reject(fn (string $action) => array_key_exists($action, self::ACCOUNT_LEVEL_WITH_PERMISSION))
+            ->reject(fn (string $action): bool => preg_match(self::ENTITY_CHECKS, file_get_contents((new ReflectionClass($action))->getFileName())) === 1)
+            ->reject(fn (string $action): bool => in_array($action, self::SELF_SERVICE_OR_STATIC, true))
+            ->reject(fn (string $action): bool => in_array($action, self::SCOPE_FILTERED_OR_CHECKED_INLINE, true))
+            ->reject(fn (string $action): bool => array_key_exists($action, self::ACCOUNT_LEVEL_WITH_PERMISSION))
             ->values()
             ->all();
 
@@ -248,7 +248,7 @@ class AccessCoverageTest extends TestCase
     public function test_only_self_service_exports_and_previews_are_open_to_read_only_members(): void
     {
         $allowed = collect($this->loggedInActions())
-            ->filter(fn (string $action) => (new ReflectionClass($action))->getAttributes(AllowedForReadOnlyUsers::class) !== [])
+            ->filter(fn (string $action): bool => (new ReflectionClass($action))->getAttributes(AllowedForReadOnlyUsers::class) !== [])
             ->sort()
             ->values()
             ->all();
@@ -269,8 +269,8 @@ class AccessCoverageTest extends TestCase
     private function loggedInActions(): array
     {
         return collect(app('router')->getRoutes()->getRoutes())
-            ->filter(fn (Route $route) => array_intersect(['auth:api', 'auth:api,sanctum'], $route->gatherMiddleware()) !== [])
-            ->reject(fn (Route $route) => str_starts_with($route->uri(), 'admin/'))
+            ->filter(fn (Route $route): bool => array_intersect(['auth:api', 'auth:api,sanctum'], $route->gatherMiddleware()) !== [])
+            ->reject(fn (Route $route): bool => str_starts_with($route->uri(), 'admin/'))
             ->map(fn (Route $route) => $route->getControllerClass())
             ->filter()
             ->unique()

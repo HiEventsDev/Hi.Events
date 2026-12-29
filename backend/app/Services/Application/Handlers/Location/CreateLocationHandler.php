@@ -28,7 +28,7 @@ class CreateLocationHandler
     public function handle(UpsertLocationDTO $dto): LocationDomainObject
     {
         try {
-            return $this->databaseManager->transaction(fn () => $this->createOrReuse($dto));
+            return $this->databaseManager->transaction(fn (): LocationDomainObject => $this->createOrReuse($dto));
         } catch (UniqueConstraintViolationException $exception) {
             return $this->findExistingProviderPlace($dto) ?? throw $exception;
         }

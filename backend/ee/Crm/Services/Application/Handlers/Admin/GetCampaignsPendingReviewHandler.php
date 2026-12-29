@@ -35,18 +35,18 @@ class GetCampaignsPendingReviewHandler
 
         $accounts = $this->accountRepository->findWhereIn(
             'id',
-            $campaigns->map(static fn (CrmCampaignDomainObject $campaign) => $campaign->getAccountId())->unique()->values()->all(),
+            $campaigns->map(static fn (CrmCampaignDomainObject $campaign): int => $campaign->getAccountId())->unique()->values()->all(),
         )->keyBy(static fn ($account) => $account->getId());
 
         $organizers = $this->organizerRepository->findWhereIn(
             'id',
-            $campaigns->map(static fn (CrmCampaignDomainObject $campaign) => $campaign->getOrganizerId())->unique()->values()->all(),
+            $campaigns->map(static fn (CrmCampaignDomainObject $campaign): int => $campaign->getOrganizerId())->unique()->values()->all(),
         )->keyBy(static fn ($organizer) => $organizer->getId());
 
         $this->reportService->attachSummaries($campaigns, withRevenue: false);
 
         $isAutomaticCheckEnabled = (bool) $this->aiReviewService->isEnabled();
-        $importOnly = $this->campaignRepository->countImportOnlyRecipients($campaigns->map(static fn (CrmCampaignDomainObject $campaign) => $campaign->getId())->all());
+        $importOnly = $this->campaignRepository->countImportOnlyRecipients($campaigns->map(static fn (CrmCampaignDomainObject $campaign): int => $campaign->getId())->all());
 
         return $campaigns->each(function (CrmCampaignDomainObject $campaign) use ($accounts, $organizers, $importOnly, $isAutomaticCheckEnabled): void {
             $campaign
@@ -58,7 +58,7 @@ class GetCampaignsPendingReviewHandler
                 ->setReplyTo($campaign->isSms() ? null : $organizers->get($campaign->getOrganizerId())?->getEmail())
                 ->setEarlyAccessTicketTitles($campaign->offersEarlyAccess()
                     ? $this->earlyAccessService->findTickets((int) $campaign->getEventId(), $campaign->earlyAccessProductIds())
-                        ->map(static fn (ProductDomainObject $product) => $product->getTitle())
+                        ->map(static fn (ProductDomainObject $product): string => $product->getTitle())
                         ->values()
                         ->all()
                     : []);

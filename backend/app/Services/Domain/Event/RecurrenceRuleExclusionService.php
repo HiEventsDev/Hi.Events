@@ -77,11 +77,11 @@ class RecurrenceRuleExclusionService
 
         $rule['excluded_occurrences'] = array_values(array_filter(
             $excludedOccurrences,
-            static fn (string $dt) => $dt !== $datetime,
+            static fn (string $dt): bool => $dt !== $datetime,
         ));
         $rule['excluded_dates'] = array_values(array_filter(
             $excludedDates,
-            static fn (string $d) => $d !== $legacyDate,
+            static fn (string $d): bool => $d !== $legacyDate,
         ));
 
         $this->eventRepository->updateFromArray(

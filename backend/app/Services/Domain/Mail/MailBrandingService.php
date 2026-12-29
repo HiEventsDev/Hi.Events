@@ -117,9 +117,9 @@ class MailBrandingService
         $comparable = $this->lettersAndDigits($name);
 
         return collect(['Hi.Events', (string) config('app.name')])
-            ->map(fn (string $platformName) => $this->lettersAndDigits($platformName))
+            ->map(fn (string $platformName): string => $this->lettersAndDigits($platformName))
             ->filter()
-            ->contains(fn (string $platformName) => str_contains($comparable, $platformName));
+            ->contains(fn (string $platformName): bool => str_contains($comparable, $platformName));
     }
 
     private function lettersAndDigits(string $value): string
@@ -145,7 +145,7 @@ class MailBrandingService
     private function organizerLogoUrl(OrganizerDomainObject $organizer): ?string
     {
         $logo = $organizer->getImages()?->first(
-            fn (ImageDomainObject $image) => $image->getType() === ImageType::ORGANIZER_LOGO->name
+            fn (ImageDomainObject $image): bool => $image->getType() === ImageType::ORGANIZER_LOGO->name
         );
 
         return $logo ? Url::getCdnUrl($logo->getPath()) : null;

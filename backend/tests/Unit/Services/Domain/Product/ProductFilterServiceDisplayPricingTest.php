@@ -244,7 +244,7 @@ class ProductFilterServiceDisplayPricingTest extends TestCase
         $this->assertSame($priceBeforeDiscountIncludingTaxesAndFees, $price->getPriceBeforeDiscountIncludingTaxesAndFees());
 
         $platformFee = $product->getTaxAndFees()
-            ->first(fn (TaxAndFeesDomainObject $taxOrFee) => $taxOrFee->getId() === OrderPlatformFeePassThroughService::PLATFORM_FEE_ID);
+            ->first(fn (TaxAndFeesDomainObject $taxOrFee): bool => $taxOrFee->getId() === OrderPlatformFeePassThroughService::PLATFORM_FEE_ID);
         $this->assertNotNull($platformFee);
         $this->assertSame(TaxType::FEE->name, $platformFee->getType());
         $this->assertSame(TaxCalculationType::FIXED->name, $platformFee->getCalculationType());
@@ -277,7 +277,7 @@ class ProductFilterServiceDisplayPricingTest extends TestCase
         $quantities = Mockery::mock(AvailableProductQuantitiesFetchService::class);
         $quantities->shouldReceive('getAvailableProductQuantities')
             ->andReturn(new AvailableProductQuantitiesResponseDTO(productQuantities: $product->getProductPrices()
-                ->map(fn (ProductPriceDomainObject $price) => new AvailableProductQuantitiesDTO(
+                ->map(fn (ProductPriceDomainObject $price): AvailableProductQuantitiesDTO => new AvailableProductQuantitiesDTO(
                     product_id: $product->getId(),
                     price_id: $price->getId(),
                     product_title: 'Ticket',

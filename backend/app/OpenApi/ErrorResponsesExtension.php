@@ -19,11 +19,11 @@ class ErrorResponsesExtension extends OperationExtension
 
     public function handle(Operation $operation, RouteInfo $routeInfo): void
     {
-        $middleware = collect($routeInfo->route->gatherMiddleware())->filter(fn ($m) => is_string($m));
+        $middleware = collect($routeInfo->route->gatherMiddleware())->filter(fn ($m): bool => is_string($m));
 
         $existingCodes = collect($operation->responses)
-            ->filter(static fn ($response) => $response instanceof Response)
-            ->map(static fn (Response $response) => $response->code);
+            ->filter(static fn ($response): bool => $response instanceof Response)
+            ->map(static fn (Response $response): int|string|null => $response->code);
 
         if ($middleware->contains(fn (string $m) => Str::is(['auth', 'auth:*'], $m)) && ! $existingCodes->contains(403)) {
             $operation->addResponse($this->messageResponse(
@@ -39,13 +39,13 @@ class ErrorResponsesExtension extends OperationExtension
             ));
         }
 
-        if ($middleware->contains(fn (string $m) => str_starts_with($m, 'throttle:')) && ! $existingCodes->contains(429)) {
+        if ($middleware->contains(fn (string $m): bool => str_starts_with($m, 'throttle:')) && ! $existingCodes->contains(429)) {
             $operation->addResponse($this->messageResponse(429, self::TOO_MANY_REQUESTS));
         }
 
         collect($operation->responses)
-            ->filter(static fn ($response) => $response instanceof Response && $response->code === 429 && $response->description === '')
-            ->each(static fn (Response $response) => $response->setDescription(self::TOO_MANY_REQUESTS));
+            ->filter(static fn ($response): bool => $response instanceof Response && $response->code === 429 && $response->description === '')
+            ->each(static fn (Response $response): Response => $response->setDescription(self::TOO_MANY_REQUESTS));
     }
 
     private function messageResponse(int $statusCode, string $description): Response

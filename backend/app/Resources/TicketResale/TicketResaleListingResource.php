@@ -47,13 +47,13 @@ class TicketResaleListingResource extends BaseResource
             ],
             'product_title' => $product?->getTitle(),
             'price_label' => $product?->getProductPrices()
-                ?->first(fn (ProductPriceDomainObject $price) => $price->getId() === $this->getProductPriceId())
+                ?->first(fn (ProductPriceDomainObject $price): bool => $price->getId() === $this->getProductPriceId())
                 ?->getLabel(),
             'event_occurrence_id' => $this->getEventOccurrenceId(),
             'held_until' => $this->getHeldUntil(),
             'created_at' => $this->getCreatedAt(),
             'updated_at' => $this->getUpdatedAt(),
-            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
+            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn (): array => [
                 'currency' => $this->getOrder()?->getCurrency(),
                 'estimated_refund' => $this->getEstimatedRefund(),
                 'refund_amount' => $this->getRefundAmount(),

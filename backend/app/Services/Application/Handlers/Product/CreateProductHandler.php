@@ -7,6 +7,7 @@ namespace HiEvents\Services\Application\Handlers\Product;
 use HiEvents\DomainObjects\Enums\ProductPriceType;
 use HiEvents\DomainObjects\Enums\ProductQuantityAppliesTo;
 use HiEvents\DomainObjects\Generated\ProductPriceDomainObjectAbstract;
+use HiEvents\DomainObjects\Interfaces\DomainObjectInterface;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\Services\Application\Handlers\Product\DTO\UpsertProductDTO;
@@ -29,7 +30,7 @@ class CreateProductHandler
      */
     public function handle(UpsertProductDTO $productsData): ProductDomainObject
     {
-        $productPrices = $productsData->prices->map(fn (ProductPriceDTO $price) => ProductPriceDomainObject::hydrateFromArray([
+        $productPrices = $productsData->prices->map(fn (ProductPriceDTO $price): DomainObjectInterface => ProductPriceDomainObject::hydrateFromArray([
             ProductPriceDomainObjectAbstract::PRICE => $productsData->type === ProductPriceType::FREE ? 0.00 : $price->price,
             ProductPriceDomainObjectAbstract::LABEL => $price->label,
             ProductPriceDomainObjectAbstract::SALE_START_DATE => $price->sale_start_date,

@@ -149,7 +149,7 @@ class BandPricesPayloadTest extends TestCase
         );
 
         $payload = json_decode(json_encode(
-            (new BoxOfficeProductResourcePublic($products->first(fn (ProductDomainObject $product) => $product->getId() === $this->productId)))
+            (new BoxOfficeProductResourcePublic($products->first(fn (ProductDomainObject $product): bool => $product->getId() === $this->productId)))
                 ->toArray(Request::create('/')),
         ), true);
 

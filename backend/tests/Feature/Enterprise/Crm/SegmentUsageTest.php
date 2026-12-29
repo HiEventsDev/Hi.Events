@@ -59,7 +59,7 @@ class SegmentUsageTest extends TestCase
 
         $this->crm('DELETE', "segments/{$this->segmentId}", [], $this->ownerHeaders())
             ->assertStatus(409)
-            ->assertJsonPath('message', fn (string $message) => str_contains($message, 'Scheduled news'));
+            ->assertJsonPath('message', fn (string $message): bool => str_contains($message, 'Scheduled news'));
 
         $this->assertDatabaseHas('crm_segments', ['id' => $this->segmentId]);
     }

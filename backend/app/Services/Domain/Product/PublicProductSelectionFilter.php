@@ -28,20 +28,20 @@ class PublicProductSelectionFilter
         $selectedProducts = $categories
             ->filter($isSelectedCategory)
             ->flatMap(static fn (ProductCategoryDomainObject $category) => $category->getProducts() ?? collect())
-            ->filter(static fn (ProductDomainObject $product) => $productIds === [] || in_array($product->getId(), $productIds, true));
+            ->filter(static fn (ProductDomainObject $product): bool => $productIds === [] || in_array($product->getId(), $productIds, true));
 
         $keptProductIds = $selectedProducts
-            ->flatMap(static fn (ProductDomainObject $product) => [$product->getId(), ...($product->getAddonProductIds() ?? [])])
+            ->flatMap(static fn (ProductDomainObject $product): array => [$product->getId(), ...($product->getAddonProductIds() ?? [])])
             ->unique()
             ->all();
 
         return $categories
             ->each(static fn (ProductCategoryDomainObject $category) => $category->setProducts(
                 ($category->getProducts() ?? collect())
-                    ->filter(static fn (ProductDomainObject $product) => in_array($product->getId(), $keptProductIds, true))
+                    ->filter(static fn (ProductDomainObject $product): bool => in_array($product->getId(), $keptProductIds, true))
                     ->values()
             ))
-            ->filter(static fn (ProductCategoryDomainObject $category) => $category->getProducts()->isNotEmpty()
+            ->filter(static fn (ProductCategoryDomainObject $category): bool => $category->getProducts()->isNotEmpty()
                 || ($productIds === [] && $isSelectedCategory($category)))
             ->values();
     }

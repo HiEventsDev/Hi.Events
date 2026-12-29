@@ -24,7 +24,7 @@ class GetCampaignTemplatesAction extends BaseCrmAction
 
         return $this->jsonResponse([
             'data' => CampaignTemplateResource::collection($this->templateRepository->findForOrganizer($organizerId)),
-            'starters' => array_map(static fn (CampaignStarterDTO $starter) => $starter->toArray(), $this->starters->all()),
+            'starters' => array_map(static fn (CampaignStarterDTO $starter): array => $starter->toArray(), $this->starters->all()),
         ]);
     }
 }

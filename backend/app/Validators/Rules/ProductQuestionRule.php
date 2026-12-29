@@ -71,7 +71,7 @@ class ProductQuestionRule extends BaseQuestionRule
                         && $question->getProducts()?->map(fn ($product) => $product->getId())->contains($productId)
                         && $this->visibility->isConditionMet($question, $this->questionsById, $orderAnswers, $attendeeAnswers, $productId);
                 })
-                ->map(fn (QuestionDomainObject $question) => $question->getId());
+                ->map(fn (QuestionDomainObject $question): int => $question->getId());
 
             if (array_diff($requiredQuestionIds->toArray(), collect($questions)->pluck('question_id')->toArray())) {
                 throw ValidationException::withMessages([

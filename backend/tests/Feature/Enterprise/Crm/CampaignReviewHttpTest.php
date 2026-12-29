@@ -102,7 +102,7 @@ class CampaignReviewHttpTest extends TestCase
         $this->json('POST', "/admin/crm/campaigns/$campaignId/approve", ['reviewed_version' => $listed['updated_at']], $headers())->assertOk();
 
         $this->assertSame('SENDING', $this->campaign($campaignId)->status);
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === $campaignId);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === $campaignId);
     }
 
     public function test_approving_a_scheduled_campaign_long_after_its_time_returns_it_to_draft_instead_of_sending_it_late(): void

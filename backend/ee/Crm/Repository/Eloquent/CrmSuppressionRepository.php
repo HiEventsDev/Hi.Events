@@ -91,7 +91,7 @@ class CrmSuppressionRepository extends BaseRepository implements CrmSuppressionR
             'import' => CrmConsentSource::IMPORT->value,
             'organizer' => $organizerId,
             'contacts' => '{'.implode(',', array_map('intval', $contactIds)).'}',
-        ]))->mapWithKeys(static fn (object $row) => [(int) $row->contact_id => new SuppressionDetailDTO(
+        ]))->mapWithKeys(static fn (object $row): array => [(int) $row->contact_id => new SuppressionDetailDTO(
             contact_id: (int) $row->contact_id,
             reason: $row->reason,
             since: $row->occurred_at,
@@ -109,14 +109,14 @@ class CrmSuppressionRepository extends BaseRepository implements CrmSuppressionR
     {
         $counts = $this->runQuery(fn () => $this->db->table('crm_contacts')
             ->where('organizer_id', $organizerId)
-            ->whereIn('email_marketing_status', array_map(static fn (CrmEmailMarketingStatus $status) => $status->value, self::SUPPRESSED_STATUSES))
+            ->whereIn('email_marketing_status', array_map(static fn (CrmEmailMarketingStatus $status): string => $status->value, self::SUPPRESSED_STATUSES))
             ->groupBy('email_marketing_status')
             ->selectRaw('email_marketing_status, count(*) AS total')
             ->pluck('total', 'email_marketing_status')
             ->all());
 
         return collect(self::SUPPRESSED_STATUSES)
-            ->mapWithKeys(static fn (CrmEmailMarketingStatus $status) => [$status->value => (int) ($counts[$status->value] ?? 0)])
+            ->mapWithKeys(static fn (CrmEmailMarketingStatus $status): array => [$status->value => (int) ($counts[$status->value] ?? 0)])
             ->all();
     }
 
@@ -147,7 +147,7 @@ class CrmSuppressionRepository extends BaseRepository implements CrmSuppressionR
             CrmContactDomainObjectAbstract::ID,
             $contactIdsByEmail->unique()->values()->all(),
             [CrmContactDomainObjectAbstract::ORGANIZER_ID => $organizerId],
-        )->keyBy(static fn (CrmContactDomainObject $contact) => $contact->getId());
+        )->keyBy(static fn (CrmContactDomainObject $contact): int => $contact->getId());
 
         return $contactIdsByEmail
             ->map(static fn ($contactId) => $contacts->get((int) $contactId))
@@ -156,7 +156,7 @@ class CrmSuppressionRepository extends BaseRepository implements CrmSuppressionR
 
     public function findTombstoneSuppressions(int $organizerId, array $emails, string $salt): array
     {
-        return $this->runQuery(fn () => $this->findTombstonesByEmail($organizerId, $emails, $salt));
+        return $this->runQuery(fn (): array => $this->findTombstonesByEmail($organizerId, $emails, $salt));
     }
 
     public function countMatchingContacts(int $organizerId, array $emails, array $bouncedEmails): SuppressionImportMatchDTO
@@ -176,7 +176,7 @@ class CrmSuppressionRepository extends BaseRepository implements CrmSuppressionR
             $matchedEmails += $rows->count();
             $statuses += $rows->pluck('email_marketing_status', 'id')->all();
             $suppressible += $rows
-                ->filter(static fn (object $row) => ! isset($isBounced[$row->email]) || $row->email === $row->primary_email)
+                ->filter(static fn (object $row): bool => ! isset($isBounced[$row->email]) || $row->email === $row->primary_email)
                 ->pluck('id', 'id')
                 ->all();
         }
@@ -186,7 +186,7 @@ class CrmSuppressionRepository extends BaseRepository implements CrmSuppressionR
             contacts: count($statuses),
             subscribed: count(array_filter(
                 array_intersect_key($statuses, $suppressible),
-                static fn (string $status) => $status === CrmEmailMarketingStatus::SUBSCRIBED->value,
+                static fn (string $status): bool => $status === CrmEmailMarketingStatus::SUBSCRIBED->value,
             )),
         );
     }

@@ -132,9 +132,9 @@ class SendOrderDetailsService
     private function sendAttendeeTicketEmails(OrderDomainObject $order, EventDomainObject $event): void
     {
         ($order->getAttendees() ?? collect())
-            ->filter(fn (AttendeeDomainObject $attendee) => $attendee->getEmail() !== null
+            ->filter(fn (AttendeeDomainObject $attendee): bool => $attendee->getEmail() !== null
                 && $attendee->getStatus() !== AttendeeStatus::CANCELLED->name)
-            ->groupBy(fn (AttendeeDomainObject $attendee) => $attendee->getEmail())
+            ->groupBy(fn (AttendeeDomainObject $attendee): ?string => $attendee->getEmail())
             ->each(fn (Collection $attendees) => $this->sendAttendeeTicketService->sendTickets(
                 order: $order,
                 attendees: $attendees->values(),

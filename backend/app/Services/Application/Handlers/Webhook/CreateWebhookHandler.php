@@ -20,7 +20,7 @@ class CreateWebhookHandler
      */
     public function handle(CreateWebhookDTO $upsertWebhookDTO): mixed
     {
-        return $this->databaseManager->transaction(fn () => $this->createWebhook($upsertWebhookDTO));
+        return $this->databaseManager->transaction(fn (): WebhookDomainObject => $this->createWebhook($upsertWebhookDTO));
     }
 
     private function createWebhook(CreateWebhookDTO $upsertWebhookDTO): WebhookDomainObject

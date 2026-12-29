@@ -99,13 +99,13 @@ class GetPublicEventsHandler
             );
 
         [$endedEvents, $onSaleEvents] = $events->getCollection()
-            ->filter(fn (EventDomainObject $event) => $event->getProductCategories() !== null)
-            ->partition(fn (EventDomainObject $event) => $event->getLifecycleStatus() === EventLifecycleStatus::ENDED->name);
+            ->filter(fn (EventDomainObject $event): bool => $event->getProductCategories() !== null)
+            ->partition(fn (EventDomainObject $event): bool => $event->getLifecycleStatus() === EventLifecycleStatus::ENDED->name);
 
-        $endedEvents->each(fn (EventDomainObject $event) => $event->setProductCategories(collect()));
+        $endedEvents->each(fn (EventDomainObject $event): EventDomainObject => $event->setProductCategories(collect()));
 
         $this->eventSeatMapLookup->findSummariesForEvents(
-            $onSaleEvents->map(fn (EventDomainObject $event) => $event->getId())->values()->all(),
+            $onSaleEvents->map(fn (EventDomainObject $event): int => $event->getId())->values()->all(),
         );
         $productQuantities = $this->productQuantitiesFetchService->getEventWideQuantitiesForEvents($onSaleEvents, includeResaleStock: true);
 
@@ -125,7 +125,7 @@ class GetPublicEventsHandler
     ): void {
         $categories = $event->getProductCategories();
         $products = $categories
-            ->reject(fn (ProductCategoryDomainObject $category) => $category->getIsHidden())
+            ->reject(fn (ProductCategoryDomainObject $category): bool => $category->getIsHidden())
             ->flatMap(fn (ProductCategoryDomainObject $category) => $category->getProducts() ?? collect());
 
         $event->setProductCategories($this->productFilterService->filter(
@@ -141,11 +141,11 @@ class GetPublicEventsHandler
 
     private function arePublicProductsSoldOut(Collection $products): bool
     {
-        $publicProducts = $products->reject(fn (ProductDomainObject $product) => $product->getIsHidden()
+        $publicProducts = $products->reject(fn (ProductDomainObject $product): bool => $product->getIsHidden()
             || $product->getIsHiddenWithoutPromoCode()
             || $product->getIsAddonOnly());
 
         return $publicProducts->isNotEmpty()
-            && $publicProducts->every(fn (ProductDomainObject $product) => $product->isSoldOut());
+            && $publicProducts->every(fn (ProductDomainObject $product): bool => $product->isSoldOut());
     }
 }

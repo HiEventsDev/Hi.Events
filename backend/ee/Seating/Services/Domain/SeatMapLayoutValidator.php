@@ -299,7 +299,7 @@ class SeatMapLayoutValidator
                 'comp' => ($override['comp'] ?? false) === true ? true : null,
                 'note' => $this->field($override, 'note', '?text:255', $overridePath),
                 'removed' => ($override['removed'] ?? false) === true ? true : null,
-            ], static fn ($value) => $value !== null);
+            ], static fn ($value): bool => $value !== null);
 
             if (isset($canonical[(string) $key]['acc'], $canonical[(string) $key]['comp'])) {
                 $this->errors[$overridePath] = __('A seat cannot be both a wheelchair space and a companion seat');
@@ -413,7 +413,7 @@ class SeatMapLayoutValidator
             return [];
         }
 
-        return array_map(fn ($point) => [
+        return array_map(fn ($point): array => [
             $this->field((array) $point, 0, 'number', $path),
             $this->field((array) $point, 1, 'number', $path),
         ], array_values($points));

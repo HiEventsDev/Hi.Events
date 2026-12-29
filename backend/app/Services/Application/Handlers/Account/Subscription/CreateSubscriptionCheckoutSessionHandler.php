@@ -106,7 +106,7 @@ class CreateSubscriptionCheckoutSessionHandler
     private function findPrice(CreateSubscriptionCheckoutSessionDTO $dto, string $currency): SubscriptionPriceDTO
     {
         $price = collect($this->subscriptionPriceService->getPrices($currency))
-            ->first(fn (SubscriptionPriceDTO $price) => $price->interval === $dto->interval);
+            ->first(fn (SubscriptionPriceDTO $price): bool => $price->interval === $dto->interval);
 
         if ($price === null) {
             throw new StripeClientConfigurationException(

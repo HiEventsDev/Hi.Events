@@ -50,7 +50,7 @@ class GetEventOccurrencesPublicAction extends BasePublicEventAction
 
         return $this->jsonResponse([
             'data' => $result->occurrences->map(
-                fn (EventOccurrenceDomainObject $occurrence) => new EventOccurrenceResourcePublic($occurrence, $showCapacity)
+                fn (EventOccurrenceDomainObject $occurrence): EventOccurrenceResourcePublic => new EventOccurrenceResourcePublic($occurrence, $showCapacity)
             )->values(),
         ]);
     }

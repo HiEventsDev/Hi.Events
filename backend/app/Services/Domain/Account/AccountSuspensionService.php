@@ -41,7 +41,7 @@ class AccountSuspensionService
         return Cache::remember(
             key: $this->getSuspendedCacheKey($accountId),
             ttl: self::SUSPENDED_CACHE_TTL_SECONDS,
-            callback: fn () => $this->accountRepository->findFirstWhere([
+            callback: fn (): bool => $this->accountRepository->findFirstWhere([
                 AccountDomainObjectAbstract::ID => $accountId,
             ])?->getSuspendedAt() !== null,
         );

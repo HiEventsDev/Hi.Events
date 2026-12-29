@@ -123,7 +123,7 @@ class CreateAttendeeCheckInPublicActionTest extends TestCase
     private function checkIn(string $listShortId, array $publicIds)
     {
         return $this->postJson("/public/check-in-lists/$listShortId/check-ins", [
-            'attendees' => array_map(fn (string $publicId) => ['public_id' => $publicId, 'action' => 'check-in'], $publicIds),
+            'attendees' => array_map(fn (string $publicId): array => ['public_id' => $publicId, 'action' => 'check-in'], $publicIds),
         ]);
     }
 

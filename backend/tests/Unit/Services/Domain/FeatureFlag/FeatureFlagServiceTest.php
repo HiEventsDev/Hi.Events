@@ -126,7 +126,7 @@ class FeatureFlagServiceTest extends TestCase
 
         $licence = Mockery::mock(LicenceService::class);
         $licence->shouldReceive('allows')->andReturnUsing(
-            static fn (LicensedFeature $feature) => in_array($feature, $licensed, true),
+            static fn (LicensedFeature $feature): bool => in_array($feature, $licensed, true),
         );
         $licence->shouldReceive('isCloud')->andReturn($cloud);
 

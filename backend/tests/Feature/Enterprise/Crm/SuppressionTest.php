@@ -79,7 +79,7 @@ class SuppressionTest extends TestCase
 
         $this->crm('POST', $path, [], $this->ownerHeaders())
             ->assertStatus(409)
-            ->assertJsonPath('message', fn (string $message) => str_contains($message, 'email provider refused'));
+            ->assertJsonPath('message', fn (string $message): bool => str_contains($message, 'email provider refused'));
         $availableAt = $this->crm('GET', "contacts/{$this->contactId}", [], $this->ownerHeaders())
             ->assertOk()
             ->json('data.suppression.reactivation_available_at');
@@ -108,7 +108,7 @@ class SuppressionTest extends TestCase
         $path = "contacts/$restoredId/emails/{$this->emailId('ada@example.com')}/clear-bounce";
         $this->crm('POST', $path, [], $this->ownerHeaders())
             ->assertStatus(409)
-            ->assertJsonPath('message', fn (string $message) => str_contains($message, 'email provider refused'));
+            ->assertJsonPath('message', fn (string $message): bool => str_contains($message, 'email provider refused'));
         $availableAt = $this->crm('GET', "contacts/$restoredId", [], $this->ownerHeaders())
             ->assertOk()
             ->json('data.suppression.reactivation_available_at');
@@ -178,7 +178,7 @@ class SuppressionTest extends TestCase
                 ['not-an-email', 'invalid'],
                 ['other@example.com', 'not_found'],
             ],
-            array_map(static fn (array $row) => [$row['email'], $row['result']], $response->json('data')),
+            array_map(static fn (array $row): array => [$row['email'], $row['result']], $response->json('data')),
         );
         $response
             ->assertJsonPath('data.0.contact.id', $this->contactId)
@@ -186,7 +186,7 @@ class SuppressionTest extends TestCase
             ->assertJsonPath('data.0.suppression.reason', 'COMPLAINED')
             ->assertJsonPath('data.1.deleted_suppression', 'UNSUBSCRIBED');
 
-        $this->crm('POST', 'suppressions/lookup', ['emails' => array_map(static fn (int $index) => "person$index@example.com", range(1, 51))], $this->ownerHeaders())
+        $this->crm('POST', 'suppressions/lookup', ['emails' => array_map(static fn (int $index): string => "person$index@example.com", range(1, 51))], $this->ownerHeaders())
             ->assertUnprocessable()
             ->assertJsonValidationErrors('emails');
     }

@@ -199,14 +199,14 @@ class WebhookDispatchService
     private function dispatchWebhook(DomainEventType $eventType, JsonResource $payload, int $eventId): void
     {
         $webhooks = $this->webhookRepository->findEnabledByEventId($eventId)
-            ->filter(fn (WebhookDomainObject $webhook) => in_array($eventType->value, $webhook->getEventTypes(), true));
+            ->filter(fn (WebhookDomainObject $webhook): bool => in_array($eventType->value, $webhook->getEventTypes(), true));
 
         if ($webhooks->isEmpty()) {
             return;
         }
 
         $encodedPayload = $this->accessService->withoutMemberRestrictions(
-            fn () => json_encode($payload, JSON_THROW_ON_ERROR),
+            fn (): string => json_encode($payload, JSON_THROW_ON_ERROR),
         );
         $resolvedPayload = json_decode($encodedPayload, flags: JSON_THROW_ON_ERROR);
         $fitsOnTheQueue = strlen($encodedPayload) <= self::LARGEST_QUEUED_PAYLOAD_BYTES;

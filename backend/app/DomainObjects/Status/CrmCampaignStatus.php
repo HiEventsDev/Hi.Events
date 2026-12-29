@@ -87,6 +87,6 @@ enum CrmCampaignStatus: string
      */
     public static function valuesOf(array $statuses): array
     {
-        return array_map(static fn (self $status) => $status->value, $statuses);
+        return array_map(static fn (self $status): string => $status->value, $statuses);
     }
 }

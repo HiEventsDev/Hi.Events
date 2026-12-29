@@ -65,7 +65,7 @@ class MessageAutoReviewServiceTest extends TestCase
 
         $this->service->review(1, 40);
 
-        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job) => $job->messageData->id === 1);
+        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job): bool => $job->messageData->id === 1);
         Bus::assertNotDispatched(MessagePendingReviewJob::class);
     }
 
@@ -179,7 +179,7 @@ class MessageAutoReviewServiceTest extends TestCase
     {
         $this->messageRepository->shouldReceive('updateWhere')
             ->once()
-            ->withArgs(fn (array $attributes, array $where) => $where === self::PENDING_REVIEW
+            ->withArgs(fn (array $attributes, array $where): bool => $where === self::PENDING_REVIEW
                 && json_decode($attributes['ai_review'] ?? '', true)['decision'] === $decision)
             ->andReturn($rowsUpdated);
     }

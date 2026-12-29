@@ -25,7 +25,7 @@ class UpdateEventSeatMapBandProductsAction extends BaseEventSeatMapAction
         try {
             $eventSeatMap = $this->handler->handle(
                 $eventId,
-                collect($request->validated('band_products'))->map(fn (array $band) => BandProductsDTO::from($band)),
+                collect($request->validated('band_products'))->map(fn (array $band): BandProductsDTO => BandProductsDTO::from($band)),
             );
         } catch (SeatMapChangeConflictException $exception) {
             throw ValidationException::withMessages(['band_products' => $exception->getMessage()]);

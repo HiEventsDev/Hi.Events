@@ -73,7 +73,7 @@ class CampaignResource extends BaseResource
                 'bounced' => (int) ($stats->bounced ?? 0),
                 'complained' => (int) ($stats->complained ?? 0),
             ],
-            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
+            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn (): array => [
                 'revenue' => $this->getRevenue() ?? [],
             ]),
         ];

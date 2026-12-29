@@ -39,8 +39,8 @@ class LicensedFeatureUsageService
         $values = $this->cache->remember(
             $this->cacheKey($accountId),
             self::CACHE_TTL_SECONDS,
-            fn () => array_map(
-                static fn (LicensedFeature $feature) => $feature->value,
+            fn (): array => array_map(
+                static fn (LicensedFeature $feature): string => $feature->value,
                 $this->detectFeaturesInUse($accountId),
             ),
         );

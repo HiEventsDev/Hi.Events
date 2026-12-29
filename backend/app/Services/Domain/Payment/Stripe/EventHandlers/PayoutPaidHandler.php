@@ -80,7 +80,7 @@ class PayoutPaidHandler
                 ]);
 
                 $applicationFeeTxns = collect($transactions->data)
-                    ->filter(fn ($txn) => $txn->type === 'application_fee' && $txn->source instanceof ApplicationFee)
+                    ->filter(fn ($txn): bool => $txn->type === 'application_fee' && $txn->source instanceof ApplicationFee)
                     ->values();
 
                 if ($applicationFeeTxns->isEmpty()) {
@@ -124,7 +124,7 @@ class PayoutPaidHandler
                     ->findWhereIn(StripePaymentDomainObjectAbstract::CHARGE_ID, $chargeIds->toArray());
 
                 $foundPayments = $payments
-                    ->filter(fn ($payment) => $payment->getChargeId() !== null);
+                    ->filter(fn ($payment): bool => $payment->getChargeId() !== null);
 
                 $this->logger->debug('Found matching Stripe payments for payout reconciliation', [
                     'payout_id' => $payout->id,

@@ -52,7 +52,7 @@ class SeatBlockDatesResolver
             EventOccurrenceDomainObjectAbstract::EVENT_ID => $eventId,
             [EventOccurrenceDomainObjectAbstract::ID, 'in', $occurrenceIds],
         ], [EventOccurrenceDomainObjectAbstract::ID])
-            ->map(fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getId())
+            ->map(fn (EventOccurrenceDomainObject $occurrence): int => $occurrence->getId())
             ->all();
 
         if (count($owned) !== count($occurrenceIds)) {

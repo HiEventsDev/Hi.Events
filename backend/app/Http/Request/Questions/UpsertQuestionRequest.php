@@ -15,7 +15,7 @@ class UpsertQuestionRequest extends BaseRequest
             'title' => ['string', 'required'],
             'description' => ['string', 'nullable', 'max:10000'],
             'type' => ['required', Rule::in(QuestionTypeEnum::valuesArray())],
-            'product_ids' => ['array', Rule::requiredIf(fn () => $this->input('belongs_to') === QuestionBelongsTo::PRODUCT->name
+            'product_ids' => ['array', Rule::requiredIf(fn (): bool => $this->input('belongs_to') === QuestionBelongsTo::PRODUCT->name
                 && ! $this->boolean('applies_to_all_tickets'))],
             'applies_to_all_tickets' => ['sometimes', 'boolean'],
             'condition_question_id' => ['nullable', 'integer'],

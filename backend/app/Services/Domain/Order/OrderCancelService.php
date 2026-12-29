@@ -129,7 +129,7 @@ class OrderCancelService
         });
 
         $groupedCounts = $attendees
-            ->map(fn (AttendeeDomainObject $attendee) => $attendee->getProductPriceId().'_'.$attendee->getEventOccurrenceId())
+            ->map(fn (AttendeeDomainObject $attendee): string => $attendee->getProductPriceId().'_'.$attendee->getEventOccurrenceId())
             ->countBy();
 
         foreach ($groupedCounts as $compositeKey => $count) {
@@ -185,11 +185,11 @@ class OrderCancelService
         ]);
 
         $capacityScopes = $attendees
-            ->map(fn (AttendeeDomainObject $attendee) => [
+            ->map(fn (AttendeeDomainObject $attendee): array => [
                 'product_id' => $attendee->getProductId(),
                 'event_occurrence_id' => $attendee->getEventOccurrenceId(),
             ])
-            ->unique(fn (array $scope) => $scope['product_id'].'-'.$scope['event_occurrence_id']);
+            ->unique(fn (array $scope): string => $scope['product_id'].'-'.$scope['event_occurrence_id']);
 
         foreach ($capacityScopes as $scope) {
             event(new CapacityChangedEvent(

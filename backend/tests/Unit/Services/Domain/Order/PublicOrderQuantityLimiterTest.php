@@ -33,7 +33,7 @@ class PublicOrderQuantityLimiterTest extends TestCase
         $this->orderRepository->shouldReceive('findWhereIn')->andReturnUsing(
             fn (string $field, array $ids) => collect($ids)
                 ->map(fn (int $id) => $this->orders[$id] ?? null)
-                ->filter(fn (?OrderDomainObject $order) => $order !== null
+                ->filter(fn (?OrderDomainObject $order): bool => $order !== null
                     && $order->getStatus() === OrderStatus::RESERVED->name
                     && ! $order->isReservedOrderExpired())
                 ->values(),
@@ -45,7 +45,7 @@ class PublicOrderQuantityLimiterTest extends TestCase
         $limiter = $this->limiter(null);
 
         for ($attempt = 0; $attempt < 5; $attempt++) {
-            $limiter->reserve(1, '203.0.113.5', 100, fn () => $this->createOrder(100), $this->newSession());
+            $limiter->reserve(1, '203.0.113.5', 100, fn (): OrderDomainObject => $this->createOrder(100), $this->newSession());
         }
 
         $this->orderRepository->shouldNotHaveReceived('findWhereIn');
@@ -55,8 +55,8 @@ class PublicOrderQuantityLimiterTest extends TestCase
     {
         $limiter = $this->limiter(10);
 
-        $limiter->reserve(1, '203.0.113.5', 4, fn () => $this->createOrder(4), $this->newSession());
-        $order = $limiter->reserve(1, '203.0.113.5', 6, fn () => $this->createOrder(6), $this->newSession());
+        $limiter->reserve(1, '203.0.113.5', 4, fn (): OrderDomainObject => $this->createOrder(4), $this->newSession());
+        $order = $limiter->reserve(1, '203.0.113.5', 6, fn (): OrderDomainObject => $this->createOrder(6), $this->newSession());
 
         $this->assertSame(2, $order->getId());
     }
@@ -64,17 +64,17 @@ class PublicOrderQuantityLimiterTest extends TestCase
     public function test_an_order_that_takes_live_reservations_past_the_budget_is_refused(): void
     {
         $limiter = $this->limiter(10);
-        $limiter->reserve(1, '203.0.113.5', 8, fn () => $this->createOrder(8), $this->newSession());
+        $limiter->reserve(1, '203.0.113.5', 8, fn (): OrderDomainObject => $this->createOrder(8), $this->newSession());
 
         $this->expectException(OrderReservationLimitExceededException::class);
-        $limiter->reserve(1, '203.0.113.5', 3, fn () => $this->fail('The order should not be created'), $this->newSession());
+        $limiter->reserve(1, '203.0.113.5', 3, fn (): never => $this->fail('The order should not be created'), $this->newSession());
     }
 
     public function test_a_single_large_order_is_not_refused_on_its_own(): void
     {
         $limiter = $this->limiter(10);
 
-        $order = $limiter->reserve(1, '203.0.113.5', 25, fn () => $this->createOrder(25), $this->newSession());
+        $order = $limiter->reserve(1, '203.0.113.5', 25, fn (): OrderDomainObject => $this->createOrder(25), $this->newSession());
 
         $this->assertSame(1, $order->getId());
     }
@@ -82,11 +82,11 @@ class PublicOrderQuantityLimiterTest extends TestCase
     public function test_reservations_that_were_completed_expired_or_replaced_no_longer_count(): void
     {
         $limiter = $this->limiter(10);
-        $limiter->reserve(1, '203.0.113.5', 8, fn () => $this->createOrder(8), $this->newSession())->setStatus(OrderStatus::COMPLETED->name);
-        $limiter->reserve(1, '203.0.113.5', 8, fn () => $this->createOrder(8), $this->newSession())->setReservedUntil(now()->subMinute()->toDateTimeString());
-        unset($this->orders[$limiter->reserve(1, '203.0.113.5', 8, fn () => $this->createOrder(8), $this->newSession())->getId()]);
+        $limiter->reserve(1, '203.0.113.5', 8, fn (): OrderDomainObject => $this->createOrder(8), $this->newSession())->setStatus(OrderStatus::COMPLETED->name);
+        $limiter->reserve(1, '203.0.113.5', 8, fn (): OrderDomainObject => $this->createOrder(8), $this->newSession())->setReservedUntil(now()->subMinute()->toDateTimeString());
+        unset($this->orders[$limiter->reserve(1, '203.0.113.5', 8, fn (): OrderDomainObject => $this->createOrder(8), $this->newSession())->getId()]);
 
-        $order = $limiter->reserve(1, '203.0.113.5', 9, fn () => $this->createOrder(9), $this->newSession());
+        $order = $limiter->reserve(1, '203.0.113.5', 9, fn (): OrderDomainObject => $this->createOrder(9), $this->newSession());
 
         $this->assertSame(4, $order->getId());
     }
@@ -94,9 +94,9 @@ class PublicOrderQuantityLimiterTest extends TestCase
     public function test_the_buyers_own_reservation_does_not_count_because_the_new_order_replaces_it(): void
     {
         $limiter = $this->limiter(10);
-        $limiter->reserve(1, '203.0.113.5', 8, fn () => $this->createOrder(8, 'buyer-session'), 'buyer-session');
+        $limiter->reserve(1, '203.0.113.5', 8, fn (): OrderDomainObject => $this->createOrder(8, 'buyer-session'), 'buyer-session');
 
-        $order = $limiter->reserve(1, '203.0.113.5', 9, fn () => $this->createOrder(9, 'buyer-session'), 'buyer-session');
+        $order = $limiter->reserve(1, '203.0.113.5', 9, fn (): OrderDomainObject => $this->createOrder(9, 'buyer-session'), 'buyer-session');
 
         $this->assertSame(2, $order->getId());
     }
@@ -104,19 +104,19 @@ class PublicOrderQuantityLimiterTest extends TestCase
     public function test_the_buyers_own_reservation_still_counts_once_it_is_waiting_on_a_payment_link(): void
     {
         $limiter = $this->limiter(10);
-        $limiter->reserve(1, '203.0.113.5', 8, fn () => $this->createOrder(8, 'buyer-session'), 'buyer-session')
+        $limiter->reserve(1, '203.0.113.5', 8, fn (): OrderDomainObject => $this->createOrder(8, 'buyer-session'), 'buyer-session')
             ->setPaymentLinkCreatedAt(now()->toDateTimeString())
             ->setReservedUntil(now()->addHours(72)->toDateTimeString());
 
         $this->expectException(OrderReservationLimitExceededException::class);
 
-        $limiter->reserve(1, '203.0.113.5', 9, fn () => $this->createOrder(9, 'buyer-session'), 'buyer-session');
+        $limiter->reserve(1, '203.0.113.5', 9, fn (): OrderDomainObject => $this->createOrder(9, 'buyer-session'), 'buyer-session');
     }
 
     public function test_a_reservation_held_by_a_payment_link_keeps_counting_for_as_long_as_it_is_held(): void
     {
         $limiter = $this->limiter(10);
-        $limiter->reserve(1, '203.0.113.5', 8, fn () => $this->createOrder(8), $this->newSession())
+        $limiter->reserve(1, '203.0.113.5', 8, fn (): OrderDomainObject => $this->createOrder(8), $this->newSession())
             ->setPaymentLinkCreatedAt(now()->toDateTimeString())
             ->setReservedUntil(now()->addDays(20)->toDateTimeString());
 
@@ -124,7 +124,7 @@ class PublicOrderQuantityLimiterTest extends TestCase
 
         $this->expectException(OrderReservationLimitExceededException::class);
 
-        $limiter->reserve(1, '203.0.113.5', 9, fn () => $this->createOrder(9), $this->newSession());
+        $limiter->reserve(1, '203.0.113.5', 9, fn (): OrderDomainObject => $this->createOrder(9), $this->newSession());
     }
 
     public function test_a_failed_order_does_not_use_up_the_budget(): void
@@ -132,11 +132,11 @@ class PublicOrderQuantityLimiterTest extends TestCase
         $limiter = $this->limiter(10);
 
         try {
-            $limiter->reserve(1, '203.0.113.5', 9, fn () => throw new \RuntimeException('Sold out'), $this->newSession());
+            $limiter->reserve(1, '203.0.113.5', 9, fn (): never => throw new \RuntimeException('Sold out'), $this->newSession());
         } catch (\RuntimeException) {
         }
-        $limiter->reserve(1, '203.0.113.5', 9, fn () => $this->createOrder(9), $this->newSession());
-        $order = $limiter->reserve(1, '203.0.113.5', 1, fn () => $this->createOrder(1), $this->newSession());
+        $limiter->reserve(1, '203.0.113.5', 9, fn (): OrderDomainObject => $this->createOrder(9), $this->newSession());
+        $order = $limiter->reserve(1, '203.0.113.5', 1, fn (): OrderDomainObject => $this->createOrder(1), $this->newSession());
 
         $this->assertSame(2, $order->getId());
     }
@@ -145,9 +145,9 @@ class PublicOrderQuantityLimiterTest extends TestCase
     {
         $limiter = $this->limiter(10);
 
-        $limiter->reserve(1, '203.0.113.5', 10, fn () => $this->createOrder(10), $this->newSession());
-        $limiter->reserve(2, '203.0.113.5', 10, fn () => $this->createOrder(10), $this->newSession());
-        $order = $limiter->reserve(1, '198.51.100.7', 10, fn () => $this->createOrder(10), $this->newSession());
+        $limiter->reserve(1, '203.0.113.5', 10, fn (): OrderDomainObject => $this->createOrder(10), $this->newSession());
+        $limiter->reserve(2, '203.0.113.5', 10, fn (): OrderDomainObject => $this->createOrder(10), $this->newSession());
+        $order = $limiter->reserve(1, '198.51.100.7', 10, fn (): OrderDomainObject => $this->createOrder(10), $this->newSession());
 
         $this->assertSame(3, $order->getId());
     }
@@ -155,9 +155,9 @@ class PublicOrderQuantityLimiterTest extends TestCase
     public function test_a_request_without_a_client_address_is_not_limited(): void
     {
         $limiter = $this->limiter(10);
-        $limiter->reserve(1, null, 10, fn () => $this->createOrder(10), $this->newSession());
+        $limiter->reserve(1, null, 10, fn (): OrderDomainObject => $this->createOrder(10), $this->newSession());
 
-        $order = $limiter->reserve(1, null, 10, fn () => $this->createOrder(10), $this->newSession());
+        $order = $limiter->reserve(1, null, 10, fn (): OrderDomainObject => $this->createOrder(10), $this->newSession());
 
         $this->assertSame(2, $order->getId());
     }

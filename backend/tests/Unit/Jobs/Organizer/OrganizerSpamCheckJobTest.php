@@ -136,7 +136,7 @@ class OrganizerSpamCheckJobTest extends TestCase
             'status' => EventSpamCheckStatus::FLAGGED->name,
         ]);
         $this->organizerSpamCheckRepository->shouldReceive('create')->once()->with(Mockery::on(
-            fn (array $attributes) => $attributes['status'] === EventSpamCheckStatus::CLEAN->name
+            fn (array $attributes): bool => $attributes['status'] === EventSpamCheckStatus::CLEAN->name
                 && $attributes['organizer_id'] === self::ORGANIZER_ID
                 && $attributes['content_hash'] === self::CONTENT_HASH,
         ));
@@ -162,7 +162,7 @@ class OrganizerSpamCheckJobTest extends TestCase
             'status' => EventSpamCheckStatus::FLAGGED->name,
         ]);
         $this->organizerSpamCheckRepository->shouldReceive('create')->once()->with(Mockery::on(
-            fn (array $attributes) => $attributes['status'] === EventSpamCheckStatus::FLAGGED->name
+            fn (array $attributes): bool => $attributes['status'] === EventSpamCheckStatus::FLAGGED->name
                 && $attributes['verdict']['reasons'] === ['SEO backlink spam'],
         ));
         $this->accountRepository->shouldReceive('findById')->with(self::ACCOUNT_ID)->andReturn(

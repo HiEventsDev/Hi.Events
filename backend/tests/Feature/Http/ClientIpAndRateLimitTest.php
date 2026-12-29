@@ -22,7 +22,7 @@ class ClientIpAndRateLimitTest extends TestCase
             'app.ssr_shared_secret' => null,
         ]);
 
-        Route::get('/_test/client-ip', fn (Request $request) => [
+        Route::get('/_test/client-ip', fn (Request $request): array => [
             'ip' => $request->ip(),
             'secure' => $request->isSecure(),
             'ssr_key_forwarded' => $request->headers->has('X-Hi-Ssr-Key'),

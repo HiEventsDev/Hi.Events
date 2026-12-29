@@ -70,18 +70,18 @@ class ResaleListingOverviewService
     private function describe(Collection $listings): void
     {
         $listed = $listings->filter(
-            fn (TicketResaleListingDomainObject $listing) => $listing->getStatus() === TicketResaleListingStatus::LISTED->name
+            fn (TicketResaleListingDomainObject $listing): bool => $listing->getStatus() === TicketResaleListingStatus::LISTED->name
         );
 
         $liveClaimExpiries = $this->listingRepository->findLiveClaimExpiries(
-            $listed->map(fn (TicketResaleListingDomainObject $listing) => $listing->getId())->values()->all()
+            $listed->map(fn (TicketResaleListingDomainObject $listing): int => $listing->getId())->values()->all()
         );
 
         $effectiveListingIds = $this->listingRepository
             ->findEffectiveForAttendees(
-                $listed->map(fn (TicketResaleListingDomainObject $listing) => $listing->getAttendeeId())->values()->all()
+                $listed->map(fn (TicketResaleListingDomainObject $listing): int => $listing->getAttendeeId())->values()->all()
             )
-            ->map(fn (TicketResaleListingDomainObject $listing) => $listing->getId());
+            ->map(fn (TicketResaleListingDomainObject $listing): int => $listing->getId());
 
         $listings->each(function (TicketResaleListingDomainObject $listing) use ($liveClaimExpiries, $effectiveListingIds): void {
             $heldUntil = $liveClaimExpiries[$listing->getId()] ?? null;

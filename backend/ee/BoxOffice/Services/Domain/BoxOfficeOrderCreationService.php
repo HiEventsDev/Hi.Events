@@ -99,7 +99,7 @@ class BoxOfficeOrderCreationService
 
             $order = $this->orderManagementService->updateOrderTotals(
                 $order,
-                $orderItems->map(fn (ProcessedOrderItemDTO $item) => $item->order_item),
+                $orderItems->map(fn (ProcessedOrderItemDTO $item): OrderItemDomainObject => $item->order_item),
             );
 
             $this->seatClaimService->claimForOrderItems($order, $orderItems, allowBlocked: true);
@@ -133,7 +133,7 @@ class BoxOfficeOrderCreationService
     {
         $inserts = [];
         $seatClaims = $this->seatClaimService->claimsForOrder($order->getId())
-            ->groupBy(fn (SeatClaimDomainObject $claim) => $claim->getOrderItemId())
+            ->groupBy(fn (SeatClaimDomainObject $claim): ?int => $claim->getOrderItemId())
             ->map(fn (Collection $claims) => $claims->values()->all())
             ->all();
 
@@ -191,11 +191,11 @@ class BoxOfficeOrderCreationService
         }
 
         $productQuestionIds = $questionsById
-            ->filter(fn (QuestionDomainObject $question) => $question->getBelongsTo() === QuestionBelongsTo::PRODUCT->name)
+            ->filter(fn (QuestionDomainObject $question): bool => $question->getBelongsTo() === QuestionBelongsTo::PRODUCT->name)
             ->keys()
             ->all();
 
-        $unassigned = $attendees->groupBy(fn (AttendeeDomainObject $attendee) => $attendee->getProductPriceId())
+        $unassigned = $attendees->groupBy(fn (AttendeeDomainObject $attendee): int => $attendee->getProductPriceId())
             ->map(fn (Collection $group) => $group->values()->all())
             ->all();
 
@@ -242,7 +242,7 @@ class BoxOfficeOrderCreationService
         }
 
         $orderQuestionIds = $questionsById
-            ->filter(fn (QuestionDomainObject $question) => $question->getBelongsTo() === QuestionBelongsTo::ORDER->name)
+            ->filter(fn (QuestionDomainObject $question): bool => $question->getBelongsTo() === QuestionBelongsTo::ORDER->name)
             ->keys()
             ->all();
 
@@ -280,8 +280,8 @@ class BoxOfficeOrderCreationService
     private function logPriceAdjustments(OrderDomainObject $order, CreateBoxOfficeOrderDTO $data): void
     {
         $overrides = $data->items
-            ->filter(fn (BoxOfficeOrderItemDTO $item) => $item->override_price !== null)
-            ->map(fn (BoxOfficeOrderItemDTO $item) => [
+            ->filter(fn (BoxOfficeOrderItemDTO $item): bool => $item->override_price !== null)
+            ->map(fn (BoxOfficeOrderItemDTO $item): array => [
                 'product_price_id' => $item->product_price_id,
                 'override_price' => $item->override_price,
             ])

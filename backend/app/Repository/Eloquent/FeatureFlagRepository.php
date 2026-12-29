@@ -36,7 +36,7 @@ class FeatureFlagRepository extends BaseRepository implements FeatureFlagReposit
                     ->where('o.account_id', '=', $accountId);
             })
             ->get(['feature_flags.key', 'feature_flags.enabled_by_default', 'o.enabled as override'])
-            ->map(static fn ($row) => new AccountFeatureFlagDTO(
+            ->map(static fn ($row): AccountFeatureFlagDTO => new AccountFeatureFlagDTO(
                 key: $row->key,
                 enabledByDefault: (bool) $row->enabled_by_default,
                 override: $row->override === null ? null : (bool) $row->override,
@@ -57,7 +57,7 @@ class FeatureFlagRepository extends BaseRepository implements FeatureFlagReposit
             ->selectRaw('COUNT(a.id) FILTER (WHERE o.enabled = true) AS enabled_override_count')
             ->selectRaw('COUNT(a.id) FILTER (WHERE o.enabled = false) AS disabled_override_count')
             ->get()
-            ->map(static fn ($row) => new FeatureFlagSummaryDTO(
+            ->map(static fn ($row): FeatureFlagSummaryDTO => new FeatureFlagSummaryDTO(
                 key: $row->key,
                 enabledByDefault: (bool) $row->enabled_by_default,
                 enabledOverrideCount: (int) $row->enabled_override_count,

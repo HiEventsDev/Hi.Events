@@ -88,7 +88,7 @@ class SeatClaimRepository extends BaseRepository implements SeatClaimRepositoryI
 
             return array_values(array_map(
                 static fn (object $row) => $row->seat_uid,
-                array_filter($inserted, static fn (object $row) => ! $row->is_zone),
+                array_filter($inserted, static fn (object $row): bool => ! $row->is_zone),
             ));
         });
     }
@@ -246,7 +246,7 @@ class SeatClaimRepository extends BaseRepository implements SeatClaimRepositoryI
             ->groupBy('seat_uid')
             ->selectRaw('seat_uid, MAX(claimed) AS claimed')
             ->pluck('claimed', 'seat_uid')
-            ->map(static fn (int|string $claimed) => (int) $claimed)
+            ->map(static fn (int|string $claimed): int => (int) $claimed)
             ->all());
     }
 
@@ -269,7 +269,7 @@ class SeatClaimRepository extends BaseRepository implements SeatClaimRepositoryI
         $this->runQuery(function () use ($eventId, $labelsBySeatUid) {
             $incoming = json_encode(
                 array_map(
-                    static fn (string $seatUid, string $label) => ['seat_uid' => $seatUid, 'seat_label' => $label],
+                    static fn (string $seatUid, string $label): array => ['seat_uid' => $seatUid, 'seat_label' => $label],
                     array_keys($labelsBySeatUid),
                     $labelsBySeatUid,
                 ),
@@ -390,7 +390,7 @@ class SeatClaimRepository extends BaseRepository implements SeatClaimRepositoryI
      */
     private function quotedNames(array $statuses): string
     {
-        return implode(', ', array_map(static fn (string $name) => "'$name'", $this->names($statuses)));
+        return implode(', ', array_map(static fn (string $name): string => "'$name'", $this->names($statuses)));
     }
 
     /**
@@ -407,6 +407,6 @@ class SeatClaimRepository extends BaseRepository implements SeatClaimRepositoryI
      */
     private function names(array $statuses): array
     {
-        return array_map(static fn (OrderStatus $status) => $status->name, $statuses);
+        return array_map(static fn (OrderStatus $status): string => $status->name, $statuses);
     }
 }

@@ -69,7 +69,7 @@ class ApproveMessageHandlerTest extends TestCase
 
         $this->handler->handle(1);
 
-        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job) => $job->messageData->is_test === true);
+        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job): bool => $job->messageData->is_test === true);
     }
 
     public function test_approved_live_message_with_a_future_schedule_is_scheduled(): void

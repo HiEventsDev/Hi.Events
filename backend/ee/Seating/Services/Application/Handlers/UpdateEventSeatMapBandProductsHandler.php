@@ -67,7 +67,7 @@ class UpdateEventSeatMapBandProductsHandler
 
             $this->guard->assertClaimedLinksPreserved(
                 $this->seatClaimRepository->findLiveSeatsForEvent($eventId),
-                $bandProducts->mapWithKeys(fn (BandProductsDTO $band) => [$band->band_key => $this->productIds($band)])->all(),
+                $bandProducts->mapWithKeys(fn (BandProductsDTO $band): array => [$band->band_key => $this->productIds($band)])->all(),
             );
 
             $this->bandProductRepository->deleteWhere([
@@ -111,14 +111,14 @@ class UpdateEventSeatMapBandProductsHandler
      */
     private function assertProductsAreLinkable(int $eventId, Collection $bandProducts): void
     {
-        $productIds = $bandProducts->flatMap(fn (BandProductsDTO $band) => $this->productIds($band))->unique()->values();
+        $productIds = $bandProducts->flatMap(fn (BandProductsDTO $band): array => $this->productIds($band))->unique()->values();
         if ($productIds->isEmpty()) {
             return;
         }
 
         $products = $this->productRepository->findWhereIn(ProductDomainObjectAbstract::ID, $productIds->all());
 
-        $linkable = $products->filter(fn (ProductDomainObject $product) => $product->getEventId() === $eventId
+        $linkable = $products->filter(fn (ProductDomainObject $product): bool => $product->getEventId() === $eventId
             && $product->getProductType() === ProductType::TICKET->name
             && $product->getType() !== ProductPriceType::DONATION->name);
 
@@ -139,13 +139,13 @@ class UpdateEventSeatMapBandProductsHandler
     private function assertAdjustmentsAreChargeable(Collection $products, Collection $bandProducts): void
     {
         $freeProductIds = $products
-            ->filter(fn (ProductDomainObject $product) => $product->getType() === ProductPriceType::FREE->name)
-            ->map(fn (ProductDomainObject $product) => $product->getId())
+            ->filter(fn (ProductDomainObject $product): bool => $product->getType() === ProductPriceType::FREE->name)
+            ->map(fn (ProductDomainObject $product): int => $product->getId())
             ->all();
 
         $adjustedFree = $bandProducts
             ->flatMap(fn (BandProductsDTO $band) => $band->products->all())
-            ->filter(fn (BandProductLinkDTO $link) => $link->price_adjustment !== 0
+            ->filter(fn (BandProductLinkDTO $link): bool => $link->price_adjustment !== 0
                 && in_array($link->product_id, $freeProductIds, true));
 
         if ($adjustedFree->isNotEmpty()) {
@@ -161,11 +161,11 @@ class UpdateEventSeatMapBandProductsHandler
     private function assertNewlySeatedProductsHaveNoUnseatedSales(int $eventId, Collection $bandProducts): void
     {
         $alreadySeated = $this->seatedProductLookup->linksForEvent($eventId)
-            ->map(fn (EventSeatMapBandProductDomainObject $link) => $link->getProductId())
+            ->map(fn (EventSeatMapBandProductDomainObject $link): int => $link->getProductId())
             ->all();
 
         $newlySeated = $bandProducts
-            ->flatMap(fn (BandProductsDTO $band) => $this->productIds($band))
+            ->flatMap(fn (BandProductsDTO $band): array => $this->productIds($band))
             ->unique()
             ->diff($alreadySeated)
             ->values()
@@ -183,7 +183,7 @@ class UpdateEventSeatMapBandProductsHandler
                 [AttendeeDomainObjectAbstract::SEAT_UID, 'null', null],
             ],
             [AttendeeDomainObjectAbstract::PRODUCT_ID],
-        )->map(fn (AttendeeDomainObject $attendee) => $attendee->getProductId());
+        )->map(fn (AttendeeDomainObject $attendee): int => $attendee->getProductId());
 
         $blocked = $withUnseatedTickets
             ->merge($this->orderItemRepository->getProductIdsInLiveReservations($newlySeated))
@@ -195,7 +195,7 @@ class UpdateEventSeatMapBandProductsHandler
         }
 
         $titles = $this->productRepository->findWhereIn(ProductDomainObjectAbstract::ID, $blocked->all())
-            ->map(fn (ProductDomainObject $product) => $product->getTitle())
+            ->map(fn (ProductDomainObject $product): string => $product->getTitle())
             ->implode(', ');
 
         throw new SeatMapChangeConflictException(
@@ -208,6 +208,6 @@ class UpdateEventSeatMapBandProductsHandler
      */
     private function productIds(BandProductsDTO $band): array
     {
-        return $band->products->map(fn (BandProductLinkDTO $link) => $link->product_id)->all();
+        return $band->products->map(fn (BandProductLinkDTO $link): int => $link->product_id)->all();
     }
 }

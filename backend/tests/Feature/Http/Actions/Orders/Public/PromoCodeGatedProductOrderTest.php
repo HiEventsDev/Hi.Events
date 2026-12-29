@@ -114,6 +114,6 @@ class PromoCodeGatedProductOrderTest extends TestCase
                 'event_occurrence_id' => $this->occurrenceId,
                 'quantities' => [['price_id' => $this->priceId, 'quantity' => 1]],
             ]],
-        ], static fn ($value) => $value !== null));
+        ], static fn ($value): bool => $value !== null));
     }
 }

@@ -23,7 +23,7 @@ class RecoveryCodeService
      */
     public function regenerate(int $userId): array
     {
-        $codes = array_map(fn () => $this->generateCode(), range(1, self::CODE_COUNT));
+        $codes = array_map(fn (): string => $this->generateCode(), range(1, self::CODE_COUNT));
 
         $this->userRepository->updateWhere(
             attributes: [

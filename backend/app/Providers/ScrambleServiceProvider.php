@@ -38,7 +38,7 @@ class ScrambleServiceProvider extends ServiceProvider
     {
         $this->app->bind(
             MiddlewareAuthSecurityStrategy::class,
-            static fn () => new MiddlewareAuthSecurityStrategy(
+            static fn (): MiddlewareAuthSecurityStrategy => new MiddlewareAuthSecurityStrategy(
                 scheme: SecurityScheme::http('bearer')->setDescription('An API key (`hie_…`) or a session token from `POST /auth/login`.'),
             ),
         );

@@ -34,7 +34,7 @@ class CreateAttendeeCheckInPublicHandler
 
         $this->logger->info('Attendee check-ins created', [
             'attendee_ids' => $checkIns->attendeeCheckIns
-                ->map(fn (AttendeeCheckInDomainObject $checkIn) => $checkIn->getAttendeeId())->toArray(),
+                ->map(fn (AttendeeCheckInDomainObject $checkIn): int => $checkIn->getAttendeeId())->toArray(),
             'check_in_list_uuid' => $checkInData->checkInListUuid,
             'ip_address' => $checkInData->checkInUserIpAddress,
         ]);

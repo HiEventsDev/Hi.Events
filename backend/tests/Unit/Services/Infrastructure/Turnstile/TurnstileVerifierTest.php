@@ -36,7 +36,7 @@ class TurnstileVerifierTest extends TestCase
         Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
 
         $this->assertTrue($this->verifier()->verify('token', '1.2.3.4'));
-        Http::assertSent(fn (Request $request) => $request['secret'] === 'secret'
+        Http::assertSent(fn (Request $request): bool => $request['secret'] === 'secret'
             && $request['response'] === 'token'
             && $request['remoteip'] === '1.2.3.4');
     }
@@ -52,7 +52,7 @@ class TurnstileVerifierTest extends TestCase
     public function test_lets_signups_through_when_cloudflare_cannot_be_reached(): void
     {
         config(['services.turnstile.secret_key' => 'secret']);
-        Http::fake(fn () => throw new ConnectionException('timeout'));
+        Http::fake(fn (): never => throw new ConnectionException('timeout'));
 
         $this->assertTrue($this->verifier()->verify('token', '1.2.3.4'));
     }

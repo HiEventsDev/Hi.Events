@@ -50,7 +50,7 @@ enum Role: string
                     continue;
                 }
 
-                $permissions = array_filter($permissions, static fn (Permission $held) => $held !== $permission);
+                $permissions = array_filter($permissions, static fn (Permission $held): bool => $held !== $permission);
 
                 if ($overrides[$permission->value]) {
                     $permissions[] = $permission;
@@ -61,7 +61,7 @@ enum Role: string
         return array_values(array_filter(
             $permissions,
             static fn (Permission $permission) => collect($permission->requires())
-                ->every(static fn (Permission $required) => in_array($required, $permissions, true)),
+                ->every(static fn (Permission $required): bool => in_array($required, $permissions, true)),
         ));
     }
 

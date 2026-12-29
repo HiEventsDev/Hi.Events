@@ -90,7 +90,7 @@ readonly class UpdateEventHandler
 
         if ($eventData->attributes !== null) {
             $attributes['attributes'] = $eventData->attributes
-                ->map(fn (AttributesDTO $attribute) => $attribute->toArray())
+                ->map(fn (AttributesDTO $attribute): array => $attribute->toArray())
                 ->all();
         }
 

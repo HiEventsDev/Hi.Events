@@ -31,7 +31,7 @@ class BlockSeatsHandler
         $occurrenceIds = $this->datesResolver->resolve($block->event_id, $block->all_upcoming_dates, $block->event_occurrence_ids, count($block->seat_uids));
 
         return $this->databaseManager->transaction(
-            fn () => $this->seatClaimService->block($block->event_id, $occurrenceIds, $block->seat_uids, $block->reason),
+            fn (): SeatBlockResultDTO => $this->seatClaimService->block($block->event_id, $occurrenceIds, $block->seat_uids, $block->reason),
         );
     }
 }

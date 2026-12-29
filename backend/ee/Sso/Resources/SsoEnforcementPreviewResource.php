@@ -17,7 +17,7 @@ class SsoEnforcementPreviewResource extends JsonResource
         return [
             'affected_count' => $this->affectedCount,
             'outside_domain_count' => $this->outsideDomainCount,
-            'members' => $this->members->map(fn (SsoEnforcementMember $member) => [
+            'members' => $this->members->map(fn (SsoEnforcementMember $member): array => [
                 'account_user_id' => $member->accountUserId,
                 'user_id' => $member->userId,
                 'email' => $member->email,

@@ -54,7 +54,7 @@ final class CampaignTokenCatalog
     {
         $allowed = self::allowed($hasEvent);
 
-        return array_values(array_filter(self::used($text), static fn (string $token) => ! in_array($token, $allowed, true)));
+        return array_values(array_filter(self::used($text), static fn (string $token): bool => ! in_array($token, $allowed, true)));
     }
 
     public static function suggestion(string $token, bool $hasEvent): ?string

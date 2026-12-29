@@ -92,12 +92,12 @@ class CreateBoxOfficeOrderPublicRequest extends BaseRequest
     public function withValidator($validator): void
     {
         $validator->sometimes('attendees', function ($attribute, $value, $fail) {
-            $expected = collect($this->input('items', []))->sum(fn ($item) => (int) ($item['quantity'] ?? 0));
+            $expected = collect($this->input('items', []))->sum(fn ($item): int => (int) ($item['quantity'] ?? 0));
 
             if (count($value ?? []) !== $expected) {
                 $fail(__('Attendee details are out of step with the cart. Please reload and try again.'));
             }
-        }, fn () => $this->boxOffice()?->getCollectOrderQuestions() === true);
+        }, fn (): bool => $this->boxOffice()?->getCollectOrderQuestions() === true);
 
         $validator->sometimes('discount.value', 'max:100', function ($input) {
             return ($input->discount['type'] ?? null) === PromoCodeDiscountTypeEnum::PERCENTAGE->name;

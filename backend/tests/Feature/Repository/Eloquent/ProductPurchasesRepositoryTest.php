@@ -196,8 +196,8 @@ class ProductPurchasesRepositoryTest extends TestCase
         $purchases = $this->purchases($this->ticketId);
 
         $this->assertCount(2, $purchases);
-        $general = $purchases->first(fn (ProductPurchaseDTO $purchase) => $purchase->productPriceId === $this->ticketPriceId);
-        $vip = $purchases->first(fn (ProductPurchaseDTO $purchase) => $purchase->productPriceId === $this->vipPriceId);
+        $general = $purchases->first(fn (ProductPurchaseDTO $purchase): bool => $purchase->productPriceId === $this->ticketPriceId);
+        $vip = $purchases->first(fn (ProductPurchaseDTO $purchase): bool => $purchase->productPriceId === $this->vipPriceId);
         $this->assertSame(3, $general->soldQuantity);
         $this->assertSame(29.99, $general->lineTotal);
         $this->assertSame(1, $vip->soldQuantity);

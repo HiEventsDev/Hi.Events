@@ -47,7 +47,7 @@ class LineupHighlightSelectorTest extends TestCase
             $this->item(10, 'Doors'),
             $this->item(11, null, 3),
             $this->item(12, null, 1, 3),
-            ...array_map(fn (int $id) => $this->item($id, "Set $id", 2), range(13, 18)),
+            ...array_map(fn (int $id): EventScheduleItemDomainObject => $this->item($id, "Set $id", 2), range(13, 18)),
         ]);
 
         $selection = (new LineupHighlightSelector)->select($entries, $items);

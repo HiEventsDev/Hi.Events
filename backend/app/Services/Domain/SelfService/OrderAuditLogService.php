@@ -98,7 +98,7 @@ class OrderAuditLogService
             'new_values' => array_filter([
                 self::RESALE_CLOSED_REASON => $listing->getClosedReason(),
                 self::RESALE_SOLD_ORDER_ID => $listing->getSoldOrderId(),
-            ], static fn ($value) => $value !== null),
+            ], static fn ($value): bool => $value !== null),
             'changed_fields' => '',
             'ip_address' => $ipAddress,
             'user_agent' => $userAgent,

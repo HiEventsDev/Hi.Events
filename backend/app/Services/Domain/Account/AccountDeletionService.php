@@ -62,7 +62,7 @@ class AccountDeletionService
         return Cache::remember(
             key: $this->getPendingDeletionCacheKey($accountId),
             ttl: self::PENDING_DELETION_CACHE_TTL_SECONDS,
-            callback: fn () => $this->findActiveRequest($accountId) !== null,
+            callback: fn (): bool => $this->findActiveRequest($accountId) !== null,
         );
     }
 
@@ -88,7 +88,7 @@ class AccountDeletionService
         if ($blockingEvents->isNotEmpty()) {
             return __('The following upcoming events have completed orders: :events. Please cancel and refund these orders before deleting your account.', [
                 'events' => $blockingEvents
-                    ->map(fn (EventDomainObject $event) => $event->getTitle())
+                    ->map(fn (EventDomainObject $event): string => $event->getTitle())
                     ->implode(', '),
             ]);
         }

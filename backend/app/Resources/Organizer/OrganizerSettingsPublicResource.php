@@ -25,7 +25,7 @@ class OrganizerSettingsPublicResource extends OrganizerSettingsResource
         if (config('app.saas_mode_enabled') && ! empty($data['tracking_pixels'])) {
             $data['tracking_pixels'] = array_values(array_filter(
                 $data['tracking_pixels'],
-                fn ($pixel) => ($pixel['provider'] ?? null) !== TrackingPixelProvider::GOOGLE_TAG_MANAGER->value,
+                fn ($pixel): bool => ($pixel['provider'] ?? null) !== TrackingPixelProvider::GOOGLE_TAG_MANAGER->value,
             ));
         }
 

@@ -58,7 +58,7 @@ class OrphanSeatRule
      */
     private function orphansInRun(array $run, array $selected): array
     {
-        $selectedInRun = count(array_filter($run, static fn (string $uid) => isset($selected[$uid])));
+        $selectedInRun = count(array_filter($run, static fn (string $uid): bool => isset($selected[$uid])));
 
         if ($selectedInRun === 0 || count($run) - $selectedInRun === 1) {
             return [];
@@ -66,7 +66,7 @@ class OrphanSeatRule
 
         $strandedSeats = array_filter(
             $this->freeRuns($run, $selected),
-            static fn (array $remaining) => count($remaining) === 1,
+            static fn (array $remaining): bool => count($remaining) === 1,
         );
 
         return array_merge([], ...array_values($strandedSeats));

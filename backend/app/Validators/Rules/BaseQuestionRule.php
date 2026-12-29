@@ -58,7 +58,7 @@ abstract class BaseQuestionRule implements ValidationRule, DataAwareRule, Valida
         $this->visibility = new QuestionVisibilityService;
         $this->questionsById = $this->visibility->keyById($questions);
         $this->questions = $questions->filter(
-            fn (QuestionDomainObject $question) => $question->getBelongsTo() === $this->belongsTo()->name
+            fn (QuestionDomainObject $question): bool => $question->getBelongsTo() === $this->belongsTo()->name
         );
         $this->products = $products;
     }
@@ -95,7 +95,7 @@ abstract class BaseQuestionRule implements ValidationRule, DataAwareRule, Valida
 
         /** @var ProductPriceDomainObject|null $productPrice */
         $productPrice = $productPrices
-            ->first(fn (ProductPriceDomainObject $productPrice) => $productPrice->getId() === $productPriceId);
+            ->first(fn (ProductPriceDomainObject $productPrice): bool => $productPrice->getId() === $productPriceId);
 
         if ($productPrice === null) {
             throw ValidationException::withMessages([
@@ -112,7 +112,7 @@ abstract class BaseQuestionRule implements ValidationRule, DataAwareRule, Valida
             return null;
         }
 
-        return $this->questions->filter(fn ($question) => $question->getId() === $questionId)?->first();
+        return $this->questions->filter(fn ($question): bool => $question->getId() === $questionId)?->first();
     }
 
     protected function validateRequiredFields(
@@ -179,6 +179,6 @@ abstract class BaseQuestionRule implements ValidationRule, DataAwareRule, Valida
 
     protected function getProductDomainObject(int $id): ?ProductDomainObject
     {
-        return $this->products->filter(fn ($product) => $product->getId() === $id)?->first();
+        return $this->products->filter(fn ($product): bool => $product->getId() === $id)?->first();
     }
 }

@@ -29,14 +29,14 @@ class AccountFactory extends Factory
 
     public function verified(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'account_verified_at' => now(),
         ]);
     }
 
     public function manuallyVerified(): self
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'is_manually_verified' => true,
         ]);
     }

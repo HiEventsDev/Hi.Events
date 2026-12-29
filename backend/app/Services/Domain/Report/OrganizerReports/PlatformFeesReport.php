@@ -48,7 +48,7 @@ class PlatformFeesReport
         $total = $this->cache->remember(
             key: $cacheKey.'.count',
             ttl: Carbon::now()->addSeconds(self::CACHE_TTL_SECONDS),
-            callback: fn () => $this->getCount($organizerId, $startDate, $endDate, $currency, $eventId)
+            callback: fn (): int => $this->getCount($organizerId, $startDate, $endDate, $currency, $eventId)
         );
 
         $results = $this->cache->remember(

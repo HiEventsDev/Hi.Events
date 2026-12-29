@@ -50,7 +50,7 @@ class CreateStripeConnectAccountHandler
             );
         }
 
-        return $this->databaseManager->transaction(fn () => $this->createOrGetStripeConnectAccount($command));
+        return $this->databaseManager->transaction(fn (): CreateStripeConnectAccountResponse => $this->createOrGetStripeConnectAccount($command));
     }
 
     /**

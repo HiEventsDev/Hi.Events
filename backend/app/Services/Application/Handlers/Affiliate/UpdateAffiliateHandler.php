@@ -30,7 +30,7 @@ class UpdateAffiliateHandler
             'name' => $dto->name,
             'email' => $dto->email,
             'status' => $dto->status->value,
-        ], static fn ($value) => $value !== null);
+        ], static fn ($value): bool => $value !== null);
 
         return $this->affiliateRepository->updateFromArray($affiliateId, $updateData);
     }

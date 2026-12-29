@@ -32,24 +32,24 @@ class BoxOfficeResource extends BaseResource
             'expires_at' => $this->getExpiresAt(),
             'sales_count' => $this->getSalesCount(),
             'gross_sales' => $this->when($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => $this->getGrossSales()),
-            $this->mergeWhen($this->getEvent() !== null, fn () => [
+            $this->mergeWhen($this->getEvent() !== null, fn (): array => [
                 'is_expired' => $this->isExpired(),
                 'is_active' => $this->isActivated(),
                 'currency' => $this->getEvent()->getCurrency(),
             ]),
             'event_occurrence' => $this->when(
                 ! is_null($this->getEventOccurrence()),
-                fn () => new EventOccurrenceResource($this->getEventOccurrence()),
+                fn (): EventOccurrenceResource => new EventOccurrenceResource($this->getEventOccurrence()),
             ),
             'check_in_list' => $this->when(
                 ! is_null($this->getCheckInList()),
-                fn () => [
+                fn (): array => [
                     'id' => $this->getCheckInList()->getId(),
                     'short_id' => $this->getCheckInList()->getShortId(),
                     'name' => $this->getCheckInList()->getName(),
                 ],
             ),
-            $this->mergeWhen($this->getProducts() !== null, fn () => [
+            $this->mergeWhen($this->getProducts() !== null, fn (): array => [
                 'products' => ProductResource::collection($this->getProducts()),
             ]),
         ];

@@ -85,7 +85,7 @@ class AdminAccountDetailResource extends BaseResource
                 app(LifecycleEmailAvailability::class)->isAvailable(),
                 fn () => $this->resource->lifecycleNudges
                     ->sortByDesc('created_at')
-                    ->map(fn ($nudge) => [
+                    ->map(fn ($nudge): array => [
                         'nudge_type' => $nudge->nudge_type,
                         'sent_at' => $nudge->created_at,
                         'event_id' => $nudge->event_id,

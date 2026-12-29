@@ -6,6 +6,7 @@ namespace HiEvents\Enterprise\Crm\Repository\Eloquent;
 
 use Carbon\CarbonInterface;
 use HiEvents\DomainObjects\CrmPendingSubscriptionDomainObject;
+use HiEvents\DomainObjects\Interfaces\DomainObjectInterface;
 use HiEvents\DomainObjects\Status\CrmPendingSubscriptionStatus;
 use HiEvents\Enterprise\Crm\Repository\Interfaces\CrmPendingSubscriptionRepositoryInterface;
 use HiEvents\Models\CrmPendingSubscription;
@@ -28,7 +29,7 @@ class CrmPendingSubscriptionRepository extends BaseRepository implements CrmPend
 
     public function supersedePending(int $organizerId, string $email): array
     {
-        return $this->runQuery(fn () => array_values(array_filter(array_map(static fn (object $row) => $row->form_id === null ? null : (int) $row->form_id, $this->db->select('
+        return $this->runQuery(fn (): array => array_values(array_filter(array_map(static fn (object $row): ?int => $row->form_id === null ? null : (int) $row->form_id, $this->db->select('
             UPDATE crm_pending_subscriptions SET status = ?
             WHERE organizer_id = ? AND email = ? AND status = ?
             RETURNING form_id
@@ -45,13 +46,13 @@ class CrmPendingSubscriptionRepository extends BaseRepository implements CrmPend
             ->groupBy('form_id')
             ->selectRaw('form_id, count(*) AS waiting')
             ->pluck('waiting', 'form_id')
-            ->map(static fn ($count) => (int) $count)
+            ->map(static fn ($count): int => (int) $count)
             ->all());
     }
 
     public function findPendingForUpdate(int $pendingId): ?CrmPendingSubscriptionDomainObject
     {
-        return $this->runQuery(fn () => $this->handleSingleResult($this->model->newQuery()
+        return $this->runQuery(fn (): ?DomainObjectInterface => $this->handleSingleResult($this->model->newQuery()
             ->where('id', $pendingId)
             ->lockForUpdate()
             ->first()));

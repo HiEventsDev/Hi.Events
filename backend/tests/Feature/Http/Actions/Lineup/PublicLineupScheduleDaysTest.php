@@ -56,7 +56,7 @@ class PublicLineupScheduleDaysTest extends TestCase
                 'Second Week Act' => ['2030-06-21'],
                 'Resident Host' => [],
             ],
-            collect($lineup->json('data.entries'))->mapWithKeys(fn (array $entry) => [$entry['profile']['name'] => $entry['schedule_days']])->all(),
+            collect($lineup->json('data.entries'))->mapWithKeys(fn (array $entry): array => [$entry['profile']['name'] => $entry['schedule_days']])->all(),
         );
         $this->assertStringNotContainsString('2030-06-15', $lineup->getContent());
     }

@@ -225,7 +225,7 @@ class CampaignReportHttpTest extends TestCase
     {
         $campaignId = $this->insertCampaign(['status' => 'SENT', 'sent_at' => now()->subHour()]);
         $now = now();
-        DB::table('crm_campaign_recipients')->insert(array_map(fn (int $index) => [
+        DB::table('crm_campaign_recipients')->insert(array_map(fn (int $index): array => [
             'campaign_id' => $campaignId,
             'organizer_id' => $this->organizerId,
             'email' => sprintf('recipient%03d@example.com', $index),

@@ -198,7 +198,7 @@ class EditProductHandler
             ->findById($productId);
 
         return $product->getProductPrices()
-            ->mapWithKeys(fn (ProductPriceDomainObject $price) => [
+            ->mapWithKeys(fn (ProductPriceDomainObject $price): array => [
                 $price->getId() => [
                     'quantity' => $price->getInitialQuantityAvailable(),
                     'applies_to' => $price->getQuantityAppliesTo(),
@@ -262,7 +262,7 @@ class EditProductHandler
             ->findById($productsData->product_id);
 
         $quantitySold = $product->getProductPrices()
-            ->sum(fn (ProductPriceDomainObject $price) => $price->getQuantitySold());
+            ->sum(fn (ProductPriceDomainObject $price): int => $price->getQuantitySold());
 
         if ($product->getType() !== $productsData->type->name && $quantitySold > 0) {
             throw new CannotChangeProductTypeException(

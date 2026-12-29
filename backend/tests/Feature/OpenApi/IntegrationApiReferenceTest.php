@@ -37,7 +37,7 @@ class IntegrationApiReferenceTest extends TestCase
         $this->assertSame(['get'], array_keys($paths['/users/me']));
         $this->assertArrayNotHasKey('/api-keys', $paths);
         $this->assertArrayNotHasKey('/users', $paths);
-        $this->assertSame([], array_values(array_filter(array_keys($paths), static fn (string $path) => str_starts_with($path, '/auth/'))));
+        $this->assertSame([], array_values(array_filter(array_keys($paths), static fn (string $path): bool => str_starts_with($path, '/auth/'))));
         $this->assertArrayHasKey('/public/events/{eventId}', $paths);
         $this->assertArrayNotHasKey('/public/instance', $paths);
         $this->assertArrayNotHasKey('/public/compliance', $paths);
@@ -88,7 +88,7 @@ class IntegrationApiReferenceTest extends TestCase
         $operationIds = array_column(self::operations(), 'operationId');
 
         $this->assertCount(count(self::operations()), $operationIds);
-        $this->assertSame([], array_keys(array_filter(array_count_values($operationIds), static fn (int $count) => $count > 1)));
+        $this->assertSame([], array_keys(array_filter(array_count_values($operationIds), static fn (int $count): bool => $count > 1)));
         $this->assertContains('events.getEventPublicAction.getPublicEventsEventId', $operationIds);
         $this->assertContains('events.getEventPublicAction.getPublicEventsEventIdProducts', $operationIds);
     }
@@ -96,16 +96,16 @@ class IntegrationApiReferenceTest extends TestCase
     public function test_paths_do_not_differ_only_by_parameter_names(): void
     {
         $paths = array_keys(self::committedReference()['paths']);
-        $shapes = array_map(static fn (string $path) => preg_replace('/\{[^}]+}/', '{}', $path), $paths);
+        $shapes = array_map(static fn (string $path): ?string => preg_replace('/\{[^}]+}/', '{}', $path), $paths);
 
-        $this->assertSame([], array_keys(array_filter(array_count_values($shapes), static fn (int $count) => $count > 1)));
+        $this->assertSame([], array_keys(array_filter(array_count_values($shapes), static fn (int $count): bool => $count > 1)));
     }
 
     public function test_every_request_body_is_documented(): void
     {
         $undocumented = array_keys(array_filter(
             self::operations(),
-            static fn (array $operation) => str_contains($operation['description'] ?? '', 'Cannot generate request documentation'),
+            static fn (array $operation): bool => str_contains($operation['description'] ?? '', 'Cannot generate request documentation'),
         ));
 
         $this->assertSame([], $undocumented);

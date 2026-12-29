@@ -77,15 +77,15 @@ class BoxOfficeCartValidationService
             );
             $this->occurrencePurchaseEligibilityService->assertProductsVisibleOnOccurrence(
                 $occurrenceId,
-                $orderDetails->map(fn (ProductOrderDetailsDTO $detail) => $detail->product_id)->all(),
+                $orderDetails->map(fn (ProductOrderDetailsDTO $detail): int => $detail->product_id)->all(),
             );
         }
 
-        if ($occurrenceId === null && $data->items->contains(fn (BoxOfficeOrderItemDTO $item) => $item->seat_uids !== [])) {
+        if ($occurrenceId === null && $data->items->contains(fn (BoxOfficeOrderItemDTO $item): bool => $item->seat_uids !== [])) {
             throw ValidationException::withMessages(['items' => __('Choose a date to sell seats for')]);
         }
 
-        $this->seatSelectionValidationService->validate($boxOffice->getEventId(), $data->items->map(fn (BoxOfficeOrderItemDTO $item) => [
+        $this->seatSelectionValidationService->validate($boxOffice->getEventId(), $data->items->map(fn (BoxOfficeOrderItemDTO $item): array => [
             'product_id' => $item->product_id,
             'event_occurrence_id' => $occurrenceId,
             'quantities' => [['quantity' => $item->quantity, 'seat_uids' => $item->seat_uids]],
@@ -127,7 +127,7 @@ class BoxOfficeCartValidationService
     private function resolveProduct(Collection $sellable, BoxOfficeOrderItemDTO $item, int $index): ProductDomainObject
     {
         /** @var ProductDomainObject|null $product */
-        $product = $sellable->first(fn (ProductDomainObject $product) => $product->getId() === $item->product_id);
+        $product = $sellable->first(fn (ProductDomainObject $product): bool => $product->getId() === $item->product_id);
 
         if ($product === null) {
             throw ValidationException::withMessages([
@@ -136,7 +136,7 @@ class BoxOfficeCartValidationService
         }
 
         $priceExists = $product->getProductPrices()
-            ?->contains(fn (ProductPriceDomainObject $price) => $price->getId() === $item->product_price_id);
+            ?->contains(fn (ProductPriceDomainObject $price): bool => $price->getId() === $item->product_price_id);
 
         if (! $priceExists) {
             throw ValidationException::withMessages([
@@ -163,15 +163,15 @@ class BoxOfficeCartValidationService
      */
     private function assertQuantitiesAvailable(AvailableProductQuantitiesResponseDTO $availability, Collection $items): void
     {
-        foreach ($items->groupBy(fn (BoxOfficeOrderItemDTO $item) => $item->product_price_id) as $priceId => $priceItems) {
-            $requestedQuantity = $priceItems->sum(fn (BoxOfficeOrderItemDTO $item) => $item->quantity);
+        foreach ($items->groupBy(fn (BoxOfficeOrderItemDTO $item): int => $item->product_price_id) as $priceId => $priceItems) {
+            $requestedQuantity = $priceItems->sum(fn (BoxOfficeOrderItemDTO $item): int => $item->quantity);
             $quantities = $availability->productQuantities->firstWhere('price_id', $priceId);
             $available = $quantities?->seats_available === null
                 ? $quantities?->quantity_available ?? 0
                 : $quantities->quantity_available_before_seats;
 
             if ($available !== Constants::INFINITE && $requestedQuantity > $available) {
-                $this->throwNotEnoughAvailable($items->search(fn (BoxOfficeOrderItemDTO $item) => $item->product_price_id === $priceId), $available);
+                $this->throwNotEnoughAvailable($items->search(fn (BoxOfficeOrderItemDTO $item): bool => $item->product_price_id === $priceId), $available);
             }
         }
     }
@@ -188,10 +188,10 @@ class BoxOfficeCartValidationService
             return;
         }
 
-        $poolProductIds = $pool->getProducts()->map(fn (ProductDomainObject $product) => $product->getId())->all();
+        $poolProductIds = $pool->getProducts()->map(fn (ProductDomainObject $product): int => $product->getId())->all();
 
         $this->throwNotEnoughAvailable(
-            $items->search(fn (BoxOfficeOrderItemDTO $item) => in_array($item->product_id, $poolProductIds, true)),
+            $items->search(fn (BoxOfficeOrderItemDTO $item): bool => in_array($item->product_id, $poolProductIds, true)),
             $availability->remainingPoolCapacity($pool),
         );
     }

@@ -81,7 +81,7 @@ class ProductQuantityUpdateServiceTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn ($data) => array_key_exists('quantity_sold', $data)),
+                Mockery::on(fn ($data): bool => array_key_exists('quantity_sold', $data)),
                 ['id' => $priceId],
             );
 
@@ -89,7 +89,7 @@ class ProductQuantityUpdateServiceTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn ($data) => array_key_exists('used_capacity', $data)),
+                Mockery::on(fn ($data): bool => array_key_exists('used_capacity', $data)),
                 ['id' => $occurrenceId],
             );
 
@@ -130,7 +130,7 @@ class ProductQuantityUpdateServiceTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn ($data) => array_key_exists('quantity_sold', $data)),
+                Mockery::on(fn ($data): bool => array_key_exists('quantity_sold', $data)),
                 ['id' => $priceId],
             );
 
@@ -138,7 +138,7 @@ class ProductQuantityUpdateServiceTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn ($data) => array_key_exists('used_capacity', $data)),
+                Mockery::on(fn ($data): bool => array_key_exists('used_capacity', $data)),
                 ['id' => $occurrenceId],
             );
 
@@ -221,7 +221,7 @@ class ProductQuantityUpdateServiceTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn ($data) => array_key_exists('used_capacity', $data)),
+                Mockery::on(fn ($data): bool => array_key_exists('used_capacity', $data)),
                 ['id' => 5],
             );
 
@@ -299,7 +299,7 @@ class ProductQuantityUpdateServiceTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('updateWhere')
             ->with(
-                Mockery::on(fn ($data) => array_key_exists('used_capacity', $data)),
+                Mockery::on(fn ($data): bool => array_key_exists('used_capacity', $data)),
                 ['id' => $occurrenceId],
             )
             ->once();
@@ -333,7 +333,7 @@ class ProductQuantityUpdateServiceTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('updateWhere')
             ->with(
-                Mockery::on(fn ($data) => array_key_exists('used_capacity', $data)),
+                Mockery::on(fn ($data): bool => array_key_exists('used_capacity', $data)),
                 ['id' => $occurrenceId],
             )
             ->once();

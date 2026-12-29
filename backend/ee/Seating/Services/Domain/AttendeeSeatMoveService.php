@@ -59,11 +59,11 @@ class AttendeeSeatMoveService
                 oldValues: array_filter([
                     'seat_label' => $attendee->getSeatLabel(),
                     'band_key' => $previousBand === $newBand ? null : $previousBand,
-                ], static fn ($value) => $value !== null),
+                ], static fn ($value): bool => $value !== null),
                 newValues: array_filter([
                     'seat_label' => $moved->getSeatLabel(),
                     'band_key' => $previousBand === $newBand ? null : $newBand,
-                ], static fn ($value) => $value !== null),
+                ], static fn ($value): bool => $value !== null),
                 ipAddress: $ipAddress,
                 userAgent: $userAgent,
             );

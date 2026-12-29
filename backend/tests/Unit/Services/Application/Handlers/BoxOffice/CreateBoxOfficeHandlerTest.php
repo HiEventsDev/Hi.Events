@@ -29,7 +29,7 @@ class CreateBoxOfficeHandlerTest extends TestCase
         $createService
             ->shouldReceive('createBoxOffice')
             ->once()
-            ->withArgs(fn (BoxOfficeDomainObject $boxOffice, array $productIds, ?string $pin) => $boxOffice->getName() === 'West gate'
+            ->withArgs(fn (BoxOfficeDomainObject $boxOffice, array $productIds, ?string $pin): bool => $boxOffice->getName() === 'West gate'
                 && $boxOffice->getEventId() === 7
                 && $productIds === [1]
                 && $pin === '123456')

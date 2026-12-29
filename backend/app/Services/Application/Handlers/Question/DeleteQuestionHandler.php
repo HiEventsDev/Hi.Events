@@ -43,7 +43,7 @@ readonly class DeleteQuestionHandler
             QuestionDomainObjectAbstract::EVENT_ID => $eventId,
         ]);
 
-        if (! $eventQuestions->contains(fn (QuestionDomainObject $question) => $question->getId() === $questionId)) {
+        if (! $eventQuestions->contains(fn (QuestionDomainObject $question): bool => $question->getId() === $questionId)) {
             throw new ResourceNotFoundException(__('Question not found'));
         }
 
@@ -91,9 +91,9 @@ readonly class DeleteQuestionHandler
 
         while ($parentIds !== []) {
             $children = $eventQuestions
-                ->filter(fn (QuestionDomainObject $question) => in_array($question->getConditionQuestionId(), $parentIds, true))
-                ->map(fn (QuestionDomainObject $question) => $question->getId())
-                ->reject(fn (int $id) => $id === $questionId || in_array($id, $followUpIds, true))
+                ->filter(fn (QuestionDomainObject $question): bool => in_array($question->getConditionQuestionId(), $parentIds, true))
+                ->map(fn (QuestionDomainObject $question): int => $question->getId())
+                ->reject(fn (int $id): bool => $id === $questionId || in_array($id, $followUpIds, true))
                 ->values()
                 ->all();
 

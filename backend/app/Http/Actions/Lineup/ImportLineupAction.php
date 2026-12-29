@@ -34,7 +34,7 @@ class ImportLineupAction extends BaseAction
 
         $result = $this->handler->handle(new ImportLineupDTO(
             event_id: $eventId,
-            people: array_map(fn (array $person) => new ImportLineupPersonDTO(
+            people: array_map(fn (array $person): ImportLineupPersonDTO => new ImportLineupPersonDTO(
                 name: $person['name'],
                 tagline: $person['tagline'] ?? null,
                 bio: $person['bio'] ?? null,
@@ -43,7 +43,7 @@ class ImportLineupAction extends BaseAction
                 role_label: $person['role_label'] ?? null,
                 is_hidden: isset($person['is_hidden']) ? (bool) $person['is_hidden'] : null,
             ), $request->validated('people')),
-            slots: array_map(fn (array $slot) => new ImportLineupSlotDTO(
+            slots: array_map(fn (array $slot): ImportLineupSlotDTO => new ImportLineupSlotDTO(
                 starts_at: $slot['starts_at'],
                 ends_at: $slot['ends_at'],
                 stage: $slot['stage'] ?? null,

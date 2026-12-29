@@ -14,7 +14,7 @@ class ContactSummaryMapper
      */
     public function map(Collection $contacts): array
     {
-        return $contacts->map(static fn (object $contact) => [
+        return $contacts->map(static fn (object $contact): array => [
             'id' => (int) $contact->id,
             'email' => $contact->email,
             'full_name' => trim(($contact->first_name ?? '').' '.($contact->last_name ?? '')),

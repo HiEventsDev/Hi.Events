@@ -24,10 +24,10 @@ class OrderQuestionRule extends BaseQuestionRule
         $answers = $this->visibility->answersByQuestionId($orderQuestions->all());
 
         $requiredQuestionIds = $this->questions
-            ->filter(fn (QuestionDomainObject $question) => $question->getRequired())
-            ->filter(fn (QuestionDomainObject $question) => ! $question->getIsHidden())
-            ->filter(fn (QuestionDomainObject $question) => $this->visibility->isConditionMet($question, $this->questionsById, $answers))
-            ->map(fn (QuestionDomainObject $question) => $question->getId());
+            ->filter(fn (QuestionDomainObject $question): bool => $question->getRequired())
+            ->filter(fn (QuestionDomainObject $question): bool => ! $question->getIsHidden())
+            ->filter(fn (QuestionDomainObject $question): bool => $this->visibility->isConditionMet($question, $this->questionsById, $answers))
+            ->map(fn (QuestionDomainObject $question): int => $question->getId());
 
         if (array_diff($requiredQuestionIds->toArray(), $orderQuestions->pluck('question_id')->toArray())) {
             throw ValidationException::withMessages([

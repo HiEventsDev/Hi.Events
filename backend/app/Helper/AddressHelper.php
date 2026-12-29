@@ -20,7 +20,7 @@ class AddressHelper
             $address['country'] ?? null,
         ];
 
-        $filteredAddressParts = array_filter($addressParts, static fn ($part) => ! is_null($part) && $part !== '');
+        $filteredAddressParts = array_filter($addressParts, static fn ($part): bool => ! is_null($part) && $part !== '');
 
         return implode(', ', $filteredAddressParts);
     }

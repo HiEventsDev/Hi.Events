@@ -48,7 +48,7 @@ class EditQuestionService
 
         /** @var QuestionDomainObject|null $existingQuestion */
         $existingQuestion = $eventQuestions->first(
-            fn (QuestionDomainObject $eventQuestion) => $eventQuestion->getId() === $question->getId()
+            fn (QuestionDomainObject $eventQuestion): bool => $eventQuestion->getId() === $question->getId()
         );
 
         if ($existingQuestion === null) {
@@ -125,8 +125,8 @@ class EditQuestionService
     private function renamedDependents(QuestionDomainObject $question, Collection $eventQuestions, array $optionRenames): Collection
     {
         return $eventQuestions
-            ->filter(fn (QuestionDomainObject $eventQuestion) => $eventQuestion->getConditionQuestionId() === $question->getId())
-            ->map(fn (QuestionDomainObject $dependent) => $this->questionLogicService->renameConditionValues($dependent, $optionRenames))
+            ->filter(fn (QuestionDomainObject $eventQuestion): bool => $eventQuestion->getConditionQuestionId() === $question->getId())
+            ->map(fn (QuestionDomainObject $dependent): QuestionDomainObject => $this->questionLogicService->renameConditionValues($dependent, $optionRenames))
             ->values();
     }
 }

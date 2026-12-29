@@ -37,10 +37,10 @@ trait SerializesSeatMapLayout
     private function bandProductsForResponse(?Collection $links, bool $includePriceAdjustments): array
     {
         return ($links ?? new Collection)
-            ->groupBy(fn (EventSeatMapBandProductDomainObject $link) => $link->getBandKey())
-            ->map(fn (Collection $bandLinks, string $bandKey) => [
+            ->groupBy(fn (EventSeatMapBandProductDomainObject $link): string => $link->getBandKey())
+            ->map(fn (Collection $bandLinks, string $bandKey): array => [
                 'band_key' => $bandKey,
-                'products' => $bandLinks->map(fn (EventSeatMapBandProductDomainObject $link) => array_merge(
+                'products' => $bandLinks->map(fn (EventSeatMapBandProductDomainObject $link): array => array_merge(
                     ['product_id' => $link->getProductId()],
                     $includePriceAdjustments ? ['price_adjustment' => $link->getPriceAdjustment()] : [],
                 ))->values()->all(),

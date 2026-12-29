@@ -96,7 +96,7 @@ class AutomationRunnerTest extends TestCase
         $this->assertNull($campaign->promo_code_id);
         $this->assertSame(0, DB::table('promo_codes')->count());
         Bus::assertDispatchedTimes(DispatchCampaignJob::class, 1);
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === (int) $campaign->id);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === (int) $campaign->id);
     }
 
     public function test_an_event_whose_tickets_are_all_public_is_announced_too(): void
@@ -139,7 +139,7 @@ class AutomationRunnerTest extends TestCase
 
         $this->runAutomation($automationId);
 
-        $this->assertSame([[$inFlightId, 'DRAFT']], $this->campaigns($automationId)->map(static fn ($row) => [(int) $row->id, $row->status])->all());
+        $this->assertSame([[$inFlightId, 'DRAFT']], $this->campaigns($automationId)->map(static fn ($row): array => [(int) $row->id, $row->status])->all());
     }
 
     public static function ticketVisibilities(): array
@@ -355,7 +355,7 @@ class AutomationRunnerTest extends TestCase
             ['code' => 'EVENT_AWAITING_REVIEW', 'params' => ['event_title' => 'Summer Party']],
             json_decode(DB::table('crm_automations')->where('id', $automationId)->value('last_failure_reason'), true),
         );
-        Bus::assertDispatched(EventSpamCheckJob::class, static fn (EventSpamCheckJob $job) => $job->uniqueId() === (string) $eventId);
+        Bus::assertDispatched(EventSpamCheckJob::class, static fn (EventSpamCheckJob $job): bool => $job->uniqueId() === (string) $eventId);
 
         $this->insertSpamCheck($eventId, 'CLEAN');
         $this->runAutomation($automationId);
@@ -810,8 +810,8 @@ class AutomationRunnerTest extends TestCase
         $this->runAutomation($automationId);
 
         $campaigns = $this->campaigns($automationId)->keyBy('name');
-        $this->assertSame(['undated@example.com'], $this->recipientEmails((int) $campaigns->first(static fn ($campaign) => str_starts_with($campaign->name, 'Winter Ball'))->id));
-        $quiz = $campaigns->first(static fn ($campaign) => str_starts_with($campaign->name, 'Weekly Quiz'));
+        $this->assertSame(['undated@example.com'], $this->recipientEmails((int) $campaigns->first(static fn ($campaign): bool => str_starts_with($campaign->name, 'Winter Ball'))->id));
+        $quiz = $campaigns->first(static fn ($campaign): bool => str_starts_with($campaign->name, 'Weekly Quiz'));
         $this->assertSame(['CANCELLED', 'AUTOMATION_SKIPPED'], [$quiz->status, $quiz->status_reason]);
     }
 
@@ -887,7 +887,7 @@ class AutomationRunnerTest extends TestCase
         $this->travelTo(Carbon::parse($first->created_at)->addDays($daysLater));
         $this->runAutomation($automationId);
 
-        $emailedLater = $this->campaigns($automationId)->skip(2)->flatMap(fn (object $campaign) => $this->recipientEmails((int) $campaign->id))->all();
+        $emailedLater = $this->campaigns($automationId)->skip(2)->flatMap(fn (object $campaign): array => $this->recipientEmails((int) $campaign->id))->all();
         $this->assertSame($emailedAgain, in_array('first@example.com', $emailedLater, true));
         $this->assertNotContains('quiet@example.com', $emailedLater);
         Bus::assertDispatchedTimes(DispatchCampaignJob::class, count($this->campaigns($automationId)));
@@ -1192,7 +1192,7 @@ class AutomationRunnerTest extends TestCase
         $ours = array_values(array_intersect($ran, [$failingId, $disabledId, $healthyId, $lastId, $flaggedOffId, $suspendedId]));
         sort($ours);
         $this->assertSame([$failingId, $healthyId, $lastId], $ours);
-        Exceptions::assertReported(static fn (RuntimeException $exception) => $exception->getMessage() === 'The first automation broke.');
+        Exceptions::assertReported(static fn (RuntimeException $exception): bool => $exception->getMessage() === 'The first automation broke.');
     }
 
     public function test_more_automations_than_one_job_starts_are_continued_by_a_job_for_the_next_page(): void
@@ -1210,14 +1210,14 @@ class AutomationRunnerTest extends TestCase
             'updated_at' => now(),
         ];
         DB::table('crm_automations')->insert(array_fill(0, 501, $automation));
-        $enabledIds = DB::table('crm_automations')->where('is_enabled', true)->orderBy('id')->pluck('id')->map(static fn ($id) => (int) $id)->all();
-        $started = static fn (): array => Bus::dispatched(RunAutomationJob::class)->map(static fn (RunAutomationJob $job) => $job->automationId)->all();
+        $enabledIds = DB::table('crm_automations')->where('is_enabled', true)->orderBy('id')->pluck('id')->map(static fn ($id): int => (int) $id)->all();
+        $started = static fn (): array => Bus::dispatched(RunAutomationJob::class)->map(static fn (RunAutomationJob $job): int => $job->automationId)->all();
 
         app()->call([new RunAutomationsJob, 'handle']);
 
         $this->assertSame(array_slice($enabledIds, 0, 500), $started());
         Bus::assertDispatchedTimes(RunAutomationsJob::class, 1);
-        Bus::assertDispatched(RunAutomationsJob::class, static fn (RunAutomationsJob $job) => $job->afterAutomationId === $enabledIds[499]);
+        Bus::assertDispatched(RunAutomationsJob::class, static fn (RunAutomationsJob $job): bool => $job->afterAutomationId === $enabledIds[499]);
 
         app()->call([new RunAutomationsJob($enabledIds[499]), 'handle']);
 
@@ -1467,6 +1467,6 @@ class AutomationRunnerTest extends TestCase
     private function sentEmails(): Collection
     {
         return app('mail.manager')->mailer()->getSymfonyTransport()->messages()
-            ->mapWithKeys(static fn (SentMessage $message) => [$message->getOriginalMessage()->getTo()[0]->getAddress() => $message->getOriginalMessage()]);
+            ->mapWithKeys(static fn (SentMessage $message): array => [$message->getOriginalMessage()->getTo()[0]->getAddress() => $message->getOriginalMessage()]);
     }
 }

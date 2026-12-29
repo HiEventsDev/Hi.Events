@@ -31,7 +31,7 @@ class GetSegmentOptionsHandler
                 $query->event_query,
                 $query->event_ids,
                 $query->event_query === null ? self::DEFAULT_EVENTS : self::SEARCH_RESULTS,
-            )->map(static fn (object $event) => [
+            )->map(static fn (object $event): array => [
                 'id' => (int) $event->id,
                 'title' => $event->title,
                 'status' => $event->status,

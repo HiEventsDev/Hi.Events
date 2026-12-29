@@ -162,7 +162,7 @@ class SelfServiceEditAttendeeServiceTest extends TestCase
     private function expectAttendeeUpdatedEvent(): void
     {
         $this->domainEventDispatcherService->shouldReceive('dispatch')->once()->withArgs(
-            fn (AttendeeEvent $event) => $event->type === DomainEventType::ATTENDEE_UPDATED
+            fn (AttendeeEvent $event): bool => $event->type === DomainEventType::ATTENDEE_UPDATED
                 && $event->attendeeId === self::ATTENDEE_ID,
         );
     }

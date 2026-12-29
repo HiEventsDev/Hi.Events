@@ -34,7 +34,7 @@ class OpenApiGenerationTest extends TestCase
         $this->assertArrayNotHasKey('/mail-test', $document['paths']);
         $this->assertEmpty(array_filter(
             array_keys($document['paths']),
-            static fn (string $path) => str_starts_with($path, '/admin') || str_contains($path, 'sitemap'),
+            static fn (string $path): bool => str_starts_with($path, '/admin') || str_contains($path, 'sitemap'),
         ));
 
         foreach ($document['paths'] as $path => $operations) {

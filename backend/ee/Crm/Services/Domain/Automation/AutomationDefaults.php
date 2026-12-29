@@ -118,6 +118,6 @@ class AutomationDefaults
             ],
         };
 
-        return implode('', array_map(static fn (string $paragraph) => '<p>'.e($paragraph, false).'</p>', $paragraphs));
+        return implode('', array_map(static fn (string $paragraph): string => '<p>'.e($paragraph, false).'</p>', $paragraphs));
     }
 }

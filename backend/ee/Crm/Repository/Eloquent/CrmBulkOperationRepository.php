@@ -54,7 +54,7 @@ class CrmBulkOperationRepository extends BaseRepository implements CrmBulkOperat
 
     public function claimNext(int $operationId, int $afterContactId, int $limit): array
     {
-        return $this->runQuery(fn () => array_map(static fn (object $row) => (int) $row->contact_id, $this->db->select('
+        return $this->runQuery(fn (): array => array_map(static fn (object $row): int => (int) $row->contact_id, $this->db->select('
             UPDATE crm_bulk_operation_contacts
             SET processed = true
             WHERE operation_id = ? AND contact_id IN (
@@ -88,7 +88,7 @@ class CrmBulkOperationRepository extends BaseRepository implements CrmBulkOperat
 
     public function completeIfFinished(int $operationId): bool
     {
-        return $this->runQuery(fn () => $this->db->table('crm_bulk_operations')
+        return $this->runQuery(fn (): bool => $this->db->table('crm_bulk_operations')
             ->where('id', $operationId)
             ->where('status', CrmBulkOperationStatus::RUNNING->value)
             ->whereColumn('processed', '>=', 'total')
@@ -105,7 +105,7 @@ class CrmBulkOperationRepository extends BaseRepository implements CrmBulkOperat
 
     public function claimNextChanged(int $operationId, int $limit): array
     {
-        return $this->runQuery(fn () => array_map(static fn (object $row) => (int) $row->contact_id, $this->db->select('
+        return $this->runQuery(fn (): array => array_map(static fn (object $row): int => (int) $row->contact_id, $this->db->select('
             UPDATE crm_bulk_operation_contacts
             SET changed = false
             WHERE operation_id = ? AND contact_id IN (
@@ -125,7 +125,7 @@ class CrmBulkOperationRepository extends BaseRepository implements CrmBulkOperat
             return [];
         }
 
-        return $this->runQuery(fn () => $this->distinctContactIds($this->db->select('
+        return $this->runQuery(fn (): array => $this->distinctContactIds($this->db->select('
             INSERT INTO crm_contact_tags (contact_id, tag_id, created_at)
             SELECT c.id, t.id, now()
             FROM crm_contacts c
@@ -142,7 +142,7 @@ class CrmBulkOperationRepository extends BaseRepository implements CrmBulkOperat
             return [];
         }
 
-        return $this->runQuery(fn () => $this->distinctContactIds($this->db->select('
+        return $this->runQuery(fn (): array => $this->distinctContactIds($this->db->select('
             DELETE FROM crm_contact_tags ct
             USING crm_contacts c
             WHERE c.id = ct.contact_id
@@ -181,6 +181,6 @@ class CrmBulkOperationRepository extends BaseRepository implements CrmBulkOperat
      */
     private function distinctContactIds(array $rows): array
     {
-        return array_values(array_unique(array_map(static fn (object $row) => (int) $row->contact_id, $rows)));
+        return array_values(array_unique(array_map(static fn (object $row): int => (int) $row->contact_id, $rows)));
     }
 }

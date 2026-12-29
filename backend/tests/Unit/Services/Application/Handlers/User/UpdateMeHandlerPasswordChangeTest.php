@@ -38,7 +38,7 @@ class UpdateMeHandlerPasswordChangeTest extends TestCase
         $this->trustedDeviceService = Mockery::mock(TrustedDeviceService::class);
 
         $hasher = Mockery::mock(Hasher::class);
-        $hasher->shouldReceive('check')->andReturnUsing(fn (string $value, ?string $hash) => $value === 'current-secret' && $hash === 'hashed');
+        $hasher->shouldReceive('check')->andReturnUsing(fn (string $value, ?string $hash): bool => $value === 'current-secret' && $hash === 'hashed');
         $hasher->shouldReceive('make')->with('new-secret')->andReturn('new-hash');
 
         $this->handler = new UpdateMeHandler(

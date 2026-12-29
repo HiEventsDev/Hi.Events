@@ -25,7 +25,7 @@ class LineupEntryResourcePublic extends BaseResource
             'billing_tier' => $this->getBillingTier(),
             'role_label' => $this->getRoleLabel(),
             'profile' => new ProfileResourcePublic($this->getProfile()),
-            $this->mergeWhen($scheduleDays !== null, fn () => [
+            $this->mergeWhen($scheduleDays !== null, fn (): array => [
                 /** @var list<string> */
                 'schedule_days' => $scheduleDays[$this->getId()] ?? [],
             ]),

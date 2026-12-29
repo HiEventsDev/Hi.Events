@@ -50,17 +50,17 @@ class MeResource extends UserResource
                 'invalid_reason' => $licence->invalid_reason,
                 /** @var array<int, 'seating'|'box_office'|'enterprise_sso'|'white_label'|'crm'> */
                 'features' => array_map(
-                    static fn (LicensedFeature $feature) => $feature->value,
+                    static fn (LicensedFeature $feature): string => $feature->value,
                     $licence->features,
                 ),
                 /** @var array<int, 'seating'|'box_office'|'enterprise_sso'|'white_label'|'crm'> */
                 'unlocked_features' => array_map(
-                    static fn (LicensedFeature $feature) => $feature->value,
+                    static fn (LicensedFeature $feature): string => $feature->value,
                     $licenceService->unlockedFeatures(),
                 ),
                 /** @var array<int, 'seating'|'box_office'|'enterprise_sso'|'white_label'|'crm'> */
                 'features_in_use' => array_map(
-                    static fn (LicensedFeature $feature) => $feature->value,
+                    static fn (LicensedFeature $feature): string => $feature->value,
                     $featuresInUse,
                 ),
             ],

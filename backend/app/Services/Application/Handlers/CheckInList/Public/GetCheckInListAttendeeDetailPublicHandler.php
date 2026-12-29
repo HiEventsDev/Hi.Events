@@ -83,7 +83,7 @@ class GetCheckInListAttendeeDetailPublicHandler
         }
 
         return $checkIns->filter(
-            static fn (AttendeeCheckInDomainObject $checkIn) => $checkIn->getCheckInListId() === $checkInListId
+            static fn (AttendeeCheckInDomainObject $checkIn): bool => $checkIn->getCheckInListId() === $checkInListId
         )->values();
     }
 

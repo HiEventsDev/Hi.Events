@@ -21,6 +21,6 @@ class MessagingEligibilityFailureDTO extends BaseDataObject
      */
     public function getFailureValues(): array
     {
-        return array_map(fn (MessagingEligibilityFailureEnum $failure) => $failure->value, $this->failures);
+        return array_map(fn (MessagingEligibilityFailureEnum $failure): string => $failure->value, $this->failures);
     }
 }

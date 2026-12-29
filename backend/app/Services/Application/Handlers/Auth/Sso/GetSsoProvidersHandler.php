@@ -23,7 +23,7 @@ class GetSsoProvidersHandler
     {
         return [
             'providers' => array_values(array_map(
-                static fn (SsoProviderConfig $provider) => [
+                static fn (SsoProviderConfig $provider): array => [
                     'key' => $provider->key,
                     'name' => $provider->name,
                     'type' => $provider->type->value,

@@ -142,7 +142,7 @@ class EventSeatMapTest extends TestCase
             ->assertJsonPath('data.version', 2)
             ->assertJsonPath('data.layout.areas.0.name', 'Great hall');
 
-        $layout['bands'] = array_values(array_filter($layout['bands'], fn (array $band) => $band['key'] !== 'b_value'));
+        $layout['bands'] = array_values(array_filter($layout['bands'], fn (array $band): bool => $band['key'] !== 'b_value'));
         $this->putJson($this->url('/layout'), ['layout' => $layout], $this->authHeaders())
             ->assertStatus(ResponseCodes::HTTP_CONFLICT);
     }
@@ -215,7 +215,7 @@ class EventSeatMapTest extends TestCase
         $this->assertSame(
             [['band_key' => 'b_premium', 'product_id' => $newProduct, 'price_adjustment' => 1500]],
             DB::table('event_seat_map_band_products')->where('event_seat_map_id', $cloneId)
-                ->get(['band_key', 'product_id', 'price_adjustment'])->map(fn ($row) => (array) $row)->all(),
+                ->get(['band_key', 'product_id', 'price_adjustment'])->map(fn ($row): array => (array) $row)->all(),
         );
     }
 
@@ -461,7 +461,7 @@ class EventSeatMapTest extends TestCase
                 ['band_key' => 'b_premium', 'products' => [['product_id' => $productId]]],
             ]], $this->authHeaders())
                 ->assertStatus(ResponseCodes::HTTP_UNPROCESSABLE_ENTITY)
-                ->assertJsonPath('errors.band_products.0', fn (string $message) => str_contains($message, 'without seats'));
+                ->assertJsonPath('errors.band_products.0', fn (string $message): bool => str_contains($message, 'without seats'));
         }
 
         $this->putJson($this->url('/band-products'), ['band_products' => [
@@ -488,7 +488,7 @@ class EventSeatMapTest extends TestCase
             ->assertJsonValidationErrors('band_products.1.band_key');
 
         $this->putJson($this->url('/band-products'), ['band_products' => array_map(
-            fn (int $band) => ['band_key' => "b_$band", 'products' => []],
+            fn (int $band): array => ['band_key' => "b_$band", 'products' => []],
             range(0, SeatMapLayoutValidator::MAX_BANDS),
         )], $this->authHeaders())
             ->assertStatus(ResponseCodes::HTTP_UNPROCESSABLE_ENTITY)

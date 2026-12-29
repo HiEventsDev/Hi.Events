@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace HiEvents\Http\Actions\Orders\Public;
 
 use HiEvents\DomainObjects\Enums\Permission;
+use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\Enterprise\Seating\Exceptions\SeatSelectionInvalidException;
 use HiEvents\Enterprise\Seating\Exceptions\SeatsUnavailableException;
 use HiEvents\Exceptions\EventNotOpenForOrdersException;
@@ -53,7 +54,7 @@ class CreateOrderActionPublic extends BaseAction
         $sessionId = $this->sessionIdentifierService->getSessionId();
         $accountOwnsEvent = $this->authenticatedAccountOwnsEvent($eventId);
 
-        $createOrder = fn () => $this->orderHandler->handle(
+        $createOrder = fn (): OrderDomainObject => $this->orderHandler->handle(
             eventId: $eventId,
             createOrderPublicDTO: CreateOrderPublicDTO::fromArray([
                 'can_order_unpublished_event' => $accountOwnsEvent,

@@ -8,6 +8,7 @@ use HiEvents\DomainObjects\EventDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\EventOccurrenceDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\ProductPriceDomainObject;
 use HiEvents\DomainObjects\Status\WaitlistEntryStatus;
 use HiEvents\DomainObjects\TaxAndFeesDomainObject;
@@ -324,7 +325,7 @@ class ProcessWaitlistService
             promoCode: null,
         );
 
-        $items = $orderItems->map(fn (ProcessedOrderItemDTO $item) => $item->order_item);
+        $items = $orderItems->map(fn (ProcessedOrderItemDTO $item): OrderItemDomainObject => $item->order_item);
 
         return $this->orderManagementService->updateOrderTotals(
             $this->resaleClaimService->claimForOrder(

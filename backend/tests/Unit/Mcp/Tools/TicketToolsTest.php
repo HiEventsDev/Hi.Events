@@ -49,7 +49,7 @@ class TicketToolsTest extends McpToolTestCase
         $this->api->shouldReceive('get')->with(GetProductCategoriesAction::class, ['event_id' => 12])->andReturn($this->ok([['id' => 4]]));
         $this->api->shouldReceive('send')
             ->once()
-            ->withArgs(fn (string $method, string $action, array $parameters, array $body) => $body['prices'] === [
+            ->withArgs(fn (string $method, string $action, array $parameters, array $body): bool => $body['prices'] === [
                 ['label' => 'Early bird', 'price' => 10, 'initial_quantity_available' => 30],
                 ['label' => 'Standard', 'price' => 18],
             ] && $body['type'] === 'TIERED')
@@ -124,7 +124,7 @@ class TicketToolsTest extends McpToolTestCase
         $this->api->shouldReceive('get')->with(GetProductAction::class, ['event_id' => 12, 'ticket_id' => 5])->andReturn($this->ok($this->product(['type' => 'TIERED', 'prices' => [$existingTier]])));
         $this->api->shouldReceive('send')
             ->once()
-            ->withArgs(fn (string $method, string $action, array $parameters, array $body) => $body['prices'] === [
+            ->withArgs(fn (string $method, string $action, array $parameters, array $body): bool => $body['prices'] === [
                 [
                     'id' => 9,
                     'label' => 'Early bird',
@@ -150,7 +150,7 @@ class TicketToolsTest extends McpToolTestCase
         $this->api->shouldReceive('get')->with(GetProductAction::class, ['event_id' => 12, 'ticket_id' => 5])->andReturn($this->ok($this->product(['type' => 'TIERED', 'prices' => [$existingTier]])));
         $this->api->shouldReceive('send')
             ->once()
-            ->withArgs(fn (string $method, string $action, array $parameters, array $body) => $body['prices'][0]['initial_quantity_available'] === null
+            ->withArgs(fn (string $method, string $action, array $parameters, array $body): bool => $body['prices'][0]['initial_quantity_available'] === null
                 && $body['prices'][0]['price'] === 15)
             ->andReturn($this->ok($this->product(['type' => 'TIERED'])));
 

@@ -35,7 +35,7 @@ class UserResource extends BaseResource
             'locale' => $hideSettings ? config('app.locale') : $this->getLocale(),
             /** @var bool */
             'two_factor_enabled' => ! $hideSettings && $this->getTwoFactorConfirmedAt() !== null,
-            $this->mergeWhen($this->isCurrentUser(), fn () => [
+            $this->mergeWhen($this->isCurrentUser(), fn (): array => [
                 'has_pending_email_change' => $this->getPendingEmail() !== null,
                 /** @var bool */
                 'has_password' => app(PasswordLoginPolicy::class)->canConfirmWithPassword($this->resource),
@@ -47,10 +47,10 @@ class UserResource extends BaseResource
                 'is_impersonating' => true,
                 'impersonator_id' => $impersonatorId,
             ]),
-            $this->mergeWhen(config('app.enforce_email_confirmation_during_registration'), fn () => [
+            $this->mergeWhen(config('app.enforce_email_confirmation_during_registration'), fn (): array => [
                 'enforce_email_confirmation_during_registration' => true,
             ]),
-            $this->mergeWhen($this->getCurrentAccountUser() !== null, fn () => [
+            $this->mergeWhen($this->getCurrentAccountUser() !== null, fn (): array => [
                 'role' => $this->getCurrentAccountUser()?->getRole(),
                 'is_account_owner' => $this->getCurrentAccountUser()?->getIsAccountOwner(),
                 'last_login_at' => $this->getCurrentAccountUser()?->getLastLoginAt(),
@@ -61,7 +61,7 @@ class UserResource extends BaseResource
                 'sso_sign_in' => $this->getCurrentAccountUser()?->getSsoSignInRequirement()?->value,
                 'access' => $this->accessSummary(),
             ]),
-            $this->mergeWhen($this->isCurrentUser() && $this->getPendingEmail() !== null, fn () => [
+            $this->mergeWhen($this->isCurrentUser() && $this->getPendingEmail() !== null, fn (): array => [
                 'pending_email' => $this->getPendingEmail(),
             ]),
         ];
@@ -90,7 +90,7 @@ class UserResource extends BaseResource
             /** @var int[] */
             'event_ids' => $access->eventIds,
             /** @var array<int, 'EDIT'|'VIEW_FINANCIALS'|'ISSUE_REFUNDS'|'MANAGE_PAYMENTS'|'DELETE_EVENTS'|'MANAGE_TEAM'|'MANAGE_ACCOUNT'> */
-            'permissions' => array_map(static fn (Permission $permission) => $permission->value, $access->permissions),
+            'permissions' => array_map(static fn (Permission $permission): string => $permission->value, $access->permissions),
         ];
     }
 }

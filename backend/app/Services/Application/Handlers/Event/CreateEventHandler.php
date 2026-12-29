@@ -37,7 +37,7 @@ class CreateEventHandler
      */
     public function handle(CreateEventDTO $eventData): EventDomainObject
     {
-        return $this->databaseManager->transaction(fn () => $this->createEvent($eventData));
+        return $this->databaseManager->transaction(fn (): EventDomainObject => $this->createEvent($eventData));
     }
 
     /**

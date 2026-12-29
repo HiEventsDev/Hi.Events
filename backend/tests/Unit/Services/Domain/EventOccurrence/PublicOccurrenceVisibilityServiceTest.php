@@ -82,7 +82,7 @@ class PublicOccurrenceVisibilityServiceTest extends TestCase
             [EventOccurrenceDomainObjectAbstract::STATUS, '!=', EventOccurrenceStatus::CANCELLED->name],
             $where,
         );
-        $this->assertCount(2, array_filter($where, static fn ($condition) => $condition instanceof Closure));
+        $this->assertCount(2, array_filter($where, static fn ($condition): bool => $condition instanceof Closure));
     }
 
     public function test_build_where_conditions_for_single_event_without_hiding(): void
@@ -94,6 +94,6 @@ class PublicOccurrenceVisibilityServiceTest extends TestCase
         );
 
         $this->assertSame(5, $where[EventOccurrenceDomainObjectAbstract::EVENT_ID]);
-        $this->assertCount(0, array_filter($where, static fn ($condition) => $condition instanceof Closure));
+        $this->assertCount(0, array_filter($where, static fn ($condition): bool => $condition instanceof Closure));
     }
 }

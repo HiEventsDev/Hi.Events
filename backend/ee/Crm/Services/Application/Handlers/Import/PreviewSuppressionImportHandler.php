@@ -30,7 +30,7 @@ class PreviewSuppressionImportHandler
         $emails = array_keys($parsed->rows);
         $bouncedEmails = array_keys(array_filter(
             $parsed->rows,
-            static fn (array $row) => $row['reason'] === CrmEmailMarketingStatus::BOUNCED,
+            static fn (array $row): bool => $row['reason'] === CrmEmailMarketingStatus::BOUNCED,
         ));
         $matched = $this->suppressionRepository->countMatchingContacts($organizerId, $emails, $bouncedEmails);
         $deleted = count($this->suppressionRepository->findTombstoneSuppressions($organizerId, $emails, $this->deletedContactHasher->salt($organizerId)));
@@ -54,7 +54,7 @@ class PreviewSuppressionImportHandler
             subscribed_contacts: $matched->subscribed,
             deleted_contacts: $deleted,
             reasons: $reasons,
-            sample: array_map(static fn (array $row) => [
+            sample: array_map(static fn (array $row): array => [
                 'email' => $row['email'],
                 'reason' => $row['reason']->value,
             ], array_slice(array_values($parsed->rows), 0, self::SAMPLE_SIZE)),

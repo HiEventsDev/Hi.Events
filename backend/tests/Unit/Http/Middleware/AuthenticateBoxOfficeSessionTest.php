@@ -72,9 +72,9 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
     private function request(): Request
     {
         $request = Request::create('/api/public/box-offices/bo_x/products', 'GET', server: ['HTTP_X_BOX_OFFICE_SESSION' => 'bos_t']);
-        $route = new Route('GET', '/api/public/box-offices/{box_office_short_id}/products', ['uses' => fn () => null]);
+        $route = new Route('GET', '/api/public/box-offices/{box_office_short_id}/products', ['uses' => fn (): null => null]);
         $route->bind($request);
-        $request->setRouteResolver(fn () => $route);
+        $request->setRouteResolver(fn (): Route => $route);
 
         return $request;
     }
@@ -117,7 +117,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->activityValidator->shouldReceive('assertActive')->once();
 
         $request = $this->request();
-        $response = $this->middleware->handle($request, fn () => new JsonResponse(['ok' => true]));
+        $response = $this->middleware->handle($request, fn (): JsonResponse => new JsonResponse(['ok' => true]));
 
         $this->assertSame(200, $response->getStatusCode());
         $this->assertSame($boxOffice, $request->attributes->get(AuthenticateBoxOfficeSession::BOX_OFFICE_ATTRIBUTE));
@@ -128,7 +128,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->sessionService->shouldReceive('resolve')->andReturn($this->doorSession('old-hash'));
         $this->boxOfficeRepository->shouldReceive('findFirstWhere')->andReturn($this->boxOffice('new-hash'));
 
-        $response = $this->middleware->handle($this->request(), fn () => $this->fail('Action must not run'));
+        $response = $this->middleware->handle($this->request(), fn (): never => $this->fail('Action must not run'));
 
         $this->assertSame(401, $response->getStatusCode());
         $this->assertSame('BOX_OFFICE_SESSION_EXPIRED', $response->getData(true)['error_code']);
@@ -142,7 +142,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->userRepository->shouldReceive('findByIdAndAccountId')->with(21, 3)->andReturn((new UserDomainObject)->setId(21));
         $this->operatorAuthorizer->shouldReceive('canOperateWithoutPin')->once()->andReturnFalse();
 
-        $response = $this->middleware->handle($this->request(), fn () => $this->fail('Action must not run'));
+        $response = $this->middleware->handle($this->request(), fn (): never => $this->fail('Action must not run'));
 
         $this->assertSame(401, $response->getStatusCode());
     }
@@ -156,7 +156,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->operatorAuthorizer->shouldReceive('canOperateWithoutPin')->once()->andReturnTrue();
         $this->activityValidator->shouldReceive('assertActive')->once();
 
-        $response = $this->middleware->handle($this->request(), fn () => new JsonResponse(['ok' => true]));
+        $response = $this->middleware->handle($this->request(), fn (): JsonResponse => new JsonResponse(['ok' => true]));
 
         $this->assertSame(200, $response->getStatusCode());
     }
@@ -167,7 +167,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->boxOfficeRepository->shouldReceive('findFirstWhere')->andReturn($this->boxOffice());
         $this->operatorAuthorizer->shouldNotReceive('canOperateWithoutPin');
 
-        $response = $this->middleware->handle($this->request(), fn () => $this->fail('Action must not run'));
+        $response = $this->middleware->handle($this->request(), fn (): never => $this->fail('Action must not run'));
 
         $this->assertSame(401, $response->getStatusCode());
         $this->assertSame('BOX_OFFICE_SESSION_EXPIRED', $response->getData(true)['error_code']);
@@ -180,7 +180,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->signedInAs(22);
         $this->operatorAuthorizer->shouldNotReceive('canOperateWithoutPin');
 
-        $response = $this->middleware->handle($this->request(), fn () => $this->fail('Action must not run'));
+        $response = $this->middleware->handle($this->request(), fn (): never => $this->fail('Action must not run'));
 
         $this->assertSame(401, $response->getStatusCode());
     }
@@ -192,7 +192,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->signedInAs(21);
         $this->operatorAuthorizer->shouldNotReceive('canOperateWithoutPin');
 
-        $response = $this->middleware->handle($this->request(), fn () => $this->fail('Action must not run'));
+        $response = $this->middleware->handle($this->request(), fn (): never => $this->fail('Action must not run'));
 
         $this->assertSame(401, $response->getStatusCode());
     }
@@ -203,7 +203,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->boxOfficeRepository->shouldReceive('findFirstWhere')->andReturn($this->boxOffice());
         $this->activityValidator->shouldReceive('assertActive')->andThrow(new CannotSellException('This box office has expired'));
 
-        $response = $this->middleware->handle($this->request(), fn () => $this->fail('Action must not run'));
+        $response = $this->middleware->handle($this->request(), fn (): never => $this->fail('Action must not run'));
 
         $this->assertSame(409, $response->getStatusCode());
         $this->assertSame('BOX_OFFICE_UNAVAILABLE', $response->getData(true)['error_code']);
@@ -214,7 +214,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->sessionService->shouldReceive('resolve')->andReturn($this->doorSession(occurrenceId: 30));
         $this->boxOfficeRepository->shouldReceive('findFirstWhere')->andReturn($this->boxOffice()->setEventOccurrenceId(31));
 
-        $response = $this->middleware->handle($this->request(), fn () => $this->fail('Action must not run'));
+        $response = $this->middleware->handle($this->request(), fn (): never => $this->fail('Action must not run'));
 
         $this->assertSame(401, $response->getStatusCode());
         $this->assertSame('BOX_OFFICE_SESSION_EXPIRED', $response->getData(true)['error_code']);
@@ -226,7 +226,7 @@ class AuthenticateBoxOfficeSessionTest extends TestCase
         $this->boxOfficeRepository->shouldReceive('findFirstWhere')->andReturn($this->boxOffice()->setEventOccurrenceId(31));
         $this->activityValidator->shouldReceive('assertActive')->once();
 
-        $response = $this->middleware->handle($this->request(), fn () => new JsonResponse(['ok' => true]));
+        $response = $this->middleware->handle($this->request(), fn (): JsonResponse => new JsonResponse(['ok' => true]));
 
         $this->assertSame(200, $response->getStatusCode());
     }

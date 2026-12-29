@@ -50,7 +50,7 @@ class SeatedOrderCompletionGuard
         }
 
         $index = $this->eventSeatMapLookup->indexFor($order->getEventId());
-        $seatsUnchanged = $claims->every(fn (SeatClaimDomainObject $claim) => $index->has($claim->getSeatUid())
+        $seatsUnchanged = $claims->every(fn (SeatClaimDomainObject $claim): bool => $index->has($claim->getSeatUid())
             && $index->bandOf($claim->getSeatUid()) === $claim->getBandKey());
 
         if (! $seatsUnchanged || ! $this->zonesStillHaveRoom($order, $claims, $index)) {
@@ -79,7 +79,7 @@ class SeatedOrderCompletionGuard
     private function seatedItems(OrderDomainObject $order): Collection
     {
         return ($order->getOrderItems() ?? collect())
-            ->filter(fn (OrderItemDomainObject $item) => $this->seatedProductLookup->isSeated($item->getProductId()))
+            ->filter(fn (OrderItemDomainObject $item): bool => $this->seatedProductLookup->isSeated($item->getProductId()))
             ->values();
     }
 
@@ -89,10 +89,10 @@ class SeatedOrderCompletionGuard
      */
     private function claimsCoverItems(Collection $claims, Collection $seatedItems): bool
     {
-        $claimCountByItem = $claims->countBy(fn (SeatClaimDomainObject $claim) => (int) $claim->getOrderItemId());
+        $claimCountByItem = $claims->countBy(fn (SeatClaimDomainObject $claim): int => (int) $claim->getOrderItemId());
 
-        return $claims->count() === $seatedItems->sum(fn (OrderItemDomainObject $item) => $item->getQuantity())
-            && $seatedItems->every(fn (OrderItemDomainObject $item) => $claimCountByItem->get($item->getId(), 0) === $item->getQuantity());
+        return $claims->count() === $seatedItems->sum(fn (OrderItemDomainObject $item): int => $item->getQuantity())
+            && $seatedItems->every(fn (OrderItemDomainObject $item): bool => $claimCountByItem->get($item->getId(), 0) === $item->getQuantity());
     }
 
     /**
@@ -101,9 +101,9 @@ class SeatedOrderCompletionGuard
     private function zonesStillHaveRoom(OrderDomainObject $order, Collection $claims, SeatMapIndex $index): bool
     {
         return $claims
-            ->filter(fn (SeatClaimDomainObject $claim) => $claim->getIsZone())
-            ->groupBy(fn (SeatClaimDomainObject $claim) => $claim->getEventOccurrenceId().':'.$claim->getSeatUid())
-            ->every(fn (Collection $zoneClaims) => $this->seatClaimRepository->countLiveForZone(
+            ->filter(fn (SeatClaimDomainObject $claim): bool => $claim->getIsZone())
+            ->groupBy(fn (SeatClaimDomainObject $claim): string => $claim->getEventOccurrenceId().':'.$claim->getSeatUid())
+            ->every(fn (Collection $zoneClaims): bool => $this->seatClaimRepository->countLiveForZone(
                 $zoneClaims->first()->getEventOccurrenceId(),
                 $zoneClaims->first()->getSeatUid(),
                 $order->getId(),
@@ -113,7 +113,7 @@ class SeatedOrderCompletionGuard
     private function itemsAreStillAvailable(OrderDomainObject $order): bool
     {
         return $order->getOrderItems()
-            ->groupBy(fn (OrderItemDomainObject $item) => (int) $item->getEventOccurrenceId())
+            ->groupBy(fn (OrderItemDomainObject $item): int => (int) $item->getEventOccurrenceId())
             ->every(function (Collection $occurrenceItems) use ($order) {
                 $availability = $this->availableProductQuantitiesFetchService->getAvailableProductQuantities(
                     $order->getEventId(),
@@ -133,12 +133,12 @@ class SeatedOrderCompletionGuard
     private function pricesHaveRoom(AvailableProductQuantitiesResponseDTO $availability, Collection $items): bool
     {
         return $items
-            ->groupBy(fn (OrderItemDomainObject $item) => $item->getProductPriceId())
+            ->groupBy(fn (OrderItemDomainObject $item): int => $item->getProductPriceId())
             ->every(function (Collection $priceItems, int $priceId) use ($availability) {
                 $available = $availability->getAvailableQuantityForPrice($priceId);
 
                 return $available === Constants::INFINITE
-                    || $priceItems->sum(fn (OrderItemDomainObject $item) => $item->getQuantity()) <= $available;
+                    || $priceItems->sum(fn (OrderItemDomainObject $item): int => $item->getQuantity()) <= $available;
             });
     }
 
@@ -155,8 +155,8 @@ class SeatedOrderCompletionGuard
             ->all();
 
         return $remaining === null || $items
-            ->filter(fn (OrderItemDomainObject $item) => in_array($item->getProductId(), $ticketProductIds, true))
-            ->sum(fn (OrderItemDomainObject $item) => $item->getQuantity()) <= $remaining;
+            ->filter(fn (OrderItemDomainObject $item): bool => in_array($item->getProductId(), $ticketProductIds, true))
+            ->sum(fn (OrderItemDomainObject $item): int => $item->getQuantity()) <= $remaining;
     }
 
     /**
@@ -166,8 +166,8 @@ class SeatedOrderCompletionGuard
     private function quantityByProduct(Collection $items): array
     {
         return $items
-            ->groupBy(fn (OrderItemDomainObject $item) => $item->getProductId())
-            ->map(fn (Collection $productItems) => $productItems->sum(fn (OrderItemDomainObject $item) => $item->getQuantity()))
+            ->groupBy(fn (OrderItemDomainObject $item): int => $item->getProductId())
+            ->map(fn (Collection $productItems) => $productItems->sum(fn (OrderItemDomainObject $item): int => $item->getQuantity()))
             ->all();
     }
 }

@@ -18,13 +18,13 @@ class ResaleOccurrenceAvailabilityService
      */
     public function markOccurrencesWithListedTickets(int $eventId, Collection $occurrences): Collection
     {
-        if ($occurrences->doesntContain(fn (EventOccurrenceDomainObject $occurrence) => $occurrence->isSoldOut())) {
+        if ($occurrences->doesntContain(fn (EventOccurrenceDomainObject $occurrence): bool => $occurrence->isSoldOut())) {
             return $occurrences;
         }
 
         $occurrenceIds = $this->listingRepository->occurrenceIdsWithAvailableListings($eventId);
 
-        return $occurrences->each(fn (EventOccurrenceDomainObject $occurrence) => $occurrence->setHasListedTickets(
+        return $occurrences->each(fn (EventOccurrenceDomainObject $occurrence): EventOccurrenceDomainObject => $occurrence->setHasListedTickets(
             in_array($occurrence->getId(), $occurrenceIds, true)
         ));
     }

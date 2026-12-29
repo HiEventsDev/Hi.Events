@@ -19,7 +19,7 @@ class CompanionSeatRuleTest extends TestCase
             JSON_THROW_ON_ERROR,
         );
 
-        return collect($cases)->mapWithKeys(fn (array $case) => [$case['name'] => [$case['seats'], $case['excess']]])->all();
+        return collect($cases)->mapWithKeys(fn (array $case): array => [$case['name'] => [$case['seats'], $case['excess']]])->all();
     }
 
     /**
@@ -28,7 +28,7 @@ class CompanionSeatRuleTest extends TestCase
     #[DataProvider('sharedCaseProvider')]
     public function test_matches_the_shared_fixture(array $seats, int $excess): void
     {
-        $this->assertSame($excess, (new CompanionSeatRule)->excessCompanions(array_map(fn (string $kind) => [
+        $this->assertSame($excess, (new CompanionSeatRule)->excessCompanions(array_map(fn (string $kind): array => [
             'accessible' => $kind === 'wheelchair',
             'companion' => $kind === 'companion',
         ], $seats)));

@@ -64,14 +64,14 @@ class EventSeatMapLookupService
     {
         $unknownEventIds = array_values(array_filter(
             $eventIds,
-            fn (int $eventId) => ! array_key_exists($eventId, $this->eventSeatMaps) && ! array_key_exists($eventId, $this->summaries),
+            fn (int $eventId): bool => ! array_key_exists($eventId, $this->eventSeatMaps) && ! array_key_exists($eventId, $this->summaries),
         ));
 
         if ($unknownEventIds !== []) {
             $found = $this->eventSeatMapRepository
                 ->loadRelation(EventSeatMapBandProductDomainObject::class)
                 ->findWhereIn(EventSeatMapDomainObjectAbstract::EVENT_ID, $unknownEventIds, columns: self::SUMMARY_COLUMNS)
-                ->keyBy(fn (EventSeatMapDomainObject $eventSeatMap) => $eventSeatMap->getEventId());
+                ->keyBy(fn (EventSeatMapDomainObject $eventSeatMap): int => $eventSeatMap->getEventId());
 
             foreach ($unknownEventIds as $eventId) {
                 $this->summaries[$eventId] = $found->get($eventId);

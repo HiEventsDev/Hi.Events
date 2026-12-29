@@ -25,12 +25,12 @@ class EventSeatMapGuard
             removed_seat_labels: array_values(array_column(array_diff_key($currentSeats, $incomingSeats), 'label')),
             relabelled_seat_count: count(array_filter(
                 $kept,
-                static fn (array $seat, string $uid) => $seat['label'] !== $currentSeats[$uid]['label'],
+                static fn (array $seat, string $uid): bool => $seat['label'] !== $currentSeats[$uid]['label'],
                 ARRAY_FILTER_USE_BOTH,
             )),
             rebanded_seat_count: count(array_filter(
                 $kept,
-                static fn (array $seat, string $uid) => $seat['band'] !== $currentSeats[$uid]['band'],
+                static fn (array $seat, string $uid): bool => $seat['band'] !== $currentSeats[$uid]['band'],
                 ARRAY_FILTER_USE_BOTH,
             )),
         );
@@ -45,7 +45,7 @@ class EventSeatMapGuard
     {
         $missing = $bandProducts
             ->toBase()
-            ->map(fn (EventSeatMapBandProductDomainObject $link) => $link->getBandKey())
+            ->map(fn (EventSeatMapBandProductDomainObject $link): string => $link->getBandKey())
             ->unique()
             ->diff($incoming->bandKeys());
 
@@ -65,12 +65,12 @@ class EventSeatMapGuard
     public function assertClaimedLinksPreserved(Collection $liveSeats, array $productIdsByBand): void
     {
         $kept = collect($productIdsByBand)
-            ->flatMap(fn (array $productIds, string $bandKey) => array_map(fn ($productId) => $bandKey.':'.$productId, $productIds))
+            ->flatMap(fn (array $productIds, string $bandKey): array => array_map(fn ($productId): string => $bandKey.':'.$productId, $productIds))
             ->all();
 
         $dropped = $liveSeats
             ->whereNotNull('product_id')
-            ->reject(fn (object $seat) => in_array($seat->band_key.':'.$seat->product_id, $kept, true))
+            ->reject(fn (object $seat): bool => in_array($seat->band_key.':'.$seat->product_id, $kept, true))
             ->pluck('band_key')
             ->unique();
 
@@ -88,8 +88,8 @@ class EventSeatMapGuard
     public function relabelledSeats(Collection $liveSeats, SeatMapIndex $incoming): array
     {
         return $liveSeats
-            ->filter(fn (object $seat) => $incoming->has($seat->seat_uid) && $incoming->labelOf($seat->seat_uid) !== $seat->seat_label)
-            ->mapWithKeys(fn (object $seat) => [$seat->seat_uid => $incoming->labelOf($seat->seat_uid)])
+            ->filter(fn (object $seat): bool => $incoming->has($seat->seat_uid) && $incoming->labelOf($seat->seat_uid) !== $seat->seat_label)
+            ->mapWithKeys(fn (object $seat): array => [$seat->seat_uid => $incoming->labelOf($seat->seat_uid)])
             ->all();
     }
 
@@ -103,7 +103,7 @@ class EventSeatMapGuard
     public function assertCompatibleWithClaims(Collection $liveSeats, array $zoneOccupancy, SeatMapIndex $incoming, bool $allowRelabel = false): void
     {
         $changedSeats = $liveSeats
-            ->reject(fn (object $seat) => $incoming->has($seat->seat_uid)
+            ->reject(fn (object $seat): bool => $incoming->has($seat->seat_uid)
                 && $incoming->bandOf($seat->seat_uid) === $seat->band_key)
             ->pluck('seat_label')
             ->unique();
@@ -123,9 +123,9 @@ class EventSeatMapGuard
         }
 
         $overfullZones = collect($zoneOccupancy)
-            ->filter(fn (int $claimed, string $zoneUid) => $claimed > $incoming->zoneCapacity($zoneUid))
+            ->filter(fn (int $claimed, string $zoneUid): bool => $claimed > $incoming->zoneCapacity($zoneUid))
             ->keys()
-            ->map(fn (string $zoneUid) => $incoming->labelOf($zoneUid));
+            ->map(fn (string $zoneUid): string => $incoming->labelOf($zoneUid));
 
         if ($overfullZones->isNotEmpty()) {
             throw new SeatMapChangeConflictException(__('More tickets are already sold for these areas than the new capacity allows: :zones', [

@@ -19,7 +19,7 @@ class CreateDefaultOrganizerSettingsServiceTest extends TestCase
             ->shouldReceive('create')
             ->once()
             ->with(Mockery::on(
-                static fn (array $attributes) => $attributes['organizer_id'] === 55
+                static fn (array $attributes): bool => $attributes['organizer_id'] === 55
                     && $attributes['default_attendee_details_collection_method'] === 'PER_ORDER'
                     && $attributes['default_pass_platform_fee_to_buyer'] === true
             ));
@@ -38,7 +38,7 @@ class CreateDefaultOrganizerSettingsServiceTest extends TestCase
             ->shouldReceive('create')
             ->once()
             ->with(Mockery::on(
-                static fn (array $attributes) => $attributes['default_pass_platform_fee_to_buyer'] === false
+                static fn (array $attributes): bool => $attributes['default_pass_platform_fee_to_buyer'] === false
             ));
 
         $service = new CreateDefaultOrganizerSettingsService($repository);

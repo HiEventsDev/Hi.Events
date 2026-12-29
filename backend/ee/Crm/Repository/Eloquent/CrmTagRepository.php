@@ -37,7 +37,7 @@ class CrmTagRepository extends BaseRepository implements CrmTagRepositoryInterfa
                 ->pluck('contacts_count', 'tag_id');
 
             return $this->handleResults($this->model->where('organizer_id', $organizerId)->orderBy('name')->get())
-                ->each(static fn (CrmTagDomainObject $tag) => $tag->setContactsCount((int) ($counts[$tag->getId()] ?? 0)));
+                ->each(static fn (CrmTagDomainObject $tag): CrmTagDomainObject => $tag->setContactsCount((int) ($counts[$tag->getId()] ?? 0)));
         });
     }
 
@@ -73,7 +73,7 @@ class CrmTagRepository extends BaseRepository implements CrmTagRepositoryInterfa
         $usesTag = "jsonb_path_exists(%s, '$.rules[*] ? (@.field == \"tag\" && @.value[*] == \$id)', jsonb_build_object('id', CAST(? AS bigint)))";
         $statuses = CrmCampaignStatus::valuesOf(CrmCampaignStatus::resolvingAudienceLater());
 
-        return $this->runQuery(fn () => array_map(static fn (object $row) => (string) $row->label, $this->db->select('
+        return $this->runQuery(fn (): array => array_map(static fn (object $row): string => (string) $row->label, $this->db->select('
             SELECT name AS label FROM crm_segments WHERE organizer_id = ? AND '.sprintf($usesTag, 'definition').'
             UNION ALL
             SELECT name FROM crm_campaigns WHERE organizer_id = ? AND status IN ('.implode(', ', array_fill(0, count($statuses), '?')).') AND '.sprintf($usesTag, 'segment_definition').'

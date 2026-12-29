@@ -162,7 +162,7 @@ class TicketResaleListingTest extends TestCase
             'attendee_id' => $this->ticket['id'],
             'action' => OrderAuditAction::TICKET_RESALE_LISTED->value,
         ]);
-        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail) => $mail->hasTo(self::BUYER_EMAIL)
+        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail): bool => $mail->hasTo(self::BUYER_EMAIL)
             && $mail->envelope()->subject === TicketResaleNotice::LISTED_FOR_SELLER->subject());
         $this->assertContains([DomainEventType::ATTENDEE_RESALE_LISTED, $this->ticket['id']], $domainEvents);
         $this->assertEquals([new CapacityChangedEvent(
@@ -190,7 +190,7 @@ class TicketResaleListingTest extends TestCase
 
         $this->list($this->ticket)->assertStatus(ResponseCodes::HTTP_CREATED);
 
-        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail) => $mail->hasTo(self::GUEST_EMAIL)
+        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail): bool => $mail->hasTo(self::GUEST_EMAIL)
             && $mail->envelope()->subject === TicketResaleNotice::LISTED_FOR_HOLDER->subject()
             && ! str_contains($mail->content()->with['summary'], '$'));
     }
@@ -518,7 +518,7 @@ class TicketResaleListingTest extends TestCase
 
         $this->deleteJson($this->resaleUrl($this->ticket), [], $this->buyerHeaders())->assertOk();
 
-        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail) => $mail->hasTo(self::GUEST_EMAIL)
+        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail): bool => $mail->hasTo(self::GUEST_EMAIL)
             && $mail->envelope()->subject === TicketResaleNotice::RETURNED_FOR_HOLDER->subject());
     }
 

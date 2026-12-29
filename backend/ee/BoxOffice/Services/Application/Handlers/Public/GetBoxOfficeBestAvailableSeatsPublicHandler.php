@@ -41,7 +41,7 @@ class GetBoxOfficeBestAvailableSeatsPublicHandler
         $seatUids = array_fill(0, count($request->items), []);
 
         $groups = collect($request->items)->groupBy(
-            fn (BoxOfficeSeatRequestItemDTO $item) => implode(',', $bandKeysByProduct[$item->product_id]
+            fn (BoxOfficeSeatRequestItemDTO $item): string => implode(',', $bandKeysByProduct[$item->product_id]
                 ?? throw new SeatSelectionInvalidException(__('Seats are not available for this ticket'))),
             preserveKeys: true,
         );
@@ -51,7 +51,7 @@ class GetBoxOfficeBestAvailableSeatsPublicHandler
                 index: $index,
                 bandKeys: explode(',', (string) $bandKeys),
                 unavailableSeatUids: $unavailable,
-                quantity: $items->sum(fn (BoxOfficeSeatRequestItemDTO $item) => $item->quantity),
+                quantity: $items->sum(fn (BoxOfficeSeatRequestItemDTO $item): int => $item->quantity),
             );
 
             if ($found === []) {

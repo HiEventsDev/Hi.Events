@@ -135,7 +135,7 @@ class ConsentRecorder
             );
         }
 
-        $this->projectionRepository->refreshContacts($organizerId, $contacts->map(static fn (CrmContactDomainObject $contact) => $contact->getId())->all());
+        $this->projectionRepository->refreshContacts($organizerId, $contacts->map(static fn (CrmContactDomainObject $contact): int => $contact->getId())->all());
     }
 
     public function recordSmsConsent(

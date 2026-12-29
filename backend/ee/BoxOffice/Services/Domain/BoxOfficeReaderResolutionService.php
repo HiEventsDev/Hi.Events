@@ -30,7 +30,7 @@ class BoxOfficeReaderResolutionService
             ->findById($event->getOrganizerId());
 
         $reader = $this->readerService->listForOrganizer($organizer)->readers
-            ->first(fn (TerminalReaderDTO $reader) => $reader->id === $readerId && $reader->is_available);
+            ->first(fn (TerminalReaderDTO $reader): bool => $reader->id === $readerId && $reader->is_available);
 
         if ($reader === null) {
             throw ValidationException::withMessages([

@@ -341,7 +341,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
                 ->whereNotIn('tag_id', $tagIds)
                 ->delete();
 
-            $this->db->table('crm_contact_tags')->insertOrIgnore(array_map(static fn (int $tagId) => [
+            $this->db->table('crm_contact_tags')->insertOrIgnore(array_map(static fn (int $tagId): array => [
                 'contact_id' => $contactId,
                 'tag_id' => $tagId,
                 'created_at' => now(),
@@ -369,7 +369,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
             return [];
         }
 
-        return $this->runQuery(fn () => array_map(static fn (object $row) => (int) $row->contact_id, $this->db->select('
+        return $this->runQuery(fn (): array => array_map(static fn (object $row): int => (int) $row->contact_id, $this->db->select('
             INSERT INTO crm_consent_events (organizer_id, contact_id, email, action, source_type, user_id, occurred_at)
             SELECT organizer_id, id, email, ?, ?, ?, now()
             FROM crm_contacts
@@ -426,12 +426,12 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
                 ->where('organizer_id', $organizerId)
                 ->whereIn('email', $emails)
                 ->pluck('contact_id', 'email')
-                ->map(static fn ($id) => (int) $id)
+                ->map(static fn ($id): int => (int) $id)
                 ->all();
 
             $newRows = array_values(array_filter(
                 $rows,
-                static fn (array $row) => ! array_key_exists($row['email'], $deleted) && ! isset($existing[$row['email']]),
+                static fn (array $row): bool => ! array_key_exists($row['email'], $deleted) && ! isset($existing[$row['email']]),
             ));
 
             $createdIds = $this->insertImportedContacts($accountId, $organizerId, $importId, $newRows, $now);
@@ -450,7 +450,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
             }
 
             if ($consentAttested && $createdIds !== []) {
-                $this->db->table('crm_consent_events')->insertOrIgnore(array_map(static fn (int $contactId, string $email) => [
+                $this->db->table('crm_consent_events')->insertOrIgnore(array_map(static fn (int $contactId, string $email): array => [
                     'organizer_id' => $organizerId,
                     'contact_id' => $contactId,
                     'email' => $email,
@@ -493,9 +493,9 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
             VALUES '.implode(', ', $values).'
             ON CONFLICT (organizer_id, email) DO NOTHING
             RETURNING id, email
-        ', $bindings))->mapWithKeys(static fn (object $row) => [$row->email => (int) $row->id])->all();
+        ', $bindings))->mapWithKeys(static fn (object $row): array => [$row->email => (int) $row->id])->all();
 
-        $this->db->table('crm_contact_emails')->insert(array_map(static fn (int $contactId, string $email) => [
+        $this->db->table('crm_contact_emails')->insert(array_map(static fn (int $contactId, string $email): array => [
             'organizer_id' => $organizerId,
             'contact_id' => $contactId,
             'email' => $email,
@@ -503,7 +503,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
             'updated_at' => $now,
         ], array_values($createdIds), array_keys($createdIds)));
 
-        $this->db->table('crm_contact_activities')->insert(array_map(static fn (int $contactId, string $email) => [
+        $this->db->table('crm_contact_activities')->insert(array_map(static fn (int $contactId, string $email): array => [
             'organizer_id' => $organizerId,
             'contact_id' => $contactId,
             'type' => CrmActivityType::IMPORTED->value,
@@ -541,14 +541,14 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
                 ->where('organizer_id', $organizerId)
                 ->whereIn('email', array_keys($rowsByEmail))
                 ->pluck('contact_id', 'email')
-                ->map(static fn ($id) => (int) $id)
+                ->map(static fn ($id): int => (int) $id)
                 ->all();
             $existing = array_diff_key($existing, $tombstoned);
             $current = $this->suppressionsByEmail(array_values(array_unique($existing)));
 
             $toSuppress = array_filter(
                 $existing,
-                static fn (int $contactId, string $email) => ! in_array(
+                static fn (int $contactId, string $email): bool => ! in_array(
                     $current[$email] ?? null,
                     [CrmEmailMarketingStatus::COMPLAINED->value, $rowsByEmail[$email]['reason']->value],
                     true,
@@ -560,7 +560,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
             $createdIds = $this->insertImportedContacts($accountId, $organizerId, $importId, $newRows, $now);
             $targets = $toSuppress + $createdIds;
 
-            $this->db->table('crm_consent_events')->insertOrIgnore(array_map(static fn (int $contactId, string $email) => [
+            $this->db->table('crm_consent_events')->insertOrIgnore(array_map(static fn (int $contactId, string $email): array => [
                 'organizer_id' => $organizerId,
                 'contact_id' => $contactId,
                 'email' => $email,
@@ -593,7 +593,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
     {
         $bounced = array_filter(
             $contactIdsByEmail,
-            static fn (string $email) => $rowsByEmail[$email]['reason'] === CrmEmailMarketingStatus::BOUNCED,
+            static fn (string $email): bool => $rowsByEmail[$email]['reason'] === CrmEmailMarketingStatus::BOUNCED,
             ARRAY_FILTER_USE_KEY,
         );
 
@@ -608,7 +608,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
 
         $bouncedOnPrimary = array_filter(
             $bounced,
-            static fn (int $contactId, string $email) => $primaryEmails[$contactId] === $email,
+            static fn (int $contactId, string $email): bool => $primaryEmails[$contactId] === $email,
             ARRAY_FILTER_USE_BOTH,
         );
 
@@ -731,7 +731,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
             ->where('organizer_id', $organizerId)
             ->whereIn('id', $contactIds)
             ->pluck('id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -867,7 +867,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
                 ->groupBy('phone_country')
                 ->selectRaw('phone_country, count(DISTINCT phone) AS recipients')
                 ->pluck('recipients', 'phone_country')
-                ->map(static fn ($recipients) => (int) $recipients)
+                ->map(static fn ($recipients): int => (int) $recipients)
                 ->all();
         });
     }
@@ -887,7 +887,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
                 ->orderBy('id')
                 ->lockForUpdate()
                 ->pluck('id')
-                ->map(static fn ($id) => (int) $id)
+                ->map(static fn ($id): int => (int) $id)
                 ->all();
 
             if ($lockedIds === []) {
@@ -921,7 +921,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
                 ->update(['phone' => null]);
 
             foreach (array_chunk($emails, 500) as $emailChunk) {
-                $this->db->table('crm_deleted_contacts')->upsert(array_map(static fn (string $email) => [
+                $this->db->table('crm_deleted_contacts')->upsert(array_map(static fn (string $email): array => [
                     'organizer_id' => $organizerId,
                     'email_hash' => $hashes[$email],
                     'suppression' => self::strongerSuppression($suppressions[$email] ?? null, $contactWideSuppressions[$contactIdsByEmail[$email]] ?? null),
@@ -965,7 +965,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
      */
     private function suppressionsByEmail(array $contactIds): array
     {
-        $suppressed = array_map(static fn (CrmEmailMarketingStatus $status) => $status->value, CrmSuppressionRepository::SUPPRESSED_STATUSES);
+        $suppressed = array_map(static fn (CrmEmailMarketingStatus $status): string => $status->value, CrmSuppressionRepository::SUPPRESSED_STATUSES);
 
         return collect($this->db->select('
             SELECT ev.email, '.ConsentStatusSql::status('ev').' AS suppression
@@ -1011,10 +1011,10 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
     public function strengthenDeletedRecipientSuppression(int $organizerId, int $recipientId, CrmEmailMarketingStatus $suppression): void
     {
         $weaker = array_values(array_map(
-            static fn (CrmEmailMarketingStatus $status) => $status->value,
+            static fn (CrmEmailMarketingStatus $status): string => $status->value,
             array_filter(
                 CrmSuppressionRepository::SUPPRESSED_STATUSES,
-                static fn (CrmEmailMarketingStatus $status) => $status->suppressionStrength() < $suppression->suppressionStrength(),
+                static fn (CrmEmailMarketingStatus $status): bool => $status->suppressionStrength() < $suppression->suppressionStrength(),
             ),
         ));
 
@@ -1077,7 +1077,7 @@ class CrmContactRepository extends BaseRepository implements CrmContactRepositor
             ', [
                 CrmConsentAction::BOUNCED->value,
                 CrmConsentSource::CAMPAIGN->value,
-                '{'.implode(',', array_map(static fn (object $row) => (int) $row->id, $relinked)).'}',
+                '{'.implode(',', array_map(static fn (object $row): int => (int) $row->id, $relinked)).'}',
                 CrmRecipientFailureReason::PROVIDER_SUPPRESSED->value,
                 CrmConsentAction::BOUNCED->value,
             ]);

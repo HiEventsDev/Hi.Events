@@ -96,7 +96,7 @@ abstract class BaseMail extends Mailable implements ShouldQueue
     private function asRecipients(array $addresses): array
     {
         return array_map(
-            fn (array $recipient) => ['name' => $recipient['name'] ?? null, 'email' => $recipient['address']],
+            fn (array $recipient): array => ['name' => $recipient['name'] ?? null, 'email' => $recipient['address']],
             $addresses,
         );
     }

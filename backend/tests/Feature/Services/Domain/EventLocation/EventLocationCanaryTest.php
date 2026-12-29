@@ -269,7 +269,7 @@ class EventLocationCanaryTest extends TestCase
     {
         return array_filter(
             $payload,
-            fn ($value) => ! ($value instanceof MissingValue),
+            fn ($value): bool => ! ($value instanceof MissingValue),
         );
     }
 

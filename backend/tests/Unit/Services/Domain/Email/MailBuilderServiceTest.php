@@ -152,7 +152,7 @@ class MailBuilderServiceTest extends TestCase
         $emailTemplateService->shouldReceive('getTemplateByType')->once()->andReturn($template);
         $emailTemplateService->shouldReceive('renderTemplate')
             ->twice()
-            ->andReturnUsing(fn ($t, array $context) => new RenderedEmailTemplateDTO(
+            ->andReturnUsing(fn ($t, array $context): RenderedEmailTemplateDTO => new RenderedEmailTemplateDTO(
                 subject: 'Ticket for '.$context['attendee']['name'],
                 body: $context['ticket']['url'],
                 cta: null,

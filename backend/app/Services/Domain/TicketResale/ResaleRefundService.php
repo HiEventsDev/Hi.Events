@@ -330,9 +330,9 @@ class ResaleRefundService
             replacement_order_gross: $this->minorUnits($replacementOrder->getTotalGross(), $currency),
             replacement_order_costs: $fees->getTotalFeeMinorUnit(),
             replacement_paid_ticket_count: (int) $replacementOrder->getOrderItems()
-                ->filter(fn (OrderItemDomainObject $item) => $item->getProductType() === ProductType::TICKET->name
+                ->filter(fn (OrderItemDomainObject $item): bool => $item->getProductType() === ProductType::TICKET->name
                     && $item->getTotalGross() > 0)
-                ->sum(fn (OrderItemDomainObject $item) => $item->getQuantity()),
+                ->sum(fn (OrderItemDomainObject $item): int => $item->getQuantity()),
             seller_order_unrefunded_balance: $this->minorUnits(
                 $sellerOrder->getTotalGross() - $sellerOrder->getTotalRefunded(),
                 $currency,
@@ -345,10 +345,10 @@ class ResaleRefundService
     private function lowestUnitGross(OrderDomainObject $order, TicketResaleListingDomainObject $listing): int
     {
         return (int) $order->getOrderItems()
-            ->filter(fn (OrderItemDomainObject $item) => $item->getProductPriceId() === $listing->getProductPriceId()
+            ->filter(fn (OrderItemDomainObject $item): bool => $item->getProductPriceId() === $listing->getProductPriceId()
                 && $item->getEventOccurrenceId() === $listing->getEventOccurrenceId()
                 && $item->getQuantity() > 0)
-            ->min(fn (OrderItemDomainObject $item) => intdiv(
+            ->min(fn (OrderItemDomainObject $item): int => intdiv(
                 $this->minorUnits($item->getTotalGross(), $order->getCurrency()),
                 $item->getQuantity(),
             ));

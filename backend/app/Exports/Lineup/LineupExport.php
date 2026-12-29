@@ -70,10 +70,10 @@ class LineupExport implements Export, WithMultipleSheets
 
     public function scheduleRows(): array
     {
-        $entriesById = $this->lineup->entries->keyBy(fn (EventLineupEntryDomainObject $entry) => $entry->getId());
+        $entriesById = $this->lineup->entries->keyBy(fn (EventLineupEntryDomainObject $entry): int => $entry->getId());
         $spaces = $this->lineup->spaces->values();
-        $spaceOrder = $spaces->mapWithKeys(fn (EventSpaceDomainObject $space, int $index) => [$space->getId() => $index]);
-        $spacesById = $spaces->keyBy(fn (EventSpaceDomainObject $space) => $space->getId());
+        $spaceOrder = $spaces->mapWithKeys(fn (EventSpaceDomainObject $space, int $index): array => [$space->getId() => $index]);
+        $spacesById = $spaces->keyBy(fn (EventSpaceDomainObject $space): int => $space->getId());
 
         return $this->lineup->schedule_items
             ->map(function (EventScheduleItemDomainObject $item) {
@@ -88,9 +88,9 @@ class LineupExport implements Export, WithMultipleSheets
             })
             ->sortBy([
                 ['day', 'asc'],
-                fn (array $a, array $b) => $spaceOrder->get($a['item']->getEventSpaceId() ?? '', PHP_INT_MAX)
+                fn (array $a, array $b): int => $spaceOrder->get($a['item']->getEventSpaceId() ?? '', PHP_INT_MAX)
                     <=> $spaceOrder->get($b['item']->getEventSpaceId() ?? '', PHP_INT_MAX),
-                fn (array $a, array $b) => $a['start'] <=> $b['start'],
+                fn (array $a, array $b): int => $a['start'] <=> $b['start'],
             ])
             ->map(function (array $row) use ($entriesById, $spacesById) {
                 /** @var EventScheduleItemDomainObject $item */
@@ -149,7 +149,7 @@ class LineupExport implements Export, WithMultipleSheets
     {
         return $this->lineup->schedule_items
             ->flatMap(fn (EventScheduleItemDomainObject $item) => ($item->getPerformers() ?? collect())
-                ->map(fn (EventScheduleItemPerformerDomainObject $performer) => $performer->getEventLineupEntryId()))
+                ->map(fn (EventScheduleItemPerformerDomainObject $performer): int => $performer->getEventLineupEntryId()))
             ->countBy();
     }
 

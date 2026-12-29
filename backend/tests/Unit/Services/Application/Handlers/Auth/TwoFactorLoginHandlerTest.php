@@ -194,7 +194,7 @@ class TwoFactorLoginHandlerTest extends TestCase
         $context = new AuthContext(method: AuthMethod::SSO, bindingHash: SsoTicketService::hashBinding('browser-binding'));
         $this->challengeService->shouldReceive('find')->andReturn(new TwoFactorChallengeDTO(userId: 9, verified: true, authContext: $context));
         $this->loginService->shouldReceive('completeLogin')->once()->with($this->user, null, m::on(
-            fn (AuthContext $completed) => $completed->bindingHash === $context->bindingHash && $completed->secondFactorVerified,
+            fn (AuthContext $completed): bool => $completed->bindingHash === $context->bindingHash && $completed->secondFactorVerified,
         ))
             ->andReturn(new LoginResponse(accounts: collect(), token: 'jwt', user: $this->user, accountId: 3));
         $this->challengeService->shouldReceive('forget')->once();

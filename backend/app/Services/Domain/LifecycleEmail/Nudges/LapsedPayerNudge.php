@@ -39,7 +39,7 @@ class LapsedPayerNudge implements LifecycleNudgeInterface
                 upcomingAfter: Carbon::now(),
                 limit: $limit,
             )
-            ->map(static fn (LapsedPayerNudgeCandidateDTO $candidate) => new LifecycleNudgeCandidateDTO(
+            ->map(static fn (LapsedPayerNudgeCandidateDTO $candidate): LifecycleNudgeCandidateDTO => new LifecycleNudgeCandidateDTO(
                 accountId: $candidate->accountId,
                 email: $candidate->email,
                 recipient: new LifecycleEmailRecipientDTO(

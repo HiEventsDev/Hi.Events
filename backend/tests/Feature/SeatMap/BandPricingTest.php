@@ -62,8 +62,8 @@ class BandPricingTest extends TestCase
 
         $this->assertCount(2, $items, 'One row per band, both under the same product price');
         $this->assertSame(['b_premium', 'b_standard'], $items->pluck('band_key')->all());
-        $this->assertSame([45.00, 30.00], $items->pluck('price')->map(fn ($p) => (float) $p)->all());
-        $this->assertSame([$this->priceId, $this->priceId], $items->pluck('product_price_id')->map(fn ($id) => (int) $id)->all());
+        $this->assertSame([45.00, 30.00], $items->pluck('price')->map(fn ($p): float => (float) $p)->all());
+        $this->assertSame([$this->priceId, $this->priceId], $items->pluck('product_price_id')->map(fn ($id): int => (int) $id)->all());
     }
 
     public function test_the_band_is_derived_from_the_seats_so_a_client_cannot_dodge_the_adjustment(): void
@@ -151,7 +151,7 @@ class BandPricingTest extends TestCase
         $this->insertEventSeatMap($this->seatMapFixture('theatre'));
 
         app(UpdateEventSeatMapBandProductsHandler::class)->handle($this->eventId, collect(
-            array_map(fn (string $bandKey, int $adjustment) => new BandProductsDTO(
+            array_map(fn (string $bandKey, int $adjustment): BandProductsDTO => new BandProductsDTO(
                 band_key: $bandKey,
                 products: collect([new BandProductLinkDTO(product_id: $this->productId, price_adjustment: $adjustment)]),
             ), array_keys($adjustmentsByBand), $adjustmentsByBand)
@@ -171,7 +171,7 @@ class BandPricingTest extends TestCase
             order: $order,
             productsOrderDetails: collect([new ProductOrderDetailsDTO(
                 product_id: $this->productId,
-                quantities: collect(array_map(fn (array $line) => new OrderProductPriceDTO(
+                quantities: collect(array_map(fn (array $line): OrderProductPriceDTO => new OrderProductPriceDTO(
                     quantity: max(1, count($line['seat_uids'])),
                     price_id: $this->priceId,
                     seat_uids: $line['seat_uids'],
@@ -194,7 +194,7 @@ class BandPricingTest extends TestCase
         app(SeatSelectionValidationService::class)->validate($this->eventId, [[
             'product_id' => $this->productId,
             'event_occurrence_id' => $this->occurrenceId,
-            'quantities' => array_map(fn (array $line) => [
+            'quantities' => array_map(fn (array $line): array => [
                 'quantity' => count($line['seat_uids']),
                 'seat_uids' => $line['seat_uids'],
                 'band_key' => $line['band_key'],

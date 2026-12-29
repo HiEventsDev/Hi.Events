@@ -36,9 +36,9 @@ class GetProfilesHandler
                 orderAndDirections: [new OrderAndDirection(ProfileDomainObjectAbstract::NAME)],
             );
 
-        return $profiles->map(fn (ProfileDomainObject $profile) => $profile->setLineupEntries(
+        return $profiles->map(fn (ProfileDomainObject $profile): ProfileDomainObject => $profile->setLineupEntries(
             ($profile->getLineupEntries() ?? collect())
-                ->filter(fn (EventLineupEntryDomainObject $entry) => $entry->getEvent() !== null
+                ->filter(fn (EventLineupEntryDomainObject $entry): bool => $entry->getEvent() !== null
                     && $access->canAccessEvent($entry->getEventId(), $organizerId))
                 ->values()
         ));

@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\TicketResaleListingDomainObjectAbstract;
+use HiEvents\DomainObjects\Interfaces\DomainObjectInterface;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\Status\TicketResaleListingStatus;
@@ -60,7 +61,7 @@ class ResaleClaimService
                 ]);
             }
 
-            $listings->each(fn (TicketResaleListingDomainObject $listing) => $this->listingRepository->updateFromArray(
+            $listings->each(fn (TicketResaleListingDomainObject $listing): DomainObjectInterface => $this->listingRepository->updateFromArray(
                 $listing->getId(),
                 [TicketResaleListingDomainObjectAbstract::CLAIMED_BY_ORDER_ID => $order->getId()],
             ));
@@ -113,9 +114,9 @@ class ResaleClaimService
     private function lowestUnitPrice(Collection $orderItems, ResaleDemandDTO $line): float
     {
         return (float) $orderItems
-            ->filter(fn (OrderItemDomainObject $item) => $item->getProductPriceId() === $line->product_price_id
+            ->filter(fn (OrderItemDomainObject $item): bool => $item->getProductPriceId() === $line->product_price_id
                 && $item->getEventOccurrenceId() === $line->event_occurrence_id)
-            ->min(fn (OrderItemDomainObject $item) => $item->getPrice());
+            ->min(fn (OrderItemDomainObject $item): float => $item->getPrice());
     }
 
     private function cutoff(int $eventOccurrenceId, ?EventSettingDomainObject $eventSettings): Carbon

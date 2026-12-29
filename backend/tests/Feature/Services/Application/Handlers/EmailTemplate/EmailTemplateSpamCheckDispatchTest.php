@@ -95,7 +95,7 @@ class EmailTemplateSpamCheckDispatchTest extends TestCase
     private function assertRecheckedEvents(array $eventIds): void
     {
         $recheckedEventIds = Bus::dispatched(EventSpamCheckJob::class)
-            ->map(fn (EventSpamCheckJob $job) => (int) $job->uniqueId())
+            ->map(fn (EventSpamCheckJob $job): int => (int) $job->uniqueId())
             ->sort()
             ->values()
             ->all();

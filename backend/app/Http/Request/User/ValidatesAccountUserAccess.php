@@ -14,14 +14,14 @@ trait ValidatesAccountUserAccess
 
     protected function accessRules(): array
     {
-        $adjustable = array_map(static fn (Permission $permission) => $permission->value, Permission::adjustable());
+        $adjustable = array_map(static fn (Permission $permission): string => $permission->value, Permission::adjustable());
 
         return [
             'access_scope' => ['nullable', Rule::in(AccountUserAccessScope::valuesArray())],
             ...$this->idListRules('organizer_ids'),
             ...$this->idListRules('event_ids'),
             'permissions' => ['nullable', 'array:'.implode(',', $adjustable)],
-            ...array_fill_keys(array_map(static fn (string $permission) => "permissions.$permission", $adjustable), ['boolean']),
+            ...array_fill_keys(array_map(static fn (string $permission): string => "permissions.$permission", $adjustable), ['boolean']),
         ];
     }
 

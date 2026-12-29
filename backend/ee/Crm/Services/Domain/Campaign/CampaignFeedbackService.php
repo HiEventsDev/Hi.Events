@@ -65,7 +65,7 @@ class CampaignFeedbackService
             ->each(function ($rows, $organizerId): void {
                 $this->databaseManager->transaction(function () use ($rows, $organizerId): void {
                     $this->projectionRepository->lockOrganizer((int) $organizerId);
-                    $stillPresent = $this->contactRepository->findExistingIds((int) $organizerId, $rows->pluck('contact_id')->filter()->map(static fn ($id) => (int) $id)->all());
+                    $stillPresent = $this->contactRepository->findExistingIds((int) $organizerId, $rows->pluck('contact_id')->filter()->map(static fn ($id): int => (int) $id)->all());
 
                     foreach ($rows as $row) {
                         if (! in_array((int) $row->contact_id, $stillPresent, true)) {
@@ -95,7 +95,7 @@ class CampaignFeedbackService
                 $this->cacheVersion->bump((int) $organizerId);
             });
 
-        $campaignIds = $feedback->pluck('campaign_id')->unique()->map(static fn ($campaignId) => (int) $campaignId)->values()->all();
+        $campaignIds = $feedback->pluck('campaign_id')->unique()->map(static fn ($campaignId): int => (int) $campaignId)->values()->all();
         $this->reportService->forgetDeliveryStats($campaignIds);
 
         foreach ($campaignIds as $campaignId) {

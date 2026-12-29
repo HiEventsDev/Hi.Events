@@ -221,7 +221,7 @@ class BoxOfficeDoorSaleTest extends TestCase
             ->assertStatus(ResponseCodes::HTTP_OK)
             ->assertJsonPath('data.box_office_operator_name', 'Sam')
             ->assertJsonPath('data.box_office_tender', BoxOfficeTender::CASH->value)
-            ->assertJsonPath('data.created_at', fn ($createdAt) => is_string($createdAt) && $createdAt !== '');
+            ->assertJsonPath('data.created_at', fn ($createdAt): bool => is_string($createdAt) && $createdAt !== '');
 
         $this->flushHeaders();
 

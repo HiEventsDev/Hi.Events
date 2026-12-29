@@ -42,7 +42,7 @@ class OrderResourcePublic extends BaseResource
             'reserved_until' => $this->getReservedUntil(),
             'is_expired' => $this->when(
                 ! is_null($this->getReservedUntil()),
-                fn () => Carbon::createFromTimeString($this->getReservedUntil())->isPast(),
+                fn (): bool => Carbon::createFromTimeString($this->getReservedUntil())->isPast(),
             ),
             'first_name' => $this->getFirstName(),
             'last_name' => $this->getLastName(),
@@ -54,21 +54,21 @@ class OrderResourcePublic extends BaseResource
             'is_payment_link_payer' => $this->isAccessedViaPaymentLink(),
             'offline_payment_reported_at' => $this->getOfflinePaymentReportedAt(),
             'holds_resale_listing' => $this->holdsResaleListing(),
-            $this->mergeWhen($this->getPaymentLinkUrl() !== null && ($this->isOrderReserved() || $this->isOrderAwaitingOfflinePayment()), fn () => [
+            $this->mergeWhen($this->getPaymentLinkUrl() !== null && ($this->isOrderReserved() || $this->isOrderAwaitingOfflinePayment()), fn (): array => [
                 'payment_link_url' => $this->getPaymentLinkUrl(),
             ]),
             'promo_code' => $this->getPromoCode(),
             'taxes_and_fees_rollup' => $this->getTaxesAndFeesRollup(),
             'event' => $this->when(
                 ! is_null($this->getEvent()),
-                fn () => new EventResourcePublic(
+                fn (): EventResourcePublic => new EventResourcePublic(
                     resource: $this->getEvent(),
                     includePostCheckoutData: $includePostCheckoutData,
                 ),
             ),
             'latest_invoice' => $this->when(
                 ! is_null($this->getLatestInvoice()),
-                fn () => (new InvoiceResourcePublic($this->getLatestInvoice()))->toArray($request),
+                fn (): array => (new InvoiceResourcePublic($this->getLatestInvoice()))->toArray($request),
             ),
             'address' => $this->when(
                 ! is_null($this->getAddress()),
@@ -77,21 +77,21 @@ class OrderResourcePublic extends BaseResource
             'order_items' => $this->when(
                 ! is_null($this->getOrderItems()),
                 fn () => $this->getOrderItems()->map(
-                    fn ($orderItem) => new OrderItemResourcePublic($orderItem, $includePostCheckoutData),
+                    fn ($orderItem): OrderItemResourcePublic => new OrderItemResourcePublic($orderItem, $includePostCheckoutData),
                 )
             ),
             'attendees' => $this->when(
                 ! is_null($this->getAttendees()) && ! $viewedByPayer,
                 fn () => $this->getAttendees()
-                    ->reject(fn (AttendeeDomainObject $attendee) => $attendee->hasLeftItsOrder())
-                    ->map(fn ($attendee) => new AttendeeResourcePublic($attendee, $includePostCheckoutData))
+                    ->reject(fn (AttendeeDomainObject $attendee): bool => $attendee->hasLeftItsOrder())
+                    ->map(fn ($attendee): AttendeeResourcePublic => new AttendeeResourcePublic($attendee, $includePostCheckoutData))
                     ->values(),
             ),
             'transferred_tickets' => $this->when(
                 ! is_null($this->getAttendees()) && ! $viewedByPayer,
                 fn () => $this->getAttendees()
-                    ->filter(fn (AttendeeDomainObject $attendee) => $attendee->hasLeftItsOrder())
-                    ->map(fn (AttendeeDomainObject $attendee) => [
+                    ->filter(fn (AttendeeDomainObject $attendee): bool => $attendee->hasLeftItsOrder())
+                    ->map(fn (AttendeeDomainObject $attendee): array => [
                         'product_id' => $attendee->getProductId(),
                         'product_title' => $attendee->getProduct()?->getTitle(),
                         'recipient_email' => EmailMasker::mask((string) $attendee->getEmail()),
@@ -101,16 +101,16 @@ class OrderResourcePublic extends BaseResource
             ),
             'seats' => $this->when(
                 ! is_null($this->getSeatClaims()),
-                fn () => $this->getSeatClaims()->map(fn (SeatClaimDomainObject $claim) => [
+                fn () => $this->getSeatClaims()->map(fn (SeatClaimDomainObject $claim): array => [
                     'seat_uid' => $claim->getSeatUid(),
                     'seat_label' => $claim->getSeatLabel(),
                     'order_item_id' => $claim->getOrderItemId(),
                 ])->values()
             ),
-            $this->mergeWhen($this->getSessionIdentifier() !== null, fn () => [
+            $this->mergeWhen($this->getSessionIdentifier() !== null, fn (): array => [
                 'session_identifier' => $this->getSessionIdentifier(),
             ]),
-            $this->mergeWhen($this->isBoxOfficeOrder() && $request->attributes->has(AuthenticateBoxOfficeSession::SESSION_ATTRIBUTE), fn () => [
+            $this->mergeWhen($this->isBoxOfficeOrder() && $request->attributes->has(AuthenticateBoxOfficeSession::SESSION_ATTRIBUTE), fn (): array => [
                 'box_office_operator_name' => $this->getBoxOfficeOperatorName(),
                 /** @var 'CASH'|'CARD'|'COMP'|'OTHER'|'FREE'|null */
                 'box_office_tender' => $this->getBoxOfficeTender(),

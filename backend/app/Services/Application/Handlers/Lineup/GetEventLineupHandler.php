@@ -53,7 +53,7 @@ class GetEventLineupHandler
                     new OrderAndDirection(EventLineupEntryDomainObjectAbstract::ID),
                 ],
             )
-            ->filter(fn (EventLineupEntryDomainObject $entry) => $entry->getProfile() !== null)
+            ->filter(fn (EventLineupEntryDomainObject $entry): bool => $entry->getProfile() !== null)
             ->values();
 
         $spaces = $this->spaceRepository
@@ -89,7 +89,7 @@ class GetEventLineupHandler
                     where: [EventLocationDomainObjectAbstract::EVENT_ID => $eventId],
                     orderAndDirections: [new OrderAndDirection(EventLocationDomainObjectAbstract::ID)],
                 )
-                ->filter(fn (EventLocationDomainObject $venue) => $venue->getLocation() !== null)
+                ->filter(fn (EventLocationDomainObject $venue): bool => $venue->getLocation() !== null)
                 ->values(),
         );
     }
@@ -103,31 +103,31 @@ class GetEventLineupHandler
         $showSchedule = HomepageSectionType::SCHEDULE->isEnabledIn($sections);
 
         $visibleEntries = $entries
-            ->reject(fn (EventLineupEntryDomainObject $entry) => $entry->getIsHidden())
+            ->reject(fn (EventLineupEntryDomainObject $entry): bool => $entry->getIsHidden())
             ->values();
 
-        $visibleEntryIds = $visibleEntries->map(fn (EventLineupEntryDomainObject $entry) => $entry->getId())->all();
+        $visibleEntryIds = $visibleEntries->map(fn (EventLineupEntryDomainObject $entry): int => $entry->getId())->all();
 
         $visibleItems = ! $showSchedule ? collect() : $scheduleItems
-            ->map(fn (EventScheduleItemDomainObject $item) => $item->setPerformers(
+            ->map(fn (EventScheduleItemDomainObject $item): EventScheduleItemDomainObject => $item->setPerformers(
                 ($item->getPerformers() ?? collect())
-                    ->filter(fn (EventScheduleItemPerformerDomainObject $performer) => in_array(
+                    ->filter(fn (EventScheduleItemPerformerDomainObject $performer): bool => in_array(
                         $performer->getEventLineupEntryId(),
                         $visibleEntryIds,
                         true,
                     ))
                     ->values()
             ))
-            ->filter(fn (EventScheduleItemDomainObject $item) => $item->getTitle() !== null || $item->getPerformers()->isNotEmpty())
+            ->filter(fn (EventScheduleItemDomainObject $item): bool => $item->getTitle() !== null || $item->getPerformers()->isNotEmpty())
             ->values();
 
         if (! $showLineup) {
             $scheduledIds = $visibleItems
                 ->flatMap(fn (EventScheduleItemDomainObject $item) => $item->getPerformers()
-                    ->map(fn (EventScheduleItemPerformerDomainObject $performer) => $performer->getEventLineupEntryId()))
+                    ->map(fn (EventScheduleItemPerformerDomainObject $performer): int => $performer->getEventLineupEntryId()))
                 ->all();
             $visibleEntries = $visibleEntries
-                ->filter(fn (EventLineupEntryDomainObject $entry) => in_array($entry->getId(), $scheduledIds, true))
+                ->filter(fn (EventLineupEntryDomainObject $entry): bool => in_array($entry->getId(), $scheduledIds, true))
                 ->values();
         }
 
@@ -150,7 +150,7 @@ class GetEventLineupHandler
             return null;
         }
 
-        $days = $entries->mapWithKeys(fn (EventLineupEntryDomainObject $entry) => [$entry->getId() => []])->all();
+        $days = $entries->mapWithKeys(fn (EventLineupEntryDomainObject $entry): array => [$entry->getId() => []])->all();
 
         if ($days === [] || $scheduleItems->isEmpty()) {
             return $days;

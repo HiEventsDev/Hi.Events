@@ -131,7 +131,7 @@ class ExchangeSsoCodeHandler
      */
     private function signInWithAccountConnection(SsoProviderConfig $provider, SsoStateDTO $state, SsoIdentityClaims $claims, string $bindingHash, ExchangeSsoCodeDTO $dto): SsoExchangeResult
     {
-        $loginResponse = $this->databaseManager->transaction(fn () => $this->loginService->beginLogin(
+        $loginResponse = $this->databaseManager->transaction(fn (): LoginResponse => $this->loginService->beginLogin(
             user: $this->enterpriseResolver->resolve($provider, $claims),
             requestedAccountId: $provider->accountId,
             trustedDeviceToken: $dto->trustedDeviceToken,

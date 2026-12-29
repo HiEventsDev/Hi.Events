@@ -39,7 +39,7 @@ class RefundOfflineOrderHandler
      */
     public function handle(RefundOrderDTO $refundOrderDTO): OrderDomainObject
     {
-        return $this->databaseManager->transaction(fn () => $this->refundOrder($refundOrderDTO));
+        return $this->databaseManager->transaction(fn (): OrderDomainObject => $this->refundOrder($refundOrderDTO));
     }
 
     /**

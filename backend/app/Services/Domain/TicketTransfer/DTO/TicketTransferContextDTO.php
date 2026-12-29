@@ -29,6 +29,6 @@ class TicketTransferContextDTO extends BaseDataObject
 
     public function pendingTransfer(): ?TicketTransferDomainObject
     {
-        return $this->transfers->first(fn (TicketTransferDomainObject $transfer) => $transfer->isAwaitingRecipient());
+        return $this->transfers->first(fn (TicketTransferDomainObject $transfer): bool => $transfer->isAwaitingRecipient());
     }
 }

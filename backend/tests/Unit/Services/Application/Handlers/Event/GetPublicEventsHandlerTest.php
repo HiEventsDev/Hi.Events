@@ -61,10 +61,10 @@ class GetPublicEventsHandlerTest extends TestCase
         $this->eventSeatMapLookup->shouldReceive('findSummariesForEvents')->byDefault()->andReturn([]);
         $this->productQuantitiesFetchService->shouldReceive('getEventWideQuantitiesForEvents')
             ->andReturnUsing(function (Collection $events) {
-                $this->quantityFetches[] = $events->map(fn (EventDomainObject $event) => $event->getId())->values()->all();
+                $this->quantityFetches[] = $events->map(fn (EventDomainObject $event): int => $event->getId())->values()->all();
 
                 return $events
-                    ->mapWithKeys(fn (EventDomainObject $event) => [
+                    ->mapWithKeys(fn (EventDomainObject $event): array => [
                         $event->getId() => $this->quantitiesByEventId[$event->getId()] ??= new AvailableProductQuantitiesResponseDTO(collect()),
                     ])
                     ->all();
@@ -104,7 +104,7 @@ class GetPublicEventsHandlerTest extends TestCase
         $this->eventRepository->shouldReceive('findEvents')->once()->andReturn($this->paginate([$event]));
         $this->productFilterService->shouldReceive('filter')
             ->once()
-            ->withArgs(fn (Collection $categories) => $categories === $unfiltered)
+            ->withArgs(fn (Collection $categories): bool => $categories === $unfiltered)
             ->andReturn($filtered);
 
         $result = $this->handler->handle($this->dto());
@@ -123,7 +123,7 @@ class GetPublicEventsHandlerTest extends TestCase
         $this->productFilterService->shouldReceive('filter')
             ->once()
             ->withArgs(function (...$args) use ($event) {
-                $context = collect($args)->first(fn ($arg) => $arg instanceof ProductFilterEventContextDTO);
+                $context = collect($args)->first(fn ($arg): bool => $arg instanceof ProductFilterEventContextDTO);
 
                 return $context?->event === $event
                     && $context->organizerConfiguration === $this->organizerConfiguration

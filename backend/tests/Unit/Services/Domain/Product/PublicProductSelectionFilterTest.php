@@ -97,8 +97,8 @@ class PublicProductSelectionFilterTest extends TestCase
     private function summarise(Collection $categories): array
     {
         return $categories
-            ->mapWithKeys(fn (ProductCategoryDomainObject $category) => [
-                $category->getId() => $category->getProducts()->map(fn (ProductDomainObject $product) => $product->getId())->values()->all(),
+            ->mapWithKeys(fn (ProductCategoryDomainObject $category): array => [
+                $category->getId() => $category->getProducts()->map(fn (ProductDomainObject $product): int => $product->getId())->values()->all(),
             ])
             ->all();
     }

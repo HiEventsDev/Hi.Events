@@ -59,8 +59,8 @@ class BoxOfficeResourcePublic extends JsonResource
         }
 
         return ($event->getEventOccurrences() ?? collect())
-            ->reject(fn (EventOccurrenceDomainObject $occurrence) => $occurrence->isCancelled())
-            ->sortBy(fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getStartDate())
+            ->reject(fn (EventOccurrenceDomainObject $occurrence): bool => $occurrence->isCancelled())
+            ->sortBy(fn (EventOccurrenceDomainObject $occurrence): string => $occurrence->getStartDate())
             ->values();
     }
 }

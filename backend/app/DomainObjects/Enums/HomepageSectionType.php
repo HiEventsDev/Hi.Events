@@ -51,7 +51,7 @@ enum HomepageSectionType: string
      */
     public static function eventValues(): array
     {
-        return array_map(static fn (self $type) => $type->value, [...self::eventBuiltIns(), ...self::customTypes()]);
+        return array_map(static fn (self $type): string => $type->value, [...self::eventBuiltIns(), ...self::customTypes()]);
     }
 
     /**
@@ -59,7 +59,7 @@ enum HomepageSectionType: string
      */
     public static function organizerValues(): array
     {
-        return array_map(static fn (self $type) => $type->value, [...self::organizerBuiltIns(), ...self::customTypes()]);
+        return array_map(static fn (self $type): string => $type->value, [...self::organizerBuiltIns(), ...self::customTypes()]);
     }
 
     public function isEnabledIn(mixed $sections): bool
@@ -85,7 +85,7 @@ enum HomepageSectionType: string
 
         return array_values(array_filter(
             $sections,
-            static fn ($section) => ($section['enabled'] ?? true)
+            static fn ($section): bool => ($section['enabled'] ?? true)
                 || ! in_array(self::tryFrom($section['type'] ?? ''), self::customTypes(), true),
         ));
     }

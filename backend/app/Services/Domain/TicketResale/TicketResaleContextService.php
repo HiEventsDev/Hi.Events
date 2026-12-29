@@ -129,7 +129,7 @@ class TicketResaleContextService
     private function contextsFor(Collection $attendees): Collection
     {
         $describable = $attendees->filter(
-            fn (AttendeeDomainObject $attendee) => $attendee->getOrder() !== null
+            fn (AttendeeDomainObject $attendee): bool => $attendee->getOrder() !== null
                 && $attendee->getProduct() !== null
                 && $attendee->getEventOccurrence() !== null
         );
@@ -138,32 +138,32 @@ class TicketResaleContextService
             return collect();
         }
 
-        $attendeeIds = $describable->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->values()->all();
+        $attendeeIds = $describable->map(fn (AttendeeDomainObject $attendee): int => $attendee->getId())->values()->all();
 
         $events = $describable
-            ->map(fn (AttendeeDomainObject $attendee) => $attendee->getEventId())
+            ->map(fn (AttendeeDomainObject $attendee): int => $attendee->getEventId())
             ->unique()
-            ->mapWithKeys(fn (int $eventId) => [$eventId => $this->eventWithPaymentSetup($eventId)]);
+            ->mapWithKeys(fn (int $eventId): array => [$eventId => $this->eventWithPaymentSetup($eventId)]);
 
         $paymentFacts = $describable
-            ->map(fn (AttendeeDomainObject $attendee) => $attendee->getOrder())
-            ->unique(fn (OrderDomainObject $order) => $order->getId())
-            ->mapWithKeys(fn (OrderDomainObject $order) => [
+            ->map(fn (AttendeeDomainObject $attendee): ?OrderDomainObject => $attendee->getOrder())
+            ->unique(fn (OrderDomainObject $order): int => $order->getId())
+            ->mapWithKeys(fn (OrderDomainObject $order): array => [
                 $order->getId() => $this->paymentFactsService->forOrder($order, $events->get($order->getEventId())->getOrganizer()),
             ]);
 
         $attendeeIdsAwaitingRecipient = $this->ticketTransferRepository
             ->findWhereIn(TicketTransferDomainObjectAbstract::ATTENDEE_ID, $attendeeIds)
-            ->filter(fn (TicketTransferDomainObject $transfer) => $transfer->isAwaitingRecipient())
-            ->map(fn (TicketTransferDomainObject $transfer) => $transfer->getAttendeeId());
+            ->filter(fn (TicketTransferDomainObject $transfer): bool => $transfer->isAwaitingRecipient())
+            ->map(fn (TicketTransferDomainObject $transfer): int => $transfer->getAttendeeId());
 
         $listedAttendeeIds = $this->listingRepository
             ->findWhereIn(TicketResaleListingDomainObjectAbstract::ATTENDEE_ID, $attendeeIds, [
                 TicketResaleListingDomainObjectAbstract::STATUS => TicketResaleListingStatus::LISTED->name,
             ])
-            ->map(fn (TicketResaleListingDomainObject $listing) => $listing->getAttendeeId());
+            ->map(fn (TicketResaleListingDomainObject $listing): int => $listing->getAttendeeId());
 
-        return $describable->mapWithKeys(fn (AttendeeDomainObject $attendee) => [
+        return $describable->mapWithKeys(fn (AttendeeDomainObject $attendee): array => [
             $attendee->getId() => $this->contextFor(
                 attendee: $attendee,
                 event: $events->get($attendee->getEventId()),

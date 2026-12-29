@@ -73,7 +73,7 @@ class CampaignAiReviewServiceTest extends TestCase
 
         $this->service($this->enabledConfig())->review($this->textCampaign(), 40);
 
-        CampaignReviewAgent::assertPrompted(static fn ($prompt) => $prompt->contains('<channel>text message</channel>')
+        CampaignReviewAgent::assertPrompted(static fn ($prompt): bool => $prompt->contains('<channel>text message</channel>')
             && $prompt->contains('Doors at 7. Tickets: https://tickets.example/e/1 Reply STOP to opt out')
             && $prompt->contains("<links>\nhttps://tickets.example/e/1\n</links>")
             && $prompt->contains('<organizer_name>Night ‹b›Owls‹/b›</organizer_name>')

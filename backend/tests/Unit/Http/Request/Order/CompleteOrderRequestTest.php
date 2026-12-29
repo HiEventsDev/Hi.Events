@@ -36,7 +36,7 @@ class CompleteOrderRequestTest extends TestCase
         $this->app->instance(CompleteOrderValidator::class, $validator);
 
         $request = new CompleteOrderRequest;
-        $request->setRouteResolver(static fn () => new Route(['PUT'], '/events/{event_id}/order/{order_short_id}', []));
+        $request->setRouteResolver(static fn (): Route => new Route(['PUT'], '/events/{event_id}/order/{order_short_id}', []));
 
         $this->assertSame($validatorRules, $request->rules());
     }

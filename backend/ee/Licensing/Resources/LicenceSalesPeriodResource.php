@@ -20,7 +20,7 @@ class LicenceSalesPeriodResource extends JsonResource
             'starts_on' => $this->starts_at->toDateString(),
             'ends_on' => $this->ends_at->subDay()->toDateString(),
             'is_current' => $this->is_current,
-            'sales' => $this->sales->map(static fn (SalesByCurrencyDTO $sales) => [
+            'sales' => $this->sales->map(static fn (SalesByCurrencyDTO $sales): array => [
                 'currency' => $sales->currency,
                 'amount' => $sales->amount,
             ])->values()->all(),

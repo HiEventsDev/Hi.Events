@@ -98,7 +98,7 @@ class EventOccurrenceRepositoryTest extends TestCase
         $result = $this->app->make(EventOccurrenceRepository::class)->findByEventId($this->eventId, $params);
 
         return collect($result->items())
-            ->map(fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getId())
+            ->map(fn (EventOccurrenceDomainObject $occurrence): int => $occurrence->getId())
             ->all();
     }
 

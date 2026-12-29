@@ -21,7 +21,7 @@ class WebhookTargetDTO extends BaseDataObject
     public function toCurlResolveEntries(): array
     {
         $addresses = array_map(
-            fn (string $ipAddress) => str_contains($ipAddress, ':') ? '['.$ipAddress.']' : $ipAddress,
+            fn (string $ipAddress): string => str_contains($ipAddress, ':') ? '['.$ipAddress.']' : $ipAddress,
             $this->ipAddresses,
         );
 

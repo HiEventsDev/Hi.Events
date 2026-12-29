@@ -25,7 +25,7 @@ class GetSsoIdentitiesAction extends BaseAction
             $result->identities,
             meta: [
                 'linkable_connections' => $result->linkableConnections
-                    ->map(fn (LinkableSsoConnection $connection) => [
+                    ->map(fn (LinkableSsoConnection $connection): array => [
                         'key' => $connection->key,
                         'name' => $connection->name,
                         'type' => $connection->type->value,

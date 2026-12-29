@@ -36,13 +36,13 @@ class EventOccurrenceResource extends BaseResource
             'is_active' => $this->isActive(),
             'event_location' => $this->when(
                 condition: $this->getEventLocation() !== null,
-                value: fn () => new EventLocationResource($this->getEventLocation()),
+                value: fn (): EventLocationResource => new EventLocationResource($this->getEventLocation()),
             ),
-            'booking_limits' => $this->when($this->getBookingLimits() !== null, fn () => [
+            'booking_limits' => $this->when($this->getBookingLimits() !== null, fn (): array => [
                 'capacity' => $this->getBookingLimits()->capacity,
                 'allocation_total' => $this->getBookingLimits()->allocation_total,
                 'sellable' => $this->getBookingLimits()->sellable,
-                'allocations' => array_map(fn (OccurrenceAllocationDTO $allocation) => [
+                'allocations' => array_map(fn (OccurrenceAllocationDTO $allocation): array => [
                     'product_price_id' => $allocation->product_price_id,
                     'product_title' => $allocation->product_title,
                     'price_label' => $allocation->price_label,
@@ -52,7 +52,7 @@ class EventOccurrenceResource extends BaseResource
                 ], $this->getBookingLimits()->allocations),
             ]),
             /** @var array{orders_created: int, attendees_registered: int, products_sold: int, total_gross_sales?: float, total_tax?: float, total_fee?: float, total_refunded?: float} */
-            'statistics' => $this->when($stats !== null, fn () => [
+            'statistics' => $this->when($stats !== null, fn (): array => [
                 'orders_created' => $stats->getOrdersCreated() ?? 0,
                 'attendees_registered' => $stats->getAttendeesRegistered() ?? 0,
                 'products_sold' => $stats->getProductsSold() ?? 0,

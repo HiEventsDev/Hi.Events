@@ -219,7 +219,7 @@ class CreateAttendeeHandler
         )]), allowBlocked: true);
 
         return $this->seatClaimService->claimsForOrder($order->getId())
-            ->first(fn (SeatClaimDomainObject $claim) => $claim->getSeatUid() === $attendeeDTO->seat_uid);
+            ->first(fn (SeatClaimDomainObject $claim): bool => $claim->getSeatUid() === $attendeeDTO->seat_uid);
     }
 
     private function createOrder(int $eventId, CreateAttendeeDTO $attendeeDTO): OrderDomainObject
@@ -252,7 +252,7 @@ class CreateAttendeeHandler
      */
     private function getProductPriceId(CreateAttendeeDTO $attendeeDTO, ProductDomainObject $product): int
     {
-        $priceIds = $product->getProductPrices()->map(fn (ProductPriceDomainObject $productPrice) => $productPrice->getId());
+        $priceIds = $product->getProductPrices()->map(fn (ProductPriceDomainObject $productPrice): int => $productPrice->getId());
 
         if ($attendeeDTO->product_price_id) {
             if (! $priceIds->contains($attendeeDTO->product_price_id)) {
@@ -282,14 +282,14 @@ class CreateAttendeeHandler
             field: 'id',
             values: $attendeeDTO
                 ->taxes_and_fees
-                ->map(fn (CreateAttendeeTaxAndFeeDTO $taxAndFee) => $taxAndFee->tax_or_fee_id)
+                ->map(fn (CreateAttendeeTaxAndFeeDTO $taxAndFee): int => $taxAndFee->tax_or_fee_id)
                 ->toArray(),
             additionalWhere: ['account_id' => $this->eventRepository->findById($attendeeDTO->event_id)->getAccountId()],
         );
 
         $validatedTaxesAndFees = collect();
         $attendeeDTO->taxes_and_fees->each(function (CreateAttendeeTaxAndFeeDTO $taxAndFee) use ($validatedTaxesAndFees, $taxesAndFees) {
-            $taxOrFee = $taxesAndFees->first(fn ($taxOrFee) => $taxOrFee->getId() === $taxAndFee->tax_or_fee_id);
+            $taxOrFee = $taxesAndFees->first(fn ($taxOrFee): bool => $taxOrFee->getId() === $taxAndFee->tax_or_fee_id);
 
             if (! $taxOrFee) {
                 throw ValidationException::withMessages([
@@ -311,7 +311,7 @@ class CreateAttendeeHandler
                     $taxOrFee,
                     $attendeeDTO
                         ->taxes_and_fees
-                        ->first(fn ($taxOrFeeDTO) => $taxOrFeeDTO->tax_or_fee_id === $taxOrFee->getId())
+                        ->first(fn ($taxOrFeeDTO): bool => $taxOrFeeDTO->tax_or_fee_id === $taxOrFee->getId())
                         ->amount)
             );
     }

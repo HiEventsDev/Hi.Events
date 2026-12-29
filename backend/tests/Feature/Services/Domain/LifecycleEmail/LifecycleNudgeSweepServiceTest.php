@@ -50,7 +50,7 @@ class LifecycleNudgeSweepServiceTest extends TestCase
         $this->sent = [];
         $this->failures = [];
 
-        Mail::extend('recording', fn () => new class($this->sent, $this->failures) extends AbstractTransport
+        Mail::extend('recording', fn (): object => new class($this->sent, $this->failures) extends AbstractTransport
         {
             public function __construct(private array &$sent, private array &$failures)
             {

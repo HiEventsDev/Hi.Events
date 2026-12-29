@@ -152,7 +152,7 @@ abstract class BaseRepository implements RepositoryInterface
     public function findById(int $id, array $columns = self::DEFAULT_COLUMNS): DomainObjectInterface
     {
         return $this->runQuery(
-            fn () => $this->handleSingleResult($this->model->findOrFail($id, $columns))
+            fn (): ?DomainObjectInterface => $this->handleSingleResult($this->model->findOrFail($id, $columns))
         );
     }
 
@@ -162,7 +162,7 @@ abstract class BaseRepository implements RepositoryInterface
         array $columns = ['*']
     ): ?DomainObjectInterface {
         return $this->runQuery(
-            fn () => $this->handleSingleResult(
+            fn (): ?DomainObjectInterface => $this->handleSingleResult(
                 $this->model->where($field, '=', $value)->first($columns)
             )
         );
@@ -171,7 +171,7 @@ abstract class BaseRepository implements RepositoryInterface
     public function findFirst(int $id, array $columns = self::DEFAULT_COLUMNS): ?DomainObjectInterface
     {
         return $this->runQuery(
-            fn () => $this->handleSingleResult($this->model->findOrFail($id, $columns))
+            fn (): ?DomainObjectInterface => $this->handleSingleResult($this->model->findOrFail($id, $columns))
         );
     }
 
@@ -282,7 +282,7 @@ abstract class BaseRepository implements RepositoryInterface
     public function deleteById(int $id): bool
     {
         return $this->runQuery(
-            fn () => (bool) $this->model->findOrFail($id)->delete()
+            fn (): bool => (bool) $this->model->findOrFail($id)->delete()
         );
     }
 

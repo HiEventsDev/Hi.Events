@@ -30,7 +30,7 @@ class LicenceSalesService
         $latestYearEndsAt = $this->latestYearEndsAt($licence->expires_at, $now);
 
         return array_map(
-            fn (CarbonImmutable $endsAt) => $this->period($endsAt->subYearNoOverflow(), $endsAt, $now),
+            fn (CarbonImmutable $endsAt): LicenceSalesPeriodDTO => $this->period($endsAt->subYearNoOverflow(), $endsAt, $now),
             [$latestYearEndsAt, $latestYearEndsAt->subYearNoOverflow()],
         );
     }

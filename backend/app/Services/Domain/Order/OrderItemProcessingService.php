@@ -71,7 +71,7 @@ class OrderItemProcessingService
             $pricingLines = $this->applyOrderLevelDiscount($pricingLines, $promoCode, $event->getCurrency());
         }
 
-        return $pricingLines->map(fn (OrderItemPricingLineDTO $line) => new ProcessedOrderItemDTO(
+        return $pricingLines->map(fn (OrderItemPricingLineDTO $line): ProcessedOrderItemDTO => new ProcessedOrderItemDTO(
             order_item: $this->orderRepository->addOrderItem(
                 $this->calculateOrderItemData($line, $order, $event->getCurrency())
             ),
@@ -305,7 +305,7 @@ class OrderItemProcessingService
     {
         if ($product->isTieredType()) {
             return $product->getTitle().' - '.$product->getProductPrices()
-                ?->filter(fn ($p) => $p->getId() === $priceId)->first()
+                ?->filter(fn ($p): bool => $p->getId() === $priceId)->first()
                 ?->getLabel();
         }
 

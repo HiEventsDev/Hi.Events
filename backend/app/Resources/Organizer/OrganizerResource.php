@@ -28,7 +28,7 @@ class OrganizerResource extends JsonResource
             'location_id' => $this->getLocationId(),
             'location' => $this->when(
                 condition: $this->getLocationRecord() !== null,
-                value: fn () => new LocationResource($this->getLocationRecord()),
+                value: fn (): LocationResource => new LocationResource($this->getLocationRecord()),
             ),
             'images' => $this->when(
                 (bool) $this->getImages(),
@@ -36,18 +36,18 @@ class OrganizerResource extends JsonResource
             ),
             'settings' => $this->when(
                 condition: ! is_null($this->getOrganizerSettings()),
-                value: fn () => new OrganizerSettingsPublicResource($this->getOrganizerSettings())
+                value: fn (): OrganizerSettingsPublicResource => new OrganizerSettingsPublicResource($this->getOrganizerSettings())
             ),
             $this->mergeWhen(
                 config('app.saas_mode_enabled') && $this->getOrganizerStripePlatforms() !== null,
-                fn () => [
+                fn (): array => [
                     'stripe_connect_setup_complete' => $this->isStripeSetupComplete(),
                     'stripe_account_id' => $this->getActiveStripeAccountId(),
                 ],
             ),
             $this->mergeWhen(
                 $this->getOrganizerConfiguration() !== null,
-                fn () => [
+                fn (): array => [
                     'configuration' => new OrganizerConfigurationResource($this->getOrganizerConfiguration()),
                 ],
             ),

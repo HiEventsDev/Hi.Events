@@ -100,13 +100,13 @@ class AvailableProductQuantitiesFetchService
     public function getEventWideQuantitiesForEvents(Collection $events, bool $includeResaleStock = false): array
     {
         $cached = $this->cachedEventWideQuantities(
-            $events->map(fn (EventDomainObject $event) => $event->getId())->all(),
+            $events->map(fn (EventDomainObject $event): int => $event->getId())->all(),
             ignoreCache: false,
             includeResaleStock: $includeResaleStock,
         );
 
         return $cached + $this->calculateEventWideQuantities(
-            $events->reject(fn (EventDomainObject $event) => isset($cached[$event->getId()])),
+            $events->reject(fn (EventDomainObject $event): bool => isset($cached[$event->getId()])),
             ignoreCache: false,
             includeResaleStock: $includeResaleStock,
         );
@@ -122,10 +122,10 @@ class AvailableProductQuantitiesFetchService
             return [];
         }
 
-        $eventIds = $events->map(fn (EventDomainObject $event) => $event->getId())->values()->all();
+        $eventIds = $events->map(fn (EventDomainObject $event): int => $event->getId())->values()->all();
         $recurringEventIds = $events
-            ->filter(fn (EventDomainObject $event) => $event->isRecurring())
-            ->map(fn (EventDomainObject $event) => $event->getId())
+            ->filter(fn (EventDomainObject $event): bool => $event->isRecurring())
+            ->map(fn (EventDomainObject $event): int => $event->getId())
             ->values()
             ->all();
 
@@ -159,7 +159,7 @@ class AvailableProductQuantitiesFetchService
         if (! $ignoreCache && $ttl) {
             $this->cache->setMultiple(
                 collect($results)
-                    ->mapWithKeys(fn (AvailableProductQuantitiesResponseDTO $dto, int $eventId) => [
+                    ->mapWithKeys(fn (AvailableProductQuantitiesResponseDTO $dto, int $eventId): array => [
                         $this->getCacheKey($eventId, $includeResaleStock) => $dto,
                     ])
                     ->all(),
@@ -181,7 +181,7 @@ class AvailableProductQuantitiesFetchService
         }
 
         $cached = $this->cache->getMultiple(
-            array_map(fn (int $eventId) => $this->getCacheKey($eventId, $includeResaleStock), $eventIds)
+            array_map(fn (int $eventId): string => $this->getCacheKey($eventId, $includeResaleStock), $eventIds)
         );
 
         $results = [];
@@ -229,7 +229,7 @@ class AvailableProductQuantitiesFetchService
                 $eventIds,
                 columns: [EventOccurrenceDomainObjectAbstract::ID, EventOccurrenceDomainObjectAbstract::EVENT_ID],
             )
-            ->mapWithKeys(fn (EventOccurrenceDomainObject $occurrence) => [$occurrence->getEventId() => $occurrence->getId()])
+            ->mapWithKeys(fn (EventOccurrenceDomainObject $occurrence): array => [$occurrence->getEventId() => $occurrence->getId()])
             ->all();
     }
 
@@ -271,7 +271,7 @@ class AvailableProductQuantitiesFetchService
                 'applies_to' => CapacityAssignmentAppliesTo::PRODUCTS->name,
                 'status' => CapacityAssignmentStatus::ACTIVE->name,
             ])
-            ->groupBy(fn (CapacityAssignmentDomainObject $capacity) => $capacity->getEventId())
+            ->groupBy(fn (CapacityAssignmentDomainObject $capacity): int => $capacity->getEventId())
             ->all();
     }
 
@@ -296,7 +296,7 @@ class AvailableProductQuantitiesFetchService
     private function applyPerOccurrenceQuantities(Collection $quantities, int $eventId, int $eventOccurrenceId): Collection
     {
         $perOccurrenceRows = $quantities->filter(
-            fn (AvailableProductQuantitiesDTO $dto) => $dto->quantity_applies_to === ProductQuantityAppliesTo::OCCURRENCE->name
+            fn (AvailableProductQuantitiesDTO $dto): bool => $dto->quantity_applies_to === ProductQuantityAppliesTo::OCCURRENCE->name
         );
 
         if ($perOccurrenceRows->isEmpty()) {
@@ -305,7 +305,7 @@ class AvailableProductQuantitiesFetchService
 
         $overrides = $this->priceOverrideRepository
             ->findWhere([ProductPriceOccurrenceOverrideDomainObject::EVENT_OCCURRENCE_ID => $eventOccurrenceId])
-            ->keyBy(fn (ProductPriceOccurrenceOverrideDomainObject $override) => $override->getProductPriceId());
+            ->keyBy(fn (ProductPriceOccurrenceOverrideDomainObject $override): int => $override->getProductPriceId());
 
         $reserved = $this->soldAndReservedQuantities->getReservedByPrice([$eventId], $eventOccurrenceId);
 

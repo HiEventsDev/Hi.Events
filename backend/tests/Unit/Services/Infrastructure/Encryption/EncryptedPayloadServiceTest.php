@@ -34,7 +34,7 @@ class EncryptedPayloadServiceTest extends TestCase
         $expiry = Carbon::now()->addHours(1);
 
         $this->encrypter->shouldReceive('encrypt')->once()
-            ->with(m::on(fn (array $sealed) => $sealed['purpose'] === 'EMAIL_CHANGE' && $sealed['data'] === 'test'))
+            ->with(m::on(fn (array $sealed): bool => $sealed['purpose'] === 'EMAIL_CHANGE' && $sealed['data'] === 'test'))
             ->andReturn($encryptedPayload);
 
         $result = $this->service->encryptPayload($payload, EncryptedPayloadPurpose::EMAIL_CHANGE, $expiry);

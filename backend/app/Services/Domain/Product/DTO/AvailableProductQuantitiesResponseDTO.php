@@ -22,14 +22,14 @@ class AvailableProductQuantitiesResponseDTO extends BaseDTO
     public function getAvailableQuantityForPrice(int $productPriceId): int
     {
         return $this->productQuantities
-            ->first(fn (AvailableProductQuantitiesDTO $dto) => $dto->price_id === $productPriceId)
+            ->first(fn (AvailableProductQuantitiesDTO $dto): bool => $dto->price_id === $productPriceId)
             ?->quantity_available ?? 0;
     }
 
     public function resaleUnitsNeeded(int $productPriceId, int $requestedQuantity): int
     {
         $price = $this->productQuantities
-            ->first(fn (AvailableProductQuantitiesDTO $dto) => $dto->price_id === $productPriceId);
+            ->first(fn (AvailableProductQuantitiesDTO $dto): bool => $dto->price_id === $productPriceId);
 
         if ($price === null || $price->resale_quantity_available === 0) {
             return 0;
@@ -60,7 +60,7 @@ class AvailableProductQuantitiesResponseDTO extends BaseDTO
     public function remainingPoolCapacity(CapacityAssignmentDomainObject $capacity): int
     {
         $productIds = ($capacity->getProducts() ?? collect())
-            ->map(fn (ProductDomainObject $product) => $product->getId())
+            ->map(fn (ProductDomainObject $product): int => $product->getId())
             ->all();
 
         return max(0, $capacity->getAvailableCapacity() - $this->productQuantities

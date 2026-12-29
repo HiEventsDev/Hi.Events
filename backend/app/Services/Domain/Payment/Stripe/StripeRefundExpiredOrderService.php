@@ -107,7 +107,7 @@ readonly class StripeRefundExpiredOrderService
     {
         return $this->orderRefundRepository
             ->findWhere(['order_id' => $orderId])
-            ->contains(fn (OrderRefundDomainObject $refund) => is_array($refund->getMetadata())
+            ->contains(fn (OrderRefundDomainObject $refund): bool => is_array($refund->getMetadata())
                 && ($refund->getMetadata()['reason'] ?? null) === self::REASON_ORDER_NOT_COMPLETABLE
                 && ($refund->getMetadata()['payment_intent'] ?? null) === $paymentIntentId);
     }

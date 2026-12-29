@@ -26,7 +26,7 @@ class CompanionSeatRule
      */
     public function assertAccompanied(SeatMapIndex $index, array $seatUids): void
     {
-        $seats = array_map(static fn (string $uid) => [
+        $seats = array_map(static fn (string $uid): array => [
             'accessible' => $index->isWheelchairSpace($uid),
             'companion' => $index->isCompanionSeat($uid),
         ], $seatUids);

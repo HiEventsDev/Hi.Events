@@ -169,7 +169,7 @@ class GetPublicEventHandlerTest extends TestCase
         $result = $this->handler->handle($data);
 
         $this->assertTrue($result->getEventOccurrences()->contains(
-            fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getId() === 10
+            fn (EventOccurrenceDomainObject $occurrence): bool => $occurrence->getId() === 10
         ));
     }
 
@@ -233,7 +233,7 @@ class GetPublicEventHandlerTest extends TestCase
 
         $loadedLimit = GetPublicEventHandler::MAX_PUBLIC_OCCURRENCES + 1;
         $occurrences = collect(range(1, $loadedLimit))
-            ->map(fn (int $id) => $this->makeOccurrence($id, '2026-01-01 10:00:00'));
+            ->map(fn (int $id): EventOccurrenceDomainObject => $this->makeOccurrence($id, '2026-01-01 10:00:00'));
         $linkedOccurrence = $this->makeOccurrence($linkedOccurrenceId, '2027-01-01 10:00:00');
 
         $this->eventRepository->shouldReceive('loadRelation')->andReturnSelf();
@@ -242,7 +242,7 @@ class GetPublicEventHandlerTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('findWhere')
             ->once()
-            ->with(m::any(), m::any(), m::any(), m::on(static fn ($limit) => $limit === $loadedLimit))
+            ->with(m::any(), m::any(), m::any(), m::on(static fn ($limit): bool => $limit === $loadedLimit))
             ->andReturn($occurrences);
         $this->occurrenceRepository
             ->shouldReceive('findFirstWhere')
@@ -276,7 +276,7 @@ class GetPublicEventHandlerTest extends TestCase
         $this->assertSame($linkedOccurrenceId, $capturedOccurrenceId);
         $this->assertTrue(
             $result->getEventOccurrences()->contains(
-                fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getId() === $linkedOccurrenceId
+                fn (EventOccurrenceDomainObject $occurrence): bool => $occurrence->getId() === $linkedOccurrenceId
             )
         );
         $this->assertCount(GetPublicEventHandler::MAX_PUBLIC_OCCURRENCES + 1, $result->getEventOccurrences());
@@ -588,7 +588,7 @@ class GetPublicEventHandlerTest extends TestCase
         $this->assertSame('2027-03', $result->getOccurrencesMonth());
         $this->assertSame('2026-08-02 10:00:00', $result->getNextOccurrenceStartDate());
         $this->assertTrue($result->getEventOccurrences()->contains(
-            fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getId() === $linkedOccurrenceId
+            fn (EventOccurrenceDomainObject $occurrence): bool => $occurrence->getId() === $linkedOccurrenceId
         ));
     }
 
@@ -603,7 +603,7 @@ class GetPublicEventHandlerTest extends TestCase
 
         $nextBookable = $this->makeOccurrence(1, '2026-08-01 10:00:00');
         $windowOccurrences = collect(range(1, GetPublicEventHandler::MAX_PUBLIC_OCCURRENCES + 1))
-            ->map(fn (int $id) => $this->makeOccurrence($id, '2026-08-01 10:00:00'));
+            ->map(fn (int $id): EventOccurrenceDomainObject => $this->makeOccurrence($id, '2026-08-01 10:00:00'));
 
         $this->eventRepository->shouldReceive('loadRelation')->andReturnSelf();
         $this->occurrenceRepository->shouldReceive('loadRelation')->andReturnSelf();

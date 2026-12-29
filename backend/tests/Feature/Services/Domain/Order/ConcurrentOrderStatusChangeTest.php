@@ -109,7 +109,7 @@ class ConcurrentOrderStatusChangeTest extends TestCase
     public function test_choosing_to_pay_later_for_a_placed_order_is_refused_without_waiting_for_the_event_lock(): void
     {
         DB::table('orders')->where('id', $this->orderId)->update(['status' => OrderStatus::COMPLETED->name]);
-        $this->whileWaitingForTheEventLock(fn () => $this->fail('The event lock must not be taken'));
+        $this->whileWaitingForTheEventLock(fn (): never => $this->fail('The event lock must not be taken'));
 
         $this->expectException(ResourceConflictException::class);
 

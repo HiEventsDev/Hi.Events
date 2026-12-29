@@ -49,7 +49,7 @@ class GetCheckInListAttendeesPublicHandler
 
         // Set the check-in for each attendee
         $attendees->getCollection()->transform(function (AttendeeDomainObject $attendee) use ($checkInList) {
-            $attendee->setCheckIn($attendee->getCheckIns()?->first(fn ($checkIn) => $checkIn->getCheckInListId() === $checkInList->getId()));
+            $attendee->setCheckIn($attendee->getCheckIns()?->first(fn ($checkIn): bool => $checkIn->getCheckInListId() === $checkInList->getId()));
 
             return $attendee;
         });
@@ -67,7 +67,7 @@ class GetCheckInListAttendeesPublicHandler
         }
 
         $filterFields = ($queryParams->filter_fields ?? collect())
-            ->reject(fn (FilterFieldDTO $f) => $f->field === 'event_occurrence_id')
+            ->reject(fn (FilterFieldDTO $f): bool => $f->field === 'event_occurrence_id')
             ->push(new FilterFieldDTO(
                 field: 'event_occurrence_id',
                 operator: 'eq',

@@ -263,7 +263,7 @@ class SendMessageHandlerScheduledTest extends TestCase
 
         $this->messageRepository->shouldReceive('create')
             ->once()
-            ->withArgs(fn ($data) => $data['status'] === MessageStatus::PROCESSING->name
+            ->withArgs(fn ($data): bool => $data['status'] === MessageStatus::PROCESSING->name
                 && $data['scheduled_at'] === null
                 && $data['send_data']['is_test'] === true)
             ->andReturn($this->makeCreatedMessage());
@@ -272,7 +272,7 @@ class SendMessageHandlerScheduledTest extends TestCase
             Carbon::now('America/New_York')->addHour()->format('Y-m-d\TH:i'),
         ));
 
-        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job) => $job->messageData->is_test === true);
+        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job): bool => $job->messageData->is_test === true);
     }
 
     public function test_is_test_with_past_scheduled_at_is_not_rejected(): void
@@ -284,7 +284,7 @@ class SendMessageHandlerScheduledTest extends TestCase
 
         $this->messageRepository->shouldReceive('create')
             ->once()
-            ->withArgs(fn ($data) => $data['scheduled_at'] === null)
+            ->withArgs(fn ($data): bool => $data['scheduled_at'] === null)
             ->andReturn($this->makeCreatedMessage());
 
         $this->handler->handle($this->makeTestDto(
@@ -307,7 +307,7 @@ class SendMessageHandlerScheduledTest extends TestCase
 
         $this->messageRepository->shouldReceive('create')
             ->once()
-            ->withArgs(fn ($data) => $data['status'] === MessageStatus::PENDING_REVIEW->name
+            ->withArgs(fn ($data): bool => $data['status'] === MessageStatus::PENDING_REVIEW->name
                 && $data['scheduled_at'] === null)
             ->andReturn($this->makeCreatedMessage());
         $this->aiReviewService->shouldReceive('isEnabled')->andReturn(false);
@@ -341,7 +341,7 @@ class SendMessageHandlerScheduledTest extends TestCase
 
         Bus::assertDispatched(
             ReviewMessageWithAiJob::class,
-            fn (ReviewMessageWithAiJob $job) => $job->messageId === 1 && $job->recipientsCount === 1,
+            fn (ReviewMessageWithAiJob $job): bool => $job->messageId === 1 && $job->recipientsCount === 1,
         );
         Bus::assertNotDispatched(MessagePendingReviewJob::class);
         Bus::assertNotDispatched(SendMessagesJob::class);
@@ -356,7 +356,7 @@ class SendMessageHandlerScheduledTest extends TestCase
 
         $this->messageRepository->shouldReceive('create')
             ->once()
-            ->withArgs(fn ($data) => $data['status'] === MessageStatus::PENDING_REVIEW->name
+            ->withArgs(fn ($data): bool => $data['status'] === MessageStatus::PENDING_REVIEW->name
                 && $data['scheduled_at'] !== null
                 && $data['sent_at'] === null
                 && $data['eligibility_failures'] === null)
@@ -370,7 +370,7 @@ class SendMessageHandlerScheduledTest extends TestCase
 
         Bus::assertDispatched(
             ReviewMessageWithAiJob::class,
-            fn (ReviewMessageWithAiJob $job) => $job->messageId === 1 && $job->recipientsCount === 1,
+            fn (ReviewMessageWithAiJob $job): bool => $job->messageId === 1 && $job->recipientsCount === 1,
         );
         Bus::assertNotDispatched(MessagePendingReviewJob::class);
         Bus::assertNotDispatched(SendMessagesJob::class);
@@ -385,7 +385,7 @@ class SendMessageHandlerScheduledTest extends TestCase
 
         $this->messageRepository->shouldReceive('create')
             ->once()
-            ->withArgs(fn ($data) => $data['status'] === MessageStatus::PROCESSING->name)
+            ->withArgs(fn ($data): bool => $data['status'] === MessageStatus::PROCESSING->name)
             ->andReturn($this->makeCreatedMessage());
         $this->aiReviewService->shouldReceive('isEnabled')->andReturn(true);
 

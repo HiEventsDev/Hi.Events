@@ -88,6 +88,6 @@ class CrmSchedulerTest extends TestCase
     private function scheduled(string $job): Event
     {
         return collect($this->app->make(Schedule::class)->events())
-            ->sole(static fn (Event $event) => $event->description === $job);
+            ->sole(static fn (Event $event): bool => $event->description === $job);
     }
 }

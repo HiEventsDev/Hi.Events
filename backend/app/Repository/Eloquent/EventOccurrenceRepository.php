@@ -45,7 +45,7 @@ class EventOccurrenceRepository extends BaseRepository implements EventOccurrenc
             ->whereRaw('COALESCE(end_date, start_date) > ?', [$endedAfter ?? now()])
             ->orderBy(EventOccurrenceDomainObjectAbstract::START_DATE)
             ->pluck(EventOccurrenceDomainObjectAbstract::ID)
-            ->map(static fn (int|string $id) => (int) $id)
+            ->map(static fn (int|string $id): int => (int) $id)
             ->all());
     }
 

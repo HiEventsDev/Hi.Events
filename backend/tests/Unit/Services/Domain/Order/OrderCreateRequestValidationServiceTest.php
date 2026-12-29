@@ -93,7 +93,7 @@ class OrderCreateRequestValidationServiceTest extends TestCase
             ->shouldReceive('findWhereIn')
             ->byDefault()
             ->andReturnUsing(fn ($field, $ids) => collect($ids)
-                ->map(fn ($id) => $this->createTicketProductStub((int) $id)));
+                ->map(fn ($id): ProductDomainObject|MockInterface => $this->createTicketProductStub((int) $id)));
 
         $eligibilityService = new OccurrencePurchaseEligibilityService(
             $this->occurrenceRepository,

@@ -49,7 +49,7 @@ class OccurrenceBookingLimitsService
         $limits = $this->forOccurrences($occurrences, $products, $this->eventSeatMapLookup->findForEvent($eventId));
 
         $occurrences->each(
-            fn (EventOccurrenceDomainObject $occurrence) => $occurrence->setBookingLimits($limits[$occurrence->getId()] ?? null)
+            fn (EventOccurrenceDomainObject $occurrence): EventOccurrenceDomainObject => $occurrence->setBookingLimits($limits[$occurrence->getId()] ?? null)
         );
     }
 
@@ -61,20 +61,20 @@ class OccurrenceBookingLimitsService
     private function forOccurrences(Collection $occurrences, Collection $products, ?EventSeatMapDomainObject $eventSeatMap): array
     {
         $bandLinks = $eventSeatMap?->getEventSeatMapBandProducts() ?? collect();
-        $seatedProductIds = $bandLinks->map(fn (EventSeatMapBandProductDomainObject $link) => $link->getProductId())->unique()->all();
+        $seatedProductIds = $bandLinks->map(fn (EventSeatMapBandProductDomainObject $link): int => $link->getProductId())->unique()->all();
         $unseatedProducts = $seatedProductIds === []
             ? $products
-            : $products->reject(fn (ProductDomainObject $product) => in_array($product->getId(), $seatedProductIds, true));
+            : $products->reject(fn (ProductDomainObject $product): bool => in_array($product->getId(), $seatedProductIds, true));
         $seatAllocations = $eventSeatMap === null ? [] : $this->seatAllocations($eventSeatMap, $bandLinks);
 
-        $occurrenceIds = $occurrences->map(fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getId())->all();
+        $occurrenceIds = $occurrences->map(fn (EventOccurrenceDomainObject $occurrence): int => $occurrence->getId())->all();
 
         $overrides = $occurrenceIds === []
             ? collect()
             : $this->overrideRepository->findWhereIn('event_occurrence_id', $occurrenceIds);
 
         $overridesByOccurrence = $overrides->groupBy(
-            fn (ProductPriceOccurrenceOverrideDomainObject $override) => $override->getEventOccurrenceId()
+            fn (ProductPriceOccurrenceOverrideDomainObject $override): int => $override->getEventOccurrenceId()
         );
 
         $limits = [];
@@ -84,7 +84,7 @@ class OccurrenceBookingLimitsService
                 $unseatedProducts,
                 $seatAllocations,
                 $overridesByOccurrence->get($occurrence->getId(), collect())
-                    ->keyBy(fn (ProductPriceOccurrenceOverrideDomainObject $override) => $override->getProductPriceId()),
+                    ->keyBy(fn (ProductPriceOccurrenceOverrideDomainObject $override): int => $override->getProductPriceId()),
             );
         }
 
@@ -101,7 +101,7 @@ class OccurrenceBookingLimitsService
         Collection $overridesByPrice,
     ): OccurrenceBookingLimitsDTO {
         $allocations = $seatAllocations;
-        $allocationTotal = array_sum(array_map(fn (OccurrenceAllocationDTO $allocation) => $allocation->quantity, $seatAllocations));
+        $allocationTotal = array_sum(array_map(fn (OccurrenceAllocationDTO $allocation): ?int => $allocation->quantity, $seatAllocations));
         $uncapped = false;
 
         /** @var ProductDomainObject $product */
@@ -111,7 +111,7 @@ class OccurrenceBookingLimitsService
             }
 
             $prices = ($product->getProductPrices() ?? collect())
-                ->sortBy(fn (ProductPriceDomainObject $price) => $price->getOrder());
+                ->sortBy(fn (ProductPriceDomainObject $price): int => $price->getOrder());
 
             /** @var ProductPriceDomainObject $price */
             foreach ($prices as $price) {
@@ -135,7 +135,7 @@ class OccurrenceBookingLimitsService
 
         $allocationTotal = $uncapped || $allocations === [] ? null : $allocationTotal;
         $capacity = $occurrence->getCapacity();
-        $limits = array_filter([$capacity, $allocationTotal], fn (?int $value) => $value !== null);
+        $limits = array_filter([$capacity, $allocationTotal], fn (?int $value): bool => $value !== null);
 
         return new OccurrenceBookingLimitsDTO(
             capacity: $capacity,
@@ -151,12 +151,12 @@ class OccurrenceBookingLimitsService
      */
     private function seatAllocations(EventSeatMapDomainObject $eventSeatMap, Collection $bandLinks): array
     {
-        $linkedBands = $bandLinks->map(fn (EventSeatMapBandProductDomainObject $link) => $link->getBandKey())->unique()->all();
+        $linkedBands = $bandLinks->map(fn (EventSeatMapBandProductDomainObject $link): string => $link->getBandKey())->unique()->all();
         $capacityByBand = $this->eventSeatMapLookup->indexFor($eventSeatMap->getEventId())->capacityByBand();
         $bandNames = collect($eventSeatMap->getLayout()['bands'] ?? [])->pluck('name', 'key');
 
         return collect($linkedBands)
-            ->map(fn (string $bandKey) => new OccurrenceAllocationDTO(
+            ->map(fn (string $bandKey): OccurrenceAllocationDTO => new OccurrenceAllocationDTO(
                 product_price_id: null,
                 product_title: __('Seats · :band', ['band' => $bandNames->get($bandKey, $bandKey)]),
                 price_label: null,

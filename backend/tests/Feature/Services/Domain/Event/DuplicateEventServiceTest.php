@@ -65,7 +65,7 @@ class DuplicateEventServiceTest extends TestCase
             ->where('event_id', $newEvent->getId())
             ->whereNull('deleted_at')
             ->pluck('start_date')
-            ->map(fn ($date) => (string) $date)
+            ->map(fn ($date): string => (string) $date)
             ->all();
 
         $this->assertContains($futureStart->toDateTimeString(), $clonedStartDates, 'The future occurrence must be cloned');

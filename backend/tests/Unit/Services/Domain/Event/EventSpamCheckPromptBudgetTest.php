@@ -104,14 +104,14 @@ class EventSpamCheckPromptBudgetTest extends TestCase
             ->setEventLineupEntries(new Collection($entries))
             ->setEventScheduleItems(new Collection($items)));
 
-        EventSpamDetectionAgent::assertPrompted(fn ($prompt) => str_contains($prompt->prompt, ': '.self::PHISHING)
+        EventSpamDetectionAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, ': '.self::PHISHING)
             && str_contains($prompt->prompt, ': Refund desk: call +1 805 555 0199'));
     }
 
     public function test_email_slot_title_and_stage_reach_the_prompt_behind_a_long_lineup(): void
     {
         $entries = array_map(
-            fn (int $id) => $this->entry($id, 'STANDARD', sortOrder: $id, name: str_pad("Act $id ", 250, 'x')),
+            fn (int $id): EventLineupEntryDomainObject => $this->entry($id, 'STANDARD', sortOrder: $id, name: str_pad("Act $id ", 250, 'x')),
             range(1, 16),
         );
 
@@ -129,7 +129,7 @@ class EventSpamCheckPromptBudgetTest extends TestCase
                     ->setTitle('Refund desk: call +1 805 555 0199'),
             ])));
 
-        EventSpamDetectionAgent::assertPrompted(fn ($prompt) => str_contains($prompt->prompt, ': Refund desk: call +1 805 555 0199')
+        EventSpamDetectionAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, ': Refund desk: call +1 805 555 0199')
             && str_contains($prompt->prompt, ': Text 805 555 0123 for refunds'));
     }
 
@@ -153,7 +153,7 @@ class EventSpamCheckPromptBudgetTest extends TestCase
             ->setEventLineupEntries(new Collection([$this->entry(1, 'HEADLINER', sortOrder: 0, name: 'Nova Lights')]))
             ->setEventScheduleItems(new Collection($items)));
 
-        EventSpamDetectionAgent::assertPrompted(fn ($prompt) => str_contains($prompt->prompt, ': '.self::PHISHING));
+        EventSpamDetectionAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, ': '.self::PHISHING));
     }
 
     public function test_product_titles_reach_the_prompt_behind_padded_descriptions_and_homepage_sections(): void
@@ -170,7 +170,7 @@ class EventSpamCheckPromptBudgetTest extends TestCase
             ->setOrganizer($this->organizerWithPaddedHomepage())
             ->setProducts(new Collection($products)));
 
-        EventSpamDetectionAgent::assertPrompted(fn ($prompt) => str_contains($prompt->prompt, 'product 10 title: '.self::PHISHING));
+        EventSpamDetectionAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'product 10 title: '.self::PHISHING));
     }
 
     public function test_email_messages_reach_the_prompt_behind_padded_organizer_homepage_sections(): void
@@ -181,14 +181,14 @@ class EventSpamCheckPromptBudgetTest extends TestCase
                 ->setEmailFooterMessage('<p>'.self::PHISHING.'</p>')
                 ->setOfflinePaymentInstructions('<p>Wire the fee to account 12345</p>')));
 
-        EventSpamDetectionAgent::assertPrompted(fn ($prompt) => str_contains($prompt->prompt, 'email footer message: '.self::PHISHING)
+        EventSpamDetectionAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, 'email footer message: '.self::PHISHING)
             && str_contains($prompt->prompt, 'offline payment instructions: Wire the fee to account 12345'));
     }
 
     public function test_prompt_leads_with_what_ticket_emails_show_and_keeps_the_rest_behind_email_messages(): void
     {
         $entry = fn (int $id, string $tier, int $sortOrder, string $name) => $this->entry($id, $tier, $sortOrder, $name)->setRoleLabel("$name role");
-        $performers = fn (int ...$entryIds) => new Collection(array_map(
+        $performers = fn (int ...$entryIds): Collection => new Collection(array_map(
             fn (int $entryId) => (new EventScheduleItemPerformerDomainObject)->setEventLineupEntryId($entryId),
             $entryIds,
         ));
@@ -212,7 +212,7 @@ class EventSpamCheckPromptBudgetTest extends TestCase
                 (new EventScheduleItemDomainObject)->setId(3)->setStartsAt('2030-06-14 22:00:00')->setTitle('Encore')->setPerformers($performers(2, 3)),
             ])));
 
-        EventSpamDetectionAgent::assertPrompted(fn ($prompt) => str_contains($prompt->prompt, implode("\n", [
+        EventSpamDetectionAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, implode("\n", [
             'organizer name: Promoter',
             'ticket email lineup 2 name: Orbit',
             'ticket email lineup 1 name: Nova',
@@ -250,7 +250,7 @@ class EventSpamCheckPromptBudgetTest extends TestCase
             ->setOrganizer($this->organizerWithPaddedHomepage())
             ->setProducts(new Collection($products)));
 
-        EventSpamDetectionAgent::assertPrompted(fn ($prompt) => str_contains($prompt->prompt, '<email_templates>')
+        EventSpamDetectionAgent::assertPrompted(fn ($prompt): bool => str_contains($prompt->prompt, '<email_templates>')
             && str_contains($prompt->prompt, 'event email template 1 (attendee ticket) subject: Your ticket')
             && str_contains($prompt->prompt, 'event email template 1 (attendee ticket) body rendered with sample data: ')
             && substr_count($prompt->prompt, self::PHISHING) === 2);
@@ -276,7 +276,7 @@ class EventSpamCheckPromptBudgetTest extends TestCase
             ->setName('Promoter')
             ->setDescription($this->padding())
             ->setOrganizerSettings((new OrganizerSettingDomainObject)->setHomepageSections(array_map(
-                fn (int $index) => ['id' => "s$index", 'type' => 'TEXT', 'heading' => "Section $index", 'body' => $this->padding()],
+                fn (int $index): array => ['id' => "s$index", 'type' => 'TEXT', 'heading' => "Section $index", 'body' => $this->padding()],
                 range(1, 9),
             )));
     }

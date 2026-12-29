@@ -58,10 +58,10 @@ class TicketResalePriceFactsService
     private function cheapestSellerItem(AttendeeDomainObject $attendee, OrderDomainObject $order): ?OrderItemDomainObject
     {
         return $order->getOrderItems()
-            ?->filter(fn (OrderItemDomainObject $item) => $item->getProductPriceId() === $attendee->getProductPriceId()
+            ?->filter(fn (OrderItemDomainObject $item): bool => $item->getProductPriceId() === $attendee->getProductPriceId()
                 && $item->getEventOccurrenceId() === $attendee->getEventOccurrenceId()
                 && $item->getQuantity() > 0)
-            ->sortBy(fn (OrderItemDomainObject $item) => $this->unitGross($item, $order->getCurrency()))
+            ->sortBy(fn (OrderItemDomainObject $item): int => $this->unitGross($item, $order->getCurrency()))
             ->first();
     }
 

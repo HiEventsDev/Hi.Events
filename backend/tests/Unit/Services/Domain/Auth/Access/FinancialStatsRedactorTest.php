@@ -31,10 +31,10 @@ class FinancialStatsRedactorTest extends TestCase
     public function test_every_money_field_in_the_stats_dtos_is_redacted(string $dto): void
     {
         $unredacted = collect((new ReflectionClass($dto))->getProperties(ReflectionProperty::IS_PUBLIC))
-            ->filter(fn (ReflectionProperty $property) => $property->getType() instanceof ReflectionNamedType
+            ->filter(fn (ReflectionProperty $property): bool => $property->getType() instanceof ReflectionNamedType
                 && $property->getType()->getName() === 'float')
-            ->map(fn (ReflectionProperty $property) => $property->getName())
-            ->reject(fn (string $name) => in_array($name, [...FinancialStatsRedactor::FINANCIAL_KEYS, ...self::NON_FINANCIAL_FLOATS], true))
+            ->map(fn (ReflectionProperty $property): string => $property->getName())
+            ->reject(fn (string $name): bool => in_array($name, [...FinancialStatsRedactor::FINANCIAL_KEYS, ...self::NON_FINANCIAL_FLOATS], true))
             ->values()
             ->all();
 

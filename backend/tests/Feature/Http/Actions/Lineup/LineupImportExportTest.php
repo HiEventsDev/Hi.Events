@@ -183,10 +183,10 @@ class LineupImportExportTest extends TestCase
 
     public function test_import_caps_the_number_of_people_it_can_create(): void
     {
-        $slots = array_map(fn (int $index) => [
+        $slots = array_map(fn (int $index): array => [
             'starts_at' => '2030-06-14 20:00:00',
             'ends_at' => '2030-06-14 21:00:00',
-            'people' => array_map(fn (int $person) => "Person $index-$person", range(1, 50)),
+            'people' => array_map(fn (int $person): string => "Person $index-$person", range(1, 50)),
         ], range(1, 11));
 
         $this->postJson("/events/$this->eventId/lineup/import", ['people' => [], 'slots' => $slots], $this->headers)

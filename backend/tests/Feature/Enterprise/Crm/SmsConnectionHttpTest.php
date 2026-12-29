@@ -54,7 +54,7 @@ class SmsConnectionHttpTest extends TestCase
     {
         $this->provider->shouldReceive('findSender')
             ->once()
-            ->withArgs(static fn (SmsCredentialsDTO $credentials) => $credentials->account_sid === self::ACCOUNT_SID && $credentials->auth_token === self::AUTH_TOKEN && $credentials->messaging_service_sid === self::SERVICE_SID)
+            ->withArgs(static fn (SmsCredentialsDTO $credentials): bool => $credentials->account_sid === self::ACCOUNT_SID && $credentials->auth_token === self::AUTH_TOKEN && $credentials->messaging_service_sid === self::SERVICE_SID)
             ->andReturn(new SmsSenderDTO(sid: self::SERVICE_SID, name: 'Box office'));
         $this->provider->shouldNotReceive('listSenders');
         $configuredUrl = null;
@@ -89,11 +89,11 @@ class SmsConnectionHttpTest extends TestCase
         $publicId = $this->connect();
         $this->provider->shouldReceive('findSender')
             ->once()
-            ->withArgs(static fn (SmsCredentialsDTO $credentials) => $credentials->auth_token === self::AUTH_TOKEN)
+            ->withArgs(static fn (SmsCredentialsDTO $credentials): bool => $credentials->auth_token === self::AUTH_TOKEN)
             ->andReturn(new SmsSenderDTO(sid: self::SERVICE_SID, name: 'Box office'));
         $this->provider->shouldReceive('configureInbound')
             ->once()
-            ->withArgs(static fn (SmsCredentialsDTO $credentials, string $inboundUrl) => str_contains($inboundUrl, $publicId));
+            ->withArgs(static fn (SmsCredentialsDTO $credentials, string $inboundUrl): bool => str_contains($inboundUrl, $publicId));
 
         $this->crm('PUT', 'sms-connection', $this->connectionBody(['auth_token' => null, 'enabled_countries' => ['GB']]), $this->ownerHeaders())
             ->assertOk()
@@ -190,7 +190,7 @@ class SmsConnectionHttpTest extends TestCase
     {
         $this->provider->shouldReceive('listSenders')
             ->once()
-            ->withArgs(static fn (SmsCredentialsDTO $credentials) => $credentials->account_sid === self::ACCOUNT_SID && $credentials->auth_token === self::AUTH_TOKEN)
+            ->withArgs(static fn (SmsCredentialsDTO $credentials): bool => $credentials->account_sid === self::ACCOUNT_SID && $credentials->auth_token === self::AUTH_TOKEN)
             ->andReturn([new SmsSenderDTO(sid: self::SERVICE_SID, name: 'Box office'), new SmsSenderDTO(sid: 'MG00000000000000000000000000000002', name: 'Marketing')]);
 
         $this->crm('POST', 'sms-connection/senders', ['account_sid' => self::ACCOUNT_SID, 'auth_token' => self::AUTH_TOKEN], $this->ownerHeaders())
@@ -206,7 +206,7 @@ class SmsConnectionHttpTest extends TestCase
         $this->connect();
         $this->provider->shouldReceive('send')
             ->once()
-            ->withArgs(static fn (SmsCredentialsDTO $credentials, string $to, string $body, ?string $statusCallbackUrl) => $credentials->auth_token === self::AUTH_TOKEN
+            ->withArgs(static fn (SmsCredentialsDTO $credentials, string $to, string $body, ?string $statusCallbackUrl): bool => $credentials->auth_token === self::AUTH_TOKEN
                 && $credentials->messaging_service_sid === self::SERVICE_SID
                 && $to === '+353851234567'
                 && $statusCallbackUrl === null)

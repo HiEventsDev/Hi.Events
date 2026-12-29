@@ -31,7 +31,7 @@ class HandleEmailDeliveryWebhookPublicAction extends BaseAction
         try {
             $this->handler->handle(new EmailDeliveryWebhookDTO(
                 provider: $deliveryProvider,
-                headers: array_map(static fn (array $values) => (string) ($values[0] ?? ''), $request->headers->all()),
+                headers: array_map(static fn (array $values): string => (string) ($values[0] ?? ''), $request->headers->all()),
                 payload: $request->getContent(),
             ));
         } catch (EmailDeliveryWebhookNotConfiguredException) {

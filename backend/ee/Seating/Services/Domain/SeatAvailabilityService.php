@@ -45,7 +45,7 @@ class SeatAvailabilityService
     public function occupiedSeats(int $occurrenceId): Collection
     {
         return $this->seatClaimRepository->findLiveWithHoldersForOccurrence($occurrenceId)
-            ->map(fn (object $claim) => new OccupiedSeatDTO(
+            ->map(fn (object $claim): OccupiedSeatDTO => new OccupiedSeatDTO(
                 seat_uid: $claim->seat_uid,
                 seat_label: $claim->seat_label,
                 is_zone: (bool) $claim->is_zone,
@@ -73,7 +73,7 @@ class SeatAvailabilityService
     {
         $eventSeatMaps = array_filter(
             $this->eventSeatMapLookup->findSummariesForEvents(array_keys($occurrenceIdsByEventId)),
-            fn (?EventSeatMapDomainObject $eventSeatMap) => $eventSeatMap !== null
+            fn (?EventSeatMapDomainObject $eventSeatMap): bool => $eventSeatMap !== null
                 && $eventSeatMap->getEventSeatMapBandProducts()->isNotEmpty(),
         );
 
@@ -93,7 +93,7 @@ class SeatAvailabilityService
 
             $freeCounts[$eventId] = $eventSeatMap->getEventSeatMapBandProducts()
                 ->toBase()
-                ->groupBy(fn (EventSeatMapBandProductDomainObject $link) => $link->getProductId())
+                ->groupBy(fn (EventSeatMapBandProductDomainObject $link): int => $link->getProductId())
                 ->map(fn ($links) => $links->sum(fn (EventSeatMapBandProductDomainObject $link) => $bandFree[$link->getBandKey()] ?? 0))
                 ->all();
         }
@@ -159,14 +159,14 @@ class SeatAvailabilityService
 
         $computed = $this->eventSeatMapRepository
             ->findWhereIn(EventSeatMapDomainObjectAbstract::ID, $uncachedIds)
-            ->mapWithKeys(fn (EventSeatMapDomainObject $eventSeatMap) => [
+            ->mapWithKeys(fn (EventSeatMapDomainObject $eventSeatMap): array => [
                 $eventSeatMap->getId() => $this->capacitiesOfLayout($eventSeatMap->getLayout()),
             ])
             ->all();
 
         $this->cache->setMultiple(
             array_combine(
-                array_map(fn (int $eventSeatMapId) => $cacheKeys[$eventSeatMapId], array_keys($computed)),
+                array_map(fn (int $eventSeatMapId): string => $cacheKeys[$eventSeatMapId], array_keys($computed)),
                 $computed,
             ),
             self::CAPACITIES_CACHE_TTL_SECONDS,

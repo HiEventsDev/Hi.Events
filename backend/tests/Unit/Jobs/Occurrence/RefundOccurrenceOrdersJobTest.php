@@ -52,7 +52,7 @@ class RefundOccurrenceOrdersJobTest extends TestCase
             return true;
         }))->andReturnSelf();
         $ordersBuilder->shouldReceive('get')->with(['id', 'total_gross', 'total_refunded', 'currency'])->andReturn(
-            collect(array_map(fn ($o) => (object) ['total_refunded' => 0.0, ...$o], $refundableOrders))
+            collect(array_map(fn ($o): \stdClass => (object) ['total_refunded' => 0.0, ...$o], $refundableOrders))
         );
 
         $batchBuilder->shouldReceive('whereIn')->andReturnSelf();
@@ -75,7 +75,7 @@ class RefundOccurrenceOrdersJobTest extends TestCase
         $this->refundHandler
             ->shouldReceive('handle')
             ->once()
-            ->with(Mockery::on(fn (RefundOrderDTO $dto) => $dto->event_id === 1
+            ->with(Mockery::on(fn (RefundOrderDTO $dto): bool => $dto->event_id === 1
                 && $dto->order_id === 100
                 && $dto->amount === 50.00
                 && $dto->notify_buyer === true
@@ -102,7 +102,7 @@ class RefundOccurrenceOrdersJobTest extends TestCase
         $this->refundHandler
             ->shouldReceive('handle')
             ->once()
-            ->with(Mockery::on(fn (RefundOrderDTO $dto) => $dto->order_id === 100
+            ->with(Mockery::on(fn (RefundOrderDTO $dto): bool => $dto->order_id === 100
                 && $dto->amount === 53.15
                 && $dto->cancel_order === true
             ));
@@ -129,7 +129,7 @@ class RefundOccurrenceOrdersJobTest extends TestCase
         $this->auditLogRepository
             ->shouldReceive('create')
             ->once()
-            ->with(Mockery::on(fn (array $attributes) => $attributes['order_id'] === 100
+            ->with(Mockery::on(fn (array $attributes): bool => $attributes['order_id'] === 100
                 && $attributes['event_id'] === 1
                 && $attributes['action'] === OrderAuditAction::AUTOMATIC_REFUND_SKIPPED->value
                 && $attributes['new_values']['cancelled_occurrence_id'] === 10));
@@ -199,7 +199,7 @@ class RefundOccurrenceOrdersJobTest extends TestCase
         $this->auditLogRepository
             ->shouldReceive('create')
             ->once()
-            ->with(Mockery::on(fn (array $attributes) => $attributes['order_id'] === 100
+            ->with(Mockery::on(fn (array $attributes): bool => $attributes['order_id'] === 100
                 && $attributes['event_id'] === 1
                 && $attributes['action'] === OrderAuditAction::AUTOMATIC_REFUND_FAILED->value
                 && $attributes['new_values']['cancelled_occurrence_id'] === 10
@@ -215,7 +215,7 @@ class RefundOccurrenceOrdersJobTest extends TestCase
     {
         Log::shouldReceive('critical')
             ->once()
-            ->with('RefundOccurrenceOrdersJob permanently failed after retries', Mockery::on(fn (array $context) => $context['event_id'] === 1
+            ->with('RefundOccurrenceOrdersJob permanently failed after retries', Mockery::on(fn (array $context): bool => $context['event_id'] === 1
                 && $context['occurrence_id'] === 10
                 && $context['error'] === 'queue exhausted'));
 

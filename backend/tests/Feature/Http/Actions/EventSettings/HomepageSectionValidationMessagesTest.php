@@ -17,13 +17,13 @@ class HomepageSectionValidationMessagesTest extends TestCase
 
     public static function invalidSections(): array
     {
-        $faq = fn (array $faqs) => [['id' => 'faq', 'type' => 'FAQ', 'faqs' => $faqs]];
-        $sponsors = fn (array $sponsors) => [['id' => 'thanks', 'type' => 'SPONSORS', 'sponsors' => $sponsors]];
-        $sponsor = fn (array $overrides) => $sponsors([[...['image_id' => 1, 'name' => 'Acme', 'url' => 'https://acme.test'], ...$overrides]]);
+        $faq = fn (array $faqs): array => [['id' => 'faq', 'type' => 'FAQ', 'faqs' => $faqs]];
+        $sponsors = fn (array $sponsors): array => [['id' => 'thanks', 'type' => 'SPONSORS', 'sponsors' => $sponsors]];
+        $sponsor = fn (array $overrides): array => $sponsors([[...['image_id' => 1, 'name' => 'Acme', 'url' => 'https://acme.test'], ...$overrides]]);
 
         return [
             'too many sections' => [
-                array_map(fn (int $index) => ['id' => "text_$index", 'type' => 'TEXT'], range(1, 42)),
+                array_map(fn (int $index): array => ['id' => "text_$index", 'type' => 'TEXT'], range(1, 42)),
                 'homepage_sections',
                 'You can add up to 41 sections.',
             ],
@@ -83,7 +83,7 @@ class HomepageSectionValidationMessagesTest extends TestCase
                 self::INVALID_SECTION,
             ],
             'too many sponsors' => [
-                $sponsors(array_map(fn (int $id) => ['image_id' => $id], range(1, 61))),
+                $sponsors(array_map(fn (int $id): array => ['image_id' => $id], range(1, 61))),
                 'homepage_sections.0.sponsors',
                 'You can add up to 60 sponsors.',
             ],

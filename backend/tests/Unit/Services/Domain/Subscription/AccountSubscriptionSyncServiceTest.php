@@ -59,7 +59,7 @@ class AccountSubscriptionSyncServiceTest extends TestCase
 
         $this->repository->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => $id === 10
+            ->withArgs(fn (int $id, array $attributes): bool => $id === 10
                 && $attributes['stripe_subscription_id'] === 'sub_1'
                 && $attributes['status'] === AccountSubscriptionStatus::ACTIVE->name
                 && $attributes['current_period_end']->getTimestamp() === 1_800_000_000
@@ -101,7 +101,7 @@ class AccountSubscriptionSyncServiceTest extends TestCase
 
         $this->repository->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => $attributes['stripe_subscription_id'] === 'sub_live')
+            ->withArgs(fn (int $id, array $attributes): bool => $attributes['stripe_subscription_id'] === 'sub_live')
             ->andReturn($this->accountSubscription(subscriptionId: 'sub_live', status: AccountSubscriptionStatus::ACTIVE));
 
         $this->service->refreshForAccount(1);
@@ -118,7 +118,7 @@ class AccountSubscriptionSyncServiceTest extends TestCase
 
         $this->repository->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => $attributes['stripe_subscription_id'] === 'sub_unpaid'
+            ->withArgs(fn (int $id, array $attributes): bool => $attributes['stripe_subscription_id'] === 'sub_unpaid'
                 && $attributes['status'] === AccountSubscriptionStatus::UNPAID->name)
             ->andReturn($this->accountSubscription(subscriptionId: 'sub_unpaid', status: AccountSubscriptionStatus::UNPAID));
 
@@ -133,7 +133,7 @@ class AccountSubscriptionSyncServiceTest extends TestCase
 
         $this->repository->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => $attributes['status'] === AccountSubscriptionStatus::CANCELED->name)
+            ->withArgs(fn (int $id, array $attributes): bool => $attributes['status'] === AccountSubscriptionStatus::CANCELED->name)
             ->andReturn($this->accountSubscription(subscriptionId: 'sub_1', status: AccountSubscriptionStatus::CANCELED));
 
         $this->assertFalse($this->service->refreshForAccount(1)->grantsAccess());

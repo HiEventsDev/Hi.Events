@@ -39,7 +39,7 @@ class CopyStripeConnectAccountHandler
             );
         }
 
-        return $this->databaseManager->transaction(fn () => $this->copy($command));
+        return $this->databaseManager->transaction(fn (): CreateStripeConnectAccountResponse => $this->copy($command));
     }
 
     /**
@@ -78,7 +78,7 @@ class CopyStripeConnectAccountHandler
         }
 
         $existing = $target->getOrganizerStripePlatforms()
-            ?->first(fn (OrganizerStripePlatformDomainObject $row) => $row->getStripeAccountId() === $sourcePlatform->getStripeAccountId());
+            ?->first(fn (OrganizerStripePlatformDomainObject $row): bool => $row->getStripeAccountId() === $sourcePlatform->getStripeAccountId());
 
         if ($existing !== null) {
             $this->organizerStripePlatformRepository->updateWhere(

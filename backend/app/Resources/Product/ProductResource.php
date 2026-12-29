@@ -30,7 +30,7 @@ class ProductResource extends JsonResource
             'description' => $this->getDescription(),
             $this->mergeWhen(
                 condition: $this->getType() !== ProductPriceType::TIERED->name,
-                value: fn () => [
+                value: fn (): array => [
                     'price' => $this->getPrice(),
                 ]
             ),
@@ -52,7 +52,7 @@ class ProductResource extends JsonResource
             'is_before_sale_start_date' => $this->isBeforeSaleStartDate(),
             'is_after_sale_end_date' => $this->isAfterSaleEndDate(),
             'is_available' => $this->isAvailable(),
-            $this->mergeWhen((bool) $this->getProductPrices(), fn () => [
+            $this->mergeWhen((bool) $this->getProductPrices(), fn (): array => [
                 'is_sold_out' => $this->isSoldOut(),
             ]),
             'taxes_and_fees' => $this->when(
@@ -76,7 +76,7 @@ class ProductResource extends JsonResource
             ),
             'addons' => $this->when(
                 $this->getAddons() !== null,
-                fn () => $this->getAddons()->map(fn (ProductDomainObject $addon) => [
+                fn () => $this->getAddons()->map(fn (ProductDomainObject $addon): array => [
                     'id' => $addon->getId(),
                     'title' => $addon->getTitle(),
                 ]),

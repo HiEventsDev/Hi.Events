@@ -80,7 +80,7 @@ class EmailLineupHighlightsService
         $slots = $this->formatSlots($event->getId(), $selection->slots, $timezone);
         $names = $showLineup
             ? $selection->entries
-                ->map(fn (EventLineupEntryDomainObject $entry) => $entry->getProfile()->getName())
+                ->map(fn (EventLineupEntryDomainObject $entry): string => $entry->getProfile()->getName())
                 ->values()
                 ->all()
             : [];
@@ -111,7 +111,7 @@ class EmailLineupHighlightsService
                     new OrderAndDirection(EventLineupEntryDomainObjectAbstract::ID),
                 ],
             )
-            ->filter(fn (EventLineupEntryDomainObject $entry) => $entry->getProfile() !== null)
+            ->filter(fn (EventLineupEntryDomainObject $entry): bool => $entry->getProfile() !== null)
             ->values();
     }
 
@@ -152,7 +152,7 @@ class EmailLineupHighlightsService
         $scheduledAnywhere = $this->performerIds($allItems);
 
         return $entries
-            ->filter(fn (EventLineupEntryDomainObject $entry) => in_array($entry->getId(), $scheduledOnDate, true)
+            ->filter(fn (EventLineupEntryDomainObject $entry): bool => in_array($entry->getId(), $scheduledOnDate, true)
                 || ! in_array($entry->getId(), $scheduledAnywhere, true))
             ->values();
     }
@@ -168,16 +168,16 @@ class EmailLineupHighlightsService
 
         $spacesById = $this->spaceRepository
             ->findWhere([EventSpaceDomainObjectAbstract::EVENT_ID => $eventId])
-            ->keyBy(fn (EventSpaceDomainObject $space) => $space->getId());
+            ->keyBy(fn (EventSpaceDomainObject $space): int => $space->getId());
 
         return $slotRows
-            ->map(fn (array $row) => [
+            ->map(fn (array $row): array => [
                 'time' => DateHelper::formatLocalized(
                     CarbonImmutable::parse($row['item']->getStartsAt(), 'UTC')->setTimezone($timezone),
                     'ddd D MMM · LT',
                 ),
                 'title' => $row['item']->getTitle() ?? $row['people']
-                    ->map(fn (EventLineupEntryDomainObject $entry) => $entry->getProfile()->getName())
+                    ->map(fn (EventLineupEntryDomainObject $entry): string => $entry->getProfile()->getName())
                     ->implode(', '),
                 'stage' => $spacesById->get($row['item']->getEventSpaceId() ?? '')?->getName(),
             ])
@@ -189,7 +189,7 @@ class EmailLineupHighlightsService
     {
         return $items
             ->flatMap(fn (EventScheduleItemDomainObject $item) => ($item->getPerformers() ?? collect())
-                ->map(fn (EventScheduleItemPerformerDomainObject $performer) => $performer->getEventLineupEntryId()))
+                ->map(fn (EventScheduleItemPerformerDomainObject $performer): int => $performer->getEventLineupEntryId()))
             ->unique()
             ->values()
             ->all();

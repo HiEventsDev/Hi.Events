@@ -28,7 +28,7 @@ class ListSmsSendersAction extends BaseSmsConnectionAction
         }
 
         return $this->jsonResponse([
-            'data' => array_map(static fn (SmsSenderDTO $sender) => ['sid' => $sender->sid, 'name' => $sender->name], $senders),
+            'data' => array_map(static fn (SmsSenderDTO $sender): array => ['sid' => $sender->sid, 'name' => $sender->name], $senders),
         ]);
     }
 }

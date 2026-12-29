@@ -138,11 +138,11 @@ class CreateEventServiceTest extends TestCase
             }));
 
         $this->checkInListRepository->shouldReceive('create')->once()
-            ->with(Mockery::on(fn ($arg) => ($arg['is_system_default'] ?? false) === true
+            ->with(Mockery::on(fn ($arg): bool => ($arg['is_system_default'] ?? false) === true
                 && ($arg['event_id'] ?? null) === $eventData->getId()));
 
         $this->boxOfficeRepository->shouldReceive('create')->once()
-            ->with(Mockery::on(fn ($arg) => ($arg['is_system_default'] ?? false) === true
+            ->with(Mockery::on(fn ($arg): bool => ($arg['is_system_default'] ?? false) === true
                 && ($arg['event_id'] ?? null) === $eventData->getId()
                 && str_starts_with($arg['short_id'] ?? '', 'bo_')));
 
@@ -279,7 +279,7 @@ class CreateEventServiceTest extends TestCase
 
         $this->eventSettingsRepository->shouldReceive('create')
             ->once()
-            ->with(Mockery::on(fn ($arg) => $arg['attendee_details_collection_method'] === AttendeeDetailsCollectionMethod::PER_ORDER->value));
+            ->with(Mockery::on(fn ($arg): bool => $arg['attendee_details_collection_method'] === AttendeeDetailsCollectionMethod::PER_ORDER->value));
 
         $this->eventStatisticsRepository->shouldReceive('create');
         $this->checkInListRepository->shouldReceive('create');

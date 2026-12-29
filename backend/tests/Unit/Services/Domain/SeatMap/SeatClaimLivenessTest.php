@@ -17,8 +17,8 @@ class SeatClaimLivenessTest extends TestCase
         ];
 
         $this->assertEqualsCanonicalizing(
-            array_map(fn (OrderStatus $status) => $status->name, OrderStatus::cases()),
-            array_map(fn (OrderStatus $status) => $status->name, $classified),
+            array_map(fn (OrderStatus $status): string => $status->name, OrderStatus::cases()),
+            array_map(fn (OrderStatus $status): string => $status->name, $classified),
             'A new OrderStatus must be classified in SeatClaimLiveness so seat claims know whether it holds a seat',
         );
     }

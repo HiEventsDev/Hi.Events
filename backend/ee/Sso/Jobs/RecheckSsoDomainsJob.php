@@ -21,6 +21,6 @@ class RecheckSsoDomainsJob implements ShouldQueue
     {
         $domainRepository
             ->findWhere([['verified_at', 'not null', null]])
-            ->each(fn (AccountSsoDomainDomainObject $domain) => $domainService->recheck($domain));
+            ->each(fn (AccountSsoDomainDomainObject $domain): AccountSsoDomainDomainObject => $domainService->recheck($domain));
     }
 }

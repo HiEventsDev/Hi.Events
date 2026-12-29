@@ -36,10 +36,10 @@ class LifecycleEmailTemplateService
     public function findAll(): Collection
     {
         $saved = $this->templateRepository->all()
-            ->keyBy(fn (LifecycleEmailTemplateDomainObject $template) => $template->getNudgeType());
+            ->keyBy(fn (LifecycleEmailTemplateDomainObject $template): string => $template->getNudgeType());
 
         return collect(LifecycleNudgeType::cases())
-            ->map(fn (LifecycleNudgeType $type) => $this->toDTO($type, $saved->get($type->name)));
+            ->map(fn (LifecycleNudgeType $type): LifecycleEmailTemplateDTO => $this->toDTO($type, $saved->get($type->name)));
     }
 
     public function find(LifecycleNudgeType $nudgeType): LifecycleEmailTemplateDTO

@@ -73,7 +73,7 @@ class QuestionAndPromoCodeToolsTest extends McpToolTestCase
         $this->api->shouldReceive('get')->andReturn($this->ok($this->question(['condition_question_id' => 3])));
         $this->api->shouldReceive('send')
             ->once()
-            ->withArgs(fn (string $method, string $action, array $parameters, array $body) => array_key_exists('condition_question_id', $body) && $body['condition_question_id'] === null)
+            ->withArgs(fn (string $method, string $action, array $parameters, array $body): bool => array_key_exists('condition_question_id', $body) && $body['condition_question_id'] === null)
             ->andReturn($this->ok($this->question()));
 
         $this->structured((new UpdateQuestionTool($this->api))->handle(new Request(['event_id' => 12, 'question_id' => 7, 'condition_question_id' => null])));
@@ -84,7 +84,7 @@ class QuestionAndPromoCodeToolsTest extends McpToolTestCase
         $this->api->shouldReceive('get')->andReturn($this->ok($this->question(['condition_question_id' => 3, 'condition_values' => ['Yes']])));
         $this->api->shouldReceive('send')
             ->once()
-            ->withArgs(fn (string $method, string $action, array $parameters, array $body) => $body['condition_question_id'] === 3
+            ->withArgs(fn (string $method, string $action, array $parameters, array $body): bool => $body['condition_question_id'] === 3
                 && $body['condition_values'] === ['Vegan', 'Vegetarian']
                 && ! array_key_exists('disqualifying_options', $body))
             ->andReturn($this->ok($this->question()));
@@ -97,7 +97,7 @@ class QuestionAndPromoCodeToolsTest extends McpToolTestCase
         $this->api->shouldReceive('get')->andReturn($this->ok($this->question(['disqualifying_options' => ['Under 18'], 'disqualification_message' => 'Adults only.'])));
         $this->api->shouldReceive('send')
             ->once()
-            ->withArgs(fn (string $method, string $action, array $parameters, array $body) => $body['disqualifying_options'] === ['Under 18']
+            ->withArgs(fn (string $method, string $action, array $parameters, array $body): bool => $body['disqualifying_options'] === ['Under 18']
                 && $body['disqualification_message'] === 'You must be 18 or over.'
                 && ! array_key_exists('condition_question_id', $body))
             ->andReturn($this->ok($this->question()));

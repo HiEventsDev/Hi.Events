@@ -50,7 +50,7 @@ class GetMessageRecipientsHandlerTest extends TestCase
         $this->outgoingMessageRepository
             ->shouldReceive('loadRelation')
             ->once()
-            ->with(m::on(fn (Relationship $relationship) => $relationship->getName() === 'email_delivery'))
+            ->with(m::on(fn (Relationship $relationship): bool => $relationship->getName() === 'email_delivery'))
             ->andReturnSelf();
         $this->outgoingMessageRepository
             ->shouldReceive('paginateWhere')
@@ -80,7 +80,7 @@ class GetMessageRecipientsHandlerTest extends TestCase
         $this->outgoingMessageRepository
             ->shouldReceive('loadRelation')
             ->once()
-            ->with(m::on(fn (Relationship $relationship) => $relationship->getName() === 'email_delivery'))
+            ->with(m::on(fn (Relationship $relationship): bool => $relationship->getName() === 'email_delivery'))
             ->andReturnSelf();
         $this->outgoingMessageRepository
             ->shouldReceive('paginateWhere')

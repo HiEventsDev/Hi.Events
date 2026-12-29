@@ -15,7 +15,7 @@ class CampaignStarterTemplates
      */
     public function all(): array
     {
-        return array_map(fn (string $key) => $this->find($key), self::KEYS);
+        return array_map(fn (string $key): ?CampaignStarterDTO => $this->find($key), self::KEYS);
     }
 
     public function find(string $key): ?CampaignStarterDTO
@@ -88,6 +88,6 @@ class CampaignStarterTemplates
      */
     private function paragraphs(array $lines): string
     {
-        return implode('', array_map(static fn (string $line) => '<p>'.e($line).'</p>', $lines));
+        return implode('', array_map(static fn (string $line): string => '<p>'.e($line).'</p>', $lines));
     }
 }

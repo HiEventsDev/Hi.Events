@@ -123,7 +123,7 @@ class ProductPriceUpdateServiceTest extends TestCase
             ->with([1], ProductType::TICKET)
             ->andReturn([1 => 8]);
         $this->productPriceRepository->shouldReceive('updateWhere')->once()->with(
-            Mockery::on(fn (array $attributes) => $attributes['quantity_applies_to'] === 'OCCURRENCE'
+            Mockery::on(fn (array $attributes): bool => $attributes['quantity_applies_to'] === 'OCCURRENCE'
                 && $attributes['initial_quantity_available'] === 10),
             ['id' => 1, 'product_id' => 1],
         );
@@ -200,7 +200,7 @@ class ProductPriceUpdateServiceTest extends TestCase
         [$product, $event] = $this->createProductAndEvent($existingPrices);
 
         $this->productPriceRepository->shouldReceive('updateWhere')->once()->with(
-            Mockery::on(fn (array $attributes) => $attributes['quantity_applies_to'] === 'EVENT'),
+            Mockery::on(fn (array $attributes): bool => $attributes['quantity_applies_to'] === 'EVENT'),
             ['id' => 1, 'product_id' => 1],
         );
 
@@ -218,7 +218,7 @@ class ProductPriceUpdateServiceTest extends TestCase
         [$product, $event] = $this->createProductAndEvent($existingPrices);
 
         $this->productPriceRepository->shouldReceive('updateWhere')->once()->with(
-            Mockery::on(fn (array $attributes) => $attributes['quantity_applies_to'] === 'EVENT'),
+            Mockery::on(fn (array $attributes): bool => $attributes['quantity_applies_to'] === 'EVENT'),
             ['id' => 1, 'product_id' => 1],
         );
 
@@ -236,7 +236,7 @@ class ProductPriceUpdateServiceTest extends TestCase
         [$product, $event] = $this->createProductAndEvent($existingPrices, isRecurring: true);
 
         $this->productPriceRepository->shouldReceive('updateWhere')->once()->with(
-            Mockery::on(fn (array $attributes) => $attributes['quantity_applies_to'] === 'OCCURRENCE'),
+            Mockery::on(fn (array $attributes): bool => $attributes['quantity_applies_to'] === 'OCCURRENCE'),
             ['id' => 1, 'product_id' => 1],
         );
 

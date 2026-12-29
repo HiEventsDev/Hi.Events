@@ -42,7 +42,7 @@ class GetBoxOfficeBestAvailableSeatsPublicAction extends BaseAction
             $seatUids = $this->handler->handle(new BoxOfficeBestAvailableSeatsDTO(
                 event_id: $boxOffice->getEventId(),
                 event_occurrence_id: $session->event_occurrence_id,
-                items: array_map(fn (array $item) => new BoxOfficeSeatRequestItemDTO(
+                items: array_map(fn (array $item): BoxOfficeSeatRequestItemDTO => new BoxOfficeSeatRequestItemDTO(
                     product_id: (int) $item['product_id'],
                     quantity: (int) $item['quantity'],
                 ), $request->validated('items')),

@@ -132,7 +132,7 @@ class TicketResaleListingRepository extends BaseRepository implements TicketResa
 
         return $this->runQuery(fn () => $this->handleResults(
             $this->effective()->whereIn('attendee_id', $attendeeIds)->get()
-        )->keyBy(fn (TicketResaleListingDomainObject $listing) => $listing->getAttendeeId()));
+        )->keyBy(fn (TicketResaleListingDomainObject $listing): int => $listing->getAttendeeId()));
     }
 
     public function countAvailableByPrice(array $eventIds, ?int $eventOccurrenceId = null): array
@@ -141,7 +141,7 @@ class TicketResaleListingRepository extends BaseRepository implements TicketResa
             return [];
         }
 
-        return $this->runQuery(fn () => $this->countByPrice(
+        return $this->runQuery(fn (): array => $this->countByPrice(
             $this->available()->whereRaw(self::CURRENT_PRICE_COVERS_MINIMUM),
             $eventIds,
             $eventOccurrenceId,
@@ -154,7 +154,7 @@ class TicketResaleListingRepository extends BaseRepository implements TicketResa
             return [];
         }
 
-        return $this->runQuery(fn () => $this->countByPrice($this->liveClaimed($this->listed()), $eventIds, $eventOccurrenceId));
+        return $this->runQuery(fn (): array => $this->countByPrice($this->liveClaimed($this->listed()), $eventIds, $eventOccurrenceId));
     }
 
     public function countLiveClaimsForOccurrence(int $eventOccurrenceId): int
@@ -171,7 +171,7 @@ class TicketResaleListingRepository extends BaseRepository implements TicketResa
             ->where('ticket_resale_listings.event_id', $eventId)
             ->distinct()
             ->pluck('ticket_resale_listings.event_occurrence_id')
-            ->map(fn ($occurrenceId) => (int) $occurrenceId)
+            ->map(fn ($occurrenceId): int => (int) $occurrenceId)
             ->all());
     }
 
@@ -252,7 +252,7 @@ class TicketResaleListingRepository extends BaseRepository implements TicketResa
 
     public function closeIfListed(int $listingId, string $closedReason): bool
     {
-        return $this->runQuery(fn () => $this->listed()->whereKey($listingId)->update([
+        return $this->runQuery(fn (): bool => $this->listed()->whereKey($listingId)->update([
             'status' => TicketResaleListingStatus::CLOSED->name,
             'closed_reason' => $closedReason,
         ]) === 1);
@@ -365,7 +365,7 @@ class TicketResaleListingRepository extends BaseRepository implements TicketResa
             ->groupBy('ticket_resale_listings.product_price_id')
             ->selectRaw('ticket_resale_listings.product_price_id, COUNT(*) AS quantity')
             ->pluck('quantity', 'product_price_id')
-            ->map(fn ($quantity) => (int) $quantity)
+            ->map(fn ($quantity): int => (int) $quantity)
             ->all();
     }
 }

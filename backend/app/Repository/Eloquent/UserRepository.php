@@ -58,7 +58,7 @@ class UserRepository extends BaseRepository implements UserRepositoryInterface
             $this->model->whereHas('accounts', function ($query) use ($accountId) {
                 $query->where('account_id', $accountId)->whereNull('account_users.deleted_at');
             })->get()
-        ))->sortByDesc(fn (UserDomainObject $user) => $user->getUpdatedAt());
+        ))->sortByDesc(fn (UserDomainObject $user): ?string => $user->getUpdatedAt());
     }
 
     public function findByEmailIgnoringCase(string $email): Collection

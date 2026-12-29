@@ -82,7 +82,7 @@ class EventPageViewIncrementServiceTest extends TestCase
         // The expectation has changed to checking if the job is pushed to the queue
         $this->queueManager->shouldReceive('push')
             ->once()
-            ->withArgs(fn ($job) => $job instanceof UpdateEventPageViewsJob);
+            ->withArgs(fn ($job): bool => $job instanceof UpdateEventPageViewsJob);
 
         $this->service->increment($eventId, $userIp);
     }

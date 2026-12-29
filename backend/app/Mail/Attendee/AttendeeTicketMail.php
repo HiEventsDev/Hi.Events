@@ -95,7 +95,7 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
                 'order' => $this->order,
                 'lineup' => $this->lineup,
                 'tickets' => $this->tickets()
-                    ->map(fn (AttendeeDomainObject $attendee) => $this->ticketViewData($attendee))
+                    ->map(fn (AttendeeDomainObject $attendee): array => $this->ticketViewData($attendee))
                     ->all(),
             ]
         );
@@ -203,8 +203,8 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
     public function attachments(): array
     {
         $calendarEvents = $this->tickets()
-            ->groupBy(fn (AttendeeDomainObject $attendee) => $this->occurrenceFor($attendee)?->getId() ?? 0)
-            ->map(fn (Collection $attendees) => $this->calendarEventFor($attendees->first()))
+            ->groupBy(fn (AttendeeDomainObject $attendee): int => $this->occurrenceFor($attendee)?->getId() ?? 0)
+            ->map(fn (Collection $attendees): ?Event => $this->calendarEventFor($attendees->first()))
             ->filter()
             ->values()
             ->all();
@@ -218,7 +218,7 @@ class AttendeeTicketMail extends BaseMail implements ContainsEventContent
             ->get();
 
         return [
-            Attachment::fromData(static fn () => $calendar, __('event').'.ics')
+            Attachment::fromData(static fn (): string => $calendar, __('event').'.ics')
                 ->withMime('text/calendar'),
         ];
     }

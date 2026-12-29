@@ -156,7 +156,7 @@ class CampaignUnsubscribeTest extends TestCase
 
         $this->assertEqualsCanonicalizing(
             [$this->recipientId, $otherRecipientId],
-            DB::table('crm_consent_events')->where('source_type', 'UNSUBSCRIBE_LINK')->pluck('source_id')->map(static fn ($id) => (int) $id)->all(),
+            DB::table('crm_consent_events')->where('source_type', 'UNSUBSCRIBE_LINK')->pluck('source_id')->map(static fn ($id): int => (int) $id)->all(),
         );
     }
 
