@@ -27,7 +27,7 @@ use Stripe\PaymentIntent;
 
 readonly class StripeRefundExpiredOrderService
 {
-    private const REASON_ORDER_NOT_COMPLETABLE = 'order_not_completable';
+    private const string REASON_ORDER_NOT_COMPLETABLE = 'order_not_completable';
 
     public function __construct(
         private StripePaymentIntentRefundService $refundService,

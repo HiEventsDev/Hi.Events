@@ -12,7 +12,7 @@ use Psr\Log\LoggerInterface;
 
 class GetEventPublicAction extends BasePublicEventAction
 {
-    private const MAX_FILTER_IDS = 100;
+    private const int MAX_FILTER_IDS = 100;
 
     public function __construct(
         private readonly GetPublicEventHandler $getPublicEventHandler,

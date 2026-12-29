@@ -18,7 +18,7 @@ use Illuminate\Support\Collection;
 
 class StripeOnboardingIncompleteNudge implements LifecycleNudgeInterface
 {
-    private const MIN_AGE_HOURS = 24;
+    private const int MIN_AGE_HOURS = 24;
 
     public function __construct(
         private readonly AccountLifecycleNudgeRepositoryInterface $nudgeRepository,

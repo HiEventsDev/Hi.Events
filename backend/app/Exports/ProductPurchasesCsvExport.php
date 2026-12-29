@@ -12,7 +12,7 @@ use HiEvents\Services\Infrastructure\Export\SpreadsheetFormulaEscaper;
 
 class ProductPurchasesCsvExport
 {
-    private const UTF8_BOM = "\xEF\xBB\xBF";
+    private const string UTF8_BOM = "\xEF\xBB\xBF";
 
     public function __construct(
         private readonly SpreadsheetFormulaEscaper $formulaEscaper,

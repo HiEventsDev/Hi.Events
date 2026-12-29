@@ -10,11 +10,11 @@ use Tests\TestCase;
 
 class ResaleRefundCalculatorTest extends TestCase
 {
-    private const AMPLE_BALANCE = 1_000_000;
+    private const int AMPLE_BALANCE = 1_000_000;
 
-    private const PROPERTY_SEED = 20261125;
+    private const int PROPERTY_SEED = 20261125;
 
-    private const PROPERTY_ITERATIONS = 500;
+    private const int PROPERTY_ITERATIONS = 500;
 
     public function test_the_seller_gets_back_what_they_paid_minus_the_replacement_sales_costs(): void
     {

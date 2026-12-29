@@ -31,17 +31,17 @@ use Tests\TestCase;
 
 class EditAttendeeHandlerTest extends TestCase
 {
-    private const EVENT_ID = 10;
+    private const int EVENT_ID = 10;
 
-    private const ATTENDEE_ID = 7;
+    private const int ATTENDEE_ID = 7;
 
-    private const OCCURRENCE_ID = 50;
+    private const int OCCURRENCE_ID = 50;
 
-    private const PRODUCT_ID = 30;
+    private const int PRODUCT_ID = 30;
 
-    private const OLD_PRICE_ID = 41;
+    private const int OLD_PRICE_ID = 41;
 
-    private const NEW_PRICE_ID = 42;
+    private const int NEW_PRICE_ID = 42;
 
     private AttendeeRepositoryInterface|MockInterface $attendeeRepository;
 

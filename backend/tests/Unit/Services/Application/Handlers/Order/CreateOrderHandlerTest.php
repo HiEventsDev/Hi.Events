@@ -44,7 +44,7 @@ use Tests\TestCase;
 
 class CreateOrderHandlerTest extends TestCase
 {
-    private const ORGANIZER_ID = 7;
+    private const int ORGANIZER_ID = 7;
 
     private EventRepositoryInterface|MockInterface $eventRepository;
 

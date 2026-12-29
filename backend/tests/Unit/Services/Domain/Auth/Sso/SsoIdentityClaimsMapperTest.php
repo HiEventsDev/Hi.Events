@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 class SsoIdentityClaimsMapperTest extends TestCase
 {
-    private const TENANT = '11111111-2222-3333-4444-555555555555';
+    private const string TENANT = '11111111-2222-3333-4444-555555555555';
 
     #[DataProvider('emailTrust')]
     public function test_decides_whether_an_email_can_be_trusted(SsoProviderType $type, bool $trustEmail, array $claims, bool $trusted): void

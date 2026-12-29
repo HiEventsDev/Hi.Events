@@ -14,7 +14,7 @@ use Psr\Log\LoggerInterface;
 
 class TwoFactorAuthenticationService
 {
-    private const SECRET_LENGTH = 32;
+    private const int SECRET_LENGTH = 32;
 
     public function __construct(
         private readonly Google2FA $google2fa,

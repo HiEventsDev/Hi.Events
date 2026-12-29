@@ -15,7 +15,7 @@ use Stripe\Subscription;
 
 class AccountSubscriptionSyncService
 {
-    private const SUBSCRIPTION_LIST_LIMIT = 10;
+    private const int SUBSCRIPTION_LIST_LIMIT = 10;
 
     public function __construct(
         private readonly AccountSubscriptionRepositoryInterface $accountSubscriptionRepository,

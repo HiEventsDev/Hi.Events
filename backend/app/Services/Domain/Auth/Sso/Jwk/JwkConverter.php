@@ -7,16 +7,16 @@ use HiEvents\Exceptions\SsoException;
 
 class JwkConverter
 {
-    private const RSA_ENCRYPTION_OID = '1.2.840.113549.1.1.1';
+    private const string RSA_ENCRYPTION_OID = '1.2.840.113549.1.1.1';
 
-    private const EC_PUBLIC_KEY_OID = '1.2.840.10045.2.1';
+    private const string EC_PUBLIC_KEY_OID = '1.2.840.10045.2.1';
 
-    private const CURVE_OIDS = [
+    private const array CURVE_OIDS = [
         'P-256' => '1.2.840.10045.3.1.7',
         'P-384' => '1.3.132.0.34',
     ];
 
-    private const CURVE_COORDINATE_LENGTHS = [
+    private const array CURVE_COORDINATE_LENGTHS = [
         'P-256' => 32,
         'P-384' => 48,
     ];

@@ -12,7 +12,7 @@ use HiEvents\Services\Domain\Auth\Sso\DTO\SsoProviderConfig;
 
 class OidcClient
 {
-    private const SCOPES = 'openid email profile';
+    private const string SCOPES = 'openid email profile';
 
     public function __construct(
         private readonly OidcDiscoveryClient $discoveryClient,

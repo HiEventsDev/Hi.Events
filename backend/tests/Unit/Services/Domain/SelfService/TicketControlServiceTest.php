@@ -9,9 +9,9 @@ use Tests\TestCase;
 
 class TicketControlServiceTest extends TestCase
 {
-    private const BUYER = 'buyer@example.test';
+    private const string BUYER = 'buyer@example.test';
 
-    private const GUEST = 'guest@example.test';
+    private const string GUEST = 'guest@example.test';
 
     public function test_the_person_named_on_a_ticket_controls_it(): void
     {

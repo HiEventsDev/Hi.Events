@@ -22,9 +22,9 @@ use Tests\TestCase;
 
 class BoxOfficeOperatorAuthorizerTest extends TestCase
 {
-    private const EVENT_ID = 88;
+    private const int EVENT_ID = 88;
 
-    private const ACCOUNT_ID = 3;
+    private const int ACCOUNT_ID = 3;
 
     private EventRepositoryInterface|MockInterface $eventRepository;
 

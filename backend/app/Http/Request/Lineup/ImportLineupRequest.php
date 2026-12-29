@@ -13,9 +13,9 @@ use Illuminate\Validation\Validator;
 
 class ImportLineupRequest extends BaseRequest
 {
-    private const DATETIME_FORMAT = 'Y-m-d H:i:s';
+    private const string DATETIME_FORMAT = 'Y-m-d H:i:s';
 
-    private const MAX_PEOPLE = 500;
+    private const int MAX_PEOPLE = 500;
 
     public function rules(): array
     {

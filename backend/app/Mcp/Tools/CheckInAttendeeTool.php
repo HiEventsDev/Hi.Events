@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 #[IsDestructive]
 class CheckInAttendeeTool extends WriteApiTool
 {
-    private const CHECK_IN_LISTS_PER_PAGE = 100;
+    private const int CHECK_IN_LISTS_PER_PAGE = 100;
 
     public function schema(JsonSchema $schema): array
     {

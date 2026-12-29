@@ -15,9 +15,9 @@ class ApiRouteDispatcher
 {
     public const INNER_REQUEST_ATTRIBUTE = 'mcp.inner_request';
 
-    private const JSON = 'application/json';
+    private const string JSON = 'application/json';
 
-    private const MULTIPART = 'multipart/form-data';
+    private const string MULTIPART = 'multipart/form-data';
 
     public function __construct(
         private readonly Application $app,

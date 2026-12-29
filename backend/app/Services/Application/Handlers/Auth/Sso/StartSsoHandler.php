@@ -21,7 +21,7 @@ use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 
 class StartSsoHandler
 {
-    private const RETURN_PATH_PATTERN = '#^/(?![/\\\\])[^\s\\\\]{0,500}$#';
+    private const string RETURN_PATH_PATTERN = '#^/(?![/\\\\])[^\s\\\\]{0,500}$#';
 
     public function __construct(
         private readonly SsoProviderRegistry $providerRegistry,

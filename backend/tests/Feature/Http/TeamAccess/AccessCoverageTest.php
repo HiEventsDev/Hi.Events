@@ -96,9 +96,9 @@ use Tests\TestCase;
 
 class AccessCoverageTest extends TestCase
 {
-    private const ENTITY_CHECKS = '/isActionAuthorized\(|isOrganizerReadAuthorized\(|isAccountReadAuthorized\(|authorizeCrm(?:Change)?\(|authorizeSmsChange\(|authorizeSeatMapAccess\(|authorizeSeatMapSetup\(|authorizeEventSeatMapAccess\(/';
+    private const string ENTITY_CHECKS = '/isActionAuthorized\(|isOrganizerReadAuthorized\(|isAccountReadAuthorized\(|authorizeCrm(?:Change)?\(|authorizeSmsChange\(|authorizeSeatMapAccess\(|authorizeSeatMapSetup\(|authorizeEventSeatMapAccess\(/';
 
-    private const SELF_SERVICE_OR_STATIC = [
+    private const array SELF_SERVICE_OR_STATIC = [
         GetMeAction::class,
         UpdateMeAction::class,
         GetTwoFactorStatusAction::class,
@@ -136,14 +136,14 @@ class AccessCoverageTest extends TestCase
         GetApiReferenceAction::class,
     ];
 
-    private const SCOPE_FILTERED_OR_CHECKED_INLINE = [
+    private const array SCOPE_FILTERED_OR_CHECKED_INLINE = [
         GetEventsAction::class,
         GetOrganizersAction::class,
         CreateEventAction::class,
         CreateOrganizerAction::class,
     ];
 
-    private const ACCOUNT_LEVEL_WITH_PERMISSION = [
+    private const array ACCOUNT_LEVEL_WITH_PERMISSION = [
         UpdateAccountAction::class => Permission::MANAGE_ACCOUNT,
         RequestAccountDeletionAction::class => Permission::MANAGE_ACCOUNT,
         CancelAccountDeletionAction::class => Permission::MANAGE_ACCOUNT,
@@ -157,7 +157,7 @@ class AccessCoverageTest extends TestCase
         DeleteInvitationAction::class => Permission::MANAGE_TEAM,
     ];
 
-    private const ALLOWED_FOR_READ_ONLY_USERS = [
+    private const array ALLOWED_FOR_READ_ONLY_USERS = [
         BeginTwoFactorSetupAction::class,
         CreateApiKeyAction::class,
         DeleteApiKeyAction::class,
@@ -194,7 +194,7 @@ class AccessCoverageTest extends TestCase
         UpdateMeAction::class,
     ];
 
-    private const FINANCIAL_ACTIONS = [
+    private const array FINANCIAL_ACTIONS = [
         GetReportAction::class => Permission::VIEW_FINANCIALS,
         ExportOrdersAction::class => Permission::VIEW_FINANCIALS,
         ExportProductPurchasesAction::class => Permission::VIEW_FINANCIALS,

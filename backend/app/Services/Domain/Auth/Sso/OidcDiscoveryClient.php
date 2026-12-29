@@ -17,11 +17,11 @@ class OidcDiscoveryClient
 {
     public const MICROSOFT_ISSUER_TEMPLATE = 'https://login.microsoftonline.com/{tenantid}/v2.0';
 
-    private const CACHE_SECONDS = 86400;
+    private const int CACHE_SECONDS = 86400;
 
-    private const JWKS_REFRESH_COOLDOWN_SECONDS = 60;
+    private const int JWKS_REFRESH_COOLDOWN_SECONDS = 60;
 
-    private const MAX_RESPONSE_BYTES = 1048576;
+    private const int MAX_RESPONSE_BYTES = 1048576;
 
     public function __construct(
         private readonly HttpClient $http,

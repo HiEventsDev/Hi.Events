@@ -20,7 +20,7 @@ use Tests\TestCase;
 
 class AccountUserAccessServiceTest extends TestCase
 {
-    private const ACCOUNT_ID = 10;
+    private const int ACCOUNT_ID = 10;
 
     private AuthUserService&MockInterface $authUserService;
 

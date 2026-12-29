@@ -4,7 +4,7 @@ namespace HiEvents\Helper;
 
 class EmailHelper
 {
-    private const PLUS_ALIASING_PROVIDERS = [
+    private const array PLUS_ALIASING_PROVIDERS = [
         'gmail.com',
         'googlemail.com',
         'outlook.com',

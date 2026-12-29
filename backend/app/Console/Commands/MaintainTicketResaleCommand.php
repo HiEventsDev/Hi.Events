@@ -12,13 +12,13 @@ use Illuminate\Console\Command;
 
 class MaintainTicketResaleCommand extends Command
 {
-    private const BATCH_SIZE = 500;
+    private const int BATCH_SIZE = 500;
 
-    private const REFUND_REDISPATCH_AFTER_MINUTES = 75;
+    private const int REFUND_REDISPATCH_AFTER_MINUTES = 75;
 
-    private const REFUND_RECONCILE_AFTER_MINUTES = 60;
+    private const int REFUND_RECONCILE_AFTER_MINUTES = 60;
 
-    private const VERIFICATION_RETENTION_DAYS = 1;
+    private const int VERIFICATION_RETENTION_DAYS = 1;
 
     protected $signature = 'ticket-resale:maintain';
 

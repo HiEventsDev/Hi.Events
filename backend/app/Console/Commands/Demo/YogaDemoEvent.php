@@ -33,7 +33,7 @@ class YogaDemoEvent
 {
     public const KEY = 'yoga';
 
-    private const WEEKEND_BASE_PRICE = 32.00;
+    private const float WEEKEND_BASE_PRICE = 32.00;
 
     public function __construct(
         private readonly DemoSeedContext $ctx,

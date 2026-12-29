@@ -10,7 +10,7 @@ class OAuthEndpoints
 {
     public const MCP_PATH = 'mcp';
 
-    private const FORWARDED_PREFIX_HEADER = 'X-Forwarded-Prefix';
+    private const string FORWARDED_PREFIX_HEADER = 'X-Forwarded-Prefix';
 
     public function __construct(
         private readonly UrlGenerator $urlGenerator,

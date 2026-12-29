@@ -9,7 +9,7 @@ use Symfony\Component\Mime\Message;
 
 class EmailProviderMessageIdResolver
 {
-    private const SES_MESSAGE_ID_HEADER = 'X-Message-ID';
+    private const string SES_MESSAGE_ID_HEADER = 'X-Message-ID';
 
     public function resolve(SentMessage $sentMessage): string
     {

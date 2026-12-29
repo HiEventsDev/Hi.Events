@@ -6,7 +6,7 @@ use HiEvents\DomainObjects\Enums\WidgetType;
 
 class WidgetEmbedCode
 {
-    private const HOST_KEYS = [
+    private const array HOST_KEYS = [
         WidgetType::TICKETS->value => ['autoresize'],
         WidgetType::BUTTON->value => ['button_text', 'secondary_color', 'secondary_text_color', 'radius'],
         WidgetType::LINEUP->value => ['autoresize'],

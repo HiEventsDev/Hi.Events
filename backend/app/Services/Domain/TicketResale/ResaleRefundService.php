@@ -38,7 +38,7 @@ use Throwable;
 
 class ResaleRefundService
 {
-    private const ATTEMPTS_BEFORE_FETCHING_FEES = 3;
+    private const int ATTEMPTS_BEFORE_FETCHING_FEES = 3;
 
     public function __construct(
         private readonly TicketResaleListingRepositoryInterface $listingRepository,

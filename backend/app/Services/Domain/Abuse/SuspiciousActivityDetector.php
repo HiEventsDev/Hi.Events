@@ -17,33 +17,33 @@ class SuspiciousActivityDetector
 
     public const SUSPICIOUS_TITLE_PATTERN = '([0-9]{3}[ ).-]{0,2}[0-9]{3}[ .-]?[0-9]{4}|crypto|bitcoin|usdt|geek ?squad|helpline|antivirus|coinbase|binance|https?:|www\.)';
 
-    private const SIGNUP_WINDOW_MINUTES = 15;
+    private const int SIGNUP_WINDOW_MINUTES = 15;
 
-    private const SIGNUP_MINIMUM_SPIKE = 20;
+    private const int SIGNUP_MINIMUM_SPIKE = 20;
 
-    private const SIGNUP_BASELINE_MULTIPLIER = 5;
+    private const int SIGNUP_BASELINE_MULTIPLIER = 5;
 
-    private const NAME_WINDOW_MINUTES = 15;
+    private const int NAME_WINDOW_MINUTES = 15;
 
-    private const ACTIVITY_WINDOW_MINUTES = 60;
+    private const int ACTIVITY_WINDOW_MINUTES = 60;
 
-    private const INVITE_THRESHOLD = 15;
+    private const int INVITE_THRESHOLD = 15;
 
-    private const UNPUBLISHED_EVENT_ATTENDEE_THRESHOLD = 20;
+    private const int UNPUBLISHED_EVENT_ATTENDEE_THRESHOLD = 20;
 
-    private const FAILED_PAYMENT_THRESHOLD = 10;
+    private const int FAILED_PAYMENT_THRESHOLD = 10;
 
-    private const WAITLIST_THRESHOLD = 50;
+    private const int WAITLIST_THRESHOLD = 50;
 
-    private const EMAIL_MINIMUM_VOLUME = 50;
+    private const int EMAIL_MINIMUM_VOLUME = 50;
 
-    private const EMAIL_BOUNCE_RATE_THRESHOLD = 0.1;
+    private const float EMAIL_BOUNCE_RATE_THRESHOLD = 0.1;
 
-    private const EMAIL_COMPLAINT_THRESHOLD = 3;
+    private const int EMAIL_COMPLAINT_THRESHOLD = 3;
 
-    private const EMAIL_VOLUME_THRESHOLD = 100;
+    private const int EMAIL_VOLUME_THRESHOLD = 100;
 
-    private const VOLUME_SENSITIVE_EMAIL_CATEGORIES = [
+    private const array VOLUME_SENSITIVE_EMAIL_CATEGORIES = [
         'confirm_email_address',
         'email_confirmation_code',
         'confirm_email_change',
@@ -55,7 +55,7 @@ class SuspiciousActivityDetector
         'unpublished_event_update',
     ];
 
-    private const LIST_LIMIT = 10;
+    private const int LIST_LIMIT = 10;
 
     public function __construct(
         private readonly SuspiciousActivityRepositoryInterface $repository,

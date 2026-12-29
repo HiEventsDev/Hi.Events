@@ -11,7 +11,7 @@ class PersonNameRule implements ValidationRule
 
     public const LINKABLE_DOMAIN_PATTERN = '/\.(com|net|org|info|biz|io|co|ly|me|app|xyz|site|online|link|shop|top|click|live|store|ru|cn|tk)\b/iu';
 
-    private const DISALLOWED_PATTERNS = [
+    private const array DISALLOWED_PATTERNS = [
         '/[<>@{}]/u',
         '/https?:|www\./iu',
         self::LINKABLE_DOMAIN_PATTERN,

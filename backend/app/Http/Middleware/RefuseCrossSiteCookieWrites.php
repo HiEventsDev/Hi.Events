@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 
 class RefuseCrossSiteCookieWrites
 {
-    private const AUTH_COOKIE = 'token';
+    private const string AUTH_COOKIE = 'token';
 
     public function __construct(
         private readonly AuthUserService $authUserService,

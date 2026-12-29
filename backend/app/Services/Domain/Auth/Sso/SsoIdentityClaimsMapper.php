@@ -12,9 +12,9 @@ class SsoIdentityClaimsMapper
 {
     public const MICROSOFT_CONSUMER_TENANT_ID = '9188040d-6c67-4c5b-b112-36a304b66dad';
 
-    private const MAX_NAME_LENGTH = 50;
+    private const int MAX_NAME_LENGTH = 50;
 
-    private const MAX_GROUPS = 50;
+    private const int MAX_GROUPS = 50;
 
     /**
      * @throws SsoException

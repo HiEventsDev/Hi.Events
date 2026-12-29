@@ -9,11 +9,11 @@ use Illuminate\Config\Repository;
 
 class AttributionSourceClassifier
 {
-    private const PAID_MEDIUMS = ['cpc', 'ppc', 'paid', 'paidsocial', 'paid_social', 'paid-social', 'display', 'retargeting'];
+    private const array PAID_MEDIUMS = ['cpc', 'ppc', 'paid', 'paidsocial', 'paid_social', 'paid-social', 'display', 'retargeting'];
 
-    private const PAID_CLICK_IDS = ['gclid', 'gbraid', 'wbraid'];
+    private const array PAID_CLICK_IDS = ['gclid', 'gbraid', 'wbraid'];
 
-    private const SEARCH_ENGINE_HOST_PATTERN = '/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|baidu|yandex)(\.(com|co|org|net))?\.[a-z]{2,4}$/';
+    private const string SEARCH_ENGINE_HOST_PATTERN = '/(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|baidu|yandex)(\.(com|co|org|net))?\.[a-z]{2,4}$/';
 
     public function __construct(
         private readonly Repository $config,

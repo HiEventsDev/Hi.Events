@@ -15,7 +15,7 @@ use HiEvents\Repository\Interfaces\EventRepositoryInterface;
 
 class UnpublishedEventMailPolicy
 {
-    private const WITHHELD_STATUSES = [
+    private const array WITHHELD_STATUSES = [
         EventStatus::DRAFT,
         EventStatus::PENDING_MANUAL_REVIEW,
     ];

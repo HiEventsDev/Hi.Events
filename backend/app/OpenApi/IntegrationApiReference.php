@@ -13,13 +13,13 @@ class IntegrationApiReference
 {
     public const SESSION_ONLY_EXTENSION = 'hievents-session-only';
 
-    private const RELATIVE_PATH = 'resources/api-reference/openapi.json';
+    private const string RELATIVE_PATH = 'resources/api-reference/openapi.json';
 
-    private const HTTP_METHODS = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
+    private const array HTTP_METHODS = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
 
-    private const EXCLUDED_PATH_PREFIXES = ['/auth/', '/public/webhooks/', '/public/box-offices/'];
+    private const array EXCLUDED_PATH_PREFIXES = ['/auth/', '/public/webhooks/', '/public/box-offices/'];
 
-    private const SCHEMA_REF_PATTERN = '~"#/components/schemas/([^"]+)"~';
+    private const string SCHEMA_REF_PATTERN = '~"#/components/schemas/([^"]+)"~';
 
     public function __construct(
         private readonly Application $app,

@@ -11,7 +11,7 @@ use Tests\TestCase;
 
 class TicketResaleMailTest extends TestCase
 {
-    private const ORDER_URL = 'https://example.test/order/abc123';
+    private const string ORDER_URL = 'https://example.test/order/abc123';
 
     public function test_each_notice_names_the_event_and_ticket_under_its_own_subject(): void
     {

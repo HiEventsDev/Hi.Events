@@ -20,7 +20,7 @@ use Mockery;
 
 class VenueDateAndSettingsToolsTest extends McpToolTestCase
 {
-    private const RULE = ['frequency' => 'weekly', 'days_of_week' => ['tuesday'], 'range' => ['type' => 'count', 'count' => 4]];
+    private const array RULE = ['frequency' => 'weekly', 'days_of_week' => ['tuesday'], 'range' => ['type' => 'count', 'count' => 4]];
 
     public function test_set_event_venue_needs_exactly_one_choice(): void
     {

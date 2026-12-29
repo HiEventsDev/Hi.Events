@@ -34,7 +34,7 @@ use Tests\TestCase;
 
 class BoxOfficeOrderCompletionServiceTest extends TestCase
 {
-    private const ORDER_ID = 41;
+    private const int ORDER_ID = 41;
 
     private MockInterface|OrderRepositoryInterface $orderRepository;
 

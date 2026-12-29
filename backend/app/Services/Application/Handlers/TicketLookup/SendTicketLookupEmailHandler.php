@@ -19,7 +19,7 @@ use Throwable;
 
 class SendTicketLookupEmailHandler
 {
-    private const TOKEN_EXPIRY_HOURS = 24;
+    private const int TOKEN_EXPIRY_HOURS = 24;
 
     public function __construct(
         private readonly OrderRepositoryInterface $orderRepository,

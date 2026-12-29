@@ -15,7 +15,7 @@ use Illuminate\Support\Str;
 
 class ErrorResponsesExtension extends OperationExtension
 {
-    private const TOO_MANY_REQUESTS = 'Too many requests. Retry once the rate limit window resets.';
+    private const string TOO_MANY_REQUESTS = 'Too many requests. Retry once the rate limit window resets.';
 
     public function handle(Operation $operation, RouteInfo $routeInfo): void
     {

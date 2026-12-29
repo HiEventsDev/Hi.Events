@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 
 class EventOccurrenceGeneratorService
 {
-    private const INSERT_CHUNK_SIZE = 500;
+    private const int INSERT_CHUNK_SIZE = 500;
 
     public function __construct(
         private readonly RecurrenceRuleParserService $ruleParser,

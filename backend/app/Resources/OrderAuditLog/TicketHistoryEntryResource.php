@@ -11,7 +11,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 class TicketHistoryEntryResource extends JsonResource
 {
-    private const VISIBLE_VALUES = [
+    private const array VISIBLE_VALUES = [
         'first_name',
         'last_name',
         'email',

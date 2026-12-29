@@ -16,7 +16,7 @@ class TicketPayload
         ProductPriceType::TIERED->name,
     ];
 
-    private const TIER_FIELDS = [
+    private const array TIER_FIELDS = [
         'label' => 'label',
         'price' => 'price',
         'quantity_available' => 'initial_quantity_available',
@@ -25,7 +25,7 @@ class TicketPayload
         'is_hidden' => 'is_hidden',
     ];
 
-    private const COPIED_PRODUCT_FIELDS = [
+    private const array COPIED_PRODUCT_FIELDS = [
         'title',
         'type',
         'product_type',

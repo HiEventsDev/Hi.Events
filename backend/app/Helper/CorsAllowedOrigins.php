@@ -4,7 +4,7 @@ namespace HiEvents\Helper;
 
 final class CorsAllowedOrigins
 {
-    public const WILDCARD = '*';
+    public const string WILDCARD = '*';
 
     /**
      * @return string[]

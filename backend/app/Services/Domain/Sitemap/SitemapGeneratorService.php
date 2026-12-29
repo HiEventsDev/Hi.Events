@@ -13,25 +13,25 @@ use XMLWriter;
 
 class SitemapGeneratorService
 {
-    private const SITEMAP_NAMESPACE = 'http://www.sitemaps.org/schemas/sitemap/0.9';
+    private const string SITEMAP_NAMESPACE = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 
-    private const XML_VERSION = '1.0';
+    private const string XML_VERSION = '1.0';
 
-    private const XML_ENCODING = 'UTF-8';
+    private const string XML_ENCODING = 'UTF-8';
 
-    private const INDENT_STRING = '  ';
+    private const string INDENT_STRING = '  ';
 
-    private const DEFAULT_EVENT_SLUG = 'event';
+    private const string DEFAULT_EVENT_SLUG = 'event';
 
-    private const DEFAULT_ORGANIZER_SLUG = 'organizer';
+    private const string DEFAULT_ORGANIZER_SLUG = 'organizer';
 
-    private const EVENT_URL_PATTERN = '/event/%d/%s';
+    private const string EVENT_URL_PATTERN = '/event/%d/%s';
 
-    private const ORGANIZER_URL_PATTERN = '/events/%d/%s';
+    private const string ORGANIZER_URL_PATTERN = '/events/%d/%s';
 
-    private const SITEMAP_EVENTS_URL_PATTERN = '/sitemap-events-%d.xml';
+    private const string SITEMAP_EVENTS_URL_PATTERN = '/sitemap-events-%d.xml';
 
-    private const SITEMAP_ORGANIZERS_URL_PATTERN = '/sitemap-organizers-%d.xml';
+    private const string SITEMAP_ORGANIZERS_URL_PATTERN = '/sitemap-organizers-%d.xml';
 
     public function generateSitemapIndex(
         int $totalEventPages,

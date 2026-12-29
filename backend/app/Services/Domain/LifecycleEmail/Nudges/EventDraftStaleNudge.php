@@ -17,7 +17,7 @@ use Illuminate\Support\Collection;
 
 class EventDraftStaleNudge implements LifecycleNudgeInterface
 {
-    private const MIN_AGE_DAYS = 3;
+    private const int MIN_AGE_DAYS = 3;
 
     public function __construct(
         private readonly AccountLifecycleNudgeRepositoryInterface $nudgeRepository,

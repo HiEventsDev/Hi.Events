@@ -4,11 +4,11 @@ namespace HiEvents\Services\Domain\Account;
 
 class AttributionDataSanitizer
 {
-    private const MAX_UTM_RAW_PARAMS = 20;
+    private const int MAX_UTM_RAW_PARAMS = 20;
 
-    private const MAX_UTM_RAW_LENGTH = 255;
+    private const int MAX_UTM_RAW_LENGTH = 255;
 
-    private const FIELDS = [
+    private const array FIELDS = [
         'utm_source',
         'utm_medium',
         'utm_campaign',

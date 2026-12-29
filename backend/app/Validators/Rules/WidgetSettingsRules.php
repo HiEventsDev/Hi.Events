@@ -17,11 +17,11 @@ class WidgetSettingsRules
 
     public const MAX_IDS = 100;
 
-    private const HEX_COLOR = 'regex:/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i';
+    private const string HEX_COLOR = 'regex:/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i';
 
-    private const SINGLE_LINE = 'not_regex:/[\x00-\x1F\x7F]/';
+    private const string SINGLE_LINE = 'not_regex:/[\x00-\x1F\x7F]/';
 
-    private const SHARED_KEYS = [
+    private const array SHARED_KEYS = [
         'background_color',
         'primary_color',
         'primary_text_color',
@@ -43,9 +43,9 @@ class WidgetSettingsRules
         'promo_code',
     ];
 
-    private const SINGLE_EVENT_KEYS = ['products', 'categories', 'occurrence_id'];
+    private const array SINGLE_EVENT_KEYS = ['products', 'categories', 'occurrence_id'];
 
-    private const EVENT_LISTING_KEYS = ['layout', 'limit', 'event_category', 'show_past', 'open_in'];
+    private const array EVENT_LISTING_KEYS = ['layout', 'limit', 'event_category', 'show_past', 'open_in'];
 
     public static function rules(?WidgetType $type): array
     {
