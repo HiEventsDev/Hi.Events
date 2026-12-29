@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('account_attributions', function (Blueprint $table) {
+        Schema::create('account_attributions', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained('accounts')->cascadeOnDelete();
             $table->string('utm_source', 255)->nullable();

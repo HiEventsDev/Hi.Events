@@ -8,14 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('questions', function (Blueprint $table) {
+        Schema::table('questions', function (Blueprint $table): void {
             $table->boolean('applies_to_all_tickets')->default(false);
         });
     }
 
     public function down(): void
     {
-        Schema::table('questions', function (Blueprint $table) {
+        Schema::table('questions', function (Blueprint $table): void {
             $table->dropColumn('applies_to_all_tickets');
         });
     }

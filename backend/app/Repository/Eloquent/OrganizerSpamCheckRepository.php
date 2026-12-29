@@ -32,7 +32,7 @@ class OrganizerSpamCheckRepository extends BaseRepository implements OrganizerSp
     {
         $this->model = $this->model
             ->where(OrganizerSpamCheckDomainObjectAbstract::STATUS, EventSpamCheckStatus::FLAGGED->name)
-            ->whereHas('organizer', function ($query) {
+            ->whereHas('organizer', function ($query): void {
                 $query
                     ->where('status', OrganizerStatus::DRAFT->name)
                     ->whereHas('account', fn ($accountQuery) => $accountQuery->whereNull('suspended_at'));

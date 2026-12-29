@@ -24,7 +24,7 @@ class InvoiceRepository extends BaseRepository implements InvoiceRepositoryInter
     public function findLatestInvoiceForEvent(int $eventId): ?InvoiceDomainObject
     {
         $invoice = $this->model
-            ->whereHas('order', function ($query) use ($eventId) {
+            ->whereHas('order', function ($query) use ($eventId): void {
                 $query->where('event_id', $eventId);
             })
             ->orderBy('id', 'desc')

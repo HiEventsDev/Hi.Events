@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('product_categories', static function (Blueprint $table) {
+        Schema::create('product_categories', static function (Blueprint $table): void {
             $table->id();
             $table->string('name');
             $table->string('no_products_message')->nullable();
@@ -28,7 +28,7 @@ return new class extends Migration
             $table->index('order');
         });
 
-        Schema::table('products', static function (Blueprint $table) {
+        Schema::table('products', static function (Blueprint $table): void {
             $table->unsignedBigInteger('product_category_id')->nullable();
             $table->foreign('product_category_id')->references('id')->on('product_categories')->onDelete('set null');
         });
@@ -55,7 +55,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('products', static function (Blueprint $table) {
+        Schema::table('products', static function (Blueprint $table): void {
             $table->dropForeign(['product_category_id']);
             $table->dropColumn('product_category_id');
         });

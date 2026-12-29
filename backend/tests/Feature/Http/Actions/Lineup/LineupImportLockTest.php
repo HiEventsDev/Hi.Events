@@ -22,7 +22,7 @@ class LineupImportLockTest extends TestCase
         $headers = $this->headersFor($owner, $accountId);
 
         $queries = [];
-        DB::listen(function (QueryExecuted $query) use (&$queries) {
+        DB::listen(function (QueryExecuted $query) use (&$queries): void {
             $queries[] = $query->sql;
         });
 

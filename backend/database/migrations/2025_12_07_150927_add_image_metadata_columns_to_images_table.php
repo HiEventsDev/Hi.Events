@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('images', function (Blueprint $table) {
+        Schema::table('images', function (Blueprint $table): void {
             $table->unsignedInteger('width')->nullable()->after('mime_type');
             $table->unsignedInteger('height')->nullable()->after('width');
             $table->string('avg_colour', 7)->nullable()->after('height');
@@ -24,7 +24,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('images', function (Blueprint $table) {
+        Schema::table('images', function (Blueprint $table): void {
             $table->dropColumn(['width', 'height', 'avg_colour', 'lqip_base64']);
         });
     }

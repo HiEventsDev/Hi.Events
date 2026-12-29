@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('organizer_spam_checks', function (Blueprint $table) {
+        Schema::create('organizer_spam_checks', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('organizer_id')->constrained('organizers');
             $table->string('status');

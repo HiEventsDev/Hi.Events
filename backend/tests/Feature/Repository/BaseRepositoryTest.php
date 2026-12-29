@@ -33,13 +33,13 @@ class BaseRepositoryTest extends TestCase
     {
         parent::setUp();
 
-        Schema::create('br_test_widget_categories', function (Blueprint $table) {
+        Schema::create('br_test_widget_categories', function (Blueprint $table): void {
             $table->id();
             $table->string('name');
             $table->timestamps();
         });
 
-        Schema::create('br_test_widgets', function (Blueprint $table) {
+        Schema::create('br_test_widgets', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('category_id')->nullable();
             $table->string('name');
@@ -639,7 +639,7 @@ class BaseRepositoryTest extends TestCase
 
     public function test_hydration_silently_skips_columns_with_no_setter(): void
     {
-        Schema::table('br_test_widgets', function (Blueprint $table) {
+        Schema::table('br_test_widgets', function (Blueprint $table): void {
             $table->string('mystery_field')->nullable();
         });
 

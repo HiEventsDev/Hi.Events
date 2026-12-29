@@ -57,7 +57,7 @@ class SsoVerifyDomainCommand extends Command
         }
 
         try {
-            $databaseManager->transaction(function () use ($domainService, $domain, $holder) {
+            $databaseManager->transaction(function () use ($domainService, $domain, $holder): void {
                 if ($holder !== null) {
                     $domainService->releaseVerificationElsewhere($domain);
                 }

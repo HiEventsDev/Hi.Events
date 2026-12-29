@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('promo_codes', static function (Blueprint $table) {
+        Schema::table('promo_codes', static function (Blueprint $table): void {
             $table->string('discount_applies_to')
                 ->default(PromoCodeDiscountAppliesToEnum::EACH_PRODUCT->name);
         });
@@ -17,7 +17,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('promo_codes', static function (Blueprint $table) {
+        Schema::table('promo_codes', static function (Blueprint $table): void {
             $table->dropColumn('discount_applies_to');
         });
     }

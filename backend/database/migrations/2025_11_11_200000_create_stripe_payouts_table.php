@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('stripe_payouts', static function (Blueprint $table) {
+        Schema::create('stripe_payouts', static function (Blueprint $table): void {
             $table->id();
             $table->string('payout_id')->unique();
             $table->string('stripe_platform')->nullable();

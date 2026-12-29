@@ -49,19 +49,19 @@ class AnnouncementRepository extends BaseRepository implements AnnouncementRepos
         return $this->runQuery(function () use ($userId, $accountId) {
             $announcements = $this->model
                 ->where('status', AnnouncementStatus::PUBLISHED->name)
-                ->where(function ($query) use ($userId, $accountId) {
+                ->where(function ($query) use ($userId, $accountId): void {
                     $query
                         ->where('target_type', AnnouncementTargetType::ALL->name)
-                        ->orWhere(function ($query) use ($accountId) {
+                        ->orWhere(function ($query) use ($accountId): void {
                             $query->where('target_type', AnnouncementTargetType::ACCOUNTS->name)
                                 ->whereJsonContains('target_account_ids', $accountId);
                         })
-                        ->orWhere(function ($query) use ($userId) {
+                        ->orWhere(function ($query) use ($userId): void {
                             $query->where('target_type', AnnouncementTargetType::USERS->name)
                                 ->whereJsonContains('target_user_ids', $userId);
                         });
                 })
-                ->whereDoesntHave('announcementUsers', function ($query) use ($userId) {
+                ->whereDoesntHave('announcementUsers', function ($query) use ($userId): void {
                     $query->where('user_id', $userId)->whereNotNull('dismissed_at');
                 })
                 ->orderByDesc('id')

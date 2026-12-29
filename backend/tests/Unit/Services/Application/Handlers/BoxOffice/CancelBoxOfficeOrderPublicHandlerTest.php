@@ -83,7 +83,7 @@ class CancelBoxOfficeOrderPublicHandlerTest extends TestCase
     public function test_a_sale_voided_while_this_request_waited_is_not_voided_again(): void
     {
         $status = OrderStatus::COMPLETED->name;
-        $this->lock->shouldReceive('lockEvent')->once()->with(7)->andReturnUsing(function () use (&$status) {
+        $this->lock->shouldReceive('lockEvent')->once()->with(7)->andReturnUsing(function () use (&$status): void {
             $status = OrderStatus::CANCELLED->name;
         });
         $this->lookup->shouldReceive('findOrFail')->andReturnUsing(function () use (&$status) {

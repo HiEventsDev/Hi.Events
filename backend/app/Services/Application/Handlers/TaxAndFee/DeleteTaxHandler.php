@@ -25,7 +25,7 @@ readonly class DeleteTaxHandler
      */
     public function handle(DeleteTaxDTO $taxData): void
     {
-        $this->databaseManager->transaction(function () use ($taxData) {
+        $this->databaseManager->transaction(function () use ($taxData): void {
             $tax = $this->taxRepository->findFirstWhere([
                 TaxAndFeesDomainObjectAbstract::ID => $taxData->taxId,
                 TaxAndFeesDomainObjectAbstract::ACCOUNT_ID => $taxData->accountId,

@@ -480,7 +480,7 @@ class OrderCreateRequestValidationService
             ->productQuantities
             ->keyBy('price_id');
 
-        $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($quantitiesByPriceId) {
+        $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($quantitiesByPriceId): void {
             /** @var AvailableProductQuantitiesDTO|null $quantities */
             $quantities = $quantitiesByPriceId->get($price->getId());
             $price->setQuantityReserved($quantities?->quantity_reserved ?? 0);

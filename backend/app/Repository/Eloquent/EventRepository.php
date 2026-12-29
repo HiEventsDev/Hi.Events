@@ -42,7 +42,7 @@ class EventRepository extends BaseRepository implements EventRepositoryInterface
 
     public function findEventsForOrganizer(int $organizerId, int $accountId, QueryParamsDTO $params): LengthAwarePaginator
     {
-        $where[] = static function (Builder $builder) use ($accountId, $organizerId) {
+        $where[] = static function (Builder $builder) use ($accountId, $organizerId): void {
             $builder
                 ->whereIn(EventDomainObjectAbstract::STATUS, [
                     EventStatus::LIVE->name,
@@ -63,7 +63,7 @@ class EventRepository extends BaseRepository implements EventRepositoryInterface
         ?array $restrictToEventIds = null,
     ): LengthAwarePaginator {
         if ($restrictToOrganizerIds !== null || $restrictToEventIds !== null) {
-            $where[] = static function (Builder $builder) use ($restrictToOrganizerIds, $restrictToEventIds) {
+            $where[] = static function (Builder $builder) use ($restrictToOrganizerIds, $restrictToEventIds): void {
                 $builder
                     ->whereIn(EventDomainObjectAbstract::ORGANIZER_ID, $restrictToOrganizerIds ?? [])
                     ->orWhereIn(EventDomainObjectAbstract::ID, $restrictToEventIds ?? []);
@@ -71,7 +71,7 @@ class EventRepository extends BaseRepository implements EventRepositoryInterface
         }
 
         if (! empty($params->query)) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(EventDomainObjectAbstract::TITLE, 'ilike', '%'.$params->query.'%');
             };
@@ -85,18 +85,18 @@ class EventRepository extends BaseRepository implements EventRepositoryInterface
         }
 
         if ($upcomingEventsFilter) {
-            $where[] = static function (Builder $builder) {
+            $where[] = static function (Builder $builder): void {
                 $builder
                     ->where(EventDomainObjectAbstract::STATUS, '!=', EventStatus::ARCHIVED->getName())
-                    ->where(function (Builder $eventQuery) {
+                    ->where(function (Builder $eventQuery): void {
                         $eventQuery
-                            ->whereNotExists(function ($query) {
+                            ->whereNotExists(function ($query): void {
                                 $query->select(DB::raw(1))
                                     ->from('event_occurrences')
                                     ->whereColumn('event_occurrences.event_id', 'events.id')
                                     ->whereNull('event_occurrences.deleted_at');
                             })
-                            ->orWhereExists(function ($query) {
+                            ->orWhereExists(function ($query): void {
                                 $query->select(DB::raw(1))
                                     ->from('event_occurrences')
                                     ->whereColumn('event_occurrences.event_id', 'events.id')
@@ -108,16 +108,16 @@ class EventRepository extends BaseRepository implements EventRepositoryInterface
         }
 
         if ($endedEventsFilter) {
-            $where[] = static function (Builder $builder) {
+            $where[] = static function (Builder $builder): void {
                 $builder
                     ->where(EventDomainObjectAbstract::STATUS, '!=', EventStatus::ARCHIVED->getName())
-                    ->whereExists(function ($query) {
+                    ->whereExists(function ($query): void {
                         $query->select(DB::raw(1))
                             ->from('event_occurrences')
                             ->whereColumn('event_occurrences.event_id', 'events.id')
                             ->whereNull('event_occurrences.deleted_at');
                     })
-                    ->whereNotExists(function ($query) {
+                    ->whereNotExists(function ($query): void {
                         $query->select(DB::raw(1))
                             ->from('event_occurrences')
                             ->whereColumn('event_occurrences.event_id', 'events.id')
@@ -173,9 +173,9 @@ class EventRepository extends BaseRepository implements EventRepositoryInterface
             ->withCount('attendees');
 
         if ($search) {
-            $this->model = $this->model->where(function ($q) use ($search) {
+            $this->model = $this->model->where(function ($q) use ($search): void {
                 $q->where(EventDomainObjectAbstract::TITLE, 'ilike', '%'.$search.'%')
-                    ->orWhereHas('organizer', function ($orgQuery) use ($search) {
+                    ->orWhereHas('organizer', function ($orgQuery) use ($search): void {
                         $orgQuery->where('name', 'ilike', '%'.$search.'%');
                     });
             });
@@ -240,7 +240,7 @@ class EventRepository extends BaseRepository implements EventRepositoryInterface
             ->where('events.'.EventDomainObjectAbstract::STATUS, EventStatus::LIVE->name)
             ->where('event_settings.'.EventSettingDomainObjectAbstract::ALLOW_SEARCH_ENGINE_INDEXING, true)
             ->whereNull('events.'.EventDomainObjectAbstract::DELETED_AT)
-            ->whereExists(function ($query) {
+            ->whereExists(function ($query): void {
                 $query->select(DB::raw(1))
                     ->from('event_occurrences')
                     ->whereColumn('event_occurrences.event_id', 'events.id')
@@ -258,14 +258,14 @@ class EventRepository extends BaseRepository implements EventRepositoryInterface
         return $this->runQuery(function () use ($accountId) {
             $events = $this->model
                 ->where('events.'.EventDomainObjectAbstract::ACCOUNT_ID, $accountId)
-                ->whereExists(function ($query) {
+                ->whereExists(function ($query): void {
                     $query->select(DB::raw(1))
                         ->from('event_occurrences')
                         ->whereColumn('event_occurrences.event_id', 'events.id')
                         ->whereNull('event_occurrences.deleted_at')
                         ->whereRaw('COALESCE(event_occurrences.end_date, event_occurrences.start_date) >= ?', [now()]);
                 })
-                ->whereExists(function ($query) {
+                ->whereExists(function ($query): void {
                     $query->select(DB::raw(1))
                         ->from('orders')
                         ->whereColumn('orders.event_id', 'events.id')

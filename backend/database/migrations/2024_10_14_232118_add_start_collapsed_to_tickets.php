@@ -11,7 +11,7 @@ return new class extends Migration
         $table = Schema::hasTable('tickets') ? 'tickets' : 'products';
 
         if (! Schema::hasColumn($table, 'start_collapsed')) {
-            Schema::table($table, static function (Blueprint $table) {
+            Schema::table($table, static function (Blueprint $table): void {
                 $table->boolean('start_collapsed')->default(false);
             });
         }
@@ -21,7 +21,7 @@ return new class extends Migration
     {
         $table = Schema::hasTable('tickets') ? 'tickets' : 'products';
 
-        Schema::table($table, static function (Blueprint $table) {
+        Schema::table($table, static function (Blueprint $table): void {
             $table->dropColumn('start_collapsed');
         });
     }

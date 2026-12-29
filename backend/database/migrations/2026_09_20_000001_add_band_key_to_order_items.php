@@ -11,14 +11,14 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::table('order_items', function (Blueprint $table) {
+        Schema::table('order_items', function (Blueprint $table): void {
             $table->string('band_key', 24)->nullable();
         });
     }
 
     public function down(): void
     {
-        Schema::table('order_items', function (Blueprint $table) {
+        Schema::table('order_items', function (Blueprint $table): void {
             $table->dropColumn('band_key');
         });
     }

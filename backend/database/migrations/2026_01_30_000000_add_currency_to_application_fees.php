@@ -10,7 +10,7 @@ return new class extends Migration
         DB::table('account_configuration')
             ->whereNotNull('application_fees')
             ->get()
-            ->each(function ($row) {
+            ->each(function ($row): void {
                 $fees = json_decode($row->application_fees, true);
                 if ($fees && ! isset($fees['currency'])) {
                     $fees['currency'] = 'USD';
@@ -26,7 +26,7 @@ return new class extends Migration
         DB::table('account_configuration')
             ->whereNotNull('application_fees')
             ->get()
-            ->each(function ($row) {
+            ->each(function ($row): void {
                 $fees = json_decode($row->application_fees, true);
                 if ($fees && isset($fees['currency'])) {
                     unset($fees['currency']);

@@ -10,7 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         if (! Schema::hasColumn('event_statistics', 'attendees_registered')) {
-            Schema::table('event_statistics', static function (Blueprint $table) {
+            Schema::table('event_statistics', static function (Blueprint $table): void {
                 $table->unsignedInteger('attendees_registered')->default(0);
             });
 
@@ -18,7 +18,7 @@ return new class extends Migration
         }
 
         if (! Schema::hasColumn('event_daily_statistics', 'attendees_registered')) {
-            Schema::table('event_daily_statistics', static function (Blueprint $table) {
+            Schema::table('event_daily_statistics', static function (Blueprint $table): void {
                 $table->unsignedInteger('attendees_registered')->default(0);
             });
 
@@ -29,13 +29,13 @@ return new class extends Migration
     public function down(): void
     {
         if (Schema::hasColumn('event_statistics', 'attendees_registered')) {
-            Schema::table('event_statistics', static function (Blueprint $table) {
+            Schema::table('event_statistics', static function (Blueprint $table): void {
                 $table->dropColumn('attendees_registered');
             });
         }
 
         if (Schema::hasColumn('event_daily_statistics', 'attendees_registered')) {
-            Schema::table('event_daily_statistics', static function (Blueprint $table) {
+            Schema::table('event_daily_statistics', static function (Blueprint $table): void {
                 $table->dropColumn('attendees_registered');
             });
         }

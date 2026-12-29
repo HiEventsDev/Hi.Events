@@ -440,7 +440,7 @@ class PaymentIntentSucceededHandlerTest extends TestCase
         $order = $this->expiredOrderAwaitingPayment()->setReservedUntil(now()->addMinutes(5)->toDateTimeString());
         $this->givenStripePaymentFor($order);
         $this->occurrenceRepository->shouldReceive('findWhereIn')->andReturn(collect());
-        $this->seatedOrderCompletionGuard->shouldReceive('assertSeatsHeld')->once()->andReturnUsing(function () {
+        $this->seatedOrderCompletionGuard->shouldReceive('assertSeatsHeld')->once()->andReturnUsing(function (): void {
             $this->refundLog->steps[] = 'seat check';
 
             throw new ResourceConflictException('gone');
@@ -524,7 +524,7 @@ class PaymentIntentSucceededHandlerTest extends TestCase
         $this->orderApplicationFeeService->shouldReceive('createOrderApplicationFee')->once();
 
         $dispatched = [];
-        $this->domainEventDispatcher->shouldReceive('dispatch')->times(3)->andReturnUsing(function ($event) use (&$dispatched) {
+        $this->domainEventDispatcher->shouldReceive('dispatch')->times(3)->andReturnUsing(function ($event) use (&$dispatched): void {
             $dispatched[] = $event;
         });
 

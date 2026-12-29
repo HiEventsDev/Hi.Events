@@ -50,7 +50,7 @@ class BulkUpdateOccurrencesRequest extends BaseRequest
 
     public function withValidator(Validator $validator): void
     {
-        $validator->after(function (Validator $validator) {
+        $validator->after(function (Validator $validator): void {
             $applyToAll = (bool) $this->input('apply_to_all', false);
             $occurrenceIds = $this->input('occurrence_ids');
 

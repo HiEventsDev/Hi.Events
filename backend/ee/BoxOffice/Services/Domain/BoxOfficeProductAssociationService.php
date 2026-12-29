@@ -17,7 +17,7 @@ class BoxOfficeProductAssociationService
         ?array $productIds,
         bool $removePreviousAssignments = true,
     ): void {
-        $this->databaseManager->transaction(function () use ($boxOfficeId, $productIds, $removePreviousAssignments) {
+        $this->databaseManager->transaction(function () use ($boxOfficeId, $productIds, $removePreviousAssignments): void {
             if ($removePreviousAssignments) {
                 $this->productRepository->removeBoxOfficeFromProducts($boxOfficeId);
             }

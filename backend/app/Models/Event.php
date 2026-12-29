@@ -116,7 +116,7 @@ class Event extends BaseModel
         parent::boot();
 
         static::creating(
-            static function (Event $event) {
+            static function (Event $event): void {
                 $event->user_id = auth()->user()->id;
             }
         );

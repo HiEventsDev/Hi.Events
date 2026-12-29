@@ -158,7 +158,7 @@ class GroupedAttendeeTicketMailTest extends TestCase
         $data = null;
         $attachment->attachWith(
             fn () => null,
-            function ($resolver) use (&$data) {
+            function ($resolver) use (&$data): void {
                 $data = $resolver();
             },
         );

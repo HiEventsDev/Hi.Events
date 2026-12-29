@@ -175,7 +175,7 @@ class ProductPriceUpdateService
     {
         $pricesIds = $prices->map(fn ($price) => $price->id)->toArray();
 
-        $existingPrices->each(function (ProductPriceDomainObject $price) use ($pricesIds) {
+        $existingPrices->each(function (ProductPriceDomainObject $price) use ($pricesIds): void {
             if (in_array($price->getId(), $pricesIds, true)) {
                 return;
             }

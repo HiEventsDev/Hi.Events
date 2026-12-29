@@ -33,7 +33,7 @@ class DeleteInvitationAction extends BaseAction
             return $this->errorResponse(__('No invitation found for this user.'));
         }
 
-        $this->databaseManager->transaction(function () use ($userId, $accountId) {
+        $this->databaseManager->transaction(function () use ($userId, $accountId): void {
             $this->accountUserRepository->deleteWhere([
                 'user_id' => $userId,
                 'account_id' => $accountId,

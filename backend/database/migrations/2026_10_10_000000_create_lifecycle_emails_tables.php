@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('lifecycle_email_templates', static function (Blueprint $table) {
+        Schema::create('lifecycle_email_templates', static function (Blueprint $table): void {
             $table->id();
             $table->string('nudge_type')->unique();
             $table->string('subject');
@@ -18,7 +18,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('account_lifecycle_nudges', static function (Blueprint $table) {
+        Schema::create('account_lifecycle_nudges', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->string('nudge_type');
@@ -29,14 +29,14 @@ return new class extends Migration
             $table->index(['nudge_type', 'created_at']);
         });
 
-        Schema::table('users', static function (Blueprint $table) {
+        Schema::table('users', static function (Blueprint $table): void {
             $table->timestamp('lifecycle_emails_unsubscribed_at')->nullable();
         });
     }
 
     public function down(): void
     {
-        Schema::table('users', static function (Blueprint $table) {
+        Schema::table('users', static function (Blueprint $table): void {
             $table->dropColumn('lifecycle_emails_unsubscribed_at');
         });
         Schema::dropIfExists('account_lifecycle_nudges');

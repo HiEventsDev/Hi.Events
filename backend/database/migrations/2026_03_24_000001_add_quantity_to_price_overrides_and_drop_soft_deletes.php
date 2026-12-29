@@ -15,7 +15,7 @@ return new class extends Migration
                 ->delete();
         }
 
-        Schema::table('product_price_occurrence_overrides', function (Blueprint $table) {
+        Schema::table('product_price_occurrence_overrides', function (Blueprint $table): void {
             if (! Schema::hasColumn('product_price_occurrence_overrides', 'quantity_available')) {
                 $table->integer('quantity_available')->nullable()->after('price');
             }
@@ -27,7 +27,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('product_price_occurrence_overrides', function (Blueprint $table) {
+        Schema::table('product_price_occurrence_overrides', function (Blueprint $table): void {
             $table->dropColumn('quantity_available');
             $table->softDeletes();
         });

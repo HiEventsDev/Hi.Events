@@ -61,7 +61,7 @@ class SeedDevDashboardDataCommand extends Command
 
         $this->info("Seeding {$days} days of dummy data for event {$eventId} ({$event->title}, {$event->currency})");
 
-        DB::transaction(function () use ($eventId, $days, $event, $occurrence) {
+        DB::transaction(function () use ($eventId, $days, $event, $occurrence): void {
             $this->cleanup($eventId);
 
             $today = CarbonImmutable::today();

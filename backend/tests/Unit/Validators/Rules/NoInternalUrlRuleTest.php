@@ -23,7 +23,7 @@ class NoInternalUrlRuleTest extends TestCase
         $this->failedMessages = [];
         $failed = false;
 
-        $this->rule->validate('url', $url, function ($message) use (&$failed) {
+        $this->rule->validate('url', $url, function ($message) use (&$failed): void {
             $failed = true;
             $this->failedMessages[] = $message;
         });

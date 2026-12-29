@@ -208,7 +208,7 @@ class SeatClaimRepository extends BaseRepository implements SeatClaimRepositoryI
             return;
         }
 
-        $this->runQuery(function () use ($attendeeIds) {
+        $this->runQuery(function () use ($attendeeIds): void {
             DB::table('seat_claims')
                 ->whereIn('attendee_id', $attendeeIds)
                 ->where('held_back', true)
@@ -266,7 +266,7 @@ class SeatClaimRepository extends BaseRepository implements SeatClaimRepositoryI
             return;
         }
 
-        $this->runQuery(function () use ($eventId, $labelsBySeatUid) {
+        $this->runQuery(function () use ($eventId, $labelsBySeatUid): void {
             $incoming = json_encode(
                 array_map(
                     static fn (string $seatUid, string $label) => ['seat_uid' => $seatUid, 'seat_label' => $label],
@@ -339,7 +339,7 @@ class SeatClaimRepository extends BaseRepository implements SeatClaimRepositoryI
 
     private function deleteDeadClaims(Closure $scope): void
     {
-        $this->runQuery(function () use ($scope) {
+        $this->runQuery(function () use ($scope): void {
             $conditions = DB::table('seat_claims')
                 ->where($scope)
                 ->where('seat_claims.held_back', false)

@@ -25,7 +25,7 @@ class ActivityLogAnonymizer implements AccountAnonymizerInterface
             );
 
             $webhookIds = $this->databaseManager->table('webhooks')
-                ->where(function ($query) use ($context) {
+                ->where(function ($query) use ($context): void {
                     $query->where('account_id', $context->accountId)
                         ->orWhereIn('event_id', $context->eventIds);
                 })

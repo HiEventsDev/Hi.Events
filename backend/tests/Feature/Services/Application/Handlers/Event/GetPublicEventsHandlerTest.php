@@ -73,7 +73,7 @@ class GetPublicEventsHandlerTest extends TestCase
         $this->app->forgetScopedInstances();
 
         $queries = 0;
-        DB::listen(function () use (&$queries) {
+        DB::listen(function () use (&$queries): void {
             $queries++;
         });
 

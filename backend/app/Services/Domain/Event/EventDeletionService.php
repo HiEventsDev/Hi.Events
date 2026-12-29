@@ -33,7 +33,7 @@ class EventDeletionService
      */
     public function deleteEvent(int $eventId, int $accountId): void
     {
-        $this->databaseManager->transaction(function () use ($eventId, $accountId) {
+        $this->databaseManager->transaction(function () use ($eventId, $accountId): void {
             if (! $this->canDeleteEvent($eventId)) {
                 throw new CannotDeleteEntityException(
                     __('This event cannot be deleted because it has completed orders. Please cancel or refund all orders first.')

@@ -51,7 +51,7 @@ class SendTicketLookupEmailHandler
 
         $orderCount = $orders->count();
 
-        $this->databaseManager->transaction(function () use ($email, $orderCount, $guestTicketCount) {
+        $this->databaseManager->transaction(function () use ($email, $orderCount, $guestTicketCount): void {
             $token = $this->generateAndSaveToken($email);
             $this->sendTicketLookupEmail($email, $token, $orderCount, $guestTicketCount);
         });

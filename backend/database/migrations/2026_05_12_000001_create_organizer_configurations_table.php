@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('organizer_configurations', function (Blueprint $table) {
+        Schema::create('organizer_configurations', function (Blueprint $table): void {
             $table->id();
             $table->string('name');
             $table->boolean('is_system_default')->default(false);
@@ -52,7 +52,7 @@ return new class extends Migration
             ->orderBy('id', 'asc')
             ->value('id');
 
-        Schema::table('organizers', function (Blueprint $table) {
+        Schema::table('organizers', function (Blueprint $table): void {
             $table->foreignId('organizer_configuration_id')
                 ->nullable()
                 ->constrained('organizer_configurations')
@@ -74,7 +74,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('organizers', function (Blueprint $table) {
+        Schema::table('organizers', function (Blueprint $table): void {
             $table->dropForeign(['organizer_configuration_id']);
             $table->dropColumn('organizer_configuration_id');
         });

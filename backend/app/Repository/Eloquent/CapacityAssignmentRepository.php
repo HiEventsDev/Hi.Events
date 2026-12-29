@@ -32,7 +32,7 @@ class CapacityAssignmentRepository extends BaseRepository implements CapacityAss
         ];
 
         if (! empty($params->query)) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(CapacityAssignmentDomainObjectAbstract::NAME, 'ilike', '%'.$params->query.'%');
             };

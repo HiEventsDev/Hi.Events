@@ -24,7 +24,7 @@ class UpsertScheduleItemRequest extends BaseRequest
 
     public function withValidator(Validator $validator): void
     {
-        $validator->after(function (Validator $validator) {
+        $validator->after(function (Validator $validator): void {
             $errors = $validator->errors();
             $entryIds = $this->input('lineup_entry_ids', []);
             $title = $this->input('title');

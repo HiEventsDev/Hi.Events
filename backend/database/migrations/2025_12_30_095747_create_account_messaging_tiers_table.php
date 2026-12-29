@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('account_messaging_tiers', function (Blueprint $table) {
+        Schema::create('account_messaging_tiers', function (Blueprint $table): void {
             $table->id();
             $table->string('name', 50)->unique();
             $table->integer('max_messages_per_24h');

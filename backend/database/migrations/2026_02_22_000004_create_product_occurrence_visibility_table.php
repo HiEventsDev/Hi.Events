@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('product_occurrence_visibility', function (Blueprint $table) {
+        Schema::create('product_occurrence_visibility', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_occurrence_id')->constrained('event_occurrences')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');

@@ -18,12 +18,12 @@ class StripeIncomingWebhookAction extends BaseAction
             $headerSignature = $request->server('HTTP_STRIPE_SIGNATURE');
             $payload = $request->getContent();
 
-            dispatch(static function (IncomingWebhookHandler $handler) use ($headerSignature, $payload) {
+            dispatch(static function (IncomingWebhookHandler $handler) use ($headerSignature, $payload): void {
                 $handler->handle(new StripeWebhookDTO(
                     headerSignature: $headerSignature,
                     payload: $payload,
                 ));
-            })->catch(function (Throwable $exception) use ($payload) {
+            })->catch(function (Throwable $exception) use ($payload): void {
                 logger()->error(__('Failed to handle incoming Stripe webhook'), [
                     'exception' => $exception,
                     'payload' => $payload,

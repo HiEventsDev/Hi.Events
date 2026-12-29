@@ -9,12 +9,12 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('account_users', static function (Blueprint $table) {
+        Schema::table('account_users', static function (Blueprint $table): void {
             $table->string('access_scope', 20)->default('ACCOUNT');
             $table->boolean('notify_new_orders')->default(false);
         });
 
-        Schema::create('account_user_access_grants', static function (Blueprint $table) {
+        Schema::create('account_user_access_grants', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_user_id')->constrained('account_users')->cascadeOnDelete();
             $table->foreignId('organizer_id')->nullable()->constrained('organizers')->cascadeOnDelete();
@@ -29,7 +29,7 @@ return new class extends Migration
 
         DB::statement('ALTER TABLE account_user_access_grants ADD CONSTRAINT account_user_access_grants_one_target CHECK ((organizer_id IS NULL) <> (event_id IS NULL))');
 
-        Schema::create('account_user_permissions', static function (Blueprint $table) {
+        Schema::create('account_user_permissions', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_user_id')->constrained('account_users')->cascadeOnDelete();
             $table->string('permission', 50);
@@ -45,7 +45,7 @@ return new class extends Migration
         Schema::dropIfExists('account_user_permissions');
         Schema::dropIfExists('account_user_access_grants');
 
-        Schema::table('account_users', static function (Blueprint $table) {
+        Schema::table('account_users', static function (Blueprint $table): void {
             $table->dropColumn(['access_scope', 'notify_new_orders']);
         });
     }

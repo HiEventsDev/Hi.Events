@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::dropIfExists('affiliates');
 
-        Schema::create('affiliates', function (Blueprint $table) {
+        Schema::create('affiliates', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_id')->constrained('events')->onDelete('cascade');
             $table->foreignId('account_id')->constrained('accounts')->onDelete('cascade');
@@ -33,7 +33,7 @@ return new class extends Migration
             $table->index(['event_id', 'status']);
         });
 
-        Schema::table('orders', function (Blueprint $table) {
+        Schema::table('orders', function (Blueprint $table): void {
             $table->foreignId('affiliate_id')->nullable()->after('promo_code_id')->constrained('affiliates')->onDelete('set null');
             $table->index('affiliate_id');
         });
@@ -44,7 +44,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('orders', function (Blueprint $table) {
+        Schema::table('orders', function (Blueprint $table): void {
             $table->dropForeign(['affiliate_id']);
             $table->dropColumn('affiliate_id');
         });

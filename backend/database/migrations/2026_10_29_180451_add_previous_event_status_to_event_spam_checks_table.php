@@ -8,14 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('event_spam_checks', function (Blueprint $table) {
+        Schema::table('event_spam_checks', function (Blueprint $table): void {
             $table->string('previous_event_status')->nullable();
         });
     }
 
     public function down(): void
     {
-        Schema::table('event_spam_checks', function (Blueprint $table) {
+        Schema::table('event_spam_checks', function (Blueprint $table): void {
             $table->dropColumn('previous_event_status');
         });
     }

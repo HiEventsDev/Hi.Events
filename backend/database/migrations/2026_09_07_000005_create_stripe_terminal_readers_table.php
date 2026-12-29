@@ -11,7 +11,7 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::create('stripe_terminal_readers', static function (Blueprint $table) {
+        Schema::create('stripe_terminal_readers', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_stripe_platform_id')->nullable()->constrained('organizer_stripe_platforms')->cascadeOnDelete();

@@ -9,17 +9,17 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->boolean('allow_ticket_transfer')->default(true);
             $table->unsignedInteger('ticket_transfer_cutoff_minutes')->default(0);
             $table->unsignedInteger('max_transfers_per_ticket')->nullable();
         });
 
-        Schema::table('organizer_settings', function (Blueprint $table) {
+        Schema::table('organizer_settings', function (Blueprint $table): void {
             $table->boolean('default_allow_ticket_transfer')->default(true);
         });
 
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->boolean('is_transferable')->default(true);
         });
 
@@ -29,15 +29,15 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
+        Schema::table('products', function (Blueprint $table): void {
             $table->dropColumn('is_transferable');
         });
 
-        Schema::table('organizer_settings', function (Blueprint $table) {
+        Schema::table('organizer_settings', function (Blueprint $table): void {
             $table->dropColumn('default_allow_ticket_transfer');
         });
 
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->dropColumn(['allow_ticket_transfer', 'ticket_transfer_cutoff_minutes', 'max_transfers_per_ticket']);
         });
     }

@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('check_in_lists', function (Blueprint $table) {
+        Schema::table('check_in_lists', function (Blueprint $table): void {
             $table->boolean('is_system_default')->default(false);
         });
 
@@ -24,7 +24,7 @@ return new class extends Migration
             ->select('id')
             ->whereNull('deleted_at')
             ->orderBy('id')
-            ->chunk(500, function ($events) {
+            ->chunk(500, function ($events): void {
                 foreach ($events as $event) {
                     $alreadyHasDefault = DB::table('check_in_lists')
                         ->where('event_id', $event->id)
@@ -56,7 +56,7 @@ return new class extends Migration
     {
         DB::statement('DROP INDEX IF EXISTS check_in_lists_one_default_per_event');
 
-        Schema::table('check_in_lists', function (Blueprint $table) {
+        Schema::table('check_in_lists', function (Blueprint $table): void {
             $table->dropColumn('is_system_default');
         });
     }

@@ -130,7 +130,7 @@ abstract class BaseDTO
         $constructorParams = $constructor ? $constructor->getParameters() : [];
 
         collect($reflection->getProperties())
-            ->each(function (ReflectionProperty $property) use ($constructorParams, &$data) {
+            ->each(function (ReflectionProperty $property) use ($constructorParams, &$data): void {
                 $type = $property->getType();
                 $enumName = method_exists($type, 'getName') ? $type?->getName() : null;
                 $propertyName = $property->getName();

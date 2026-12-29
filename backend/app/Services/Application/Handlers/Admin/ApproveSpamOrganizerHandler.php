@@ -32,7 +32,7 @@ class ApproveSpamOrganizerHandler
      */
     public function handle(int $organizerId, int $reviewedByUserId): void
     {
-        $this->databaseManager->transaction(function () use ($organizerId, $reviewedByUserId) {
+        $this->databaseManager->transaction(function () use ($organizerId, $reviewedByUserId): void {
             $this->approveOrganizer($organizerId, $reviewedByUserId);
         });
     }

@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('images', function (Blueprint $table) {
+        Schema::table('images', function (Blueprint $table): void {
             $table->unsignedBigInteger('account_id')->nullable()->after('entity_id');
             $table->foreign('account_id')->references('id')->on('accounts')->onDelete('cascade');
         });
@@ -39,7 +39,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('images', function (Blueprint $table) {
+        Schema::table('images', function (Blueprint $table): void {
             $table->dropForeign(['account_id']);
             $table->dropColumn('account_id');
         });

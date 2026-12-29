@@ -50,7 +50,7 @@ class AccountUserAccessGrantRepositoryTest extends TestCase
     public function test_checks_targets_with_correlated_lookups_instead_of_scanning_every_event_and_organizer(): void
     {
         $queries = [];
-        DB::listen(function (QueryExecuted $query) use (&$queries) {
+        DB::listen(function (QueryExecuted $query) use (&$queries): void {
             $queries[] = $query->sql;
         });
 

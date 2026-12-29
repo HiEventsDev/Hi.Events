@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('organizer_vat_settings', function (Blueprint $table) {
+        Schema::create('organizer_vat_settings', function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('organizer_id');
             $table->boolean('vat_registered')->default(false);

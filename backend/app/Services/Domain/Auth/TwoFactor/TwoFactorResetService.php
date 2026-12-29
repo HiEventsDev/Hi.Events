@@ -29,7 +29,7 @@ class TwoFactorResetService
             throw new ResourceConflictException(__('Two-factor authentication is not enabled for this user.'));
         }
 
-        $this->databaseManager->transaction(function () use ($user) {
+        $this->databaseManager->transaction(function () use ($user): void {
             $this->twoFactorAuthenticationService->disable($user->getId());
             $this->trustedDeviceService->revokeAll($user->getId());
         });

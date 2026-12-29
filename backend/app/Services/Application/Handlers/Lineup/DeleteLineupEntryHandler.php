@@ -25,7 +25,7 @@ class DeleteLineupEntryHandler
      */
     public function handle(int $eventId, int $entryId): void
     {
-        $this->databaseManager->transaction(function () use ($eventId, $entryId) {
+        $this->databaseManager->transaction(function () use ($eventId, $entryId): void {
             $deleted = $this->lineupEntryRepository->deleteWhere([
                 EventLineupEntryDomainObjectAbstract::ID => $entryId,
                 EventLineupEntryDomainObjectAbstract::EVENT_ID => $eventId,

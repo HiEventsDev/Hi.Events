@@ -11,18 +11,18 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::table('users', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table): void {
             $table->text('two_factor_secret')->nullable();
             $table->text('two_factor_recovery_codes')->nullable();
             $table->timestamp('two_factor_confirmed_at')->nullable();
             $table->bigInteger('two_factor_last_used_timestep')->nullable();
         });
 
-        Schema::table('accounts', function (Blueprint $table) {
+        Schema::table('accounts', function (Blueprint $table): void {
             $table->boolean('require_two_factor_authentication')->default(false);
         });
 
-        Schema::create('user_trusted_devices', function (Blueprint $table) {
+        Schema::create('user_trusted_devices', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('token_hash', 64)->unique();
@@ -40,11 +40,11 @@ return new class extends Migration
     {
         Schema::dropIfExists('user_trusted_devices');
 
-        Schema::table('accounts', function (Blueprint $table) {
+        Schema::table('accounts', function (Blueprint $table): void {
             $table->dropColumn('require_two_factor_authentication');
         });
 
-        Schema::table('users', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table): void {
             $table->dropColumn([
                 'two_factor_secret',
                 'two_factor_recovery_codes',

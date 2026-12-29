@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('accounts', static function (Blueprint $table) {
+        Schema::table('accounts', static function (Blueprint $table): void {
             $table->json('configuration')->nullable();
         });
 
@@ -23,7 +23,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('accounts', static function (Blueprint $table) {
+        Schema::table('accounts', static function (Blueprint $table): void {
             $table->dropColumn('configuration');
         });
     }

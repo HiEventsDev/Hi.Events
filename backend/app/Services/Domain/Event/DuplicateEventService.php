@@ -308,7 +308,7 @@ class DuplicateEventService
         $oldProductToNewProductMap = [];
         $oldPriceToNewPriceMap = [];
 
-        $event->getProductCategories()?->each(function (ProductCategoryDomainObject $productCategory) use ($event, $newEventId, &$oldProductToNewProductMap, &$oldPriceToNewPriceMap) {
+        $event->getProductCategories()?->each(function (ProductCategoryDomainObject $productCategory) use ($event, $newEventId, &$oldProductToNewProductMap, &$oldPriceToNewPriceMap): void {
             $newCategory = $this->createProductCategoryService->createCategory(
                 (new ProductCategoryDomainObject)
                     ->setName($productCategory->getName())
@@ -374,7 +374,7 @@ class DuplicateEventService
 
     private function cloneProductAddons(EventDomainObject $event, array $oldProductToNewProductMap): void
     {
-        $event->getProductCategories()?->each(function (ProductCategoryDomainObject $productCategory) use ($oldProductToNewProductMap) {
+        $event->getProductCategories()?->each(function (ProductCategoryDomainObject $productCategory) use ($oldProductToNewProductMap): void {
             /** @var ProductDomainObject $product */
             foreach ($productCategory->getProducts() as $product) {
                 $newProductId = $oldProductToNewProductMap[$product->getId()] ?? null;
@@ -726,7 +726,7 @@ class DuplicateEventService
 
     private function duplicateWebhooks(EventDomainObject $event, EventDomainObject $newEvent): void
     {
-        $event->getWebhooks()?->each(function (WebhookDomainObject $webhook) use ($newEvent) {
+        $event->getWebhooks()?->each(function (WebhookDomainObject $webhook) use ($newEvent): void {
             $this->createWebhookService->createWebhook(
                 (new WebhookDomainObject)
                     ->setEventId($newEvent->getId())
@@ -742,7 +742,7 @@ class DuplicateEventService
 
     private function duplicateAffiliates(EventDomainObject $event, EventDomainObject $newEvent): void
     {
-        $event->getAffiliates()?->each(function (AffiliateDomainObject $affiliate) use ($newEvent) {
+        $event->getAffiliates()?->each(function (AffiliateDomainObject $affiliate) use ($newEvent): void {
             $this->affiliateRepository->create([
                 'event_id' => $newEvent->getId(),
                 'account_id' => $newEvent->getAccountId(),
@@ -766,7 +766,7 @@ class DuplicateEventService
             ?->filter(fn (EventOccurrenceDomainObject $occurrence) => Carbon::parse($occurrence->getStartDate())->utc()->gte($now)
                 && ! $occurrence->isCancelled()
             )
-            ->each(function (EventOccurrenceDomainObject $occurrence) use ($newEventId, &$oldToNewOccurrenceMap) {
+            ->each(function (EventOccurrenceDomainObject $occurrence) use ($newEventId, &$oldToNewOccurrenceMap): void {
                 $sourceLocation = $occurrence->getEventLocation();
                 $newLocationId = $sourceLocation !== null
                     ? $this->createClonedEventLocation($sourceLocation, $newEventId)->getId()

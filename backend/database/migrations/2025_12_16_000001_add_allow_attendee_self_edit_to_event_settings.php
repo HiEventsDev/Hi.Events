@@ -8,14 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->boolean('allow_attendee_self_edit')->default(true)->after('show_marketing_opt_in');
         });
     }
 
     public function down(): void
     {
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->dropColumn('allow_attendee_self_edit');
         });
     }

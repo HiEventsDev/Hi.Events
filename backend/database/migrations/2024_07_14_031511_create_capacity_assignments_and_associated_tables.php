@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('capacity_assignments', function (Blueprint $table) {
+        Schema::create('capacity_assignments', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_id')->constrained('events')->onDelete('cascade');
             $table->string('name');
@@ -26,7 +26,7 @@ return new class extends Migration
             $table->index('status');
         });
 
-        Schema::create('ticket_capacity_assignments', function (Blueprint $table) {
+        Schema::create('ticket_capacity_assignments', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('ticket_id')->constrained('tickets')->onDelete('cascade');
             $table->foreignId('capacity_assignment_id')->constrained('capacity_assignments')->onDelete('cascade');
@@ -39,14 +39,14 @@ return new class extends Migration
             $table->unique(['ticket_id', 'capacity_assignment_id']);
         });
 
-        Schema::table('ticket_prices', function (Blueprint $table) {
+        Schema::table('ticket_prices', function (Blueprint $table): void {
             $table->integer('quantity_available')->default(null)->nullable();
         });
     }
 
     public function down(): void
     {
-        Schema::table('ticket_prices', function (Blueprint $table) {
+        Schema::table('ticket_prices', function (Blueprint $table): void {
             $table->dropColumn('quantity_available');
         });
 

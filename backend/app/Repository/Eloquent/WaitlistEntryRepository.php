@@ -163,7 +163,7 @@ class WaitlistEntryRepository extends BaseRepository implements WaitlistEntryRep
         ];
 
         if ($params->query) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(WaitlistEntryDomainObjectAbstract::FIRST_NAME, 'ilike', '%'.$params->query.'%')
                     ->orWhere(WaitlistEntryDomainObjectAbstract::LAST_NAME, 'ilike', '%'.$params->query.'%')

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('order_payment_platform_fees', function (Blueprint $table) {
+        Schema::table('order_payment_platform_fees', function (Blueprint $table): void {
             $table->string('charge_id')->nullable()->after('transaction_id');
             $table->index('charge_id');
         });
@@ -22,7 +22,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('order_payment_platform_fees', function (Blueprint $table) {
+        Schema::table('order_payment_platform_fees', function (Blueprint $table): void {
             $table->dropIndex(['charge_id']);
             $table->dropColumn('charge_id');
         });

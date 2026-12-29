@@ -72,7 +72,7 @@ class OrganizerDeletionService
      */
     public function deleteOrganizer(int $organizerId, int $accountId): void
     {
-        $this->databaseManager->transaction(function () use ($organizerId, $accountId) {
+        $this->databaseManager->transaction(function () use ($organizerId, $accountId): void {
             $reason = $this->getCannotDeleteReason($organizerId, $accountId);
 
             if ($reason !== null) {

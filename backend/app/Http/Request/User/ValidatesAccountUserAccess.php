@@ -27,7 +27,7 @@ trait ValidatesAccountUserAccess
 
     public function withValidator(Validator $validator): void
     {
-        $validator->after(function (Validator $validator) {
+        $validator->after(function (Validator $validator): void {
             if ($this->input('role') === Role::ADMIN->value && $this->input('access_scope') === AccountUserAccessScope::RESTRICTED->value) {
                 $validator->errors()->add('access_scope', __('Admins always have access to the whole account.'));
             }

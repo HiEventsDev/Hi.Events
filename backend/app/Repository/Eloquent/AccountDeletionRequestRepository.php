@@ -48,9 +48,9 @@ class AccountDeletionRequestRepository extends BaseRepository implements Account
             }
 
             if ($search) {
-                $query->whereHas('account', function ($accountQuery) use ($search) {
+                $query->whereHas('account', function ($accountQuery) use ($search): void {
                     $accountQuery->withTrashed()
-                        ->where(function ($q) use ($search) {
+                        ->where(function ($q) use ($search): void {
                             $q->where('accounts.name', 'ilike', "{$search}%")
                                 ->orWhere('accounts.email', 'ilike', "{$search}%");
                         });

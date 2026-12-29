@@ -17,7 +17,7 @@ class DeleteWebhookHandler
 
     public function handle(int $webhookId, int $accountId, ?int $eventId = null, ?int $organizerId = null): void
     {
-        $this->databaseManager->transaction(function () use ($eventId, $webhookId, $organizerId, $accountId) {
+        $this->databaseManager->transaction(function () use ($eventId, $webhookId, $organizerId, $accountId): void {
             $where = ['id' => $webhookId, 'account_id' => $accountId];
             if ($eventId !== null) {
                 $where['event_id'] = $eventId;

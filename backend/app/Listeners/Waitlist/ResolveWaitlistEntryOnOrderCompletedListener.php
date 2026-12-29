@@ -30,7 +30,7 @@ class ResolveWaitlistEntryOnOrderCompletedListener
 
     private function resolveByOrderId(int $orderId): void
     {
-        $this->databaseManager->transaction(function () use ($orderId) {
+        $this->databaseManager->transaction(function () use ($orderId): void {
             $entries = $this->waitlistEntryRepository->findWhere([
                 'order_id' => $orderId,
                 ['status', 'in', [WaitlistEntryStatus::OFFERED->name]],

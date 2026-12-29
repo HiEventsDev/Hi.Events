@@ -10,29 +10,29 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('orders', static function (Blueprint $table) {
+        Schema::table('orders', static function (Blueprint $table): void {
             $table->string('phone_country', 2)->nullable();
         });
 
-        Schema::table('crm_contact_activities', static function (Blueprint $table) {
+        Schema::table('crm_contact_activities', static function (Blueprint $table): void {
             $table->string('phone_country', 2)->nullable();
         });
 
-        Schema::table('crm_contacts', static function (Blueprint $table) {
+        Schema::table('crm_contacts', static function (Blueprint $table): void {
             $table->string('phone_country', 2)->nullable();
         });
 
-        Schema::table('crm_campaigns', static function (Blueprint $table) {
+        Schema::table('crm_campaigns', static function (Blueprint $table): void {
             $table->string('channel', 10)->default(CrmMarketingChannel::EMAIL->value);
         });
 
-        Schema::table('crm_campaign_recipients', static function (Blueprint $table) {
+        Schema::table('crm_campaign_recipients', static function (Blueprint $table): void {
             $table->string('phone', 20)->nullable();
             $table->string('phone_country', 2)->nullable();
             $table->timestamp('delivered_at')->nullable();
         });
 
-        Schema::create('crm_sms_connections', static function (Blueprint $table) {
+        Schema::create('crm_sms_connections', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->unique()->constrained()->cascadeOnDelete();
@@ -61,23 +61,23 @@ return new class extends Migration
 
         Schema::dropIfExists('crm_sms_connections');
 
-        Schema::table('crm_campaign_recipients', static function (Blueprint $table) {
+        Schema::table('crm_campaign_recipients', static function (Blueprint $table): void {
             $table->dropColumn(['phone', 'phone_country', 'delivered_at']);
         });
 
-        Schema::table('crm_campaigns', static function (Blueprint $table) {
+        Schema::table('crm_campaigns', static function (Blueprint $table): void {
             $table->dropColumn('channel');
         });
 
-        Schema::table('crm_contacts', static function (Blueprint $table) {
+        Schema::table('crm_contacts', static function (Blueprint $table): void {
             $table->dropColumn('phone_country');
         });
 
-        Schema::table('crm_contact_activities', static function (Blueprint $table) {
+        Schema::table('crm_contact_activities', static function (Blueprint $table): void {
             $table->dropColumn('phone_country');
         });
 
-        Schema::table('orders', static function (Blueprint $table) {
+        Schema::table('orders', static function (Blueprint $table): void {
             $table->dropColumn('phone_country');
         });
     }

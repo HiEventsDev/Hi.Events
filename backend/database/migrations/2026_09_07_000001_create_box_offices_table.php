@@ -11,7 +11,7 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::create('box_offices', static function (Blueprint $table) {
+        Schema::create('box_offices', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_id')->constrained()->cascadeOnDelete();
             $table->foreignId('event_occurrence_id')->nullable()->constrained('event_occurrences')->nullOnDelete();

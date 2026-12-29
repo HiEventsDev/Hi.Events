@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('check_in_lists', static function (Blueprint $table) {
+        Schema::create('check_in_lists', static function (Blueprint $table): void {
             $table->id();
             $table->string('short_id');
             $table->string('name', 100);
@@ -29,7 +29,7 @@ return new class extends Migration
             $table->index('short_id');
         });
 
-        Schema::create('ticket_check_in_lists', static function (Blueprint $table) {
+        Schema::create('ticket_check_in_lists', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('ticket_id')
                 ->constrained()
@@ -44,7 +44,7 @@ return new class extends Migration
             $table->index(['ticket_id', 'check_in_list_id']);
         });
 
-        Schema::create('attendee_check_ins', static function (Blueprint $table) {
+        Schema::create('attendee_check_ins', static function (Blueprint $table): void {
             $table->id();
             $table->string('short_id');
             $table->foreignId('check_in_list_id')
@@ -70,7 +70,7 @@ return new class extends Migration
             $table->index('short_id');
         });
 
-        Schema::table('attendees', static function (Blueprint $table) {
+        Schema::table('attendees', static function (Blueprint $table): void {
             //             We will remove these columns in the next migration
             //            $table->dropColumn('checked_in_at');
             //            $table->dropColumn('checked_in_by');
@@ -85,7 +85,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('attendees', static function (Blueprint $table) {
+        Schema::table('attendees', static function (Blueprint $table): void {
             //            $table->timestamp('checked_in_at')->nullable();
             //            $table->foreignId('checked_in_by')->nullable()->constrained('users');
             //            $table->foreignId('checked_out_by')->nullable()->constrained('users');

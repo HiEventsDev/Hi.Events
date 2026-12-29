@@ -42,7 +42,7 @@ class SsoBreakGlassService
                 'role' => Role::ADMIN->name,
                 'status' => UserStatus::ACTIVE->name,
             ])
-            ->each(function (AccountUserDomainObject $admin) use ($owner, $accountName, $signedInAt) {
+            ->each(function (AccountUserDomainObject $admin) use ($owner, $accountName, $signedInAt): void {
                 $recipient = $admin->getUser();
 
                 if ($recipient === null) {

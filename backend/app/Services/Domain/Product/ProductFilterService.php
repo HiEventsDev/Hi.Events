@@ -198,7 +198,7 @@ class ProductFilterService
         $this->setBandPrices($product, $promoCode, $eventOccurrenceId);
 
         if ($this->shouldProductBeDiscounted($promoCode, $product)) {
-            $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($product, $promoCode, $eventOccurrenceId) {
+            $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($product, $promoCode, $eventOccurrenceId): void {
                 $discountedPrice = $this->productPriceService->getPrice(
                     $product,
                     new OrderProductPriceDTO(quantity: 1, price_id: $price->getId()),
@@ -214,7 +214,7 @@ class ProductFilterService
         }
 
         if ($eventOccurrenceId !== null && ! $this->shouldProductBeDiscounted($promoCode, $product)) {
-            $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($product, $eventOccurrenceId) {
+            $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($product, $eventOccurrenceId): void {
                 $overridePrice = $this->productPriceService->getIndividualPrice($product, $price, null, $eventOccurrenceId);
                 if ($overridePrice !== $price->getPrice()) {
                     $price->setPrice($overridePrice);
@@ -224,7 +224,7 @@ class ProductFilterService
 
         $quantitiesByPriceId = $productQuantities->keyBy('price_id');
 
-        $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($quantitiesByPriceId) {
+        $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($quantitiesByPriceId): void {
             $priceQuantities = $quantitiesByPriceId->get($price->getId());
             $availableQuantity = $priceQuantities?->quantity_available;
             $availableQuantity = $availableQuantity === Constants::INFINITE ? null : $availableQuantity;

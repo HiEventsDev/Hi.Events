@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('invoices', static function (Blueprint $table) {
+        Schema::create('invoices', static function (Blueprint $table): void {
             $table->bigIncrements('id');
             $table->unsignedBigInteger('order_id');
             $table->unsignedBigInteger('account_id');

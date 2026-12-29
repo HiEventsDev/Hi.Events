@@ -26,7 +26,7 @@ class WidgetStatsService
             $widgets->map(static fn (WidgetDomainObject $widget) => $widget->getId())->values()->all(),
         );
 
-        return $widgets->each(function (WidgetDomainObject $widget) use ($stats) {
+        return $widgets->each(function (WidgetDomainObject $widget) use ($stats): void {
             $orderStats = $stats->get($widget->getId()) ?? new WidgetStatsDTO;
 
             $widget->setStats(new WidgetStatsDTO(

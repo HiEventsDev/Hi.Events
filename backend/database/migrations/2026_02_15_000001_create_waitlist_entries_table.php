@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('waitlist_entries', function (Blueprint $table) {
+        Schema::create('waitlist_entries', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_id')->constrained('events')->onDelete('cascade');
             $table->foreignId('product_id')->constrained('products')->onDelete('cascade');

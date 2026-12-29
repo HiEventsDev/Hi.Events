@@ -34,7 +34,7 @@ class RetrierTest extends TestCase
         $attempts = 0;
         $maxAttempts = 3;
 
-        $operation = function () use (&$attempts) {
+        $operation = function () use (&$attempts): void {
             $attempts++;
             throw new Exception('Persistent failure');
         };
@@ -57,12 +57,12 @@ class RetrierTest extends TestCase
         $maxAttempts = 3;
         $onFailureCalled = false;
 
-        $operation = function () use (&$attempts) {
+        $operation = function () use (&$attempts): void {
             $attempts++;
             throw new Exception('Persistent failure');
         };
 
-        $onFailure = function (int $attempt, Exception $e) use (&$onFailureCalled, $maxAttempts) {
+        $onFailure = function (int $attempt, Exception $e) use (&$onFailureCalled, $maxAttempts): void {
             $onFailureCalled = true;
             $this->assertEquals($maxAttempts, $attempt);
             $this->assertEquals('Persistent failure', $e->getMessage());

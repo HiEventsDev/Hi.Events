@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('event_settings', static function (Blueprint $table) {
+        Schema::table('event_settings', static function (Blueprint $table): void {
             $table->boolean('enable_invoicing')->default(false);
             $table->string('invoice_label')->nullable();
             $table->string('invoice_prefix')->nullable();
@@ -24,7 +24,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('event_settings', static function (Blueprint $table) {
+        Schema::table('event_settings', static function (Blueprint $table): void {
             $table->dropColumn([
                 'enable_invoicing',
                 'invoice_label',

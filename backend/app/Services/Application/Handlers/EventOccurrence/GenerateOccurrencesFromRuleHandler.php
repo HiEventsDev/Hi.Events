@@ -27,7 +27,7 @@ class GenerateOccurrencesFromRuleHandler
      */
     public function handle(GenerateOccurrencesDTO $dto): void
     {
-        $this->databaseManager->transaction(function () use ($dto) {
+        $this->databaseManager->transaction(function () use ($dto): void {
             $this->transactionLockService->lockEvent($dto->event_id);
 
             $event = $this->eventRepository->findByIdLocked($dto->event_id);

@@ -34,7 +34,7 @@ class DeleteCapacityAssignmentHandler
 
         $productIds = CapacityAssignment::find($id)?->products()->pluck('products.id')->toArray() ?? [];
 
-        $this->databaseManager->transaction(function () use ($id, $eventId) {
+        $this->databaseManager->transaction(function () use ($id, $eventId): void {
             $this->productRepository->removeCapacityAssignmentFromProducts(
                 capacityAssignmentId: $id,
             );

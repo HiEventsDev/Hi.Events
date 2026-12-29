@@ -49,7 +49,7 @@ class SendMessageRequest extends FormRequest
 
     public function withValidator($validator): void
     {
-        $validator->after(function ($validator) {
+        $validator->after(function ($validator): void {
             if ($this->filled('event_occurrence_id') && $this->filled('event_occurrence_ids')) {
                 $validator->errors()->add(
                     'event_occurrence_ids',

@@ -28,10 +28,10 @@ class ProductQuantityUpdateService
 
     public function increaseQuantitySold(int $priceId, int $adjustment = 1, ?int $eventOccurrenceId = null): void
     {
-        $this->databaseManager->transaction(function () use ($priceId, $adjustment, $eventOccurrenceId) {
+        $this->databaseManager->transaction(function () use ($priceId, $adjustment, $eventOccurrenceId): void {
             $capacityAssignments = $this->getCapacityAssignments($priceId);
 
-            $capacityAssignments->each(function (CapacityAssignmentDomainObjectAbstract $capacityAssignment) use ($adjustment) {
+            $capacityAssignments->each(function (CapacityAssignmentDomainObjectAbstract $capacityAssignment) use ($adjustment): void {
                 $this->increaseCapacityAssignmentUsedCapacity($capacityAssignment->getId(), $adjustment);
             });
 
@@ -49,10 +49,10 @@ class ProductQuantityUpdateService
 
     public function decreaseQuantitySold(int $priceId, int $adjustment = 1, ?int $eventOccurrenceId = null): void
     {
-        $this->databaseManager->transaction(function () use ($priceId, $adjustment, $eventOccurrenceId) {
+        $this->databaseManager->transaction(function () use ($priceId, $adjustment, $eventOccurrenceId): void {
             $capacityAssignments = $this->getCapacityAssignments($priceId);
 
-            $capacityAssignments->each(function (CapacityAssignmentDomainObjectAbstract $capacityAssignment) use ($adjustment) {
+            $capacityAssignments->each(function (CapacityAssignmentDomainObjectAbstract $capacityAssignment) use ($adjustment): void {
                 $this->decreaseCapacityAssignmentUsedCapacity($capacityAssignment->getId(), $adjustment);
             });
 
@@ -73,7 +73,7 @@ class ProductQuantityUpdateService
      */
     public function updateQuantitiesFromOrder(OrderDomainObject $order): void
     {
-        $this->databaseManager->transaction(function () use ($order) {
+        $this->databaseManager->transaction(function () use ($order): void {
             if ($order->getOrderItems() === null) {
                 throw new OrderHasNoItemsException(__('Order has no order items'));
             }

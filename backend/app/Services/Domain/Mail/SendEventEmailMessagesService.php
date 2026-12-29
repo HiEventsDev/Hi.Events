@@ -152,7 +152,7 @@ class SendEventEmailMessagesService
         $this->sendEmailToMessageSender($messageData, $event);
 
         $sentEmails = [];
-        $attendees->each(function (AttendeeDomainObject $attendee) use (&$sentEmails, $event, $messageData) {
+        $attendees->each(function (AttendeeDomainObject $attendee) use (&$sentEmails, $event, $messageData): void {
             if ($attendee->getEmail() === null || in_array($attendee->getEmail(), $sentEmails, true)) {
                 return;
             }
@@ -248,7 +248,7 @@ class SendEventEmailMessagesService
 
         $this->sendEmailToMessageSender($messageData, $event);
 
-        $orders->each(function (OrderDomainObject $order) use ($messageData, $event) {
+        $orders->each(function (OrderDomainObject $order) use ($messageData, $event): void {
             if ($order->getEmail() === null) {
                 return;
             }

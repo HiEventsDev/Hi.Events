@@ -27,7 +27,7 @@ class DeleteAttendeeCheckInPublicHandler
      */
     public function handle(DeleteAttendeeCheckInPublicDTO $checkInData): void
     {
-        $this->databaseManager->transaction(function () use ($checkInData) {
+        $this->databaseManager->transaction(function () use ($checkInData): void {
             $deletedCheckInId = $this->deleteAttendeeCheckInService->deleteAttendeeCheckIn(
                 $checkInData->checkInListShortId,
                 $checkInData->checkInShortId,

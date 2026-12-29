@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('oauth_clients', function (Blueprint $table) {
+        Schema::create('oauth_clients', function (Blueprint $table): void {
             $table->id();
             $table->string('client_id', 80)->unique();
             $table->string('name', 100);
@@ -20,7 +20,7 @@ return new class extends Migration
             $table->index('created_at');
         });
 
-        Schema::create('oauth_connections', function (Blueprint $table) {
+        Schema::create('oauth_connections', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('oauth_client_id')->constrained('oauth_clients')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
@@ -32,7 +32,7 @@ return new class extends Migration
             $table->index(['account_id', 'user_id']);
         });
 
-        Schema::create('oauth_refresh_tokens', function (Blueprint $table) {
+        Schema::create('oauth_refresh_tokens', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('oauth_connection_id')->constrained('oauth_connections')->cascadeOnDelete();
             $table->string('token_hash', 64)->unique();
@@ -43,14 +43,14 @@ return new class extends Migration
             $table->index('expires_at');
         });
 
-        Schema::table('personal_access_tokens', function (Blueprint $table) {
+        Schema::table('personal_access_tokens', function (Blueprint $table): void {
             $table->foreignId('oauth_connection_id')->nullable()->constrained('oauth_connections')->cascadeOnDelete();
         });
     }
 
     public function down(): void
     {
-        Schema::table('personal_access_tokens', function (Blueprint $table) {
+        Schema::table('personal_access_tokens', function (Blueprint $table): void {
             $table->dropConstrainedForeignId('oauth_connection_id');
         });
 

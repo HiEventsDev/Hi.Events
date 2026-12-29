@@ -74,11 +74,11 @@ class AccountDataResolver
         ]);
 
         $imageFiles = $connection->table('images')
-            ->where(function ($query) use ($accountId, $imageEntityScopes) {
+            ->where(function ($query) use ($accountId, $imageEntityScopes): void {
                 $query->where('account_id', $accountId);
 
                 foreach ($imageEntityScopes as $entityType => $entityIds) {
-                    $query->orWhere(function ($subQuery) use ($entityType, $entityIds) {
+                    $query->orWhere(function ($subQuery) use ($entityType, $entityIds): void {
                         $subQuery->where('entity_type', $entityType)
                             ->whereIn('entity_id', $entityIds);
                     });

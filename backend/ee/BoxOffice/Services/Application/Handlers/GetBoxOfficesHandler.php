@@ -40,7 +40,7 @@ class GetBoxOfficesHandler
             $boxOffices->map(fn (BoxOfficeDomainObject $boxOffice) => $boxOffice->getId())->toArray(),
         );
 
-        $boxOffices->each(function (BoxOfficeDomainObject $boxOffice) use ($salesCounts) {
+        $boxOffices->each(function (BoxOfficeDomainObject $boxOffice) use ($salesCounts): void {
             $salesCount = $salesCounts->firstWhere('boxOfficeId', $boxOffice->getId());
 
             $boxOffice->setSalesCount($salesCount?->salesCount ?? 0);

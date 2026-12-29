@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->boolean('offline_payment_reporting_enabled')->default(true);
             $table->boolean('offline_payment_order_reference_enabled')->default(true);
             $table->boolean('payment_links_enabled')->default(false);
@@ -22,7 +22,7 @@ return new class extends Migration
             ->where('offline_payment_instructions', 'not like', '%order.number%')
             ->update(['offline_payment_order_reference_enabled' => false]);
 
-        Schema::table('orders', function (Blueprint $table) {
+        Schema::table('orders', function (Blueprint $table): void {
             $table->timestamp('payment_link_created_at')->nullable();
             $table->timestamp('offline_payment_reported_at')->nullable();
             $table->string('offline_payment_note', 100)->nullable();
@@ -31,7 +31,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->dropColumn([
                 'offline_payment_reporting_enabled',
                 'offline_payment_order_reference_enabled',
@@ -40,7 +40,7 @@ return new class extends Migration
             ]);
         });
 
-        Schema::table('orders', function (Blueprint $table) {
+        Schema::table('orders', function (Blueprint $table): void {
             $table->dropColumn(['payment_link_created_at', 'offline_payment_reported_at', 'offline_payment_note']);
         });
     }

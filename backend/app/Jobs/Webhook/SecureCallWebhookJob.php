@@ -43,7 +43,7 @@ class SecureCallWebhookJob extends CallWebhookJob
                     'curl' => [
                         CURLOPT_RESOLVE => $target->toCurlResolveEntries(),
                     ],
-                    'on_stats' => function (TransferStats $stats) {
+                    'on_stats' => function (TransferStats $stats): void {
                         $this->transferStats = $stats;
                     },
                 ],

@@ -147,7 +147,7 @@ class RefundOrderHandlerTest extends TestCase
     {
         $calls = [];
 
-        $this->givenOrderIsFound(email: null, onUpdate: function (int $id, array $attributes) use (&$calls) {
+        $this->givenOrderIsFound(email: null, onUpdate: function (int $id, array $attributes) use (&$calls): void {
             $calls[] = 'mark:'.$attributes[OrderDomainObjectAbstract::REFUND_STATUS];
         });
         $this->givenFailedRefunds(0);
@@ -187,7 +187,7 @@ class RefundOrderHandlerTest extends TestCase
     {
         $status = OrderStatus::COMPLETED->name;
         $this->transactionLockService->shouldReceive('lockEvent')->once()->with(self::EVENT_ID)
-            ->andReturnUsing(function () use (&$status, $statusOnceLocked) {
+            ->andReturnUsing(function () use (&$status, $statusOnceLocked): void {
                 $status = $statusOnceLocked->name;
             });
 

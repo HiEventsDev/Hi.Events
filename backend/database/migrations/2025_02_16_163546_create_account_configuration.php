@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('account_configuration', function (Blueprint $table) {
+        Schema::create('account_configuration', function (Blueprint $table): void {
             $table->id();
             $table->string('name');
             $table->boolean('is_system_default')->default(false);
@@ -29,7 +29,7 @@ return new class extends Migration
             'updated_at' => now(),
         ]);
 
-        Schema::table('accounts', function (Blueprint $table) {
+        Schema::table('accounts', function (Blueprint $table): void {
             $table->foreignId('account_configuration_id')
                 ->nullable()
                 ->constrained('account_configuration')
@@ -38,14 +38,14 @@ return new class extends Migration
 
         DB::table('accounts')->update(['account_configuration_id' => $defaultConfigId]);
 
-        Schema::table('accounts', function (Blueprint $table) {
+        Schema::table('accounts', function (Blueprint $table): void {
             $table->dropColumn('configuration');
         });
     }
 
     public function down(): void
     {
-        Schema::table('accounts', function (Blueprint $table) {
+        Schema::table('accounts', function (Blueprint $table): void {
             $table->dropForeign(['account_configuration_id']);
             $table->dropColumn('account_configuration_id');
             $table->json('configuration')->nullable();

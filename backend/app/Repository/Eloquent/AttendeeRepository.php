@@ -89,7 +89,7 @@ class AttendeeRepository extends BaseRepository implements AttendeeRepositoryInt
         ];
 
         if ($params->query) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(
                         DB::raw(
@@ -137,7 +137,7 @@ class AttendeeRepository extends BaseRepository implements AttendeeRepositoryInt
     {
         $where = [];
         if ($params->query) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(
                         DB::raw(
@@ -159,19 +159,19 @@ class AttendeeRepository extends BaseRepository implements AttendeeRepositoryInt
 
         $this->model = $this->model->select('attendees.*')
             ->join('orders', 'orders.id', '=', 'attendees.order_id')
-            ->join('check_in_lists', function ($join) use ($shortId) {
+            ->join('check_in_lists', function ($join) use ($shortId): void {
                 $join->on('check_in_lists.event_id', '=', 'attendees.event_id')
                     ->where('check_in_lists.short_id', '=', $shortId)
                     ->whereNull('check_in_lists.deleted_at');
             })
-            ->where(function ($query) {
-                $query->whereExists(function ($sub) {
+            ->where(function ($query): void {
+                $query->whereExists(function ($sub): void {
                     $sub->select(DB::raw(1))
                         ->from('product_check_in_lists as pcil')
                         ->whereColumn('pcil.check_in_list_id', 'check_in_lists.id')
                         ->whereColumn('pcil.product_id', 'attendees.product_id')
                         ->whereNull('pcil.deleted_at');
-                })->orWhereNotExists(function ($sub) {
+                })->orWhereNotExists(function ($sub): void {
                     $sub->select(DB::raw(1))
                         ->from('product_check_in_lists as pcil')
                         ->whereColumn('pcil.check_in_list_id', 'check_in_lists.id')
@@ -228,10 +228,10 @@ class AttendeeRepository extends BaseRepository implements AttendeeRepositoryInt
             ->join('orders', 'orders.id', '=', 'attendees.order_id')
             ->whereNull('attendees.deleted_at')
             ->whereNull('orders.deleted_at')
-            ->where(function (Builder $query) {
+            ->where(function (Builder $query): void {
                 $query
                     ->where('attendees.status', AttendeeStatus::ACTIVE->name)
-                    ->orWhere(function (Builder $query) {
+                    ->orWhere(function (Builder $query): void {
                         $query
                             ->where('attendees.status', AttendeeStatus::AWAITING_PAYMENT->name)
                             ->where('orders.status', OrderStatus::AWAITING_OFFLINE_PAYMENT->name);

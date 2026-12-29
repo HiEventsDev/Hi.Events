@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('account_deletion_requests', static function (Blueprint $table) {
+        Schema::create('account_deletion_requests', static function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('account_id');
             $table->unsignedBigInteger('requested_by_user_id');

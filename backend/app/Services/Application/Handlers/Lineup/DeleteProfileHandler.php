@@ -39,7 +39,7 @@ class DeleteProfileHandler
             throw new ResourceNotFoundException(__('Profile not found'));
         }
 
-        $this->databaseManager->transaction(function () use ($profileId) {
+        $this->databaseManager->transaction(function () use ($profileId): void {
             $eventIds = $this->lineupEntryRepository
                 ->findWhere([EventLineupEntryDomainObjectAbstract::PROFILE_ID => $profileId])
                 ->map(fn (EventLineupEntryDomainObject $entry) => $entry->getEventId())

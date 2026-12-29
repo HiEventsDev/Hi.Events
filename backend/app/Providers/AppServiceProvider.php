@@ -151,7 +151,7 @@ class AppServiceProvider extends ServiceProvider
     {
         if (env('APP_DEBUG') === true && env('APP_LOG_QUERIES') === true && ! app()->isProduction()) {
             DB::listen(
-                static function ($query) {
+                static function ($query): void {
                     File::append(
                         storage_path('/logs/query.log'),
                         $query->sql.' ['.implode(', ', $query->bindings).']'.PHP_EOL

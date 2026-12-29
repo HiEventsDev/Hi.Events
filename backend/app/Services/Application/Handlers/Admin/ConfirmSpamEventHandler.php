@@ -26,7 +26,7 @@ class ConfirmSpamEventHandler
      */
     public function handle(int $eventId, int $reviewedByUserId): void
     {
-        $this->databaseManager->transaction(function () use ($eventId, $reviewedByUserId) {
+        $this->databaseManager->transaction(function () use ($eventId, $reviewedByUserId): void {
             $this->confirmSpam($eventId, $reviewedByUserId);
         });
     }

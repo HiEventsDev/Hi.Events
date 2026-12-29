@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('organizers', function (Blueprint $table) {
+        Schema::table('organizers', function (Blueprint $table): void {
             $table->foreignId('location_id')->nullable()
                 ->after('organizer_configuration_id')
                 ->constrained('locations')
@@ -21,7 +21,7 @@ return new class extends Migration
         DB::table('organizer_settings')
             ->whereNotNull('location_details')
             ->orderBy('id')
-            ->chunkById(200, function ($settings) {
+            ->chunkById(200, function ($settings): void {
                 foreach ($settings as $row) {
                     $address = $this->normaliseAddress($row->location_details);
                     if ($address === null) {
@@ -57,7 +57,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('organizers', function (Blueprint $table) {
+        Schema::table('organizers', function (Blueprint $table): void {
             $table->dropForeign(['location_id']);
             $table->dropIndex(['location_id']);
             $table->dropColumn('location_id');

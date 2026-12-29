@@ -37,7 +37,7 @@ class DeleteProductService
      */
     public function deleteProduct(int $productId, int $eventId): void
     {
-        $this->databaseManager->transaction(function () use ($productId, $eventId) {
+        $this->databaseManager->transaction(function () use ($productId, $eventId): void {
             if ($this->productRepository->findFirstWhere([
                 ProductDomainObjectAbstract::ID => $productId,
                 ProductDomainObjectAbstract::EVENT_ID => $eventId,

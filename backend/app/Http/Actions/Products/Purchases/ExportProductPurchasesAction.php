@@ -44,7 +44,7 @@ class ExportProductPurchasesAction extends BaseAction
             return $this->notFoundResponse();
         }
 
-        return new StreamedResponse(function () use ($export) {
+        return new StreamedResponse(function () use ($export): void {
             $handle = fopen('php://output', 'w');
             $this->csvExport->write($handle, $export);
             fclose($handle);

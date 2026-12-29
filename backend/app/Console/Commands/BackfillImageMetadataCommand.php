@@ -55,7 +55,7 @@ class BackfillImageMetadataCommand extends Command
             ->whereNull('deleted_at');
 
         if (! $force) {
-            $query->where(function ($q) {
+            $query->where(function ($q): void {
                 $q->whereNull(ImageDomainObjectAbstract::WIDTH)
                     ->orWhereNull(ImageDomainObjectAbstract::HEIGHT)
                     ->orWhereNull(ImageDomainObjectAbstract::AVG_COLOUR)
@@ -92,7 +92,7 @@ class BackfillImageMetadataCommand extends Command
                 $progressBar,
                 $dryRun,
                 $batchSize,
-            ) {
+            ): void {
                 foreach ($images as $image) {
                     try {
                         $result = $this->processImage($image, $dryRun);

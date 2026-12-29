@@ -79,7 +79,7 @@ class Relationship
             return [];
         }
 
-        return function ($query) {
+        return function ($query): void {
             foreach ($this->orderAndDirections as $orderAndDirection) {
                 $query->orderBy($orderAndDirection->getOrder(), $orderAndDirection->getDirection());
             }

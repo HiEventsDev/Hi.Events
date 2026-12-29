@@ -36,7 +36,7 @@ class UpdateOrganizerLocationHandler
             );
         }
 
-        $this->databaseManager->transaction(function () use ($dto) {
+        $this->databaseManager->transaction(function () use ($dto): void {
             $this->locationOwnershipValidator->assertOwnedBy(
                 $dto->location_id,
                 $dto->organizer_id,

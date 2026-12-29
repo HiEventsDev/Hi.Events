@@ -60,7 +60,7 @@ return new class extends Migration
     {
         DB::statement('DROP INDEX CONCURRENTLY IF EXISTS orders_box_office_id_index');
 
-        Schema::table('orders', static function (Blueprint $table) {
+        Schema::table('orders', static function (Blueprint $table): void {
             $table->dropForeign('orders_box_office_id_foreign');
             $table->dropColumn([
                 'box_office_id',

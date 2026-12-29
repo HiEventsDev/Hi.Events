@@ -44,7 +44,7 @@ class AccountRepository extends BaseRepository implements AccountRepositoryInter
             ->select('accounts.*')
             ->withCount(['events', 'users'])
             ->with([
-                'users' => function ($query) {
+                'users' => function ($query): void {
                     $query->select('users.id', 'users.first_name', 'users.last_name', 'users.email')
                         ->withPivot('role');
                 },
@@ -52,10 +52,10 @@ class AccountRepository extends BaseRepository implements AccountRepositoryInter
             ]);
 
         if ($search) {
-            $query->where(function ($q) use ($search) {
+            $query->where(function ($q) use ($search): void {
                 $q->where('accounts.name', 'ilike', "%{$search}%")
                     ->orWhere('accounts.email', 'ilike', "%{$search}%")
-                    ->orWhereHas('users', function ($userQuery) use ($search) {
+                    ->orWhereHas('users', function ($userQuery) use ($search): void {
                         $userQuery->where('users.email', 'ilike', "%{$search}%");
                     });
             });
@@ -74,7 +74,7 @@ class AccountRepository extends BaseRepository implements AccountRepositoryInter
                 'lifecycleNudges',
                 'organizers.organizer_configuration',
                 'organizers.organizer_vat_setting',
-                'users' => function ($query) {
+                'users' => function ($query): void {
                     $query->select('users.id', 'users.first_name', 'users.last_name', 'users.email')
                         ->withPivot('role');
                 },

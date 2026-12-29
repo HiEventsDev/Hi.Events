@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('organizer_configurations', static function (Blueprint $table) {
+        Schema::table('organizer_configurations', static function (Blueprint $table): void {
             $table->string('default_for_currency', 3)->nullable();
         });
 
@@ -24,7 +24,7 @@ return new class extends Migration
     {
         DB::statement('DROP INDEX IF EXISTS organizer_configurations_default_per_currency');
 
-        Schema::table('organizer_configurations', static function (Blueprint $table) {
+        Schema::table('organizer_configurations', static function (Blueprint $table): void {
             $table->dropColumn('default_for_currency');
         });
     }
