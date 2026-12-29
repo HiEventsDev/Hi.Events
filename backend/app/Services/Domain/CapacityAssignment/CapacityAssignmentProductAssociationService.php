@@ -17,7 +17,7 @@ class CapacityAssignmentProductAssociationService
         ?array $productIds,
         bool $removePreviousAssignments = true
     ): void {
-        $this->databaseManager->transaction(function () use ($capacityAssignmentId, $productIds, $removePreviousAssignments) {
+        $this->databaseManager->transaction(function () use ($capacityAssignmentId, $productIds, $removePreviousAssignments): void {
             $this->associateProductsWithCapacityAssignment(
                 capacityAssignmentId: $capacityAssignmentId,
                 productIds: $productIds,

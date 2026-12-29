@@ -11,7 +11,7 @@ return new class extends Migration
     {
         DB::table('personal_access_tokens')->delete();
 
-        Schema::table('personal_access_tokens', function (Blueprint $table) {
+        Schema::table('personal_access_tokens', function (Blueprint $table): void {
             $table->foreignId('account_id')->constrained('accounts');
             $table->string('token_hint', 8);
             $table->timestamp('expiry_reminder_sent_at')->nullable();
@@ -23,7 +23,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('personal_access_tokens', function (Blueprint $table) {
+        Schema::table('personal_access_tokens', function (Blueprint $table): void {
             $table->dropIndex(['account_id', 'tokenable_id']);
             $table->dropIndex(['expires_at']);
             $table->dropConstrainedForeignId('account_id');

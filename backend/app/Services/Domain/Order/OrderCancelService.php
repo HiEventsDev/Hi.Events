@@ -51,7 +51,7 @@ class OrderCancelService
      */
     public function cancelOrder(OrderDomainObject $order): void
     {
-        $this->databaseManager->transaction(function () use ($order) {
+        $this->databaseManager->transaction(function () use ($order): void {
             $this->transactionLockService->lockEvent($order->getEventId());
             $this->resaleClosureService->closeForOrder($order->getId(), TicketResaleCloseReason::TICKET_CANCELLED);
 
@@ -73,7 +73,7 @@ class OrderCancelService
 
             $this->dispatchCapacityChangedEvents($order);
 
-            $this->databaseManager->connection()->afterCommit(static function () use ($capacityEvents) {
+            $this->databaseManager->connection()->afterCommit(static function () use ($capacityEvents): void {
                 foreach ($capacityEvents as $capacityEvent) {
                     event($capacityEvent);
                 }

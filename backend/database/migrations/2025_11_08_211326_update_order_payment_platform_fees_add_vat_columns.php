@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('order_payment_platform_fees', static function (Blueprint $table) {
+        Schema::table('order_payment_platform_fees', static function (Blueprint $table): void {
             $table->renameColumn('application_fee_amount', 'application_fee_gross_amount');
             $table->decimal('application_fee_net_amount', 10, 2)->nullable();
             $table->decimal('application_fee_vat_amount', 10, 2)->nullable();
@@ -23,7 +23,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('order_payment_platform_fees', static function (Blueprint $table) {
+        Schema::table('order_payment_platform_fees', static function (Blueprint $table): void {
             $table->dropColumn(['application_fee_net_amount', 'application_fee_vat_amount']);
             $table->renameColumn('application_fee_gross_amount', 'application_fee_amount');
         });

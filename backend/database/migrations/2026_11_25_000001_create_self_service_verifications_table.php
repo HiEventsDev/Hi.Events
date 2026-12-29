@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('self_service_verifications', function (Blueprint $table) {
+        Schema::create('self_service_verifications', function (Blueprint $table): void {
             $table->id();
             $table->string('email')->index();
             $table->string('code_hash', 64)->nullable();

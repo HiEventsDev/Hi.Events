@@ -23,13 +23,13 @@ class PartialUpdateOrganizerSettingsRequest extends BaseRequest
     public function after(): array
     {
         return [
-            function ($validator) {
+            function ($validator): void {
                 if ($this->changesDefaultTicketResale()
                     && app(AccountUserAccessService::class)->isWithheldFromCurrentUser(Permission::ISSUE_REFUNDS)) {
                     $validator->errors()->add('default_allow_ticket_resale', __('Only members who can issue refunds can turn ticket resale on or off.'));
                 }
             },
-            function ($validator) {
+            function ($validator): void {
                 $pixels = $this->input('tracking_pixels', []);
                 if (! is_array($pixels)) {
                     return;

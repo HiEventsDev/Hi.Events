@@ -28,7 +28,7 @@ class GetAllMessagesForAdminHandler
 
         if ($dto->search) {
             $searchTerm = '%'.$dto->search.'%';
-            $query->where(function ($q) use ($searchTerm) {
+            $query->where(function ($q) use ($searchTerm): void {
                 $q->where('messages.subject', 'ilike', $searchTerm)
                     ->orWhere('events.title', 'ilike', $searchTerm)
                     ->orWhere('accounts.name', 'ilike', $searchTerm);

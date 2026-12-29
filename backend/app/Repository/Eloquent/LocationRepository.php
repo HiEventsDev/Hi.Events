@@ -41,7 +41,7 @@ class LocationRepository extends BaseRepository implements LocationRepositoryInt
         if (! empty($params->query)) {
             $needle = '%'.strtolower($params->query).'%';
             $this->model = $this->model
-                ->where(function ($query) use ($needle) {
+                ->where(function ($query) use ($needle): void {
                     $query
                         ->whereRaw('LOWER('.LocationDomainObjectAbstract::NAME.') LIKE ?', [$needle])
                         ->orWhereRaw("LOWER(structured_address->>'venue_name') LIKE ?", [$needle])
@@ -66,7 +66,7 @@ class LocationRepository extends BaseRepository implements LocationRepositoryInt
             $liveEventLocationCount = DB::table('event_locations')
                 ->where('event_locations.location_id', $locationId)
                 ->whereNull('event_locations.deleted_at')
-                ->whereExists(function ($subQuery) {
+                ->whereExists(function ($subQuery): void {
                     $subQuery->select(DB::raw(1))
                         ->from('events')
                         ->whereColumn('events.id', 'event_locations.event_id')

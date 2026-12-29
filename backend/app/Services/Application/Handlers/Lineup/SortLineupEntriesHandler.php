@@ -43,7 +43,7 @@ class SortLineupEntriesHandler
 
         $ordered = array_values(array_unique([...$sortedEntryIds, ...$eventEntryIds]));
 
-        $this->databaseManager->transaction(function () use ($eventId, $ordered) {
+        $this->databaseManager->transaction(function () use ($eventId, $ordered): void {
             foreach ($ordered as $position => $entryId) {
                 $this->lineupEntryRepository->updateWhere(
                     attributes: [EventLineupEntryDomainObjectAbstract::SORT_ORDER => $position],

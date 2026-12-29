@@ -12,7 +12,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('organizer_settings', static function (Blueprint $table) {
+        Schema::create('organizer_settings', static function (Blueprint $table): void {
             $table->id();
 
             $table->jsonb('social_media_handles')->nullable();
@@ -39,8 +39,8 @@ return new class extends Migration
         $defaultTheme = config('app.organizer_homepage_default_theme');
 
         // Create default settings for all existing organizers
-        DB::transaction(static function () use ($defaultTheme) {
-            Organizer::all()->each(static function (Organizer $organizer) use ($defaultTheme) {
+        DB::transaction(static function () use ($defaultTheme): void {
+            Organizer::all()->each(static function (Organizer $organizer) use ($defaultTheme): void {
                 /** @var ColorTheme $defaultTheme */
                 $defaultThemeColors = $defaultTheme->getThemeData();
 

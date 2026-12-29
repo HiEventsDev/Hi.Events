@@ -11,7 +11,7 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::create('seat_maps', function (Blueprint $table) {
+        Schema::create('seat_maps', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained('accounts')->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained('organizers')->cascadeOnDelete();

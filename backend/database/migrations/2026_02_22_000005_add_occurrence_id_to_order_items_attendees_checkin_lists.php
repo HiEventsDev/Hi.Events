@@ -8,21 +8,21 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('order_items', function (Blueprint $table) {
+        Schema::table('order_items', function (Blueprint $table): void {
             $table->foreignId('event_occurrence_id')
                 ->nullable()
                 ->constrained('event_occurrences');
             $table->index('event_occurrence_id');
         });
 
-        Schema::table('attendees', function (Blueprint $table) {
+        Schema::table('attendees', function (Blueprint $table): void {
             $table->foreignId('event_occurrence_id')
                 ->nullable()
                 ->constrained('event_occurrences');
             $table->index('event_occurrence_id');
         });
 
-        Schema::table('check_in_lists', function (Blueprint $table) {
+        Schema::table('check_in_lists', function (Blueprint $table): void {
             $table->foreignId('event_occurrence_id')
                 ->nullable()
                 ->constrained('event_occurrences')
@@ -33,15 +33,15 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('order_items', function (Blueprint $table) {
+        Schema::table('order_items', function (Blueprint $table): void {
             $table->dropConstrainedForeignId('event_occurrence_id');
         });
 
-        Schema::table('attendees', function (Blueprint $table) {
+        Schema::table('attendees', function (Blueprint $table): void {
             $table->dropConstrainedForeignId('event_occurrence_id');
         });
 
-        Schema::table('check_in_lists', function (Blueprint $table) {
+        Schema::table('check_in_lists', function (Blueprint $table): void {
             $table->dropConstrainedForeignId('event_occurrence_id');
         });
     }

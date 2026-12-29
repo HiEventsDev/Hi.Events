@@ -477,7 +477,7 @@ abstract class BaseRepository implements RepositoryInterface
         ?string $prefix = null,
     ): void {
         if ($params->filter_fields && $params->filter_fields->isNotEmpty()) {
-            $params->filter_fields->each(function ($filterField) use ($prefix, $allowedFilterFields) {
+            $params->filter_fields->each(function ($filterField) use ($prefix, $allowedFilterFields): void {
                 if (! in_array($filterField->field, $allowedFilterFields, true)) {
                     return;
                 }

@@ -11,14 +11,14 @@ return new class extends Migration
     {
         DB::statement('CREATE INDEX crm_contacts_organizer_id_phone_index ON crm_contacts (organizer_id, phone) WHERE phone IS NOT NULL');
 
-        Schema::table('crm_sms_consent_events', static function (Blueprint $table) {
+        Schema::table('crm_sms_consent_events', static function (Blueprint $table): void {
             $table->index(['organizer_id', 'phone']);
         });
     }
 
     public function down(): void
     {
-        Schema::table('crm_sms_consent_events', static function (Blueprint $table) {
+        Schema::table('crm_sms_consent_events', static function (Blueprint $table): void {
             $table->dropIndex(['organizer_id', 'phone']);
         });
 

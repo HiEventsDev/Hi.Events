@@ -239,7 +239,7 @@ class CreateEventServiceTest extends TestCase
 
     public function test_create_recurring_event_defaults_collection_method_to_per_order(): void
     {
-        $eventData = Mockery::mock(EventDomainObject::class, static function ($mock) {
+        $eventData = Mockery::mock(EventDomainObject::class, static function ($mock): void {
             $mock->shouldReceive('getId')->andReturn(1);
             $mock->shouldReceive('getTitle')->andReturn('Weekly Yoga');
             $mock->shouldReceive('getOrganizerId')->andReturn(1);
@@ -577,7 +577,7 @@ class CreateEventServiceTest extends TestCase
 
     private function createMockEventDomainObject(): EventDomainObject
     {
-        return Mockery::mock(EventDomainObject::class, static function ($mock) {
+        return Mockery::mock(EventDomainObject::class, static function ($mock): void {
             $mock->shouldReceive('getId')->andReturn(1);
             $mock->shouldReceive('getTitle')->andReturn('Test Event');
             $mock->shouldReceive('getOrganizerId')->andReturn(1);
@@ -599,7 +599,7 @@ class CreateEventServiceTest extends TestCase
 
     private function createMockEventSettingDomainObject(): EventSettingDomainObject
     {
-        return Mockery::mock(EventSettingDomainObject::class, function ($mock) {
+        return Mockery::mock(EventSettingDomainObject::class, function ($mock): void {
             $mock->shouldReceive('setEventId');
             $mock->shouldReceive('toArray')->andReturn([
                 'event_id' => 1,
@@ -610,7 +610,7 @@ class CreateEventServiceTest extends TestCase
 
     private function createMockOrganizerDomainObject(): OrganizerDomainObject|Mockery\Mock
     {
-        return Mockery::mock(OrganizerDomainObject::class, function ($mock) {
+        return Mockery::mock(OrganizerDomainObject::class, function ($mock): void {
             $mock->shouldReceive('getEmail')->andReturn('organizer@example.com');
             $mock->shouldReceive('getName')->andReturn('Organizer Name');
         });
@@ -618,7 +618,7 @@ class CreateEventServiceTest extends TestCase
 
     private function createMockEventDomainObjectWithCategory(string $category): EventDomainObject
     {
-        return Mockery::mock(EventDomainObject::class, static function ($mock) use ($category) {
+        return Mockery::mock(EventDomainObject::class, static function ($mock) use ($category): void {
             $mock->shouldReceive('getId')->andReturn(1);
             $mock->shouldReceive('getTitle')->andReturn('Test Event');
             $mock->shouldReceive('getOrganizerId')->andReturn(1);

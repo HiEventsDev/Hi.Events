@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('orders', static function (Blueprint $table) {
+        Schema::table('orders', static function (Blueprint $table): void {
             $table->string('payment_provider')->nullable();
         });
 
@@ -22,7 +22,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('orders', static function (Blueprint $table) {
+        Schema::table('orders', static function (Blueprint $table): void {
             $table->dropColumn('payment_provider');
         });
     }

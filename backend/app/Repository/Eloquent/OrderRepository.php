@@ -41,7 +41,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
         ];
 
         if ($params->query) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(
                         DB::raw(
@@ -66,7 +66,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
 
             $occurrenceFilter = $params->filter_fields->firstWhere('field', 'event_occurrence_id');
             if ($occurrenceFilter) {
-                $this->model = $this->model->whereHas('order_items', function (Builder $query) use ($occurrenceFilter) {
+                $this->model = $this->model->whereHas('order_items', function (Builder $query) use ($occurrenceFilter): void {
                     $query->where('order_items.event_occurrence_id', $occurrenceFilter->value);
                 });
             }
@@ -96,7 +96,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
             static fn (int $productId) => $productId > 0,
         ));
 
-        $this->model = $this->model->where(static function (Builder $builder) use ($productIds) {
+        $this->model = $this->model->where(static function (Builder $builder) use ($productIds): void {
             $builder
                 ->whereHas('order_items', static fn (Builder $query) => $query->whereIn('order_items.product_id', $productIds))
                 ->orWhereHas('attendees', static fn (Builder $query) => $query->whereIn('attendees.product_id', $productIds));
@@ -111,7 +111,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
         ];
 
         if ($params->query) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(
                         DB::raw(
@@ -201,7 +201,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
         ?array $eventOccurrenceIds = null,
     ): Collection {
         $query = $this->model
-            ->whereHas('order_items', static function (Builder $query) use ($productIds, $eventOccurrenceId, $eventOccurrenceIds) {
+            ->whereHas('order_items', static function (Builder $query) use ($productIds, $eventOccurrenceId, $eventOccurrenceIds): void {
                 $query->whereIn('product_id', $productIds);
                 if (! empty($eventOccurrenceIds)) {
                     $query->whereIn('order_items.event_occurrence_id', $eventOccurrenceIds);
@@ -223,7 +223,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
         ?array $eventOccurrenceIds = null,
     ): int {
         $count = $this->model
-            ->whereHas('order_items', static function (Builder $query) use ($productIds, $eventOccurrenceId, $eventOccurrenceIds) {
+            ->whereHas('order_items', static function (Builder $query) use ($productIds, $eventOccurrenceId, $eventOccurrenceIds): void {
                 $query->whereIn('product_id', $productIds);
                 if (! empty($eventOccurrenceIds)) {
                     $query->whereIn('order_items.event_occurrence_id', $eventOccurrenceIds);
@@ -244,11 +244,11 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
     {
         $count = $this->model
             ->where('promo_code_id', $promoCodeId)
-            ->where(static function (Builder $query) {
+            ->where(static function (Builder $query): void {
                 $query->whereIn('status', [
                     OrderStatus::COMPLETED->name,
                     OrderStatus::AWAITING_OFFLINE_PAYMENT->name,
-                ])->orWhere(static function (Builder $reserved) {
+                ])->orWhere(static function (Builder $reserved): void {
                     $reserved->where('status', OrderStatus::RESERVED->name)
                         ->where('reserved_until', '>', now());
                 });
@@ -272,7 +272,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
             ->join('accounts', 'events.account_id', '=', 'accounts.id');
 
         if ($search) {
-            $this->model = $this->model->where(function ($q) use ($search) {
+            $this->model = $this->model->where(function ($q) use ($search): void {
                 $q->where(OrderDomainObjectAbstract::EMAIL, 'ilike', '%'.$search.'%')
                     ->orWhere(OrderDomainObjectAbstract::FIRST_NAME, 'ilike', '%'.$search.'%')
                     ->orWhere(OrderDomainObjectAbstract::LAST_NAME, 'ilike', '%'.$search.'%')
@@ -325,10 +325,10 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
     {
         $where = [
             [OrderDomainObjectAbstract::BOX_OFFICE_ID, '=', $boxOfficeId],
-            static function (Builder $builder) {
+            static function (Builder $builder): void {
                 $builder
                     ->whereIn(OrderDomainObjectAbstract::STATUS, [OrderStatus::COMPLETED->name, OrderStatus::CANCELLED->name])
-                    ->orWhere(static function (Builder $reserved) {
+                    ->orWhere(static function (Builder $reserved): void {
                         $reserved
                             ->where(OrderDomainObjectAbstract::STATUS, OrderStatus::RESERVED->name)
                             ->where(OrderDomainObjectAbstract::RESERVED_UNTIL, '>', now());
@@ -337,7 +337,7 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
         ];
 
         if ($params->query) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(
                         DB::raw(

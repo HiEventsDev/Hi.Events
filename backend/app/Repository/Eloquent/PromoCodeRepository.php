@@ -32,7 +32,7 @@ class PromoCodeRepository extends BaseRepository implements PromoCodeRepositoryI
         ];
 
         if ($params->query) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->orWhere(PromoCodeDomainObjectAbstract::CODE, 'ilike', '%'.$params->query.'%');
             };

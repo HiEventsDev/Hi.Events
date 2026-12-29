@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('order_items', function (Blueprint $table) {
+        Schema::table('order_items', function (Blueprint $table): void {
             $table->dropForeign(['event_occurrence_id']);
             $table->foreignId('event_occurrence_id')
                 ->nullable()
@@ -19,7 +19,7 @@ return new class extends Migration
                 ->nullOnDelete();
         });
 
-        Schema::table('attendees', function (Blueprint $table) {
+        Schema::table('attendees', function (Blueprint $table): void {
             $table->dropForeign(['event_occurrence_id']);
             $table->foreignId('event_occurrence_id')
                 ->nullable()
@@ -33,14 +33,14 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('order_items', function (Blueprint $table) {
+        Schema::table('order_items', function (Blueprint $table): void {
             $table->dropForeign(['event_occurrence_id']);
             $table->foreign('event_occurrence_id')
                 ->references('id')
                 ->on('event_occurrences');
         });
 
-        Schema::table('attendees', function (Blueprint $table) {
+        Schema::table('attendees', function (Blueprint $table): void {
             $table->dropForeign(['event_occurrence_id']);
             $table->foreign('event_occurrence_id')
                 ->references('id')

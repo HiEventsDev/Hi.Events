@@ -28,7 +28,7 @@ readonly class DeleteQuestionHandler
      */
     public function handle(int $questionId, int $eventId): void
     {
-        $this->databaseManager->transaction(function () use ($questionId, $eventId) {
+        $this->databaseManager->transaction(function () use ($questionId, $eventId): void {
             $this->deleteQuestion($questionId, $eventId);
         });
     }

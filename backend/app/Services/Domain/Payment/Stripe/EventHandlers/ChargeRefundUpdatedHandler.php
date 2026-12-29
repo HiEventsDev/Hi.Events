@@ -50,7 +50,7 @@ class ChargeRefundUpdatedHandler
      */
     public function handleEvent(Refund $refund): void
     {
-        $this->databaseManager->transaction(function () use ($refund) {
+        $this->databaseManager->transaction(function () use ($refund): void {
             $stripePayment = $this->stripePaymentsRepository->findFirstWhere([
                 'payment_intent_id' => $refund->payment_intent,
             ]);

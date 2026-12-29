@@ -47,7 +47,7 @@ class AbandonBoxOfficeOrderPublicHandler
             $readerId,
         );
 
-        $this->databaseManager->transaction(function () use ($boxOffice, $orderShortId) {
+        $this->databaseManager->transaction(function () use ($boxOffice, $orderShortId): void {
             $this->transactionLockService->lockOrder($orderShortId);
 
             $order = $this->orderLookupService->findOrFail($boxOffice, $orderShortId);

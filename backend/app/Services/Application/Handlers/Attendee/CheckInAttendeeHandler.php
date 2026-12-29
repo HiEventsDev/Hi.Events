@@ -40,7 +40,7 @@ class CheckInAttendeeHandler
         $this->validateAttendeeStatus($attendee);
         $this->validateAction($attendee, $checkInAttendeeDTO);
 
-        $this->databaseManager->transaction(function () use ($attendee, $checkInAttendeeDTO) {
+        $this->databaseManager->transaction(function () use ($attendee, $checkInAttendeeDTO): void {
             if ($checkInAttendeeDTO->action === CheckInAction::CHECK_IN) {
                 $this->validateAttendeeStatus($this->resaleClosureService->lockForCheckIn($attendee->getId()));
                 $this->releaseResaleListing($attendee);

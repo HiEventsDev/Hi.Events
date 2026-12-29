@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('stripe_payments', static function (Blueprint $table) {
+        Schema::table('stripe_payments', static function (Blueprint $table): void {
             $table->bigInteger('application_fee')
                 ->default(0);
         });
@@ -16,7 +16,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('stripe_payments', static function (Blueprint $table) {
+        Schema::table('stripe_payments', static function (Blueprint $table): void {
             $table->dropColumn('application_fee');
         });
     }

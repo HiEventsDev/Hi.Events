@@ -72,7 +72,7 @@ class ExportOrganizerReportAction extends BaseAction
 
         $filename = $this->getFileBaseName($reportType).'_'.date('Y-m-d_H-i-s').'.csv';
 
-        return new StreamedResponse(function () use ($data, $reportType) {
+        return new StreamedResponse(function () use ($data, $reportType): void {
             $handle = fopen('php://output', 'w');
 
             $headers = $this->getHeadersForReportType($reportType);

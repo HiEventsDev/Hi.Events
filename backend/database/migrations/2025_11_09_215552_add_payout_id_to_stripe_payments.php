@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('stripe_payments', function (Blueprint $table) {
+        Schema::table('stripe_payments', function (Blueprint $table): void {
             $table->string('payout_id')->nullable()->after('currency');
         });
     }
@@ -21,7 +21,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('stripe_payments', function (Blueprint $table) {
+        Schema::table('stripe_payments', function (Blueprint $table): void {
             $table->dropColumn('payout_id');
         });
     }

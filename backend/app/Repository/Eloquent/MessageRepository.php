@@ -34,7 +34,7 @@ class MessageRepository extends BaseRepository implements MessageRepositoryInter
         ];
 
         if ($params->query) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(MessageDomainObjectAbstract::SUBJECT, 'ilike', '%'.$params->query.'%')
                     ->orWhere(MessageDomainObjectAbstract::MESSAGE, 'ilike', '%'.$params->query.'%');

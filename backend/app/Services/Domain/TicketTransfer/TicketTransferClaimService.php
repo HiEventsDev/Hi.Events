@@ -143,7 +143,7 @@ class TicketTransferClaimService
      */
     public function decline(string $token, ?string $ipAddress, ?string $userAgent): void
     {
-        $this->databaseManager->transaction(function () use ($token, $ipAddress, $userAgent) {
+        $this->databaseManager->transaction(function () use ($token, $ipAddress, $userAgent): void {
             $transfer = $this->lockAwaitingTransfer($token);
             $context = $this->contextService->forAttendeeId($transfer->getAttendeeId());
 

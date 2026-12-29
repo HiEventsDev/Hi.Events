@@ -18,7 +18,7 @@ class CreateUpdatePromoCodeRequest extends BaseRequest
                 'required_if:discount_type,PERCENTAGE,FIXED',
                 'numeric',
                 'min:0',
-                function ($attribute, $value, $fail) {
+                function ($attribute, $value, $fail): void {
                     if ($this->input('discount_type') === PromoCodeDiscountTypeEnum::PERCENTAGE->name && $value > 100) {
                         $fail('The discount percentage must be less than or equal to 100%.');
                     }

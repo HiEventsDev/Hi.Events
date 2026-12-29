@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('check_in_lists', function (Blueprint $table) {
+        Schema::table('check_in_lists', function (Blueprint $table): void {
             $table->foreignId('event_occurrence_id')->nullable()->change();
         });
 
@@ -28,7 +28,7 @@ return new class extends Migration
             WHERE cl.event_occurrence_id IS NULL
         ');
 
-        Schema::table('check_in_lists', function (Blueprint $table) {
+        Schema::table('check_in_lists', function (Blueprint $table): void {
             $table->foreignId('event_occurrence_id')->nullable(false)->change();
         });
     }

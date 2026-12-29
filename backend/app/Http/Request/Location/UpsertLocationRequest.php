@@ -41,7 +41,7 @@ class UpsertLocationRequest extends BaseRequest
 
     public function withValidator($validator): void
     {
-        $validator->after(function ($validator) {
+        $validator->after(function ($validator): void {
             $address = $this->input('structured_address', []);
             $hasAny = false;
             foreach (['venue_name', 'address_line_1', 'city', 'state_or_region', 'zip_or_postal_code', 'country'] as $key) {

@@ -108,7 +108,7 @@ class OrderItemProcessingService
 
             $eventOccurrenceId = $productOrderDetail->event_occurrence_id;
 
-            $productOrderDetail->quantities->each(function (OrderProductPriceDTO $productPrice) use ($pricingLines, $promoCode, $product, $event, $eventOccurrenceId, $allowClientPrices) {
+            $productOrderDetail->quantities->each(function (OrderProductPriceDTO $productPrice) use ($pricingLines, $promoCode, $product, $event, $eventOccurrenceId, $allowClientPrices): void {
                 if ($productPrice->quantity === 0) {
                     return;
                 }

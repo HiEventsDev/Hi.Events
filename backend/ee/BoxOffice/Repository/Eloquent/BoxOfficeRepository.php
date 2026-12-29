@@ -36,7 +36,7 @@ class BoxOfficeRepository extends BaseRepository implements BoxOfficeRepositoryI
         ];
 
         if (! empty($params->query)) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder->where(BoxOfficeDomainObjectAbstract::NAME, 'ilike', '%'.$params->query.'%');
             };
         }
@@ -60,7 +60,7 @@ class BoxOfficeRepository extends BaseRepository implements BoxOfficeRepositoryI
             $accountId,
         )
             ->whereNull('box_offices.deleted_at')
-            ->where(static function (QueryBuilder $query) {
+            ->where(static function (QueryBuilder $query): void {
                 $query->where('box_offices.is_system_default', false)
                     ->orWhereNotNull('box_offices.pin_hash')
                     ->orWhereExists(static fn (QueryBuilder $orders) => $orders

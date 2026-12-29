@@ -56,7 +56,7 @@ class UpdateEventSeatMapBandProductsHandler
      */
     public function handle(int $eventId, Collection $bandProducts): EventSeatMapDomainObject
     {
-        $this->databaseManager->transaction(function () use ($eventId, $bandProducts) {
+        $this->databaseManager->transaction(function () use ($eventId, $bandProducts): void {
             $this->seatingEventLock->lock($eventId);
 
             $eventSeatMap = $this->lookupService->getForEvent($eventId);

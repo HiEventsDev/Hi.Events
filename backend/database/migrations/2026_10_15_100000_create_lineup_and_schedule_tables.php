@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('profiles', function (Blueprint $table) {
+        Schema::create('profiles', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained('accounts')->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained('organizers')->cascadeOnDelete();
@@ -21,7 +21,7 @@ return new class extends Migration
             $table->index('organizer_id');
         });
 
-        Schema::create('event_lineup_entries', function (Blueprint $table) {
+        Schema::create('event_lineup_entries', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->foreignId('profile_id')->constrained('profiles')->cascadeOnDelete();
@@ -33,7 +33,7 @@ return new class extends Migration
             $table->unique(['event_id', 'profile_id']);
         });
 
-        Schema::create('event_spaces', function (Blueprint $table) {
+        Schema::create('event_spaces', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->foreignId('event_location_id')->nullable()->constrained('event_locations')->nullOnDelete();
@@ -42,7 +42,7 @@ return new class extends Migration
             $table->index('event_id');
         });
 
-        Schema::create('event_schedule_items', function (Blueprint $table) {
+        Schema::create('event_schedule_items', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->foreignId('event_space_id')->nullable()->constrained('event_spaces')->nullOnDelete();
@@ -54,7 +54,7 @@ return new class extends Migration
             $table->index(['event_id', 'starts_at']);
         });
 
-        Schema::create('event_schedule_item_performers', function (Blueprint $table) {
+        Schema::create('event_schedule_item_performers', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_schedule_item_id')->constrained('event_schedule_items')->cascadeOnDelete();
             $table->foreignId('event_lineup_entry_id')->constrained('event_lineup_entries')->cascadeOnDelete();

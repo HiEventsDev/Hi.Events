@@ -24,7 +24,7 @@ class WebhookResponseHandlerService
         array $payload,
         ?Response $response
     ): void {
-        $this->databaseManager->transaction(function () use ($payload, $eventType, $eventId, $webhookId, $response) {
+        $this->databaseManager->transaction(function () use ($payload, $eventType, $eventId, $webhookId, $response): void {
             $webhook = $this->webhookRepository->findFirstWhere([
                 'id' => $webhookId,
             ]);

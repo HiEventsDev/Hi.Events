@@ -10,9 +10,9 @@ return new class extends Migration
 {
     public function up(): void
     {
-        DB::transaction(function () {
+        DB::transaction(function (): void {
             if (Schema::hasColumn('events', 'start_date')) {
-                DB::table('events')->select('id', 'start_date', 'end_date', 'created_at')->orderBy('id')->chunk(500, function ($events) {
+                DB::table('events')->select('id', 'start_date', 'end_date', 'created_at')->orderBy('id')->chunk(500, function ($events): void {
                     $eventIds = $events->pluck('id')->all();
                     $alreadySeeded = DB::table('event_occurrences')
                         ->whereIn('event_id', $eventIds)
@@ -60,7 +60,7 @@ return new class extends Migration
                 WHERE a.event_occurrence_id IS NULL
             ');
 
-            Schema::table('attendees', function (Blueprint $table) {
+            Schema::table('attendees', function (Blueprint $table): void {
                 $table->foreignId('event_occurrence_id')->nullable(false)->change();
             });
         });
@@ -70,7 +70,7 @@ return new class extends Migration
     {
         DB::statement('UPDATE attendees SET event_occurrence_id = NULL');
 
-        Schema::table('attendees', function (Blueprint $table) {
+        Schema::table('attendees', function (Blueprint $table): void {
             $table->foreignId('event_occurrence_id')->nullable()->change();
         });
     }

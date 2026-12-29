@@ -16,7 +16,7 @@ class GetAllFailedJobsHandler
 
         if ($dto->search) {
             $searchTerm = '%'.$dto->search.'%';
-            $query->where(function ($q) use ($searchTerm) {
+            $query->where(function ($q) use ($searchTerm): void {
                 $q->where('payload', 'ilike', $searchTerm)
                     ->orWhere('exception', 'ilike', $searchTerm);
             });

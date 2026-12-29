@@ -12,7 +12,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('stripe_payments', function (Blueprint $table) {
+        Schema::table('stripe_payments', function (Blueprint $table): void {
             // Add platform column to track which Stripe platform was used for this payment
             $table->string('stripe_platform', 2)->nullable()->after('connected_account_id');
             $table->index('stripe_platform');
@@ -31,7 +31,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('stripe_payments', function (Blueprint $table) {
+        Schema::table('stripe_payments', function (Blueprint $table): void {
             $table->dropIndex(['stripe_platform']);
             $table->dropColumn('stripe_platform');
         });

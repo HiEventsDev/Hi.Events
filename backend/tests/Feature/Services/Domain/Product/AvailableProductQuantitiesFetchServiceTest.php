@@ -370,7 +370,7 @@ class AvailableProductQuantitiesFetchServiceTest extends TestCase
         $first = $this->service->getEventWideQuantitiesForEvents($events);
 
         $queries = 0;
-        DB::listen(function () use (&$queries) {
+        DB::listen(function () use (&$queries): void {
             $queries++;
         });
 
@@ -422,7 +422,7 @@ class AvailableProductQuantitiesFetchServiceTest extends TestCase
         $service = $this->app->make(AvailableProductQuantitiesFetchService::class);
 
         $queries = 0;
-        DB::listen(function () use (&$queries) {
+        DB::listen(function () use (&$queries): void {
             $queries++;
         });
 

@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('outgoing_messages', static function (Blueprint $table) {
+        Schema::create('outgoing_messages', static function (Blueprint $table): void {
             $table->id();
 
             $table->foreignId('event_id')->constrained()->cascadeOnDelete();

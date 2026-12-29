@@ -58,14 +58,14 @@ class UpsertProductRequest extends BaseRequest
 
     public function withValidator(Validator $validator): void
     {
-        $validator->after(function (Validator $validator) {
+        $validator->after(function (Validator $validator): void {
             if (! $this->boolean('sequential_tier_release_enabled') || $this->input('type') !== ProductPriceType::TIERED->name) {
                 return;
             }
 
             $prices = collect($this->input('prices', []));
 
-            $prices->slice(0, -1)->each(function (array $price, int $index) use ($validator) {
+            $prices->slice(0, -1)->each(function (array $price, int $index) use ($validator): void {
                 if (($price['initial_quantity_available'] ?? null) === null) {
                     $validator->errors()->add(
                         "prices.$index.initial_quantity_available",

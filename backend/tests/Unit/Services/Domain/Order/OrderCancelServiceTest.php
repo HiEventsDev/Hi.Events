@@ -156,7 +156,7 @@ class OrderCancelServiceTest extends TestCase
             return $callback();
         });
 
-        $attendees->each(function ($attendee) {
+        $attendees->each(function ($attendee): void {
             $attendee->shouldReceive('getStatus')->andReturn(AttendeeStatus::ACTIVE->name);
         });
 
@@ -220,7 +220,7 @@ class OrderCancelServiceTest extends TestCase
             return $callback();
         });
 
-        $attendees->each(function ($attendee) {
+        $attendees->each(function ($attendee): void {
             $attendee->shouldReceive('getStatus')->andReturn(AttendeeStatus::AWAITING_PAYMENT->name);
         });
 
@@ -357,7 +357,7 @@ class OrderCancelServiceTest extends TestCase
         $capturedAfterCommitCallback = null;
         $this->connection->shouldReceive('afterCommit')
             ->once()
-            ->andReturnUsing(static function (callable $callback) use (&$capturedAfterCommitCallback) {
+            ->andReturnUsing(static function (callable $callback) use (&$capturedAfterCommitCallback): void {
                 $capturedAfterCommitCallback = $callback;
             });
 

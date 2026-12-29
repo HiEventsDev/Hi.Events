@@ -20,61 +20,61 @@ return new class extends Migration
         DB::statement('ALTER SEQUENCE ticket_capacity_assignments_id_seq RENAME TO product_capacity_assignments_id_seq');
         DB::statement('ALTER SEQUENCE ticket_check_in_lists_id_seq RENAME TO product_check_in_lists_id_seq');
 
-        Schema::table('order_items', function (Blueprint $table) {
+        Schema::table('order_items', function (Blueprint $table): void {
             $table->renameColumn('ticket_id', 'product_id');
             $table->renameColumn('ticket_price_id', 'product_price_id');
         });
 
-        Schema::table('attendees', function (Blueprint $table) {
+        Schema::table('attendees', function (Blueprint $table): void {
             $table->renameColumn('ticket_id', 'product_id');
             $table->renameColumn('ticket_price_id', 'product_price_id');
         });
 
-        Schema::table('product_prices', function (Blueprint $table) {
+        Schema::table('product_prices', function (Blueprint $table): void {
             $table->renameColumn('ticket_id', 'product_id');
         });
 
-        Schema::table('product_taxes_and_fees', function (Blueprint $table) {
+        Schema::table('product_taxes_and_fees', function (Blueprint $table): void {
             $table->renameColumn('ticket_id', 'product_id');
         });
 
-        Schema::table('product_questions', function (Blueprint $table) {
+        Schema::table('product_questions', function (Blueprint $table): void {
             $table->renameColumn('ticket_id', 'product_id');
         });
 
-        Schema::table('product_check_in_lists', function (Blueprint $table) {
+        Schema::table('product_check_in_lists', function (Blueprint $table): void {
             $table->renameColumn('ticket_id', 'product_id');
         });
 
-        Schema::table('attendee_check_ins', function (Blueprint $table) {
+        Schema::table('attendee_check_ins', function (Blueprint $table): void {
             $table->renameColumn('ticket_id', 'product_id');
         });
 
-        Schema::table('product_capacity_assignments', function (Blueprint $table) {
+        Schema::table('product_capacity_assignments', function (Blueprint $table): void {
             $table->renameColumn('ticket_id', 'product_id');
         });
 
-        Schema::table('question_answers', function (Blueprint $table) {
+        Schema::table('question_answers', function (Blueprint $table): void {
             $table->renameColumn('ticket_id', 'product_id');
         });
 
-        Schema::table('promo_codes', function (Blueprint $table) {
+        Schema::table('promo_codes', function (Blueprint $table): void {
             $table->renameColumn('applicable_ticket_ids', 'applicable_product_ids');
         });
 
-        Schema::table('event_statistics', function (Blueprint $table) {
+        Schema::table('event_statistics', function (Blueprint $table): void {
             $table->renameColumn('tickets_sold', 'products_sold');
         });
 
-        Schema::table('event_daily_statistics', function (Blueprint $table) {
+        Schema::table('event_daily_statistics', function (Blueprint $table): void {
             $table->renameColumn('tickets_sold', 'products_sold');
         });
 
-        Schema::table('messages', function (Blueprint $table) {
+        Schema::table('messages', function (Blueprint $table): void {
             $table->renameColumn('ticket_ids', 'product_ids');
         });
 
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->renameColumn('ticket_page_message', 'product_page_message');
         });
 
@@ -105,61 +105,61 @@ return new class extends Migration
         DB::statement('ALTER SEQUENCE product_capacity_assignments_id_seq RENAME TO ticket_capacity_assignments_id_seq');
         DB::statement('ALTER SEQUENCE product_check_in_lists_id_seq RENAME TO ticket_check_in_lists_id_seq');
 
-        Schema::table('order_items', function (Blueprint $table) {
+        Schema::table('order_items', function (Blueprint $table): void {
             $table->renameColumn('product_id', 'ticket_id');
             $table->renameColumn('product_price_id', 'ticket_price_id');
         });
 
-        Schema::table('attendees', function (Blueprint $table) {
+        Schema::table('attendees', function (Blueprint $table): void {
             $table->renameColumn('product_id', 'ticket_id');
             $table->renameColumn('product_price_id', 'ticket_price_id');
         });
 
-        Schema::table('ticket_prices', function (Blueprint $table) {
+        Schema::table('ticket_prices', function (Blueprint $table): void {
             $table->renameColumn('product_id', 'ticket_id');
         });
 
-        Schema::table('ticket_taxes_and_fees', function (Blueprint $table) {
+        Schema::table('ticket_taxes_and_fees', function (Blueprint $table): void {
             $table->renameColumn('product_id', 'ticket_id');
         });
 
-        Schema::table('ticket_questions', function (Blueprint $table) {
+        Schema::table('ticket_questions', function (Blueprint $table): void {
             $table->renameColumn('product_id', 'ticket_id');
         });
 
-        Schema::table('ticket_check_in_lists', function (Blueprint $table) {
+        Schema::table('ticket_check_in_lists', function (Blueprint $table): void {
             $table->renameColumn('product_id', 'ticket_id');
         });
 
-        Schema::table('attendee_check_ins', function (Blueprint $table) {
+        Schema::table('attendee_check_ins', function (Blueprint $table): void {
             $table->renameColumn('product_id', 'ticket_id');
         });
 
-        Schema::table('ticket_capacity_assignments', function (Blueprint $table) {
+        Schema::table('ticket_capacity_assignments', function (Blueprint $table): void {
             $table->renameColumn('product_id', 'ticket_id');
         });
 
-        Schema::table('question_answers', function (Blueprint $table) {
+        Schema::table('question_answers', function (Blueprint $table): void {
             $table->renameColumn('product_id', 'ticket_id');
         });
 
-        Schema::table('promo_codes', function (Blueprint $table) {
+        Schema::table('promo_codes', function (Blueprint $table): void {
             $table->renameColumn('applicable_product_ids', 'applicable_ticket_ids');
         });
 
-        Schema::table('event_statistics', function (Blueprint $table) {
+        Schema::table('event_statistics', function (Blueprint $table): void {
             $table->renameColumn('products_sold', 'tickets_sold');
         });
 
-        Schema::table('event_daily_statistics', function (Blueprint $table) {
+        Schema::table('event_daily_statistics', function (Blueprint $table): void {
             $table->renameColumn('products_sold', 'tickets_sold');
         });
 
-        Schema::table('messages', function (Blueprint $table) {
+        Schema::table('messages', function (Blueprint $table): void {
             $table->renameColumn('product_ids', 'ticket_ids');
         });
 
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->renameColumn('product_page_message', 'ticket_page_message');
         });
 

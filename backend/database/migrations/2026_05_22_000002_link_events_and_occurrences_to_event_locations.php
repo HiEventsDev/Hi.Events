@@ -22,12 +22,12 @@ return new class extends Migration
 
     public function up(): void
     {
-        Schema::table('events', function (Blueprint $table) {
+        Schema::table('events', function (Blueprint $table): void {
             $table->foreignId('event_location_id')->nullable()->after('organizer_id')->constrained('event_locations')->nullOnDelete();
             $table->index('event_location_id');
         });
 
-        Schema::table('event_occurrences', function (Blueprint $table) {
+        Schema::table('event_occurrences', function (Blueprint $table): void {
             $table->foreignId('event_location_id')->nullable()->after('event_id')->constrained('event_locations')->nullOnDelete();
             $table->index('event_location_id');
         });
@@ -37,13 +37,13 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('event_occurrences', function (Blueprint $table) {
+        Schema::table('event_occurrences', function (Blueprint $table): void {
             $table->dropForeign(['event_location_id']);
             $table->dropIndex(['event_location_id']);
             $table->dropColumn('event_location_id');
         });
 
-        Schema::table('events', function (Blueprint $table) {
+        Schema::table('events', function (Blueprint $table): void {
             $table->dropForeign(['event_location_id']);
             $table->dropIndex(['event_location_id']);
             $table->dropColumn('event_location_id');
@@ -57,7 +57,7 @@ return new class extends Migration
         DB::table('events')
             ->whereNull('event_location_id')
             ->orderBy('id')
-            ->chunkById(200, function ($events) use (&$backfilled) {
+            ->chunkById(200, function ($events) use (&$backfilled): void {
                 foreach ($events as $event) {
                     if ($this->backfillEvent($event)) {
                         $backfilled++;

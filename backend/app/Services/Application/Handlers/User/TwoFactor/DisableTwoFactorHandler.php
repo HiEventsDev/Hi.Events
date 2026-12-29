@@ -68,7 +68,7 @@ class DisableTwoFactorHandler
             throw new InvalidTwoFactorCodeException(__('That code is not valid. Check your authenticator app and try again.'));
         }
 
-        $this->databaseManager->transaction(function () use ($user) {
+        $this->databaseManager->transaction(function () use ($user): void {
             $this->twoFactorAuthenticationService->disable($user->getId());
             $this->trustedDeviceService->revokeAll($user->getId());
         });

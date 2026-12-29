@@ -34,7 +34,7 @@ class DetachEventSeatMapHandler
      */
     public function handle(int $eventId): void
     {
-        $this->databaseManager->transaction(function () use ($eventId) {
+        $this->databaseManager->transaction(function () use ($eventId): void {
             $this->seatingEventLock->lock($eventId);
 
             $eventSeatMap = $this->lookupService->getForEvent($eventId);

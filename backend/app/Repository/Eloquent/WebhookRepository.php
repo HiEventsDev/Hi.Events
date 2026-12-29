@@ -28,9 +28,9 @@ class WebhookRepository extends BaseRepository implements WebhookRepositoryInter
         return $this->runQuery(function () use ($eventId) {
             $results = $this->model::query()
                 ->where('status', WebhookStatus::ENABLED->name)
-                ->where(function ($query) use ($eventId) {
+                ->where(function ($query) use ($eventId): void {
                     $query->where('event_id', $eventId)
-                        ->orWhere('organizer_id', function ($subquery) use ($eventId) {
+                        ->orWhere('organizer_id', function ($subquery) use ($eventId): void {
                             $subquery->select('organizer_id')
                                 ->from('events')
                                 ->where('id', $eventId)

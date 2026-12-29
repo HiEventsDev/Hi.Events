@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->jsonb('ticket_design_settings')->nullable();
         });
     }
@@ -21,7 +21,7 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->dropColumn('ticket_design_settings');
         });
     }

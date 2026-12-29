@@ -11,14 +11,14 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::create('feature_flags', function (Blueprint $table) {
+        Schema::create('feature_flags', function (Blueprint $table): void {
             $table->id();
             $table->string('key')->unique();
             $table->boolean('enabled_by_default')->default(false);
             $table->timestamps();
         });
 
-        Schema::create('account_feature_flag_overrides', function (Blueprint $table) {
+        Schema::create('account_feature_flag_overrides', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('feature_flag_id')->constrained()->cascadeOnDelete();

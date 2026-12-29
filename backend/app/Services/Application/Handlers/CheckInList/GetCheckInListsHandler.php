@@ -40,7 +40,7 @@ class GetCheckInListsHandler
             return $checkInLists;
         }
 
-        $checkInLists->each(function (CheckInListDomainObject $checkInList) use ($attendeeCheckInCounts) {
+        $checkInLists->each(function (CheckInListDomainObject $checkInList) use ($attendeeCheckInCounts): void {
             $attendeeCheckInCount = $attendeeCheckInCounts->firstWhere('checkInListId', $checkInList->getId());
 
             $checkInList->setCheckedInCount($attendeeCheckInCount->checkedInCount ?? 0);

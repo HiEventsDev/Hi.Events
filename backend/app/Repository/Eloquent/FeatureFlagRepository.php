@@ -31,7 +31,7 @@ class FeatureFlagRepository extends BaseRepository implements FeatureFlagReposit
     {
         return $this->runQuery(fn () => $this->model
             ->toBase()
-            ->leftJoin('account_feature_flag_overrides as o', function (JoinClause $join) use ($accountId) {
+            ->leftJoin('account_feature_flag_overrides as o', function (JoinClause $join) use ($accountId): void {
                 $join->on('o.feature_flag_id', '=', 'feature_flags.id')
                     ->where('o.account_id', '=', $accountId);
             })
@@ -48,7 +48,7 @@ class FeatureFlagRepository extends BaseRepository implements FeatureFlagReposit
         return $this->runQuery(fn () => $this->model
             ->toBase()
             ->leftJoin('account_feature_flag_overrides as o', 'o.feature_flag_id', '=', 'feature_flags.id')
-            ->leftJoin('accounts as a', function (JoinClause $join) {
+            ->leftJoin('accounts as a', function (JoinClause $join): void {
                 $join->on('a.id', '=', 'o.account_id')->whereNull('a.deleted_at');
             })
             ->groupBy('feature_flags.id', 'feature_flags.key', 'feature_flags.enabled_by_default')

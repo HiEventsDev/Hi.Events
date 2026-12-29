@@ -117,7 +117,7 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
 
         $this->getProductPrices()
             ->sortBy(fn (ProductPriceDomainObject $price) => $price->getOrder())
-            ->each(function (ProductPriceDomainObject $price) use (&$earlierTierOpen) {
+            ->each(function (ProductPriceDomainObject $price) use (&$earlierTierOpen): void {
                 if ($price->getIsHidden()) {
                     return;
                 }

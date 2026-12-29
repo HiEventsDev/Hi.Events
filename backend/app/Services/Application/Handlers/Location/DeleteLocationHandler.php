@@ -25,7 +25,7 @@ class DeleteLocationHandler
      */
     public function handle(int $organizerId, int $accountId, int $locationId): void
     {
-        $this->databaseManager->transaction(function () use ($organizerId, $accountId, $locationId) {
+        $this->databaseManager->transaction(function () use ($organizerId, $accountId, $locationId): void {
             $this->locationLockService->acquireExclusiveTransactionLock($locationId);
 
             $location = $this->locationRepository->findFirstWhere([

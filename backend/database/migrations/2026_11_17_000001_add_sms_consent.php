@@ -10,34 +10,34 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('orders', static function (Blueprint $table) {
+        Schema::table('orders', static function (Blueprint $table): void {
             $table->timestamp('sms_opted_in_at')->nullable();
         });
 
-        Schema::table('event_settings', static function (Blueprint $table) {
+        Schema::table('event_settings', static function (Blueprint $table): void {
             $table->boolean('show_sms_opt_in')->default(false);
         });
 
-        Schema::table('organizer_settings', static function (Blueprint $table) {
+        Schema::table('organizer_settings', static function (Blueprint $table): void {
             $table->boolean('default_show_sms_opt_in')->default(false);
         });
 
-        Schema::table('crm_contacts', static function (Blueprint $table) {
+        Schema::table('crm_contacts', static function (Blueprint $table): void {
             $table->string('phone', 20)->nullable();
             $table->string('sms_marketing_status', 20)->default(CrmSmsMarketingStatus::NOT_SUBSCRIBED->value);
 
             $table->index(['organizer_id', 'sms_marketing_status']);
         });
 
-        Schema::table('crm_contact_activities', static function (Blueprint $table) {
+        Schema::table('crm_contact_activities', static function (Blueprint $table): void {
             $table->string('phone', 20)->nullable();
         });
 
-        Schema::table('crm_deleted_contacts', static function (Blueprint $table) {
+        Schema::table('crm_deleted_contacts', static function (Blueprint $table): void {
             $table->boolean('sms_opted_out')->default(false);
         });
 
-        Schema::create('crm_sms_consent_events', static function (Blueprint $table) {
+        Schema::create('crm_sms_consent_events', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
             $table->foreignId('contact_id')->constrained('crm_contacts')->cascadeOnDelete();
@@ -65,28 +65,28 @@ return new class extends Migration
     {
         Schema::dropIfExists('crm_sms_consent_events');
 
-        Schema::table('crm_deleted_contacts', static function (Blueprint $table) {
+        Schema::table('crm_deleted_contacts', static function (Blueprint $table): void {
             $table->dropColumn('sms_opted_out');
         });
 
-        Schema::table('crm_contact_activities', static function (Blueprint $table) {
+        Schema::table('crm_contact_activities', static function (Blueprint $table): void {
             $table->dropColumn('phone');
         });
 
-        Schema::table('crm_contacts', static function (Blueprint $table) {
+        Schema::table('crm_contacts', static function (Blueprint $table): void {
             $table->dropIndex(['organizer_id', 'sms_marketing_status']);
             $table->dropColumn(['phone', 'sms_marketing_status']);
         });
 
-        Schema::table('organizer_settings', static function (Blueprint $table) {
+        Schema::table('organizer_settings', static function (Blueprint $table): void {
             $table->dropColumn('default_show_sms_opt_in');
         });
 
-        Schema::table('event_settings', static function (Blueprint $table) {
+        Schema::table('event_settings', static function (Blueprint $table): void {
             $table->dropColumn('show_sms_opt_in');
         });
 
-        Schema::table('orders', static function (Blueprint $table) {
+        Schema::table('orders', static function (Blueprint $table): void {
             $table->dropColumn('sms_opted_in_at');
         });
     }

@@ -21,7 +21,7 @@ class ConfirmEmailWithCodeHandler
 
     public function handle(ConfirmEmailWithCodeDTO $dto): void
     {
-        $this->databaseManager->transaction(function () use ($dto) {
+        $this->databaseManager->transaction(function () use ($dto): void {
             $user = $this->userRepository->findByIdAndAccountId($dto->userId, $dto->accountId);
 
             if ($user->getEmailVerifiedAt() !== null) {

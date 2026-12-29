@@ -29,7 +29,7 @@ class DeleteProductCategoryService
      */
     public function deleteProductCategory(int $productCategoryId, int $eventId): void
     {
-        $this->databaseManager->transaction(function () use ($productCategoryId, $eventId) {
+        $this->databaseManager->transaction(function () use ($productCategoryId, $eventId): void {
             $this->handleDeletion($productCategoryId, $eventId);
         });
     }

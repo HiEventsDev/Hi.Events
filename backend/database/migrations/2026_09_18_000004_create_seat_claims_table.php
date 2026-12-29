@@ -11,7 +11,7 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::create('seat_claims', function (Blueprint $table) {
+        Schema::create('seat_claims', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_id')->constrained('events')->cascadeOnDelete();
             $table->foreignId('event_occurrence_id')->constrained('event_occurrences')->cascadeOnDelete();
@@ -47,7 +47,7 @@ return new class extends Migration
             WHERE attendee_id IS NOT NULL
         ');
 
-        Schema::table('attendees', function (Blueprint $table) {
+        Schema::table('attendees', function (Blueprint $table): void {
             $table->string('seat_uid', 24)->nullable();
             $table->string('seat_label', 120)->nullable();
         });
@@ -55,7 +55,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('attendees', function (Blueprint $table) {
+        Schema::table('attendees', function (Blueprint $table): void {
             $table->dropColumn(['seat_uid', 'seat_label']);
         });
 

@@ -192,7 +192,7 @@ class RouteServiceProvider extends ServiceProvider
             return Limit::perMinute(60)->by('crm-form-submit|'.$request->route('public_id').'|'.$request->ip());
         });
 
-        $this->routes(function () {
+        $this->routes(function (): void {
             Route::middleware('api')
                 ->group(base_path('routes/api.php'));
 

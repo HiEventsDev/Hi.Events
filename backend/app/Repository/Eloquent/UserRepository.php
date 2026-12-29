@@ -55,7 +55,7 @@ class UserRepository extends BaseRepository implements UserRepositoryInterface
     public function findUsersByAccountId(int $accountId): ?Collection
     {
         return $this->runQuery(fn () => $this->handleResults(
-            $this->model->whereHas('accounts', function ($query) use ($accountId) {
+            $this->model->whereHas('accounts', function ($query) use ($accountId): void {
                 $query->where('account_id', $accountId)->whereNull('account_users.deleted_at');
             })->get()
         ))->sortByDesc(fn (UserDomainObject $user) => $user->getUpdatedAt());
@@ -79,16 +79,16 @@ class UserRepository extends BaseRepository implements UserRepositoryInterface
     public function getAllUsersWithAccounts(?string $search, int $perPage): LengthAwarePaginator
     {
         $query = $this->model->query()
-            ->with(['accounts' => function ($query) {
+            ->with(['accounts' => function ($query): void {
                 $query->withPivot('role', 'is_account_owner', 'last_login_at', 'status');
             }]);
 
         if ($search) {
-            $query->where(function ($q) use ($search) {
+            $query->where(function ($q) use ($search): void {
                 $q->where('first_name', 'ilike', "%$search%")
                     ->orWhere('last_name', 'ilike', "%$search%")
                     ->orWhere('email', 'ilike', "%$search%")
-                    ->orWhereHas('accounts', function ($accountQuery) use ($search) {
+                    ->orWhereHas('accounts', function ($accountQuery) use ($search): void {
                         $accountQuery->where('name', 'ilike', "%$search%");
                     });
             });

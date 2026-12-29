@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('webhooks', static function (Blueprint $table) {
+        Schema::create('webhooks', static function (Blueprint $table): void {
             $table->id();
 
             $table->string('url');
@@ -32,7 +32,7 @@ return new class extends Migration
             $table->softDeletes();
         });
 
-        Schema::create('webhook_logs', static function (Blueprint $table) {
+        Schema::create('webhook_logs', static function (Blueprint $table): void {
             $table->id();
 
             $table->text('payload');

@@ -223,7 +223,7 @@ class StripeTerminalPaymentServiceTest extends TestCase
         $this->orderRepository->shouldReceive('findById')->andReturn($this->order(createdAt: Carbon::now()));
         $this->intentWithStatus(PaymentIntent::STATUS_SUCCEEDED);
         $this->paymentIntentBelongsTo('pi_1', $this->order(createdAt: Carbon::now()));
-        $this->paymentIntentSucceededHandler->shouldReceive('handleEvent')->once()->andReturnUsing(function () {
+        $this->paymentIntentSucceededHandler->shouldReceive('handleEvent')->once()->andReturnUsing(function (): void {
             $this->refundedIntents->ids[] = 'pi_1';
 
             throw new PaymentRefundedException(

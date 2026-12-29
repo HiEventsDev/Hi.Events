@@ -31,7 +31,7 @@ class EmailDeliveryRepository extends BaseRepository implements EmailDeliveryRep
 
     public function recordEvent(EmailDeliveryEventDTO $event): void
     {
-        $this->runQuery(function () use ($event) {
+        $this->runQuery(function () use ($event): void {
             $query = $this->model->where(EmailDeliveryDomainObjectAbstract::PROVIDER_MESSAGE_ID, $event->providerMessageId);
 
             if ($event->type === EmailDeliveryEventType::BOUNCED) {
@@ -81,7 +81,7 @@ class EmailDeliveryRepository extends BaseRepository implements EmailDeliveryRep
 
     private function recordBounce(Builder $query, EmailDeliveryEventDTO $event): void
     {
-        $query->where(function (Builder $unrecorded) use ($event) {
+        $query->where(function (Builder $unrecorded) use ($event): void {
             $unrecorded->whereNull(EmailDeliveryDomainObjectAbstract::BOUNCED_AT);
 
             if ($event->bounceType === EmailBounceType::PERMANENT) {

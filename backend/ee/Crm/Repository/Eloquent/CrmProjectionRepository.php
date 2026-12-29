@@ -243,7 +243,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             ->join('events', 'events.id', '=', 'waitlist_entries.event_id')
             ->where('events.organizer_id', $organizerId)
             ->where('waitlist_entries.id', '>', $afterEntryId)
-            ->where(static function ($query) use ($since, $until) {
+            ->where(static function ($query) use ($since, $until): void {
                 $query->where(static fn ($inner) => $inner
                     ->where('waitlist_entries.updated_at', '>', $since)
                     ->where('waitlist_entries.updated_at', '<=', $until))

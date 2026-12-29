@@ -81,7 +81,7 @@ class SendOccurrenceCancellationEmailJob implements ShouldQueue
         foreach (array_chunk($this->attendeeIds, self::ATTENDEE_CHUNK_SIZE) as $attendeeIdChunk) {
             $attendees = $attendeeRepository->findWhereIn('id', $attendeeIdChunk);
 
-            $attendees->each(function (AttendeeDomainObject $attendee) use ($mailer, $mailBuilderService, $event, $occurrence, &$sentEmails) {
+            $attendees->each(function (AttendeeDomainObject $attendee) use ($mailer, $mailBuilderService, $event, $occurrence, &$sentEmails): void {
                 if ($attendee->getEmail() === null || in_array($attendee->getEmail(), $sentEmails, true)) {
                     return;
                 }

@@ -144,7 +144,7 @@ class OrganizerRepositoryTest extends TestCase
         );
 
         $this->assertCount(30, $stats->daily_stats);
-        $stats->daily_stats->each(function ($row) {
+        $stats->daily_stats->each(function ($row): void {
             $this->assertInstanceOf(OrganizerDailyStatsResponseDTO::class, $row);
         });
 

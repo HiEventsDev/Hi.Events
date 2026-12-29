@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('accounts', function (Blueprint $table) {
+        Schema::table('accounts', function (Blueprint $table): void {
             $table->string('stripe_connect_account_type')->nullable();
         });
 
@@ -21,7 +21,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('accounts', static function (Blueprint $table) {
+        Schema::table('accounts', static function (Blueprint $table): void {
             $table->dropColumn('stripe_connect_account_type');
         });
     }

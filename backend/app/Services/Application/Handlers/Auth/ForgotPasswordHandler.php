@@ -36,7 +36,7 @@ class ForgotPasswordHandler
     public function handle(string $email): void
     {
         $email = strtolower($email);
-        $this->databaseManager->transaction(function () use ($email) {
+        $this->databaseManager->transaction(function () use ($email): void {
             $user = $this->findUserByEmail($email);
             $token = $this->generateAndSaveResetToken($email);
             $this->sendResetPasswordEmail($user, $token);

@@ -115,7 +115,7 @@ class EventSpamCheckJob implements ShouldBeUniqueUntilProcessing, ShouldQueue
             $event,
             $result,
             $contentHash,
-        ) {
+        ): void {
             $updated = $eventRepository->updateWhere(
                 attributes: ['status' => EventStatus::PENDING_MANUAL_REVIEW->name],
                 where: [

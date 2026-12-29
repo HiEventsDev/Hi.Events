@@ -51,11 +51,11 @@ class AccountAttributionRepository extends BaseRepository implements AccountAttr
                 DB::raw('COUNT(DISTINCT CASE WHEN a.is_manually_verified = true THEN aa.account_id END) as verified_accounts'),
                 DB::raw('COALESCE(SUM(es.orders_created), 0) as total_orders'),
             ])
-            ->leftJoin('events as e', function ($join) {
+            ->leftJoin('events as e', function ($join): void {
                 $join->on('a.id', '=', 'e.account_id')
                     ->whereNull('e.deleted_at');
             })
-            ->leftJoin('event_statistics as es', function ($join) {
+            ->leftJoin('event_statistics as es', function ($join): void {
                 $join->on('e.id', '=', 'es.event_id')
                     ->whereNull('es.deleted_at');
             })
@@ -152,11 +152,11 @@ class AccountAttributionRepository extends BaseRepository implements AccountAttr
                 'e.currency',
                 DB::raw('SUM(es.sales_total_gross) as revenue'),
             ])
-            ->join('events as e', function ($join) {
+            ->join('events as e', function ($join): void {
                 $join->on('a.id', '=', 'e.account_id')
                     ->whereNull('e.deleted_at');
             })
-            ->join('event_statistics as es', function ($join) {
+            ->join('event_statistics as es', function ($join): void {
                 $join->on('e.id', '=', 'es.event_id')
                     ->whereNull('es.deleted_at');
             })

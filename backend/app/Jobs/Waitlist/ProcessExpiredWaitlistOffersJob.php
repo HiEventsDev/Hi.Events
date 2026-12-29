@@ -38,7 +38,7 @@ class ProcessExpiredWaitlistOffersJob implements ShouldQueue
 
         foreach ($expiredEntries as $entry) {
             try {
-                $databaseManager->transaction(function () use ($entry, $repository, $orderRepository, $stripePaymentsRepository) {
+                $databaseManager->transaction(function () use ($entry, $repository, $orderRepository, $stripePaymentsRepository): void {
                     $lockedEntry = $repository->findByIdLocked($entry->getId());
 
                     if ($lockedEntry === null || $lockedEntry->getStatus() !== WaitlistEntryStatus::OFFERED->name) {

@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('waitlist_entries', function (Blueprint $table) {
+        Schema::table('waitlist_entries', function (Blueprint $table): void {
             $table->foreignId('event_occurrence_id')
                 ->nullable()
                 ->after('product_price_id')
@@ -48,7 +48,7 @@ return new class extends Migration
             WHERE status IN ('WAITING', 'OFFERED')
         ");
 
-        Schema::table('waitlist_entries', function (Blueprint $table) {
+        Schema::table('waitlist_entries', function (Blueprint $table): void {
             $table->dropIndex('idx_waitlist_price_occ_status');
             $table->dropIndex(['event_occurrence_id']);
             $table->dropConstrainedForeignId('event_occurrence_id');

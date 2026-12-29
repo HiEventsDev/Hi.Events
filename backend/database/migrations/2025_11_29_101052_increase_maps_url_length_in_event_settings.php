@@ -8,14 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->string('maps_url', 2000)->nullable()->change();
         });
     }
 
     public function down(): void
     {
-        Schema::table('event_settings', function (Blueprint $table) {
+        Schema::table('event_settings', function (Blueprint $table): void {
             $table->string('maps_url', 255)->nullable()->change();
         });
     }

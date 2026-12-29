@@ -199,7 +199,7 @@ class SsoEnforcementService
             $users->map(fn (UserDomainObject $user) => $user->getId())->all(),
         );
 
-        $users->each(function (UserDomainObject $user) use ($usableDomains, $withoutConnection) {
+        $users->each(function (UserDomainObject $user) use ($usableDomains, $withoutConnection): void {
             $accountUser = $user->getCurrentAccountUser();
             $onVerifiedDomain = in_array($this->domainService->domainOf($user->getEmail()), $usableDomains, true);
             $canUseConnection = ! in_array($user->getId(), $withoutConnection, true);

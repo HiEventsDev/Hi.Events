@@ -63,8 +63,8 @@ class BoxOfficeProductCatalogueService
             allowPastOccurrence: true,
         )->productQuantities;
 
-        $sellable->each(function (ProductDomainObject $product) use ($quantities) {
-            $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($quantities) {
+        $sellable->each(function (ProductDomainObject $product) use ($quantities): void {
+            $product->getProductPrices()?->each(function (ProductPriceDomainObject $price) use ($quantities): void {
                 /** @var AvailableProductQuantitiesDTO|null $quantity */
                 $quantity = $quantities->firstWhere('price_id', $price->getId());
                 $available = $quantity?->quantity_available ?? 0;

@@ -54,7 +54,7 @@ class InvoicePdfRendererTest extends TestCase
         $this->app->instance(LoggerInterface::class, $logger);
         $blockingFile = tempnam(sys_get_temp_dir(), 'font-cache');
         $viewData = [];
-        $this->app['view']->composer('invoice', function ($view) use (&$viewData) {
+        $this->app['view']->composer('invoice', function ($view) use (&$viewData): void {
             $viewData = $view->getData();
         });
         config([

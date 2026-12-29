@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         if (! Schema::hasTable('widgets')) {
-            Schema::create('widgets', static function (Blueprint $table) {
+            Schema::create('widgets', static function (Blueprint $table): void {
                 $table->id();
                 $table->string('short_id', 50)->unique();
                 $table->foreignId('account_id')->constrained('accounts')->cascadeOnDelete();
@@ -70,7 +70,7 @@ return new class extends Migration
     {
         DB::statement('DROP INDEX CONCURRENTLY IF EXISTS orders_widget_id_index');
 
-        Schema::table('orders', static function (Blueprint $table) {
+        Schema::table('orders', static function (Blueprint $table): void {
             $table->dropForeign('orders_widget_id_foreign');
             $table->dropColumn('widget_id');
         });

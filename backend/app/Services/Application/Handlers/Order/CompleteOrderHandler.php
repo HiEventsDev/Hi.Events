@@ -303,7 +303,7 @@ class CompleteOrderHandler
         Collection $questionsById,
         array $orderAnswers,
     ): void {
-        $questions->each(function (OrderQuestionsDTO $orderQuestionsDTO) use ($order, $questionsById, $orderAnswers) {
+        $questions->each(function (OrderQuestionsDTO $orderQuestionsDTO) use ($order, $questionsById, $orderAnswers): void {
             $answer = $this->extractAnswer($orderQuestionsDTO->response);
             if ($answer === null) {
                 return;

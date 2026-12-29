@@ -107,7 +107,7 @@ class OrganizerSpamCheckJob implements ShouldBeUniqueUntilProcessing, ShouldQueu
             $organizer,
             $result,
             $contentHash,
-        ) {
+        ): void {
             if ($this->unpublish($organizerRepository) === 0) {
                 return;
             }

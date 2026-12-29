@@ -12,7 +12,7 @@ return new class extends Migration
             return;
         }
 
-        Schema::table('product_price_occurrence_overrides', function (Blueprint $table) {
+        Schema::table('product_price_occurrence_overrides', function (Blueprint $table): void {
             $table->dropColumn('quantity_available');
         });
     }
@@ -23,7 +23,7 @@ return new class extends Migration
             return;
         }
 
-        Schema::table('product_price_occurrence_overrides', function (Blueprint $table) {
+        Schema::table('product_price_occurrence_overrides', function (Blueprint $table): void {
             $table->integer('quantity_available')->nullable()->after('price');
         });
     }

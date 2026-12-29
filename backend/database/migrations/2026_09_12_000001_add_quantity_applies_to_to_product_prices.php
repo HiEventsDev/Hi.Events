@@ -10,7 +10,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('product_prices', function (Blueprint $table) {
+        Schema::table('product_prices', function (Blueprint $table): void {
             $table->string('quantity_applies_to', 20)
                 ->default(ProductQuantityAppliesTo::OCCURRENCE->name)
                 ->after('initial_quantity_available');
@@ -20,7 +20,7 @@ return new class extends Migration
             'quantity_applies_to' => ProductQuantityAppliesTo::EVENT->name,
         ]);
 
-        Schema::table('product_price_occurrence_overrides', function (Blueprint $table) {
+        Schema::table('product_price_occurrence_overrides', function (Blueprint $table): void {
             $table->integer('quantity_available')->nullable()->after('price');
             $table->decimal('price', 14, 2)->nullable()->change();
         });
@@ -30,12 +30,12 @@ return new class extends Migration
     {
         DB::table('product_price_occurrence_overrides')->whereNull('price')->delete();
 
-        Schema::table('product_price_occurrence_overrides', function (Blueprint $table) {
+        Schema::table('product_price_occurrence_overrides', function (Blueprint $table): void {
             $table->dropColumn('quantity_available');
             $table->decimal('price', 14, 2)->nullable(false)->change();
         });
 
-        Schema::table('product_prices', function (Blueprint $table) {
+        Schema::table('product_prices', function (Blueprint $table): void {
             $table->dropColumn('quantity_applies_to');
         });
     }

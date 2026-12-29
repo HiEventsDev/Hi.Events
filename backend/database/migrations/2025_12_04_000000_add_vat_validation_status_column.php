@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('account_vat_settings', function (Blueprint $table) {
+        Schema::table('account_vat_settings', function (Blueprint $table): void {
             $table->string('vat_validation_status', 20)->default('PENDING')->after('vat_validated');
             $table->text('vat_validation_error')->nullable()->after('vat_validation_status');
             $table->unsignedInteger('vat_validation_attempts')->default(0)->after('vat_validation_error');
@@ -27,7 +27,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('account_vat_settings', function (Blueprint $table) {
+        Schema::table('account_vat_settings', function (Blueprint $table): void {
             $table->dropColumn(['vat_validation_status', 'vat_validation_error', 'vat_validation_attempts']);
         });
     }

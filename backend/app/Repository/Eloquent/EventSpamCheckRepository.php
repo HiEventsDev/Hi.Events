@@ -33,16 +33,16 @@ class EventSpamCheckRepository extends BaseRepository implements EventSpamCheckR
     {
         $this->model = $this->model
             ->where(EventSpamCheckDomainObjectAbstract::STATUS, EventSpamCheckStatus::FLAGGED->name)
-            ->whereHas('event', function ($query) use ($search) {
+            ->whereHas('event', function ($query) use ($search): void {
                 $query->where('status', EventStatus::PENDING_MANUAL_REVIEW->name);
 
                 if ($search) {
-                    $query->where(function ($searchQuery) use ($search) {
+                    $query->where(function ($searchQuery) use ($search): void {
                         $searchQuery->where('title', 'ilike', '%'.$search.'%')
-                            ->orWhereHas('organizer', function ($organizerQuery) use ($search) {
+                            ->orWhereHas('organizer', function ($organizerQuery) use ($search): void {
                                 $organizerQuery->where('name', 'ilike', '%'.$search.'%');
                             })
-                            ->orWhereHas('account', function ($accountQuery) use ($search) {
+                            ->orWhereHas('account', function ($accountQuery) use ($search): void {
                                 $accountQuery->where('email', 'ilike', '%'.$search.'%');
                             });
                     });

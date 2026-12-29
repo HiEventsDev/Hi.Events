@@ -17,7 +17,7 @@ class CheckInListProductAssociationService
         ?array $productIds,
         bool $removePreviousAssignments = true
     ): void {
-        $this->databaseManager->transaction(function () use ($checkInListId, $productIds, $removePreviousAssignments) {
+        $this->databaseManager->transaction(function () use ($checkInListId, $productIds, $removePreviousAssignments): void {
             $this->associateProductsWithCheckInList(
                 checkInListId: $checkInListId,
                 productIds: $productIds,

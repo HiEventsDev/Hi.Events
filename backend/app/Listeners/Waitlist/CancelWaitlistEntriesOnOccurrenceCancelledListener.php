@@ -37,7 +37,7 @@ class CancelWaitlistEntriesOnOccurrenceCancelledListener implements ShouldQueue
             'status' => WaitlistEntryStatus::OFFERED->name,
         ]);
 
-        $offeredEntries->each(function (WaitlistEntryDomainObject $entry) {
+        $offeredEntries->each(function (WaitlistEntryDomainObject $entry): void {
             try {
                 $this->cancelWaitlistEntryService->cancelEntry($entry);
             } catch (ResourceConflictException) {

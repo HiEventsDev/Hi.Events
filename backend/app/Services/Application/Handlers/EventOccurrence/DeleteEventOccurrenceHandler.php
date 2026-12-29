@@ -41,7 +41,7 @@ class DeleteEventOccurrenceHandler
      */
     public function handle(int $eventId, int $occurrenceId): void
     {
-        $this->databaseManager->transaction(function () use ($eventId, $occurrenceId) {
+        $this->databaseManager->transaction(function () use ($eventId, $occurrenceId): void {
             $occurrence = $this->occurrenceRepository->findFirstWhere([
                 EventOccurrenceDomainObjectAbstract::ID => $occurrenceId,
                 EventOccurrenceDomainObjectAbstract::EVENT_ID => $eventId,

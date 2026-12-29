@@ -41,7 +41,7 @@ class ResetPasswordHandler
      */
     public function handle(ResetPasswordDTO $resetPasswordData): void
     {
-        $this->databaseManager->transaction(function () use ($resetPasswordData) {
+        $this->databaseManager->transaction(function () use ($resetPasswordData): void {
             $resetToken = $this->passwordTokenValidateService->validateAndFetchToken($resetPasswordData->token);
             $user = $this->validateUser($resetToken->getEmail());
 

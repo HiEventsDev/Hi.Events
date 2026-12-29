@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('attendees', static function (Blueprint $table) {
+        Schema::table('attendees', static function (Blueprint $table): void {
             if (Schema::hasColumn('attendees', 'notes')) {
                 return;
             }
@@ -18,7 +18,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('attendees', static function (Blueprint $table) {
+        Schema::table('attendees', static function (Blueprint $table): void {
             if (! Schema::hasColumn('attendees', 'notes')) {
                 return;
             }

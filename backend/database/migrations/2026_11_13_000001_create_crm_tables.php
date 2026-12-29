@@ -11,7 +11,7 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::create('crm_organizer_states', static function (Blueprint $table) {
+        Schema::create('crm_organizer_states', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->index('account_id');
         });
 
-        Schema::create('crm_contacts', static function (Blueprint $table) {
+        Schema::create('crm_contacts', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -59,7 +59,7 @@ return new class extends Migration
             WHERE email_marketing_status IN ('UNSUBSCRIBED', 'BOUNCED', 'COMPLAINED')
         ");
 
-        Schema::create('crm_contact_emails', static function (Blueprint $table) {
+        Schema::create('crm_contact_emails', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
             $table->foreignId('contact_id')->constrained('crm_contacts')->cascadeOnDelete();
@@ -72,7 +72,7 @@ return new class extends Migration
 
         DB::statement('CREATE INDEX crm_contact_emails_email_trgm_index ON crm_contact_emails USING gin (email gin_trgm_ops)');
 
-        Schema::create('crm_contact_spend', static function (Blueprint $table) {
+        Schema::create('crm_contact_spend', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('contact_id')->constrained('crm_contacts')->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -84,7 +84,7 @@ return new class extends Migration
             $table->index(['organizer_id', 'currency', 'total_gross']);
         });
 
-        Schema::create('crm_contact_activities', static function (Blueprint $table) {
+        Schema::create('crm_contact_activities', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
             $table->foreignId('contact_id')->constrained('crm_contacts')->cascadeOnDelete();
@@ -113,7 +113,7 @@ return new class extends Migration
             $table->index('order_id');
         });
 
-        Schema::create('crm_tags', static function (Blueprint $table) {
+        Schema::create('crm_tags', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -127,7 +127,7 @@ return new class extends Migration
 
         DB::statement('CREATE UNIQUE INDEX crm_tags_organizer_name_unique ON crm_tags (organizer_id, lower(name))');
 
-        Schema::create('crm_contact_tags', static function (Blueprint $table) {
+        Schema::create('crm_contact_tags', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('contact_id')->constrained('crm_contacts')->cascadeOnDelete();
             $table->foreignId('tag_id')->constrained('crm_tags')->cascadeOnDelete();
@@ -137,7 +137,7 @@ return new class extends Migration
             $table->index('tag_id');
         });
 
-        Schema::create('crm_contact_notes', static function (Blueprint $table) {
+        Schema::create('crm_contact_notes', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('contact_id')->constrained('crm_contacts')->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -151,7 +151,7 @@ return new class extends Migration
 
         DB::statement('CREATE INDEX crm_contact_notes_user_id_index ON crm_contact_notes (user_id) WHERE user_id IS NOT NULL');
 
-        Schema::create('crm_consent_events', static function (Blueprint $table) {
+        Schema::create('crm_consent_events', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
             $table->foreignId('contact_id')->constrained('crm_contacts')->cascadeOnDelete();
@@ -173,7 +173,7 @@ return new class extends Migration
         ');
         DB::statement('CREATE INDEX crm_consent_events_user_id_index ON crm_consent_events (user_id) WHERE user_id IS NOT NULL');
 
-        Schema::create('crm_deleted_contacts', static function (Blueprint $table) {
+        Schema::create('crm_deleted_contacts', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
             $table->string('email_hash', 64);
@@ -183,7 +183,7 @@ return new class extends Migration
             $table->unique(['organizer_id', 'email_hash']);
         });
 
-        Schema::create('crm_deleted_contact_salts', static function (Blueprint $table) {
+        Schema::create('crm_deleted_contact_salts', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
             $table->string('salt', 64)->default(DB::raw("replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '')"));
@@ -192,7 +192,7 @@ return new class extends Migration
             $table->unique('organizer_id');
         });
 
-        Schema::create('crm_segments', static function (Blueprint $table) {
+        Schema::create('crm_segments', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -205,7 +205,7 @@ return new class extends Migration
             $table->index('account_id');
         });
 
-        Schema::create('crm_automations', static function (Blueprint $table) {
+        Schema::create('crm_automations', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -232,7 +232,7 @@ return new class extends Migration
             $table->index('account_id');
         });
 
-        Schema::create('crm_campaigns', static function (Blueprint $table) {
+        Schema::create('crm_campaigns', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -274,7 +274,7 @@ return new class extends Migration
 
         DB::statement('CREATE INDEX crm_campaigns_created_by_user_id_index ON crm_campaigns (created_by_user_id) WHERE created_by_user_id IS NOT NULL');
 
-        Schema::create('crm_campaign_audience_contacts', static function (Blueprint $table) {
+        Schema::create('crm_campaign_audience_contacts', static function (Blueprint $table): void {
             $table->foreignId('campaign_id')->constrained('crm_campaigns')->cascadeOnDelete();
             $table->foreignId('contact_id')->constrained('crm_contacts')->cascadeOnDelete();
 
@@ -282,7 +282,7 @@ return new class extends Migration
             $table->index('contact_id');
         });
 
-        Schema::create('crm_automation_memberships', static function (Blueprint $table) {
+        Schema::create('crm_automation_memberships', static function (Blueprint $table): void {
             $table->foreignId('automation_id')->constrained('crm_automations')->cascadeOnDelete();
             $table->foreignId('contact_id')->constrained('crm_contacts')->cascadeOnDelete();
 
@@ -290,7 +290,7 @@ return new class extends Migration
             $table->index('contact_id');
         });
 
-        Schema::create('crm_campaign_templates', static function (Blueprint $table) {
+        Schema::create('crm_campaign_templates', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -307,7 +307,7 @@ return new class extends Migration
 
         DB::statement('CREATE UNIQUE INDEX crm_campaign_templates_name_unique ON crm_campaign_templates (organizer_id, lower(name)) WHERE deleted_at IS NULL');
 
-        Schema::create('crm_campaign_recipients', static function (Blueprint $table) {
+        Schema::create('crm_campaign_recipients', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('campaign_id')->constrained('crm_campaigns')->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -329,7 +329,7 @@ return new class extends Migration
 
         DB::statement("CREATE INDEX crm_campaign_recipients_sending_updated_at_index ON crm_campaign_recipients (updated_at) WHERE status = 'SENDING'");
 
-        Schema::create('crm_imports', static function (Blueprint $table) {
+        Schema::create('crm_imports', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -351,7 +351,7 @@ return new class extends Migration
 
         DB::statement('CREATE INDEX crm_imports_user_id_index ON crm_imports (user_id) WHERE user_id IS NOT NULL');
 
-        Schema::create('crm_import_rows', static function (Blueprint $table) {
+        Schema::create('crm_import_rows', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('import_id')->constrained('crm_imports')->cascadeOnDelete();
             $table->string('email', 320);
@@ -362,7 +362,7 @@ return new class extends Migration
             $table->index(['import_id', 'id']);
         });
 
-        Schema::create('crm_bulk_operations', static function (Blueprint $table) {
+        Schema::create('crm_bulk_operations', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -382,7 +382,7 @@ return new class extends Migration
 
         DB::statement('CREATE INDEX crm_bulk_operations_user_id_index ON crm_bulk_operations (user_id) WHERE user_id IS NOT NULL');
 
-        Schema::create('crm_bulk_operation_contacts', static function (Blueprint $table) {
+        Schema::create('crm_bulk_operation_contacts', static function (Blueprint $table): void {
             $table->foreignId('operation_id')->constrained('crm_bulk_operations')->cascadeOnDelete();
             $table->unsignedBigInteger('contact_id');
             $table->boolean('processed')->default(false);
@@ -391,7 +391,7 @@ return new class extends Migration
             $table->primary(['operation_id', 'contact_id']);
         });
 
-        Schema::create('crm_signup_forms', static function (Blueprint $table) {
+        Schema::create('crm_signup_forms', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained()->cascadeOnDelete();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
@@ -416,7 +416,7 @@ return new class extends Migration
             $table->index('account_id');
         });
 
-        Schema::create('crm_pending_subscriptions', static function (Blueprint $table) {
+        Schema::create('crm_pending_subscriptions', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('organizer_id')->constrained()->cascadeOnDelete();
             $table->foreignId('form_id')->nullable()->constrained('crm_signup_forms')->nullOnDelete();

@@ -35,7 +35,7 @@ class AbandonOrderPublicHandler
 
         $this->verifySessionId($order->getSessionId());
 
-        $this->databaseManager->transaction(function () use ($orderShortId) {
+        $this->databaseManager->transaction(function () use ($orderShortId): void {
             $this->transactionLockService->lockOrder($orderShortId);
 
             $order = $this->findAbandonableOrder($orderShortId);

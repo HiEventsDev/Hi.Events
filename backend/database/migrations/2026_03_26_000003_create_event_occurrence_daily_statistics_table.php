@@ -20,7 +20,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('event_occurrence_daily_statistics', function (Blueprint $table) {
+        Schema::create('event_occurrence_daily_statistics', function (Blueprint $table): void {
             $table->id();
             $table->foreignId('event_id')->constrained('events');
             $table->foreignId('event_occurrence_id')->constrained('event_occurrences');

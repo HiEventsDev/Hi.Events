@@ -37,7 +37,7 @@ class EmailConfirmationService
      */
     public function confirmEmailAddress(string $token, int $accountId): void
     {
-        $this->databaseManager->transaction(function () use ($accountId, $token) {
+        $this->databaseManager->transaction(function () use ($accountId, $token): void {
             $payload = $this->encryptedPayloadService->decryptPayload($token, EncryptedPayloadPurpose::EMAIL_CONFIRMATION);
 
             $user = $this->userRepository->findByIdAndAccountId($payload['id'], $accountId);

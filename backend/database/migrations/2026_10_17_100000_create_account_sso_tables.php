@@ -11,7 +11,7 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::create('account_sso_connections', static function (Blueprint $table) {
+        Schema::create('account_sso_connections', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->unique()->constrained('accounts')->cascadeOnDelete();
             $table->string('type', 30);
@@ -30,7 +30,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('account_sso_domains', static function (Blueprint $table) {
+        Schema::create('account_sso_domains', static function (Blueprint $table): void {
             $table->id();
             $table->foreignId('account_id')->constrained('accounts')->cascadeOnDelete();
             $table->string('domain');
@@ -48,22 +48,22 @@ return new class extends Migration
         // A domain can be verified by one account only; competing claims are resolved manually.
         DB::statement('CREATE UNIQUE INDEX account_sso_domains_one_verified_owner ON account_sso_domains (domain) WHERE verified_at IS NOT NULL');
 
-        Schema::table('account_users', static function (Blueprint $table) {
+        Schema::table('account_users', static function (Blueprint $table): void {
             $table->boolean('sso_enforced')->default(false);
         });
 
-        Schema::table('user_identities', static function (Blueprint $table) {
+        Schema::table('user_identities', static function (Blueprint $table): void {
             $table->foreignId('account_sso_connection_id')->nullable()->constrained('account_sso_connections')->nullOnDelete();
         });
     }
 
     public function down(): void
     {
-        Schema::table('user_identities', static function (Blueprint $table) {
+        Schema::table('user_identities', static function (Blueprint $table): void {
             $table->dropConstrainedForeignId('account_sso_connection_id');
         });
 
-        Schema::table('account_users', static function (Blueprint $table) {
+        Schema::table('account_users', static function (Blueprint $table): void {
             $table->dropColumn('sso_enforced');
         });
 

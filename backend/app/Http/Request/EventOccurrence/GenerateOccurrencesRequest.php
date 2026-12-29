@@ -20,7 +20,7 @@ class GenerateOccurrencesRequest extends BaseRequest
             'recurrence_rule.days_of_week' => ['required_if:recurrence_rule.frequency,weekly', 'array'],
             'recurrence_rule.days_of_week.*' => ['string', 'in:monday,tuesday,wednesday,thursday,friday,saturday,sunday'],
             'recurrence_rule.times_of_day' => ['nullable', 'array', 'max:24'],
-            'recurrence_rule.times_of_day.*' => [function ($attribute, $value, $fail) {
+            'recurrence_rule.times_of_day.*' => [function ($attribute, $value, $fail): void {
                 if (is_string($value)) {
                     if (! preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $value)) {
                         $fail(__('Each time of day must be in HH:MM 24-hour format.'));

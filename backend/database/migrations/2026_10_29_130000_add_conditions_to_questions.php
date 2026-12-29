@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('questions', function (Blueprint $table) {
+        Schema::table('questions', function (Blueprint $table): void {
             $table->foreignId('condition_question_id')->nullable()->constrained('questions')->nullOnDelete();
             $table->jsonb('condition_values')->nullable();
             $table->jsonb('disqualifying_options')->nullable();
@@ -19,7 +19,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('questions', function (Blueprint $table) {
+        Schema::table('questions', function (Blueprint $table): void {
             $table->dropConstrainedForeignId('condition_question_id');
             $table->dropColumn(['condition_values', 'disqualifying_options', 'disqualification_message']);
         });

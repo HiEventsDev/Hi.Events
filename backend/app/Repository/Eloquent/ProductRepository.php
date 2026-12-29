@@ -34,7 +34,7 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
         ];
 
         if (! empty($params->query)) {
-            $where[] = static function (Builder $builder) use ($params) {
+            $where[] = static function (Builder $builder) use ($params): void {
                 $builder
                     ->where(ProductDomainObjectAbstract::TITLE, 'ilike', '%'.$params->query.'%');
             };
@@ -88,7 +88,7 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
 
     public function getCapacityAssignmentsByProductId(int $productId): Collection
     {
-        $capacityAssignments = CapacityAssignment::whereHas('products', static function ($query) use ($productId) {
+        $capacityAssignments = CapacityAssignment::whereHas('products', static function ($query) use ($productId): void {
             $query->where('product_id', $productId);
         })->get();
 
@@ -137,15 +137,15 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
         $productIds = array_unique($productIds);
 
         Product::whereNotIn('id', $productIds)
-            ->whereHas('capacity_assignments', function ($query) use ($capacityAssignmentId) {
+            ->whereHas('capacity_assignments', function ($query) use ($capacityAssignmentId): void {
                 $query->where('capacity_assignment_id', $capacityAssignmentId);
             })
-            ->each(function (Product $product) use ($capacityAssignmentId) {
+            ->each(function (Product $product) use ($capacityAssignmentId): void {
                 $product->capacity_assignments()->detach($capacityAssignmentId);
             });
 
         Product::whereIn('id', $productIds)
-            ->each(function (Product $product) use ($capacityAssignmentId) {
+            ->each(function (Product $product) use ($capacityAssignmentId): void {
                 $product->capacity_assignments()->syncWithoutDetaching([$capacityAssignmentId]);
             });
     }
@@ -155,15 +155,15 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
         $productIds = array_unique($productIds);
 
         Product::whereNotIn('id', $productIds)
-            ->whereHas('check_in_lists', function ($query) use ($checkInListId) {
+            ->whereHas('check_in_lists', function ($query) use ($checkInListId): void {
                 $query->where('check_in_list_id', $checkInListId);
             })
-            ->each(function (Product $product) use ($checkInListId) {
+            ->each(function (Product $product) use ($checkInListId): void {
                 $product->check_in_lists()->detach($checkInListId);
             });
 
         Product::whereIn('id', $productIds)
-            ->each(function (Product $product) use ($checkInListId) {
+            ->each(function (Product $product) use ($checkInListId): void {
                 $product->check_in_lists()->syncWithoutDetaching([$checkInListId]);
             });
     }
@@ -180,15 +180,15 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
         $productIds = array_unique($productIds);
 
         Product::whereNotIn('id', $productIds)
-            ->whereHas('box_offices', function ($query) use ($boxOfficeId) {
+            ->whereHas('box_offices', function ($query) use ($boxOfficeId): void {
                 $query->where('box_office_id', $boxOfficeId);
             })
-            ->each(function (Product $product) use ($boxOfficeId) {
+            ->each(function (Product $product) use ($boxOfficeId): void {
                 $product->box_offices()->detach($boxOfficeId);
             });
 
         Product::whereIn('id', $productIds)
-            ->each(function (Product $product) use ($boxOfficeId) {
+            ->each(function (Product $product) use ($boxOfficeId): void {
                 $product->box_offices()->syncWithoutDetaching([$boxOfficeId]);
             });
     }
@@ -274,14 +274,14 @@ class ProductRepository extends BaseRepository implements ProductRepositoryInter
             fn () => $this->db->table('order_items')
                 ->join('orders', 'order_items.order_id', '=', 'orders.id')
                 ->where('order_items.product_id', $productId)
-                ->where(static function (QueryBuilder $query) {
+                ->where(static function (QueryBuilder $query): void {
                     $query
                         ->whereIn('orders.status', [
                             OrderStatus::COMPLETED->name,
                             OrderStatus::CANCELLED->name,
                             OrderStatus::AWAITING_OFFLINE_PAYMENT->name,
                         ])
-                        ->orWhere(static function (QueryBuilder $reserved) {
+                        ->orWhere(static function (QueryBuilder $reserved): void {
                             $reserved
                                 ->where('orders.status', OrderStatus::RESERVED->name)
                                 ->where('orders.reserved_until', '>', now())

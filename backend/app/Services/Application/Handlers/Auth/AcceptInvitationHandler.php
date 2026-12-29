@@ -33,7 +33,7 @@ class AcceptInvitationHandler
      */
     public function handle(AcceptInvitationDTO $invitationData): void
     {
-        $this->databaseManager->transaction(function () use ($invitationData) {
+        $this->databaseManager->transaction(function () use ($invitationData): void {
             $invitation = $this->invitationAcceptanceService->findPending($invitationData->invitation_token);
 
             if ($invitation->requiresSignIn) {

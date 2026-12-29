@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('order_refunds', static function (Blueprint $table) {
+        Schema::create('order_refunds', static function (Blueprint $table): void {
             $table->increments('id');
             $table->foreignId('order_id')->constrained('orders')->onDelete('cascade');
 

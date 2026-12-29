@@ -62,7 +62,7 @@ class SortProfileImagesHandler
 
         $ordered = array_values(array_unique([...$sortedImageIds, ...$profileImageIds]));
 
-        $this->databaseManager->transaction(function () use ($ordered, $where) {
+        $this->databaseManager->transaction(function () use ($ordered, $where): void {
             foreach ($ordered as $position => $imageId) {
                 $this->imageRepository->updateWhere(
                     attributes: [ImageDomainObjectAbstract::SORT_ORDER => $position],

@@ -128,7 +128,7 @@ class EventOccurrenceGeneratorServiceTest extends TestCase
         $this->generator->generate($this->event(), $this->weeklyRule());
 
         $occurrenceWrites = [];
-        DB::listen(function ($query) use (&$occurrenceWrites) {
+        DB::listen(function ($query) use (&$occurrenceWrites): void {
             if (preg_match('/^(update|insert into|delete from) "?event_occurrences"?/i', $query->sql)) {
                 $occurrenceWrites[] = $query->sql;
             }

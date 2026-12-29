@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('organizer_stripe_platforms', function (Blueprint $table) {
+        Schema::create('organizer_stripe_platforms', function (Blueprint $table): void {
             $table->id();
             $table->unsignedBigInteger('organizer_id');
             $table->string('stripe_connect_account_type')->nullable();

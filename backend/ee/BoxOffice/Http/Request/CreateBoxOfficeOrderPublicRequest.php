@@ -91,7 +91,7 @@ class CreateBoxOfficeOrderPublicRequest extends BaseRequest
 
     public function withValidator($validator): void
     {
-        $validator->sometimes('attendees', function ($attribute, $value, $fail) {
+        $validator->sometimes('attendees', function ($attribute, $value, $fail): void {
             $expected = collect($this->input('items', []))->sum(fn ($item) => (int) ($item['quantity'] ?? 0));
 
             if (count($value ?? []) !== $expected) {

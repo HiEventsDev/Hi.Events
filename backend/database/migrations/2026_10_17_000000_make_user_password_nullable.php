@@ -11,7 +11,7 @@ return new class extends Migration
     {
         DB::statement("SET LOCAL lock_timeout = '10s'");
 
-        Schema::table('users', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table): void {
             $table->string('password')->nullable()->change();
             $table->timestamp('tokens_valid_after')->nullable();
         });
@@ -23,7 +23,7 @@ return new class extends Migration
     {
         DB::table('users')->whereNull('password')->update(['password' => 'invited']);
 
-        Schema::table('users', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table): void {
             $table->string('password')->nullable(false)->change();
             $table->dropColumn('tokens_valid_after');
         });

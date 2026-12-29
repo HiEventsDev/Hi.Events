@@ -132,7 +132,7 @@ class ChargeRefundUpdatedHandlerTest extends TestCase
         $this->resaleRefundService->shouldReceive('recordStripeOutcome')
             ->once()
             ->withArgs(fn (Refund $refund): bool => $refund->id === self::REFUND_ID)
-            ->andReturnUsing(function () use (&$calls) {
+            ->andReturnUsing(function () use (&$calls): void {
                 $calls[] = 'record-outcome';
             });
 
@@ -182,7 +182,7 @@ class ChargeRefundUpdatedHandlerTest extends TestCase
         $this->transactionLockService->shouldReceive('lockOrder')
             ->once()
             ->with(self::ORDER_SHORT_ID)
-            ->andReturnUsing(function () use (&$calls) {
+            ->andReturnUsing(function () use (&$calls): void {
                 $calls[] = 'lock';
             });
         $this->orderRefundRepository->shouldReceive('findFirstWhere')

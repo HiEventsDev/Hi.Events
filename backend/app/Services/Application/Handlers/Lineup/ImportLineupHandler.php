@@ -152,7 +152,7 @@ class ImportLineupHandler
                 ],
                 orderAndDirections: [new OrderAndDirection(ProfileDomainObjectAbstract::ID)],
             )
-            ->each(function (ProfileDomainObject $profile) {
+            ->each(function (ProfileDomainObject $profile): void {
                 $key = $this->key($profile->getName());
                 $current = $this->profilesByName->get($key);
 
@@ -167,7 +167,7 @@ class ImportLineupHandler
                 where: [EventSpaceDomainObjectAbstract::EVENT_ID => $eventId],
                 orderAndDirections: [new OrderAndDirection(EventSpaceDomainObjectAbstract::ID)],
             )
-            ->each(function (EventSpaceDomainObject $space) {
+            ->each(function (EventSpaceDomainObject $space): void {
                 if (! $this->spacesByName->has($this->key($space->getName()))) {
                     $this->spacesByName->put($this->key($space->getName()), $space);
                 }

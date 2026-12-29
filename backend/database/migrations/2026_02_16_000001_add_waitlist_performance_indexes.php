@@ -9,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('waitlist_entries', function (Blueprint $table) {
+        Schema::table('waitlist_entries', function (Blueprint $table): void {
             $table->index('offer_expires_at', 'idx_offer_expires_at');
             $table->index(['product_id', 'status', 'position'], 'idx_product_status_position');
         });
@@ -23,7 +23,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('waitlist_entries', function (Blueprint $table) {
+        Schema::table('waitlist_entries', function (Blueprint $table): void {
             $table->dropIndex('idx_offer_expires_at');
             $table->dropIndex('idx_product_status_position');
         });

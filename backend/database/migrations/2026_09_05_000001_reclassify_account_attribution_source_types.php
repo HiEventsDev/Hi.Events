@@ -15,7 +15,7 @@ return new class extends Migration
         DB::table('account_attributions')
             ->select(['id', 'utm_medium', 'referrer_url', 'gclid', 'fbclid', 'source_type', 'utm_raw'])
             ->orderBy('id')
-            ->chunkById(500, function ($rows) use ($classifier) {
+            ->chunkById(500, function ($rows) use ($classifier): void {
                 foreach ($rows as $row) {
                     $sourceType = $classifier->classify(
                         utmMedium: $row->utm_medium,

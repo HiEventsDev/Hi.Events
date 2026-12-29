@@ -8,14 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('accounts', static function (Blueprint $table) {
+        Schema::table('accounts', static function (Blueprint $table): void {
             $table->boolean('is_manually_verified')->default(false);
         });
     }
 
     public function down(): void
     {
-        Schema::table('accounts', static function (Blueprint $table) {
+        Schema::table('accounts', static function (Blueprint $table): void {
             $table->dropColumn('is_manually_verified');
         });
     }

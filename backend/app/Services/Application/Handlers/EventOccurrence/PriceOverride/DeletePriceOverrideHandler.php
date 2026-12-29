@@ -25,7 +25,7 @@ class DeletePriceOverrideHandler
      */
     public function handle(int $eventId, int $occurrenceId, int $overrideId): void
     {
-        $this->databaseManager->transaction(function () use ($eventId, $occurrenceId, $overrideId) {
+        $this->databaseManager->transaction(function () use ($eventId, $occurrenceId, $overrideId): void {
             $occurrence = $this->occurrenceRepository->findFirstWhere([
                 EventOccurrenceDomainObjectAbstract::ID => $occurrenceId,
                 EventOccurrenceDomainObjectAbstract::EVENT_ID => $eventId,
