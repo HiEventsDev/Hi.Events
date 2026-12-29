@@ -4,13 +4,14 @@ namespace HiEvents\Http\Actions\Questions;
 
 use HiEvents\DomainObjects\Generated\QuestionDomainObjectAbstract;
 use HiEvents\DomainObjects\ProductDomainObject;
-use HiEvents\Http\Actions\BaseAction;
+use HiEvents\Http\Actions\Events\BasePublicEventAction;
 use HiEvents\Repository\Interfaces\QuestionRepositoryInterface;
 use HiEvents\Resources\Question\QuestionResourcePublic;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
-class GetQuestionsPublicAction extends BaseAction
+class GetQuestionsPublicAction extends BasePublicEventAction
 {
     private QuestionRepositoryInterface $questionRepository;
 
@@ -19,8 +20,12 @@ class GetQuestionsPublicAction extends BaseAction
         $this->questionRepository = $questionRepository;
     }
 
-    public function __invoke(Request $request, int $eventId): JsonResponse
+    public function __invoke(Request $request, int $eventId): Response|JsonResponse
     {
+        if (! $this->canUserViewEventWithId($eventId)) {
+            return $this->notFoundResponse();
+        }
+
         $questions = $this->questionRepository
             ->loadRelation(ProductDomainObject::class)
             ->findWhere([

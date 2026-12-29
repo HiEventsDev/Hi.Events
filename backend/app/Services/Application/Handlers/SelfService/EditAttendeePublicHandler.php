@@ -2,7 +2,7 @@
 
 namespace HiEvents\Services\Application\Handlers\SelfService;
 
-use HiEvents\DomainObjects\Generated\AttendeeDomainObjectAbstract;
+use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Exceptions\SelfServiceVerificationRequiredException;
 use HiEvents\Repository\Interfaces\AttendeeRepositoryInterface;
@@ -12,7 +12,6 @@ use HiEvents\Services\Application\Handlers\SelfService\DTO\EditAttendeePublicDTO
 use HiEvents\Services\Domain\SelfService\DTO\EditAttendeeResultDTO;
 use HiEvents\Services\Domain\SelfService\SelfServiceEditAttendeeService;
 use HiEvents\Services\Domain\SelfService\VerifiedTicketAccessService;
-use Symfony\Component\Routing\Exception\ResourceNotFoundException;
 
 class EditAttendeePublicHandler
 {
@@ -27,6 +26,7 @@ class EditAttendeePublicHandler
     ) {}
 
     /**
+     * @throws ResourceConflictException
      * @throws SelfServiceDisabledException
      * @throws SelfServiceVerificationRequiredException
      */
@@ -34,16 +34,7 @@ class EditAttendeePublicHandler
     {
         $this->loadAndValidateEvent($dto->eventId);
         $order = $this->loadAndValidateOrder($dto->orderShortId, $dto->eventId);
-
-        $attendee = $this->attendeeRepository->findFirstWhere([
-            AttendeeDomainObjectAbstract::SHORT_ID => $dto->attendeeShortId,
-            AttendeeDomainObjectAbstract::ORDER_ID => $order->getId(),
-            AttendeeDomainObjectAbstract::EVENT_ID => $dto->eventId,
-        ]);
-
-        if (! $attendee || $attendee->hasLeftItsOrder()) {
-            throw new ResourceNotFoundException(__('Attendee not found'));
-        }
+        $attendee = $this->loadAndValidateAttendee($dto->attendeeShortId, $order);
 
         if ($dto->email !== null && $dto->email !== $attendee->getEmail()) {
             $this->verifiedTicketAccessService->assertControlsTicket($dto->sessionToken, $attendee, $order);

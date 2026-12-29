@@ -63,6 +63,7 @@ Integrations call the API with API keys, so endpoints in the `auth:api,sanctum` 
 - Statuses are derived, not stored: occurrence SOLD_OUT (only ACTIVE/CANCELLED are stored), locked ticket tiers (`markLockedTiers`) and seat claim HELD/SOLD/BLOCKED. Don't add sweepers, reconcilers or jobs that write them.
 - Promo usage, `products.sales_volume` and affiliate counters move only when an order completes; gate every decrement on `isOrderCompleted()`.
 - Any new path that sells a ticket claims a seat (or refuses seated products), and anything that voids a ticket releases its claim.
+- Cancelling, marking as paid or switching an order to pay-later takes `lockEvent` before reading the order's status (order lock first when both are needed), so two requests can't both act on it.
 - `BaseMail` is queued and `afterCommit()`: mail sent in a transaction that rolls back is dropped unless chained with `->beforeCommit()`.
 
 ## Security

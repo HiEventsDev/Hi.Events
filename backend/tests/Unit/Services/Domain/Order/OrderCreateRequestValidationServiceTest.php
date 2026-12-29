@@ -22,6 +22,7 @@ use HiEvents\Services\Domain\Order\OrderCreateRequestValidationService;
 use HiEvents\Services\Domain\Product\AvailableProductQuantitiesFetchService;
 use HiEvents\Services\Domain\Product\DTO\AvailableProductQuantitiesDTO;
 use HiEvents\Services\Domain\Product\DTO\AvailableProductQuantitiesResponseDTO;
+use HiEvents\Services\Domain\Product\HiddenCategoryProductService;
 use HiEvents\Services\Domain\Product\ProductPriceService;
 use HiEvents\Services\Domain\Product\SoldAndReservedQuantitiesService;
 use Illuminate\Support\Collection;
@@ -109,6 +110,7 @@ class OrderCreateRequestValidationServiceTest extends TestCase
             $eligibilityService,
             $this->productPriceService,
             Mockery::mock(SeatSelectionValidationService::class)->shouldIgnoreMissing(),
+            Mockery::mock(HiddenCategoryProductService::class, ['isInHiddenCategory' => false]),
         );
     }
 

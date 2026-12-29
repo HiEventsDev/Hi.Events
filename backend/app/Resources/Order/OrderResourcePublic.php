@@ -22,7 +22,8 @@ class OrderResourcePublic extends BaseResource
 {
     public function toArray(Request $request): array
     {
-        $includePostCheckoutData = $this->getStatus() === OrderStatus::COMPLETED->name;
+        $viewedByPayer = $this->isAccessedViaPaymentLink();
+        $includePostCheckoutData = $this->getStatus() === OrderStatus::COMPLETED->name && ! $viewedByPayer;
 
         return [
             'short_id' => $this->getShortId(),
@@ -46,7 +47,7 @@ class OrderResourcePublic extends BaseResource
             'first_name' => $this->getFirstName(),
             'last_name' => $this->getLastName(),
             'email' => $this->getEmail(),
-            'phone' => $this->getPhone(),
+            'phone' => $viewedByPayer ? null : $this->getPhone(),
             'public_id' => $this->getPublicId(),
             'is_payment_required' => $this->isPaymentRequired(),
             'payment_link_created_at' => $this->getPaymentLinkCreatedAt(),
@@ -80,14 +81,14 @@ class OrderResourcePublic extends BaseResource
                 )
             ),
             'attendees' => $this->when(
-                ! is_null($this->getAttendees()),
+                ! is_null($this->getAttendees()) && ! $viewedByPayer,
                 fn () => $this->getAttendees()
                     ->reject(fn (AttendeeDomainObject $attendee) => $attendee->hasLeftItsOrder())
                     ->map(fn ($attendee) => new AttendeeResourcePublic($attendee, $includePostCheckoutData))
                     ->values(),
             ),
             'transferred_tickets' => $this->when(
-                ! is_null($this->getAttendees()),
+                ! is_null($this->getAttendees()) && ! $viewedByPayer,
                 fn () => $this->getAttendees()
                     ->filter(fn (AttendeeDomainObject $attendee) => $attendee->hasLeftItsOrder())
                     ->map(fn (AttendeeDomainObject $attendee) => [

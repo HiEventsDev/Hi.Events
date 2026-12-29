@@ -26,6 +26,7 @@ use HiEvents\Services\Domain\EventOccurrence\OccurrencePurchaseEligibilityServic
 use HiEvents\Services\Domain\Product\AvailableProductQuantitiesFetchService;
 use HiEvents\Services\Domain\Product\DTO\AvailableProductQuantitiesDTO;
 use HiEvents\Services\Domain\Product\DTO\AvailableProductQuantitiesResponseDTO;
+use HiEvents\Services\Domain\Product\HiddenCategoryProductService;
 use HiEvents\Services\Domain\Product\ProductPriceService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Validator;
@@ -50,6 +51,7 @@ class OrderCreateRequestValidationService
         private readonly OccurrencePurchaseEligibilityService $occurrenceEligibilityService,
         private readonly ProductPriceService $productPriceService,
         private readonly SeatSelectionValidationService $seatSelectionValidationService,
+        private readonly HiddenCategoryProductService $hiddenCategoryProductService,
     ) {}
 
     /**
@@ -499,7 +501,7 @@ class OrderCreateRequestValidationService
      */
     private function validateProductVisibility(ProductDomainObject $product, ?PromoCodeDomainObject $promoCode): void
     {
-        if ($product->getIsHidden()) {
+        if ($product->getIsHidden() || $this->hiddenCategoryProductService->isInHiddenCategory($product)) {
             throw new NotFoundHttpException(sprintf('Product ID %d not found', $product->getId()));
         }
 

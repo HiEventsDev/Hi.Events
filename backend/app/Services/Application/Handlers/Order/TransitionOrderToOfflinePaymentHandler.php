@@ -17,7 +17,6 @@ use HiEvents\Repository\Interfaces\EventSettingsRepositoryInterface;
 use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\TransitionOrderToOfflinePaymentPublicDTO;
 use HiEvents\Services\Domain\Order\OccurrenceStatusValidator;
-use HiEvents\Services\Domain\Order\OrderReservationLapseGuard;
 use HiEvents\Services\Domain\Order\PaymentLink\OrderCheckoutAccessService;
 use HiEvents\Services\Domain\Product\ProductQuantityUpdateService;
 use HiEvents\Services\Domain\TicketResale\ResaleClaimService;
@@ -40,7 +39,6 @@ class TransitionOrderToOfflinePaymentHandler
         private readonly SeatedOrderCompletionGuard $seatedOrderCompletionGuard,
         private readonly TransactionLockService $transactionLockService,
         private readonly ResaleClaimService $resaleClaimService,
-        private readonly OrderReservationLapseGuard $reservationLapseGuard,
     ) {}
 
     public function handle(TransitionOrderToOfflinePaymentPublicDTO $dto): OrderDomainObject
@@ -48,14 +46,18 @@ class TransitionOrderToOfflinePaymentHandler
         return $this->databaseManager->transaction(function () use ($dto) {
             $this->transactionLockService->lockOrder($dto->orderShortId);
 
+            $eventId = $this->orderRepository->findByShortId($dto->orderShortId)?->getEventId();
+
+            if ($eventId === null) {
+                throw new ResourceConflictException(__('Order not found'));
+            }
+
+            $this->transactionLockService->lockEvent($eventId);
+
             /** @var OrderDomainObjectAbstract $order */
             $order = $this->orderRepository
                 ->loadRelation(OrderItemDomainObject::class)
                 ->findByShortId($dto->orderShortId);
-
-            if ($order === null) {
-                throw new ResourceConflictException(__('Order not found'));
-            }
 
             if (! $this->checkoutAccessService->resolve($order)->canPay()) {
                 throw new UnauthorizedException(
@@ -69,8 +71,6 @@ class TransitionOrderToOfflinePaymentHandler
             ]);
 
             $this->validateOfflinePayment($order, $eventSettings);
-
-            $this->reservationLapseGuard->assertReservationHeldUnderEventLock($order);
 
             $this->resaleClaimService->assertPaidOnlineNow($order->getId());
 

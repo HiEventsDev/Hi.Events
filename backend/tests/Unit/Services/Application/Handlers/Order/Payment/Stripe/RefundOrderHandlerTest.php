@@ -13,6 +13,7 @@ use HiEvents\Services\Application\Handlers\Order\DTO\RefundOrderDTO;
 use HiEvents\Services\Application\Handlers\Order\Payment\Stripe\RefundOrderHandler;
 use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentRefundService;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
 use HiEvents\Values\MoneyValue;
 use Illuminate\Database\DatabaseManager;
@@ -59,6 +60,7 @@ class RefundOrderHandlerTest extends TestCase
             Mockery::mock(OrderCancelService::class),
             $databaseManager,
             $stripeClientFactory,
+            Mockery::mock(TransactionLockService::class)->shouldIgnoreMissing(),
         );
     }
 

@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Application\Handlers\SelfService;
 
+use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Exceptions\SelfServiceVerificationRequiredException;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
@@ -23,6 +24,7 @@ class EditOrderPublicHandler
     ) {}
 
     /**
+     * @throws ResourceConflictException
      * @throws SelfServiceDisabledException
      * @throws SelfServiceVerificationRequiredException
      */

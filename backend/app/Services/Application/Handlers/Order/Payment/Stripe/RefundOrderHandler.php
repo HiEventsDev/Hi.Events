@@ -17,6 +17,7 @@ use HiEvents\Repository\Interfaces\OrderRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Order\DTO\RefundOrderDTO;
 use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Domain\Payment\Stripe\StripePaymentIntentRefundService;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use HiEvents\Services\Infrastructure\Stripe\StripeClientFactory;
 use HiEvents\Values\MoneyValue;
 use Illuminate\Database\DatabaseManager;
@@ -34,6 +35,7 @@ class RefundOrderHandler
         private readonly OrderCancelService $orderCancelService,
         private readonly DatabaseManager $databaseManager,
         private readonly StripeClientFactory $stripeClientFactory,
+        private readonly TransactionLockService $transactionLockService,
     ) {}
 
     /**
@@ -108,13 +110,17 @@ class RefundOrderHandler
      */
     private function refundOrder(RefundOrderDTO $refundOrderDTO): OrderDomainObject
     {
+        if ($refundOrderDTO->cancel_order) {
+            $this->transactionLockService->lockEvent($refundOrderDTO->event_id);
+        }
+
         $order = $this->fetchOrder($refundOrderDTO->event_id, $refundOrderDTO->order_id);
 
         $amount = MoneyValue::fromFloat($refundOrderDTO->amount, $order->getCurrency());
 
         $this->validateRefundability($order);
 
-        if ($refundOrderDTO->cancel_order) {
+        if ($refundOrderDTO->cancel_order && ! $order->isOrderCancelled()) {
             $this->orderCancelService->cancelOrder($order);
         }
 
