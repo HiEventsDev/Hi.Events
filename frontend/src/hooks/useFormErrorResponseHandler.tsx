@@ -32,7 +32,7 @@ export const useFormErrorResponseHandler = () => {
                         {t`There was an error processing your request. Please try again.`}
                     </p>
                     <p style={{fontSize: '0.8rem', color: '#ccc'}}>
-                        Error: {error.response.status}
+                        {t`Error: ${error.response.status}`}
                     </p>
                     {error.response.data?.message && (
                         <p style={{fontSize: '0.8rem', color: '#ccc'}}>

@@ -14,7 +14,7 @@ import {SharePreview} from "./SharePreview.tsx";
 import {useGetEventSettings} from "../../../queries/useGetEventSettings.ts";
 import {useGetOrganizerSettings} from "../../../queries/useGetOrganizerSettings.ts";
 import {CaptionSuggestions} from "./CaptionSuggestions.tsx";
-import {SHARE_PLATFORMS, SharePlatform, X_POST_CAPTION_LIMIT} from "./platforms.ts";
+import {getSharePlatforms, SharePlatform, X_POST_CAPTION_LIMIT} from "./platforms.ts";
 import classes from './ShareModal.module.scss';
 
 interface ShareModalProps {
@@ -114,7 +114,7 @@ export const ShareModal = ({
             context?.drawImage(image, 0, 0);
 
             const downloadLink = document.createElement('a');
-            downloadLink.download = `${title}-qr-code.png`;
+            downloadLink.download = `${title}-${t({message: "qr-code", context: "Export file name"})}.png`;
             downloadLink.href = canvas.toDataURL('image/png');
             downloadLink.click();
         };
@@ -185,7 +185,7 @@ export const ShareModal = ({
                     <section className={classes.section}>
                         <span className={classes.sectionLabel}>{t`Share to`}</span>
                         <div className={classes.platforms}>
-                            {SHARE_PLATFORMS.map((platform) => (
+                            {getSharePlatforms().map((platform) => (
                                 <Tooltip key={platform.name} label={platform.name} withArrow openDelay={200}>
                                     <UnstyledButton
                                         className={classes.platformButton}

@@ -28,6 +28,7 @@ use HiEvents\Services\Domain\Mail\SendOrderDetailsService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use HiEvents\Services\Infrastructure\DomainEvents\Enums\DomainEventType;
 use HiEvents\Services\Infrastructure\DomainEvents\Events\OrderEvent;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Database\DatabaseManager;
 use Throwable;
 
@@ -44,6 +45,7 @@ class MarkOrderAsPaidService
         private readonly OfflineApplicationFeeRecordService $offlineApplicationFeeRecordService,
         private readonly SendOrderDetailsService $sendOrderDetailsService,
         private readonly OccurrenceStatusValidator $occurrenceStatusValidator,
+        private readonly TransactionLockService $transactionLockService,
     ) {}
 
     /**
@@ -54,6 +56,8 @@ class MarkOrderAsPaidService
         int $eventId,
     ): OrderDomainObject {
         return $this->databaseManager->transaction(function () use ($orderId, $eventId) {
+            $this->transactionLockService->lockEvent($eventId);
+
             /** @var OrderDomainObject $order */
             $order = $this->orderRepository
                 ->loadRelation(OrderItemDomainObject::class)

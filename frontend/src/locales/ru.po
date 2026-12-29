@@ -1,17 +1,18 @@
+#
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2023-11-17 13:53-0800\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: @lingui/cli\n"
-"Language: ru\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-11-17 13:53-0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: \n"
+"X-Generator: @lingui/cli\n"
 
 #: src/components/layouts/Event/index.tsx:263
 #: src/components/layouts/OrganizerLayout/index.tsx:299
@@ -269,7 +270,7 @@ msgstr "Не доставлено: {0}"
 msgid "{0} bounced, {1} marked as spam"
 msgstr "{0} не доставлено, {1} отмечено как спам"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:83
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:85
 msgid "{0} can sign in with their password"
 msgstr "{0} может входить с паролем"
 
@@ -337,12 +338,16 @@ msgstr ""
 msgid "{0} left today"
 msgstr "Сегодня осталось: {0}"
 
+#: src/components/common/ErrorDisplay/index.tsx:42
+#: src/components/common/GenericErrorPage/index.tsx:52
+#: src/components/common/Header/index.tsx:17
 #: src/components/layouts/AppLayout/Sidebar/index.tsx:117
+#: src/components/layouts/AppLayout/Topbar/index.tsx:45
 #: src/components/layouts/AuthLayout/AuthShell.tsx:168
 msgid "{0} logo"
 msgstr "Логотип {0}"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:82
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:84
 msgid "{0} must now sign in with {providerName}"
 msgstr "Для {0} теперь обязателен вход через {providerName}"
 
@@ -492,9 +497,9 @@ msgstr "с {0} по {1}"
 msgid "{0} wants to give you a ticket for {1}."
 msgstr "{0} хочет передать вам билет на «{1}»."
 
-#: src/components/routes/oauth/Connect/index.tsx:89
-msgid "{0} wants to use your Hi.Events account {1}. It will act as you, with the access you choose below."
-msgstr "{0} хочет использовать ваш аккаунт Hi.Events {1}. Приложение будет действовать от вашего имени с доступом, который вы выберете ниже."
+#: src/components/routes/oauth/Connect/index.tsx:91
+msgid "{0} wants to use your {appName} account {1}. It will act as you, with the access you choose below."
+msgstr ""
 
 #: src/components/routes/settings/Security/SignInMethods.tsx:139
 msgid "{0} was disconnected."
@@ -516,8 +521,21 @@ msgstr "На {alternativeAddress} письма доставляются. Сде�
 msgid "{amount} estimated"
 msgstr "Примерно {amount}"
 
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:80
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:122
+msgid "{appName} fee"
+msgstr ""
+
+#: src/components/routes/oauth/Connect/index.tsx:112
+msgid "{appName} hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
+msgstr ""
+
 #: src/components/common/CheckIn/CheckInInfoModal.tsx:101
 msgid "{appName} logo"
+msgstr ""
+
+#: src/components/routes/organizer/Reports/index.tsx:75
+msgid "{appName} platform fees and the VAT charged on them, payment by payment."
 msgstr ""
 
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:19
@@ -678,7 +696,7 @@ msgstr ""
 msgid "{diffSec}s ago"
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:127
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:129
 msgid "{enforcedCount, plural, one {# member will need to sign in with {providerName}.} other {# members will need to sign in with {providerName}.}}"
 msgstr "{enforcedCount, plural, one {# участник должен будет входить через {providerName}.} few {# участника должны будут входить через {providerName}.} many {# участников должны будут входить через {providerName}.} other {# участника должны будут входить через {providerName}.}}"
 
@@ -923,7 +941,7 @@ msgstr "{organizerCount, plural, one {# организатор} few {# орга�
 msgid "{organizerName} can send marketing emails to {email} again. You can unsubscribe at any time from the link in their emails."
 msgstr "{organizerName} снова может отправлять маркетинговые письма на {email}. Вы можете отписаться в любой момент по ссылке в их письмах."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:132
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:134
 msgid "{outsideDomainCount, plural, one {# member outside your verified domains keeps their current sign-in.} other {# members outside your verified domains keep their current sign-in.}}"
 msgstr "{outsideDomainCount, plural, one {# участник вне ваших подтверждённых доменов сохраняет текущий способ входа.} few {# участника вне ваших подтверждённых доменов сохраняют текущий способ входа.} many {# участников вне ваших подтверждённых доменов сохраняют текущий способ входа.} other {# участника вне ваших подтверждённых доменов сохраняют текущий способ входа.}}"
 
@@ -1176,15 +1194,15 @@ msgstr "+ {formattedAmount} сборы и налоги"
 msgid "+ {formattedAmount} tax"
 msgstr "+ {formattedAmount} налог"
 
-#: src/components/modals/CreateEventModal/index.tsx:449
+#: src/components/modals/CreateEventModal/index.tsx:450
 msgid "+ Category"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:460
+#: src/components/modals/CreateEventModal/index.tsx:461
 msgid "+ Description"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:401
+#: src/components/modals/CreateEventModal/index.tsx:402
 msgid "+ End time"
 msgstr ""
 
@@ -1480,7 +1498,7 @@ msgstr ""
 msgid "25 places per date, plus 30 T-shirts across the whole run."
 msgstr ""
 
-#: src/components/common/AdminUsersTable/index.tsx:168
+#: src/components/common/AdminUsersTable/index.tsx:169
 msgid "2FA on"
 msgstr "2FA включена"
 
@@ -1677,6 +1695,7 @@ msgid "Abandon this sale? A card payment waiting on the reader is cancelled, and
 msgstr "Отменить эту продажу? Ожидающая на ридере оплата картой будет отменена, а её билеты и места освобождены."
 
 #: src/components/common/OrdersTable/index.tsx:53
+#: src/components/common/OrderStatusBadge/index.tsx:21
 msgid "Abandoned"
 msgstr ""
 
@@ -1691,6 +1710,7 @@ msgstr "Брошенное оформление заказа"
 
 #: src/components/layouts/EventHomepage/index.tsx:205
 #: src/components/layouts/OrganizerHomepage/index.tsx:211
+#: src/components/modals/AboutModal/index.tsx:13
 #: src/components/widget/WidgetSections/index.tsx:90
 #: src/utilites/homepageSections.ts:21
 msgid "About"
@@ -1698,6 +1718,10 @@ msgstr "О мероприятии"
 
 #: src/components/layouts/EventHomepage/Lineup/LineupGrid.tsx:46
 msgid "About {name}"
+msgstr ""
+
+#: src/components/common/GlobalMenu/index.tsx:96
+msgid "About & Support"
 msgstr ""
 
 #: src/ee/seating/components/SeatPicker/SeatPrices.tsx:166
@@ -1741,11 +1765,11 @@ msgstr "Принять билет"
 msgid "Accepting makes this ticket yours. The sender's copy stops working straight away. Accept before {0}."
 msgstr "Приняв билет, вы становитесь его владельцем. Билет отправителя сразу перестаёт действовать. Примите до {0}."
 
-#: src/components/common/TeamAccessFields/index.tsx:205
-#: src/components/common/TeamAccessFields/index.tsx:207
+#: src/components/common/TeamAccessFields/index.tsx:209
+#: src/components/common/TeamAccessFields/index.tsx:211
 #: src/components/common/TeamAccessPanel/index.tsx:118
 #: src/components/forms/ProductForm/index.tsx:611
-#: src/components/routes/oauth/Connect/index.tsx:117
+#: src/components/routes/oauth/Connect/index.tsx:119
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:237
 #: src/components/routes/settings/Team/index.tsx:218
 #: src/components/routes/settings/Team/MemberRow.tsx:141
@@ -1776,13 +1800,13 @@ msgstr "доступное"
 msgid "Accessible"
 msgstr "Доступное"
 
-#: src/components/common/AdminOrdersTable/index.tsx:37
+#: src/components/common/AdminOrdersTable/index.tsx:38
 #: src/components/layouts/SettingsLayout/index.tsx:64
 #: src/components/routes/admin/Dashboard/index.tsx:66
 #: src/components/routes/admin/Dashboard/index.tsx:78
-#: src/components/routes/admin/DeletionRequests/index.tsx:80
-#: src/components/routes/admin/Messages/index.tsx:159
-#: src/components/routes/admin/Messages/index.tsx:329
+#: src/components/routes/admin/DeletionRequests/index.tsx:93
+#: src/components/routes/admin/Messages/index.tsx:175
+#: src/components/routes/admin/Messages/index.tsx:355
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:45
 #: src/components/routes/admin/SpamEvents/index.tsx:155
 #: src/components/routes/admin/SpamEvents/index.tsx:338
@@ -1798,7 +1822,7 @@ msgstr ""
 msgid "Account · {0} · {1}"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:83
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:84
 msgid "Account deletion cancelled"
 msgstr ""
 
@@ -1811,24 +1835,24 @@ msgid "Account deletion is blocked"
 msgstr ""
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:28
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:75
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:76
 msgid "Account deletion queued"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:168
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:169
 msgid "Account Information"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:65
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:66
 msgid "Account marked as verified"
 msgstr ""
 
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:183
-#: src/components/routes/settings/Account/index.tsx:77
+#: src/components/routes/settings/Account/index.tsx:75
 msgid "Account name"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:134
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:135
 msgid "Account not found"
 msgstr ""
 
@@ -1840,7 +1864,7 @@ msgstr "Аккаунт пока не доверенный"
 msgid "Account overrides ({overrideCount})"
 msgstr "Переопределения для аккаунтов ({overrideCount})"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:108
+#: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Account owner"
 msgstr ""
 
@@ -1856,15 +1880,15 @@ msgstr ""
 msgid "Account suspended"
 msgstr "Аккаунт заблокирован"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:98
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:99
 msgid "Account unsuspended"
 msgstr "Блокировка аккаунта снята"
 
-#: src/components/routes/settings/Account/index.tsx:59
+#: src/components/routes/settings/Account/index.tsx:57
 msgid "Account updated successfully"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:66
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:67
 msgid "Account verification revoked"
 msgstr ""
 
@@ -1876,7 +1900,7 @@ msgstr "Первая кампания аккаунта"
 msgid "accounts"
 msgstr ""
 
-#: src/components/common/AdminUsersTable/index.tsx:139
+#: src/components/common/AdminUsersTable/index.tsx:140
 #: src/components/layouts/Admin/index.tsx:26
 #: src/components/routes/admin/Accounts/index.tsx:58
 #: src/components/routes/admin/Attribution/index.tsx:104
@@ -1908,8 +1932,8 @@ msgid "Action Required: VAT Information Needed"
 msgstr ""
 
 #: src/components/common/ActionMenu/index.tsx:36
-#: src/components/common/AdminEventsTable/index.tsx:99
-#: src/components/common/AdminEventsTable/index.tsx:104
+#: src/components/common/AdminEventsTable/index.tsx:114
+#: src/components/common/AdminEventsTable/index.tsx:119
 #: src/components/common/AffiliateTable/index.tsx:134
 #: src/components/common/AffiliateTable/index.tsx:142
 #: src/components/common/AttendeeTable/index.tsx:328
@@ -1934,11 +1958,11 @@ msgstr ""
 #: src/components/modals/OfferWaitlistModal/index.tsx:215
 #: src/components/routes/admin/Announcements/index.tsx:171
 #: src/components/routes/admin/Announcements/index.tsx:176
-#: src/components/routes/admin/DeletionRequests/index.tsx:140
+#: src/components/routes/admin/DeletionRequests/index.tsx:153
 #: src/components/routes/admin/FailedJobs/index.tsx:148
 #: src/components/routes/admin/FailedJobs/index.tsx:153
-#: src/components/routes/admin/Messages/index.tsx:209
-#: src/components/routes/admin/Messages/index.tsx:229
+#: src/components/routes/admin/Messages/index.tsx:225
+#: src/components/routes/admin/Messages/index.tsx:245
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:81
 #: src/components/routes/admin/SpamEvents/index.tsx:180
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:187
@@ -1959,7 +1983,7 @@ msgstr ""
 msgid "Actions for {name}"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr ""
 
@@ -2120,7 +2144,7 @@ msgstr ""
 msgid "Add a tracking link"
 msgstr "Добавить трекинговую ссылку"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:96
+#: src/components/common/WidgetEditor/InstallPanel.tsx:97
 msgid "Add after the embed code"
 msgstr "Добавьте после кода встраивания"
 
@@ -2370,7 +2394,7 @@ msgstr ""
 msgid "Add this event to your calendar"
 msgstr ""
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:76
+#: src/components/common/WidgetEditor/InstallPanel.tsx:77
 msgid "Add this to your site's <head>"
 msgstr "Добавьте это в <head> вашего сайта"
 
@@ -2416,11 +2440,11 @@ msgstr ""
 msgid "Add to order"
 msgstr "Добавить в заказ"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:38
+#: src/components/common/WidgetEditor/InstallPanel.tsx:39
 msgid "Add to your site"
 msgstr "Добавить на сайт"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:173
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:174
 msgid "Add tracking pixels to your public event pages and organizer homepage. A cookie consent banner will be shown to visitors when tracking is active."
 msgstr ""
 
@@ -2544,9 +2568,9 @@ msgid "Adds the form under your upcoming events"
 msgstr "Показывает форму под предстоящими мероприятиями"
 
 #: src/components/common/TeamAccessFields/index.tsx:32
-#: src/components/common/TeamAccessFields/index.tsx:90
+#: src/components/common/TeamAccessFields/index.tsx:94
 #: src/components/layouts/Admin/index.tsx:24
-#: src/components/routes/admin/DeletionRequests/index.tsx:108
+#: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Admin"
 msgstr "Администратор"
 
@@ -2563,6 +2587,11 @@ msgstr "Панель администратора"
 #: src/components/routes/settings/Team/index.tsx:142
 #: src/components/routes/settings/Team/index.tsx:165
 msgid "Admins"
+msgstr ""
+
+#: src/components/layouts/AuthLayout/AuthShell.tsx:65
+#: src/components/layouts/AuthLayout/AuthShell.tsx:87
+msgid "Admit One"
 msgstr ""
 
 #: src/components/forms/ProductForm/index.tsx:234
@@ -2609,6 +2638,11 @@ msgstr ""
 
 #: src/components/modals/EditAffiliateModal/index.tsx:63
 msgid "Affiliate updated successfully"
+msgstr ""
+
+#: src/components/routes/event/Affiliates/index.tsx:38
+msgctxt "Export file name"
+msgid "affiliates"
 msgstr ""
 
 #: src/components/layouts/Event/index.tsx:148
@@ -2687,6 +2721,22 @@ msgstr "По середине"
 msgid "Align right"
 msgstr "По правому краю"
 
+#: src/components/common/Editor/Editor.tsx:56
+msgid "Align text: center"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:58
+msgid "Align text: justify"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:55
+msgid "Align text: left"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:57
+msgid "Align text: right"
+msgstr ""
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:157
 msgid "Align top"
 msgstr "По верхнему краю"
@@ -2697,7 +2747,7 @@ msgstr ""
 
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:135
 #: src/components/modals/ProductPurchasesModal/index.tsx:250
-#: src/components/routes/admin/DeletionRequests/index.tsx:193
+#: src/components/routes/admin/DeletionRequests/index.tsx:206
 #: src/components/routes/event/OccurrencesTab/index.tsx:522
 #: src/components/routes/event/Resale/index.tsx:97
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:88
@@ -2737,7 +2787,7 @@ msgstr ""
 msgid "All contacts"
 msgstr "Все контакты"
 
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:80
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:97
 msgid "All currencies"
 msgstr "Все валюты"
 
@@ -2771,7 +2821,7 @@ msgstr ""
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:180
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:128
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:130
 msgid "All events"
 msgstr "Все события"
 
@@ -2841,7 +2891,7 @@ msgstr "Все билеты"
 
 #: src/components/routes/admin/Attribution/index.tsx:82
 #: src/components/routes/event/Reports/EventReport.tsx:66
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:87
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:104
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:66
 msgid "All time"
 msgstr "За всё время"
@@ -3020,8 +3070,8 @@ msgstr "Сумма к оплате"
 msgid "Amount off"
 msgstr "Сумма скидки"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:77
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:79
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:121
 msgid "Amount paid"
 msgstr "Оплачено"
 
@@ -3037,7 +3087,7 @@ msgstr "Получено наличными"
 msgid "An account with this email already exists. Sign in instead."
 msgstr "Аккаунт с этим адресом электронной почты уже существует. Войдите в него."
 
-#: src/components/routes/oauth/Connect/index.tsx:18
+#: src/components/routes/oauth/Connect/index.tsx:19
 msgid "an app on this computer"
 msgstr "приложение на этом компьютере"
 
@@ -3053,7 +3103,7 @@ msgstr "Пустое письмо, готовое для ваших слов."
 msgid "An empty plan. Draw your own rows, tables and standing areas."
 msgstr "Пустой план. Нарисуйте собственные ряды, столы и зоны без мест."
 
-#: src/mutations/useExportAnswers.ts:45
+#: src/mutations/useExportAnswers.ts:47
 msgid "An error occurred while checking export status."
 msgstr ""
 
@@ -3081,7 +3131,7 @@ msgstr ""
 msgid "An optional message to display on the highlighted product, e.g. \"Selling fast 🔥\" or \"Best value\""
 msgstr ""
 
-#: src/components/common/TeamAccessFields/index.tsx:235
+#: src/components/common/TeamAccessFields/index.tsx:239
 msgid "An organizer gives access to all of its events, including new ones."
 msgstr ""
 
@@ -3130,7 +3180,7 @@ msgstr ""
 msgid "Announcements"
 msgstr "Объявления"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:129
+#: src/components/routes/admin/DeletionRequests/index.tsx:142
 msgid "Anonymize"
 msgstr ""
 
@@ -3166,6 +3216,11 @@ msgstr "Отвечает человек, оформляющий заказ."
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:238
 msgid "Answered once for every ticket in the order."
 msgstr "Отвечают один раз для каждого билета в заказе."
+
+#: src/mutations/useExportAnswers.ts:35
+msgctxt "Export file name"
+msgid "answers"
+msgstr ""
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:246
 msgid "Answers"
@@ -3361,12 +3416,12 @@ msgstr "Одобрить и запланировать"
 msgid "Approve and send"
 msgstr "Одобрить и отправить"
 
-#: src/components/routes/admin/Messages/index.tsx:214
-#: src/components/routes/admin/Messages/index.tsx:218
+#: src/components/routes/admin/Messages/index.tsx:230
+#: src/components/routes/admin/Messages/index.tsx:234
 msgid "Approve Message"
 msgstr ""
 
-#: src/components/routes/admin/Messages/index.tsx:29
+#: src/components/routes/admin/Messages/index.tsx:34
 msgid "Approved automatically"
 msgstr "Одобрено автоматически"
 
@@ -3401,7 +3456,9 @@ msgstr ""
 msgid "Archive this organizer. This will also archive all events belonging to this organizer."
 msgstr ""
 
+#: src/components/common/AdminEventsTable/index.tsx:35
 #: src/components/common/EventsStatusControl/index.tsx:33
+#: src/components/common/EventStatusBadge/index.tsx:33
 #: src/components/modals/SwitchOrganizerModal/index.tsx:67
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:12
 #: src/components/routes/settings/Organizers/index.tsx:21
@@ -3425,7 +3482,7 @@ msgstr "Вы уверены, что это событие не спам? Оно 
 msgid "Are you sure this organizer page is not spam? It will be published immediately."
 msgstr "Вы уверены, что эта страница организатора не является спамом? Она будет опубликована немедленно."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr ""
 
@@ -3445,11 +3502,11 @@ msgstr ""
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Вы уверены, что хотите отменить этого участника? Его билет будет аннулирован, а место {seatLabel} освобождено и может быть занято кем-то другим."
 
@@ -3711,7 +3768,7 @@ msgstr ""
 msgid "Assign plan"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:253
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:254
 msgid "Assigned Tier"
 msgstr ""
 
@@ -3770,9 +3827,17 @@ msgstr "Участник"
 msgid "Attendee {current} of {total}"
 msgstr "Участник {current} из {total}"
 
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee activated"
+msgstr "Участник активирован"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Ответы участников"
+
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee cancelled"
+msgstr "Участник отменён"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -3835,11 +3900,16 @@ msgstr "Участник успешно обновлен"
 msgid "Attendee's ticket not included in this list"
 msgstr ""
 
+#: src/components/routes/event/attendees.tsx:156
+msgctxt "Export file name"
+msgid "attendees"
+msgstr ""
+
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:194
 msgid "attendees"
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:76
+#: src/components/common/AdminEventsTable/index.tsx:91
 #: src/components/common/EventCard/index.tsx:135
 #: src/components/common/EventsTable/index.tsx:166
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:60
@@ -3850,8 +3920,8 @@ msgstr ""
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
 #: src/components/modals/ManageOrderModal/index.tsx:356
 #: src/components/routes/admin/Dashboard/index.tsx:285
-#: src/components/routes/admin/Messages/index.tsx:130
-#: src/components/routes/admin/Messages/index.tsx:285
+#: src/components/routes/admin/Messages/index.tsx:146
+#: src/components/routes/admin/Messages/index.tsx:311
 #: src/components/routes/event/attendees.tsx:206
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:61
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:65
@@ -3864,7 +3934,7 @@ msgstr ""
 msgid "Attendees"
 msgstr "Участники"
 
-#: src/components/routes/organizer/Reports/index.tsx:66
+#: src/components/routes/organizer/Reports/index.tsx:68
 msgid "Attendees and check-ins for every event, across all time."
 msgstr "Участники и регистрации на входе по каждому мероприятию за всё время."
 
@@ -3975,8 +4045,8 @@ msgstr "Автообработка списка ожидания"
 msgid "Automated"
 msgstr "Автоматические"
 
-#: src/components/routes/admin/Messages/index.tsx:38
-#: src/components/routes/admin/Messages/index.tsx:184
+#: src/components/routes/admin/Messages/index.tsx:43
+#: src/components/routes/admin/Messages/index.tsx:200
 msgid "Automatic check"
 msgstr "Автоматическая проверка"
 
@@ -4114,7 +4184,7 @@ msgstr ""
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:52
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:82
 #: src/components/layouts/SettingsLayout/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:252
+#: src/components/modals/CreateEventModal/index.tsx:253
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:151
 #: src/ee/box-office/components/layouts/BoxOffice/AttendeeQuestionsStage.tsx:118
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:55
@@ -4124,7 +4194,7 @@ msgstr ""
 msgid "Back"
 msgstr "Назад"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:156
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:157
 msgid "Back to Accounts"
 msgstr ""
 
@@ -4380,6 +4450,10 @@ msgstr ""
 msgid "Body is required"
 msgstr ""
 
+#: src/components/common/Editor/Editor.tsx:42
+msgid "Bold"
+msgstr ""
+
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:397
 msgid "Booked"
@@ -4575,6 +4649,10 @@ msgstr ""
 msgid "Bulk update failed."
 msgstr ""
 
+#: src/components/common/Editor/Editor.tsx:51
+msgid "Bullet list"
+msgstr ""
+
 #: src/constants/eventCategories.ts:26
 msgid "Business"
 msgstr ""
@@ -4696,7 +4774,7 @@ msgstr "Пользователь {user}"
 msgid "By a team member"
 msgstr "Участник команды"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:219
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:220
 msgid "By adding tracking pixels, you acknowledge that you and this platform are joint controllers of the data collected. You are responsible for ensuring you have a lawful basis for this processing under applicable privacy laws (GDPR, CCPA, etc.)."
 msgstr ""
 
@@ -4823,15 +4901,15 @@ msgstr "Кампании пропускают всех из этого спис�
 msgid "Campaigns you already made from it aren't affected."
 msgstr "Это не затронет кампании, уже созданные на его основе."
 
-#: src/components/common/TeamAccessFields/index.tsx:263
+#: src/components/common/TeamAccessFields/index.tsx:267
 msgid "Can issue refunds"
 msgstr ""
 
-#: src/components/common/TeamAccessFields/index.tsx:104
+#: src/components/common/TeamAccessFields/index.tsx:108
 msgid "Can see events, orders and attendees but can't change anything."
 msgstr ""
 
-#: src/components/common/TeamAccessFields/index.tsx:255
+#: src/components/common/TeamAccessFields/index.tsx:259
 #: src/components/routes/settings/Team/MemberRow.tsx:70
 msgid "Can see financials"
 msgstr ""
@@ -4868,6 +4946,7 @@ msgstr "Не можете воспользоваться приложением-
 #: src/components/common/ConfirmIdentity/ConfirmIdentityModal.tsx:58
 #: src/components/common/ContactOrganizerModal/index.tsx:107
 #: src/components/common/Editor/Controls/InsertButtonControl/index.tsx:61
+#: src/components/common/Editor/Editor.tsx:63
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:130
 #: src/components/common/LocationPicker/index.tsx:352
 #: src/components/common/PromoCodeTable/index.tsx:47
@@ -4883,7 +4962,7 @@ msgstr "Не можете воспользоваться приложением-
 #: src/components/modals/CreateAttendeeModal/index.tsx:335
 #: src/components/modals/CreateCapacityAssignmentModal/index.tsx:75
 #: src/components/modals/CreateCheckInListModal/index.tsx:104
-#: src/components/modals/CreateEventModal/index.tsx:486
+#: src/components/modals/CreateEventModal/index.tsx:487
 #: src/components/modals/CreateOrganizerModal/index.tsx:66
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:89
 #: src/components/modals/CreateProductCategoryModal/index.tsx:56
@@ -4910,7 +4989,7 @@ msgstr "Не можете воспользоваться приложением-
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:65
 #: src/components/routes/admin/Announcements/index.tsx:510
 #: src/components/routes/admin/Configurations/index.tsx:269
-#: src/components/routes/admin/DeletionRequests/index.tsx:150
+#: src/components/routes/admin/DeletionRequests/index.tsx:163
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -4924,7 +5003,7 @@ msgstr "Не можете воспользоваться приложением-
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:62
-#: src/components/routes/oauth/Connect/index.tsx:166
+#: src/components/routes/oauth/Connect/index.tsx:168
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:67
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:106
@@ -4959,8 +5038,8 @@ msgstr "Не можете воспользоваться приложением-
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:108
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:182
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -4994,19 +5073,27 @@ msgid "Cancel Date"
 msgstr ""
 
 #: src/components/common/PendingDeletionBanner/index.tsx:39
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:470
-#: src/components/routes/admin/DeletionRequests/index.tsx:237
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:471
+#: src/components/routes/admin/DeletionRequests/index.tsx:250
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:101
 msgid "Cancel deletion"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:218
+#: src/components/routes/admin/DeletionRequests/index.tsx:231
 msgid "Cancel deletion request"
 msgstr ""
 
 #: src/components/routes/settings/Profile/index.tsx:191
 msgid "Cancel email change"
 msgstr ""
+
+#: src/components/routes/admin/Messages/index.tsx:94
+msgid "Cancel message"
+msgstr "Отменить сообщение"
+
+#: src/components/routes/admin/Messages/index.tsx:260
+msgid "Cancel Message"
+msgstr "Отменить сообщение"
 
 #: src/hooks/useOrderActions.tsx:158
 msgid "Cancel order"
@@ -5020,7 +5107,7 @@ msgstr ""
 msgid "Cancel Order {0}"
 msgstr ""
 
-#: src/components/routes/settings/Account/index.tsx:112
+#: src/components/routes/settings/Account/index.tsx:110
 msgid "Cancel the account deletion to make changes."
 msgstr ""
 
@@ -5032,6 +5119,10 @@ msgstr "Отменить это автоматическое письмо?"
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:358
 msgid "Cancel this email"
 msgstr "Отменить это письмо"
+
+#: src/components/routes/admin/Messages/index.tsx:89
+msgid "Cancel this message? It will not be sent."
+msgstr "Отменить это сообщение? Оно не будет отправлено."
 
 #: src/hooks/useTicketTransferActions.tsx:79
 msgid "Cancel this transfer? The link we emailed will stop working."
@@ -5058,8 +5149,9 @@ msgstr "Отмена отменит всех участников, связан�
 #: src/components/modals/ProductPurchasesModal/index.tsx:75
 #: src/components/modals/ProductPurchasesModal/index.tsx:210
 #: src/components/modals/ProductPurchasesModal/index.tsx:249
-#: src/components/routes/admin/DeletionRequests/index.tsx:192
-#: src/components/routes/admin/Messages/index.tsx:272
+#: src/components/routes/admin/DeletionRequests/index.tsx:29
+#: src/components/routes/admin/DeletionRequests/index.tsx:205
+#: src/components/routes/admin/Messages/index.tsx:298
 #: src/components/routes/event/attendees.tsx:30
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:219
 #: src/components/routes/event/orders.tsx:31
@@ -5199,7 +5291,7 @@ msgid "Categories reordered successfully."
 msgstr ""
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
-#: src/components/modals/CreateEventModal/index.tsx:450
+#: src/components/modals/CreateEventModal/index.tsx:451
 #: src/components/routes/event/products.tsx:151
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
 #: src/components/routes/welcome/FirstEventStep.tsx:245
@@ -5329,6 +5421,14 @@ msgstr "Изменения в схеме зала площадки"
 msgid "Changes saved"
 msgstr ""
 
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:65
+msgid "channel"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:138
+msgid "Character limit exceeded: {htmlLength}/{maxLength}"
+msgstr ""
+
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:28
 msgid "Charge"
 msgstr "К оплате"
@@ -5456,6 +5556,11 @@ msgstr ""
 msgid "Check your name and we'll create your account."
 msgstr "Проверьте своё имя, и мы создадим ваш аккаунт."
 
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:31
+msgctxt "Export file name"
+msgid "check_in_summary"
+msgstr ""
+
 #: src/components/layouts/CheckIn/index.tsx:167
 msgid "Check-in"
 msgstr ""
@@ -5518,6 +5623,10 @@ msgstr ""
 msgid "Check-in list not found"
 msgstr ""
 
+#: src/components/layouts/CheckIn/index.tsx:146
+msgid "Check-in list will activate in"
+msgstr ""
+
 #: src/components/modals/DuplicateEventModal/index.tsx:137
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:41
 msgid "Check-in lists"
@@ -5556,7 +5665,7 @@ msgstr ""
 msgid "Check-In URL copied to clipboard"
 msgstr ""
 
-#: src/components/routes/organizer/Reports/index.tsx:65
+#: src/components/routes/organizer/Reports/index.tsx:67
 #: src/ee/crm/components/ContactDrawer/index.tsx:177
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:63
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:143
@@ -5577,7 +5686,7 @@ msgstr ""
 msgid "Checked"
 msgstr "Проверено"
 
-#: src/components/routes/admin/Messages/index.tsx:48
+#: src/components/routes/admin/Messages/index.tsx:53
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:107
 msgid "Checked {checked}, {confidence}% confident."
 msgstr "Проверено {checked}, уверенность {confidence}%."
@@ -5798,7 +5907,7 @@ msgstr "Выберите «Code», вставьте код ниже и нажм�
 msgid "Choose dates"
 msgstr "Выберите даты"
 
-#: src/components/modals/CreateEventModal/index.tsx:270
+#: src/components/modals/CreateEventModal/index.tsx:271
 msgid "Choose organizer"
 msgstr ""
 
@@ -5896,10 +6005,18 @@ msgstr ""
 msgid "Clear all"
 msgstr "Снять все"
 
+#: src/components/common/Editor/Editor.tsx:64
+msgid "Clear color"
+msgstr ""
+
 #: src/ee/crm/components/routes/AudienceContacts/ContactFilters.tsx:40
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:308
 msgid "Clear filter"
 msgstr "Сбросить фильтр"
+
+#: src/components/common/Editor/Editor.tsx:45
+msgid "Clear formatting"
+msgstr ""
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:477
 msgid "Clear location — fall back to the event default"
@@ -5962,6 +6079,10 @@ msgstr "Нажмите, чтобы разместить стол. Количес
 msgid "Click to reopen for new sales"
 msgstr ""
 
+#: src/components/common/ImageUploadDropzone/index.tsx:180
+msgid "Click to upload"
+msgstr ""
+
 #: src/components/common/AttendeeTable/index.tsx:181
 msgid "Click to view notes"
 msgstr ""
@@ -6005,9 +6126,9 @@ msgstr ""
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:56
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:86
 #: src/components/layouts/EventHomepage/Sections/GallerySection.tsx:122
-#: src/components/modals/CreateEventModal/index.tsx:289
-#: src/components/modals/JoinWaitlistModal/index.tsx:117
-#: src/components/modals/JoinWaitlistModal/index.tsx:144
+#: src/components/modals/CreateEventModal/index.tsx:290
+#: src/components/modals/JoinWaitlistModal/index.tsx:118
+#: src/components/modals/JoinWaitlistModal/index.tsx:145
 #: src/components/modals/RefundOrderModal/index.tsx:172
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:892
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1245
@@ -6092,7 +6213,7 @@ msgstr ""
 msgid "Code of conduct"
 msgstr "Кодекс поведения"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:81
+#: src/components/common/WidgetEditor/InstallPanel.tsx:82
 msgid "Code to paste"
 msgstr "Код для вставки"
 
@@ -6123,6 +6244,14 @@ msgstr ""
 
 #: src/components/common/ThemeColorControls/index.tsx:133
 msgid "Color Mode"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:66
+msgid "Color palette"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:65
+msgid "Color picker"
 msgstr ""
 
 #: src/ee/seating/components/SeatMapDesigner/BandsPanel.tsx:29
@@ -6235,7 +6364,8 @@ msgstr "Завершите оплату, чтобы закрепить за со
 #: src/components/common/OrdersTable/index.tsx:49
 #: src/components/common/OrderStatusBadge/index.tsx:8
 #: src/components/modals/SendMessageModal/index.tsx:482
-#: src/components/routes/admin/DeletionRequests/index.tsx:191
+#: src/components/routes/admin/DeletionRequests/index.tsx:31
+#: src/components/routes/admin/DeletionRequests/index.tsx:204
 #: src/components/routes/event/orders.tsx:30
 #: src/components/routes/my-tickets/index.tsx:38
 msgid "Completed"
@@ -6433,8 +6563,8 @@ msgstr ""
 msgid "Connect"
 msgstr "Подключить"
 
-#: src/components/routes/oauth/Connect/index.tsx:88
-#: src/components/routes/oauth/Connect/index.tsx:153
+#: src/components/routes/oauth/Connect/index.tsx:90
+#: src/components/routes/oauth/Connect/index.tsx:155
 #: src/components/routes/settings/Security/SignInMethods.tsx:246
 msgid "Connect {0}"
 msgstr "Подключить {0}"
@@ -6591,6 +6721,12 @@ msgstr "Контакт восстановлен"
 msgid "Contact your account administrator or our support team. Once they've confirmed it's you, they can reset two-factor authentication so you can sign in with your password and set it up again."
 msgstr "Свяжитесь с администратором аккаунта или нашей службой поддержки. После подтверждения вашей личности они смогут сбросить двухфакторную аутентификацию, чтобы вы вошли по паролю и настроили её заново."
 
+#: src/ee/crm/mutations/useCrmBulkMutations.ts:47
+#: src/ee/crm/mutations/useExportCrmContacts.ts:16
+msgctxt "Export file name"
+msgid "contacts"
+msgstr ""
+
 #: src/components/layouts/OrganizerLayout/index.tsx:138
 #: src/ee/crm/components/AudienceShell/index.tsx:37
 #: src/ee/crm/components/routes/AudienceContacts/ContactsHeaderActions.tsx:38
@@ -6609,6 +6745,10 @@ msgstr "Контакты добавлены в стоп-лист"
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:208
 msgid "Contacts to show"
 msgstr "Какие контакты показать"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:54
+msgid "Container ID"
+msgstr ""
 
 #: src/components/routes/admin/Announcements/index.tsx:399
 #: src/components/routes/admin/Announcements/index.tsx:408
@@ -6715,7 +6855,7 @@ msgstr "Настройки cookie"
 #: src/components/common/TanStackTable/cells.tsx:93
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
 #: src/components/common/WidgetEditor/index.tsx:221
-#: src/components/common/WidgetEditor/InstallPanel.tsx:52
+#: src/components/common/WidgetEditor/InstallPanel.tsx:53
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:74
 #: src/components/modals/ManageOrderModal/index.tsx:240
@@ -6742,7 +6882,7 @@ msgstr ""
 msgid "Copied!"
 msgstr ""
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:42
+#: src/components/common/WidgetEditor/InstallPanel.tsx:43
 msgid "Copies step-by-step instructions to paste into ChatGPT, Claude, Cursor or your site builder's AI assistant"
 msgstr "Копирует пошаговые инструкции, которые можно вставить в ChatGPT, Claude, Cursor или ИИ-помощник вашего конструктора сайтов"
 
@@ -6821,7 +6961,7 @@ msgstr "Скопировать данные для первого участни
 msgid "Copy Email"
 msgstr ""
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:52
+#: src/components/common/WidgetEditor/InstallPanel.tsx:53
 msgid "Copy for AI agent"
 msgstr "Копировать для ИИ-агента"
 
@@ -7210,7 +7350,7 @@ msgstr "Создайте мероприятие, и его регистраци�
 msgid "Create and change events, orders, attendees and more."
 msgstr "Создание и изменение мероприятий, заказов, участников и не только."
 
-#: src/components/routes/oauth/Connect/index.tsx:124
+#: src/components/routes/oauth/Connect/index.tsx:126
 msgid "Create and change events, tickets, questions and settings."
 msgstr "Создавать и изменять события, билеты, вопросы и настройки."
 
@@ -7291,7 +7431,7 @@ msgstr ""
 msgid "Create discounts, access codes for hidden tickets, and special offers."
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:500
+#: src/components/modals/CreateEventModal/index.tsx:501
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:412
 #: src/components/routes/welcome/FirstEventStep.tsx:300
 msgid "Create event"
@@ -7433,9 +7573,9 @@ msgstr ""
 #: src/components/common/LocationsTable/index.tsx:69
 #: src/components/common/OrdersTable/index.tsx:341
 #: src/components/common/OrdersTable/index.tsx:342
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:177
-#: src/components/routes/admin/Messages/index.tsx:202
-#: src/components/routes/admin/Messages/index.tsx:357
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:178
+#: src/components/routes/admin/Messages/index.tsx:218
+#: src/components/routes/admin/Messages/index.tsx:383
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:69
 #: src/components/routes/settings/ApiKeys/index.tsx:175
 msgid "Created"
@@ -7475,18 +7615,18 @@ msgid "CTA label is required"
 msgstr ""
 
 #: src/components/forms/OrganizerForm/index.tsx:51
-#: src/components/modals/CreateEventModal/index.tsx:438
 #: src/components/modals/CreateEventModal/index.tsx:439
+#: src/components/modals/CreateEventModal/index.tsx:440
 #: src/components/modals/CreateOrganizerModal/index.tsx:50
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:194
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:195
 #: src/components/routes/admin/Dashboard/index.tsx:200
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:145
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:63
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:113
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:76
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:130
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:78
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:33
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:153
-#: src/components/routes/settings/Account/index.tsx:83
+#: src/components/routes/settings/Account/index.tsx:81
 #: src/components/routes/welcome/FirstEventStep.tsx:268
 #: src/ee/crm/components/SegmentBuilder/index.tsx:198
 msgid "Currency"
@@ -7581,7 +7721,7 @@ msgstr "Свои правила"
 msgid "Custom template"
 msgstr ""
 
-#: src/components/common/AdminOrdersTable/index.tsx:44
+#: src/components/common/AdminOrdersTable/index.tsx:45
 #: src/components/common/OrdersTable/index.tsx:198
 #: src/components/common/OrdersTable/index.tsx:199
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:171
@@ -7645,6 +7785,11 @@ msgstr ""
 msgid "Daily sales"
 msgstr "Продажи по дням"
 
+#: src/components/routes/event/Reports/DailySalesReport/index.tsx:48
+msgctxt "Export file name"
+msgid "daily_sales_report"
+msgstr ""
+
 #: src/constants/eventCategories.ts:13
 msgid "Dance"
 msgstr ""
@@ -7694,7 +7839,7 @@ msgstr ""
 msgid "Dashboard"
 msgstr "Панель управления"
 
-#: src/components/common/AdminOrdersTable/index.tsx:83
+#: src/components/common/AdminOrdersTable/index.tsx:84
 #: src/components/common/AttendeeTable/index.tsx:227
 #: src/components/common/CheckInListTable/index.tsx:90
 #: src/components/common/EventsTable/index.tsx:127
@@ -7983,8 +8128,8 @@ msgstr ""
 msgid "Delete {spaceName}? Time slots on it stay on the schedule without a stage."
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:447
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:485
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:448
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:486
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:112
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:158
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:171
@@ -8094,8 +8239,8 @@ msgid "Delete note"
 msgstr "Удалить заметку"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:88
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:78
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:463
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:79
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:464
 msgid "Delete now"
 msgstr ""
 
@@ -8154,7 +8299,7 @@ msgstr "Удалить тег «{tagName}»?"
 msgid "Delete the template \"{name}\"?"
 msgstr "Удалить шаблон \"{name}\"?"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:73
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:74
 msgid "Delete this account now instead of waiting for the grace period? This cannot be undone."
 msgstr ""
 
@@ -8210,7 +8355,7 @@ msgstr ""
 msgid "Deleted {0} date(s)"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:85
+#: src/components/routes/admin/DeletionRequests/index.tsx:98
 msgid "Deleted account"
 msgstr ""
 
@@ -8246,20 +8391,20 @@ msgstr "Удалены ранее: останутся удалёнными и в
 msgid "Deleted segment"
 msgstr "Удалённый сегмент"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:451
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:452
 msgid "Deletion is scheduled for {0}."
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:61
+#: src/components/routes/admin/DeletionRequests/index.tsx:74
 msgid "Deletion queued for execution"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:60
+#: src/components/routes/admin/DeletionRequests/index.tsx:73
 msgid "Deletion request cancelled"
 msgstr ""
 
 #: src/components/layouts/Admin/index.tsx:36
-#: src/components/routes/admin/DeletionRequests/index.tsx:169
+#: src/components/routes/admin/DeletionRequests/index.tsx:182
 msgid "Deletion Requests"
 msgstr "Запросы на удаление"
 
@@ -8286,7 +8431,7 @@ msgstr "Статус доставки по каждому человеку"
 msgid "Depth"
 msgstr "Глубина"
 
-#: src/components/modals/CreateEventModal/index.tsx:477
+#: src/components/modals/CreateEventModal/index.tsx:478
 msgid "Describe your event to Claude or ChatGPT and it sets it up for you, tickets and all."
 msgstr "Опишите своё мероприятие Claude или ChatGPT, и он всё настроит за вас, включая билеты."
 
@@ -8296,7 +8441,7 @@ msgstr "Опишите своё мероприятие Claude или ChatGPT, и
 #: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
-#: src/components/modals/CreateEventModal/index.tsx:352
+#: src/components/modals/CreateEventModal/index.tsx:353
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:324
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
@@ -8528,8 +8673,8 @@ msgstr "Есть ли у вас потребности в доступности
 msgid "Document Label"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:226
-#: src/components/modals/CreateEventModal/index.tsx:419
+#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:420
 msgid "Doesn't repeat"
 msgstr ""
 
@@ -8576,6 +8721,10 @@ msgstr ""
 #: src/ee/crm/components/ImportProgress/index.tsx:79
 msgid "Done"
 msgstr "Готово"
+
+#: src/components/layouts/AuthLayout/AuthShell.tsx:72
+msgid "Door"
+msgstr ""
 
 #: src/components/common/CheckIn/CheckInDescriptionModal.tsx:20
 msgid "Door staff instructions"
@@ -8638,6 +8787,8 @@ msgstr ""
 msgid "Downloading Invoice"
 msgstr ""
 
+#: src/components/common/AdminEventsTable/index.tsx:33
+#: src/components/common/EventStatusBadge/index.tsx:31
 #: src/components/layouts/Event/index.tsx:262
 #: src/components/layouts/OrganizerLayout/index.tsx:298
 #: src/components/routes/admin/Announcements/index.tsx:134
@@ -8660,6 +8811,10 @@ msgstr "Черновик сохранён"
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:89
 msgid "Drafts"
 msgstr "Черновики"
+
+#: src/components/common/ImageUploadDropzone/index.tsx:200
+msgid "Drag & drop or click to upload"
+msgstr ""
 
 #: src/components/common/WidgetEditor/installGuides.ts:49
 msgid "Drag a Code Embed element onto the page where the widget should appear."
@@ -8959,7 +9114,7 @@ msgstr ""
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Изменить"
@@ -9196,7 +9351,7 @@ msgstr ""
 msgid "Eligibility"
 msgstr "Право на участие"
 
-#: src/components/routes/admin/Messages/index.tsx:372
+#: src/components/routes/admin/Messages/index.tsx:398
 msgid "Eligibility Failures"
 msgstr ""
 
@@ -9208,10 +9363,11 @@ msgstr ""
 #: src/components/common/TicketHistory/index.tsx:69
 #: src/components/forms/AffiliateForm/index.tsx:89
 #: src/components/modals/InviteUserModal/index.tsx:61
-#: src/components/modals/JoinWaitlistModal/index.tsx:190
+#: src/components/modals/JoinWaitlistModal/index.tsx:191
 #: src/components/modals/ManageAttendeeModal/index.tsx:191
 #: src/components/modals/ManageOrderModal/index.tsx:150
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:173
+#: src/components/modals/ShareModal/platforms.ts:76
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:174
 #: src/components/routes/admin/Dashboard/index.tsx:88
 #: src/components/routes/admin/EmailDelivery/index.tsx:67
 #: src/components/routes/auth/ForgotPassword/index.tsx:69
@@ -9513,14 +9669,14 @@ msgstr ""
 msgid "End can be after midnight. Separate several people with a semicolon."
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:63
+#: src/components/common/AdminEventsTable/index.tsx:78
 #: src/components/modals/DuplicateEventModal/index.tsx:243
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:137
 msgid "End Date"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:409
+#: src/components/modals/CreateEventModal/index.tsx:410
 msgid "End date and time"
 msgstr ""
 
@@ -9549,7 +9705,7 @@ msgstr ""
 msgid "Ends"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:400
+#: src/components/modals/CreateEventModal/index.tsx:401
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:46
 msgid "Ends {0}"
 msgstr ""
@@ -9717,6 +9873,10 @@ msgstr "Введите URL эмитента, начинающийся с https:/
 msgid "Enter unique affiliate code"
 msgstr ""
 
+#: src/components/common/Editor/Editor.tsx:59
+msgid "Enter URL"
+msgstr ""
+
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
 #: src/components/routes/my-tickets/index.tsx:276
@@ -9795,6 +9955,10 @@ msgstr ""
 msgid "Error loading logs"
 msgstr ""
 
+#: src/hooks/useFormErrorResponseHandler.tsx:35
+msgid "Error: {0}"
+msgstr ""
+
 #: src/components/forms/ProductForm/ProductDrawer.tsx:100
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:890
 msgid "Esc to close"
@@ -9814,7 +9978,7 @@ msgid "Estimated total"
 msgstr "Примерный итог"
 
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:167
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:164
 msgid "EUR"
 msgstr ""
 
@@ -9822,18 +9986,18 @@ msgstr ""
 msgid "Even numbers only"
 msgstr "Только чётные номера"
 
-#: src/components/common/AdminOrdersTable/index.tsx:55
+#: src/components/common/AdminOrdersTable/index.tsx:56
 #: src/components/common/EventsTable/index.tsx:60
 #: src/components/routes/admin/Dashboard/index.tsx:50
-#: src/components/routes/admin/Messages/index.tsx:152
-#: src/components/routes/admin/Messages/index.tsx:325
+#: src/components/routes/admin/Messages/index.tsx:168
+#: src/components/routes/admin/Messages/index.tsx:351
 #: src/components/routes/admin/SpamEvents/index.tsx:140
 #: src/components/routes/admin/SpamEvents/index.tsx:319
 #: src/components/routes/events/Dashboard/index.tsx:149
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:32
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:52
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:60
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:127
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:62
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:129
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:30
 #: src/components/routes/ticket-transfer/Claim/index.tsx:138
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:252
@@ -9841,7 +10005,7 @@ msgstr "Только чётные номера"
 msgid "Event"
 msgstr "Мероприятие"
 
-#: src/components/common/TeamAccessFields/index.tsx:155
+#: src/components/common/TeamAccessFields/index.tsx:159
 msgid "Event #{0}"
 msgstr ""
 
@@ -9928,7 +10092,7 @@ msgstr "Сведения о мероприятии"
 msgid "Event duplicated"
 msgstr "Мероприятие продублировано"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:358
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:359
 msgid "Event ID: {0}"
 msgstr ""
 
@@ -9940,8 +10104,8 @@ msgstr ""
 msgid "Event location & venue details"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:330
 #: src/components/modals/CreateEventModal/index.tsx:331
+#: src/components/modals/CreateEventModal/index.tsx:332
 #: src/components/routes/welcome/FirstEventStep.tsx:214
 msgid "Event name"
 msgstr ""
@@ -9995,7 +10159,7 @@ msgstr ""
 msgid "Event status updated"
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:45
+#: src/components/common/AdminEventsTable/index.tsx:60
 msgid "Event Title"
 msgstr ""
 
@@ -10003,7 +10167,7 @@ msgstr ""
 msgid "Event title, date and image"
 msgstr "Название, дата и изображение события"
 
-#: src/components/routes/admin/Messages/index.tsx:117
+#: src/components/routes/admin/Messages/index.tsx:133
 msgid "Event Too New"
 msgstr ""
 
@@ -10025,12 +10189,12 @@ msgstr ""
 msgid "Event Updated"
 msgstr ""
 
-#: src/components/common/AdminAccountsTable/index.tsx:85
+#: src/components/common/AdminAccountsTable/index.tsx:86
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:127
 #: src/components/layouts/Admin/index.tsx:28
 #: src/components/layouts/OrganizerHomepage/index.tsx:143
 #: src/components/layouts/OrganizerLayout/index.tsx:125
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:204
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:205
 #: src/components/routes/admin/Attribution/index.tsx:110
 #: src/components/routes/admin/Dashboard/index.tsx:322
 #: src/components/routes/admin/Events/index.tsx:80
@@ -10038,7 +10202,7 @@ msgstr ""
 #: src/components/routes/events/Dashboard/index.tsx:81
 #: src/components/routes/organizer/Events/index.tsx:34
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:84
-#: src/components/routes/organizer/Reports/index.tsx:50
+#: src/components/routes/organizer/Reports/index.tsx:52
 #: src/ee/crm/components/ContactDrawer/index.tsx:175
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:61
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:141
@@ -10057,6 +10221,11 @@ msgstr "Мероприятий на человека"
 #: src/components/common/WidgetEditor/index.tsx:189
 msgid "Events Widget"
 msgstr "Виджет событий"
+
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:27
+msgctxt "Export file name"
+msgid "events_performance"
+msgstr ""
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:915
 msgid "Every"
@@ -10124,7 +10293,7 @@ msgstr "У каждого события есть список регистра�
 msgid "Every order, ticket, check-in and waitlist join, across all your events."
 msgstr "Каждый заказ, билет, чек-ин и запись в список ожидания по всем вашим мероприятиям."
 
-#: src/components/common/TeamAccessFields/index.tsx:113
+#: src/components/common/TeamAccessFields/index.tsx:117
 msgid "Every organizer and event, including new ones."
 msgstr ""
 
@@ -10238,27 +10407,27 @@ msgstr ""
 msgid "Exception"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:237
+#: src/components/routes/admin/DeletionRequests/index.tsx:250
 msgid "Execute deletion"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:218
+#: src/components/routes/admin/DeletionRequests/index.tsx:231
 msgid "Execute deletion now"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:159
+#: src/components/routes/admin/DeletionRequests/index.tsx:172
 msgid "Execute now"
 msgstr ""
 
 #: src/components/routes/settings/Team/MemberRow.tsx:37
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:153
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:199
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:207
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:155
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:201
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:209
 msgid "Exempt"
 msgstr "Исключён"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:155
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:204
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:157
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:206
 msgid "Exempt {0}"
 msgstr "Исключить {0} из SSO"
 
@@ -10325,7 +10494,7 @@ msgstr "Экспортировать ответы"
 msgid "Export CSV"
 msgstr ""
 
-#: src/mutations/useExportAnswers.ts:39
+#: src/mutations/useExportAnswers.ts:41
 msgid "Export failed. Please try again."
 msgstr ""
 
@@ -10369,7 +10538,7 @@ msgstr ""
 #: src/components/common/MessageList/index.tsx:31
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:144
 #: src/components/modals/MessageRecipientsModal/index.tsx:18
-#: src/components/routes/admin/Messages/index.tsx:273
+#: src/components/routes/admin/Messages/index.tsx:299
 #: src/components/routes/event/Resale/ResaleListingsTable.tsx:68
 #: src/ee/crm/components/ImportContactsModal/index.tsx:39
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:19
@@ -10394,7 +10563,7 @@ msgstr "Невыполненные задания"
 msgid "Failed to abandon order. Please try again."
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Не удалось активировать участника"
 
@@ -10410,11 +10579,11 @@ msgstr "Не удалось одобрить страницу организат
 msgid "Failed to assign configuration"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:84
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:85
 msgid "Failed to cancel account deletion"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr ""
 
@@ -10428,9 +10597,10 @@ msgstr ""
 msgid "Failed to cancel dates"
 msgstr ""
 
+#: src/components/routes/admin/Messages/index.tsx:92
 #: src/components/routes/event/messages.tsx:46
 msgid "Failed to cancel message"
-msgstr ""
+msgstr "Не удалось отменить сообщение"
 
 #: src/components/modals/CancelOrderModal/index.tsx:46
 msgid "Failed to cancel order"
@@ -10467,7 +10637,7 @@ msgid "Failed to create template"
 msgstr ""
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:33
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:76
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:77
 msgid "Failed to delete account"
 msgstr ""
 
@@ -10600,7 +10770,7 @@ msgstr "Не удалось повторно отправить подтверж
 msgid "Failed to resend ticket"
 msgstr "Не удалось повторно отправить билет"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr ""
 
@@ -10665,11 +10835,11 @@ msgstr ""
 msgid "Failed to suspend account"
 msgstr "Не удалось заблокировать аккаунт"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:99
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:100
 msgid "Failed to unsuspend account"
 msgstr "Не удалось снять блокировку аккаунта"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:68
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:69
 msgid "Failed to update account verification"
 msgstr ""
 
@@ -10701,7 +10871,7 @@ msgstr ""
 msgid "Failed to update feature flag"
 msgstr "Не удалось обновить флаг функции"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:57
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:58
 msgid "Failed to update messaging tier"
 msgstr ""
 
@@ -10750,7 +10920,7 @@ msgstr ""
 msgid "Fast payouts to your bank"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:476
+#: src/components/modals/CreateEventModal/index.tsx:477
 msgid "Faster with an AI assistant"
 msgstr "Быстрее с ИИ-ассистентом"
 
@@ -10816,7 +10986,7 @@ msgstr ""
 msgid "Feed"
 msgstr "Лента"
 
-#: src/components/common/InlineOrderSummary/index.tsx:164
+#: src/components/common/InlineOrderSummary/index.tsx:166
 #: src/components/common/OrdersTable/index.tsx:235
 #: src/components/forms/ProductForm/index.tsx:503
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
@@ -10993,7 +11163,7 @@ msgstr ""
 msgid "First attendee"
 msgstr "Первый участник"
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:186
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:183
 msgid "First day of the week"
 msgstr "Первый день недели"
 
@@ -11030,7 +11200,7 @@ msgstr "Имя"
 
 #: src/components/modals/EditUserModal/index.tsx:87
 #: src/components/modals/InviteUserModal/index.tsx:54
-#: src/components/modals/JoinWaitlistModal/index.tsx:180
+#: src/components/modals/JoinWaitlistModal/index.tsx:181
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:144
 #: src/components/routes/product-widget/CollectInformation/index.tsx:546
@@ -11373,7 +11543,7 @@ msgstr "Передняя фан-зона"
 msgid "Front right"
 msgstr "Спереди справа"
 
-#: src/components/common/TeamAccessFields/index.tsx:92
+#: src/components/common/TeamAccessFields/index.tsx:96
 msgid "Full access to every event, the team, payments and account settings."
 msgstr ""
 
@@ -11400,7 +11570,7 @@ msgstr ""
 #: src/components/layouts/SettingsLayout/index.tsx:65
 #: src/components/routes/event/Settings/index.tsx:45
 #: src/components/routes/organizer/Settings/index.tsx:37
-#: src/components/routes/settings/Account/index.tsx:70
+#: src/components/routes/settings/Account/index.tsx:68
 msgid "General"
 msgstr ""
 
@@ -11558,7 +11728,7 @@ msgstr ""
 msgid "Gluten-free"
 msgstr "Без глютена"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:229
+#: src/components/routes/admin/DeletionRequests/index.tsx:242
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:157
 msgid "Go back"
 msgstr ""
@@ -11576,7 +11746,7 @@ msgstr ""
 msgid "Go back to profile"
 msgstr ""
 
-#: src/components/routes/oauth/Connect/index.tsx:27
+#: src/components/routes/oauth/Connect/index.tsx:28
 msgid "Go back to the app you were connecting and start again."
 msgstr "Вернитесь в приложение, которое вы подключали, и начните заново."
 
@@ -11738,7 +11908,7 @@ msgstr "Был билет на"
 msgid "Halal"
 msgstr "Халяль"
 
-#: src/components/routes/admin/Messages/index.tsx:29
+#: src/components/routes/admin/Messages/index.tsx:34
 msgid "Handed to a person"
 msgstr "Передано человеку"
 
@@ -11757,7 +11927,7 @@ msgstr ""
 msgid "Hard bounces"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:128
+#: src/components/routes/admin/DeletionRequests/index.tsx:141
 msgid "Hard delete"
 msgstr ""
 
@@ -11785,6 +11955,22 @@ msgstr "Торец"
 #: src/ee/crm/components/routes/AudienceForms/SignupFormModal.tsx:102
 msgid "Heading"
 msgstr "Заголовок"
+
+#: src/components/common/Editor/Editor.tsx:47
+msgid "Heading 1"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:48
+msgid "Heading 2"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:49
+msgid "Heading 3"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:50
+msgid "Heading 4"
+msgstr ""
 
 #: src/utilites/lineup.ts:45
 msgid "Headliner"
@@ -11858,19 +12044,6 @@ msgstr "После этой даты брендинг Hi.Events вернётся
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:52
 msgid "Hi.Events Cloud"
 msgstr "Hi.Events Cloud"
-
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:78
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:120
-msgid "Hi.Events fee"
-msgstr "Комиссия Hi.Events"
-
-#: src/components/routes/oauth/Connect/index.tsx:110
-msgid "Hi.Events hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
-msgstr "Hi.Events не проверял это приложение. Продолжайте, только если вы сами начали подключение и доверяете приложению."
-
-#: src/components/routes/organizer/Reports/index.tsx:73
-msgid "Hi.Events platform fees and the VAT charged on them, payment by payment."
-msgstr "Комиссии платформы Hi.Events и НДС с них по каждому платежу."
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:137
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
@@ -12236,7 +12409,7 @@ msgstr "С чего вы хотите начать?"
 msgid "How you sign in, and two-factor authentication. They protect every account you belong to."
 msgstr "Способы входа и двухфакторная аутентификация. Они защищают все аккаунты, в которых вы состоите."
 
-#: src/components/common/Editor/Editor.tsx:131
+#: src/components/common/Editor/Editor.tsx:164
 msgid "HTML character limit exceeded: {htmlLength}/{maxLength}"
 msgstr "Превышен лимит символов HTML: {htmlLength}/{maxLength}"
 
@@ -12256,7 +12429,7 @@ msgstr ""
 msgid "Hungarian"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:218
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:219
 msgid "I acknowledge my responsibilities as a data controller"
 msgstr ""
 
@@ -12264,7 +12437,7 @@ msgstr ""
 msgid "I agree to follow the event code of conduct"
 msgstr "Я соглашаюсь соблюдать кодекс поведения мероприятия"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:196
+#: src/components/modals/JoinWaitlistModal/index.tsx:197
 msgid "I agree to receive email notifications related to this event"
 msgstr "Я согласен получать уведомления по электронной почте, связанные с этим мероприятием"
 
@@ -12361,14 +12534,18 @@ msgstr ""
 msgid "Images from other sites can't be used, so we removed them. Upload them instead."
 msgstr "Изображения с других сайтов использовать нельзя, поэтому мы их удалили. Загрузите их напрямую."
 
-#: src/components/common/AdminAccountsTable/index.tsx:137
-#: src/components/common/AdminUsersTable/index.tsx:96
-#: src/components/common/AdminUsersTable/index.tsx:108
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:394
+#: src/components/common/ImageUploadDropzone/index.tsx:208
+msgid "Images only · Max 5MB"
+msgstr ""
+
+#: src/components/common/AdminAccountsTable/index.tsx:138
+#: src/components/common/AdminUsersTable/index.tsx:97
+#: src/components/common/AdminUsersTable/index.tsx:109
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:395
 msgid "Impersonate"
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:117
+#: src/components/common/AdminEventsTable/index.tsx:132
 msgid "Impersonate User"
 msgstr ""
 
@@ -12625,6 +12802,11 @@ msgstr "Вставить кнопку"
 msgid "Insert divider"
 msgstr "Вставить разделитель"
 
+#: src/components/common/Editor/Controls/InsertImageControl/index.tsx:96
+#: src/components/common/Editor/Controls/InsertImageControl/index.tsx:97
+msgid "Insert image"
+msgstr ""
+
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:109
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:132
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:165
@@ -12731,6 +12913,7 @@ msgid "Invited"
 msgstr ""
 
 #: src/components/common/OrdersTable/index.tsx:331
+#: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:335
 msgid "Invoice"
 msgstr ""
 
@@ -12849,6 +13032,10 @@ msgstr "Оно показывается над вашими инструкция
 msgid "Italian"
 msgstr ""
 
+#: src/components/common/Editor/Editor.tsx:43
+msgid "Italic"
+msgstr ""
+
 #: src/components/routes/product-widget/CollectInformation/index.tsx:766
 msgid "Item"
 msgstr "Товар"
@@ -12922,11 +13109,11 @@ msgid "Join from anywhere"
 msgstr ""
 
 #: src/components/common/JoinWaitlistButton/index.tsx:38
-#: src/components/modals/JoinWaitlistModal/index.tsx:208
+#: src/components/modals/JoinWaitlistModal/index.tsx:209
 msgid "Join Waitlist"
 msgstr "Присоединиться к списку ожидания"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:157
+#: src/components/modals/JoinWaitlistModal/index.tsx:158
 msgid "Join Waitlist for {productDisplayName}"
 msgstr ""
 
@@ -13000,6 +13187,10 @@ msgstr ""
 msgid "Keep me updated on news and events from {0}"
 msgstr "Присылать мне новости и анонсы мероприятий от {0}"
 
+#: src/components/routes/admin/Messages/index.tsx:94
+msgid "Keep message"
+msgstr "Оставить сообщение"
+
 #: src/components/common/TicketResale/SellTicketModal.tsx:111
 msgid "Keep my ticket"
 msgstr "Оставить билет себе"
@@ -13013,7 +13204,7 @@ msgstr ""
 msgid "Keep them off the public lineup and schedule until you're ready to announce"
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:46
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:48
 msgid "Keeps signing in with a password. {providerName} can't be used to sign this member in."
 msgstr "Продолжает входить с паролем. Этот участник не может входить через {providerName}."
 
@@ -13181,7 +13372,7 @@ msgstr "Фамилия"
 
 #: src/components/modals/EditUserModal/index.tsx:88
 #: src/components/modals/InviteUserModal/index.tsx:55
-#: src/components/modals/JoinWaitlistModal/index.tsx:185
+#: src/components/modals/JoinWaitlistModal/index.tsx:186
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:150
 #: src/components/routes/product-widget/CollectInformation/index.tsx:553
@@ -13216,11 +13407,15 @@ msgid "Last Triggered"
 msgstr ""
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Последний вход"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
 msgid "Last used"
-msgstr "Последний вход"
+msgstr "Последнее использование"
 
 #: src/components/routes/settings/Security/index.tsx:41
 #: src/components/routes/settings/Security/SignInMethods.tsx:205
@@ -13451,7 +13646,7 @@ msgid "Licence key not recognised"
 msgstr "Ключ лицензии не распознан"
 
 #: src/components/layouts/Admin/index.tsx:34
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:341
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:342
 #: src/components/routes/admin/LifecycleEmails/index.tsx:39
 msgid "Lifecycle Emails"
 msgstr "Письма жизненного цикла"
@@ -13508,6 +13703,7 @@ msgstr "Лайн-ап скрыт на странице события, поэт�
 
 #: src/components/common/AffiliateTable/index.tsx:119
 #: src/components/common/Editor/Controls/InsertButtonControl/index.tsx:51
+#: src/components/common/Editor/Editor.tsx:53
 #: src/components/modals/ShareModal/index.tsx:221
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:62
 msgid "Link"
@@ -13557,7 +13753,7 @@ msgstr ""
 msgid "Links"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:277
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:278
 msgid "Links Allowed"
 msgstr ""
 
@@ -13609,15 +13805,21 @@ msgstr "Объявление закрыто. Продавцу отправлен
 msgid "Listing withdrawn. Your ticket works again."
 msgstr "Объявление снято. Ваш билет снова действителен."
 
+#: src/components/common/AdminEventsTable/index.tsx:31
+#: src/components/common/EventStatusBadge/index.tsx:29
 #: src/components/layouts/Event/index.tsx:264
 #: src/components/layouts/OrganizerLayout/index.tsx:300
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:122
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Опубликовано"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Идёт"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13679,6 +13881,7 @@ msgid "Loading tokens..."
 msgstr "Загрузка токенов..."
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:144
+#: src/components/modals/WebhookLogsModal/index.tsx:158
 msgid "Loading webhook logs..."
 msgstr ""
 
@@ -13850,7 +14053,7 @@ msgstr "Пусть ваши страницы мероприятий, видже�
 #: src/components/common/PromoCodeTable/index.tsx:135
 #: src/components/common/WebhookTable/index.tsx:176
 #: src/components/layouts/OrganizerLayout/index.tsx:124
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:328
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:329
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:89
 #: src/components/routes/event/Questions/QuestionRow.tsx:162
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:199
@@ -13861,7 +14064,7 @@ msgstr "Управление"
 msgid "Manage {0}"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr ""
 
@@ -13950,7 +14153,7 @@ msgstr ""
 msgid "Manually Add Attendee"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:229
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:230
 msgid "Manually verified"
 msgstr ""
 
@@ -14010,11 +14213,11 @@ msgstr "Как на вашей странице"
 msgid "Matching contacts"
 msgstr "Подходящие контакты"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:265
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:266
 msgid "Max Messages / 24h"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:271
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:272
 msgid "Max Recipients / Message"
 msgstr ""
 
@@ -14032,6 +14235,10 @@ msgstr "Максимум мест на заказ"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:82
 msgid "May"
+msgstr ""
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:45
+msgid "Measurement ID"
 msgstr ""
 
 #: src/components/routes/admin/Attribution/index.tsx:220
@@ -14054,11 +14261,11 @@ msgstr ""
 msgid "Members change their own email in <0>profile settings</0>."
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:189
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:191
 msgid "Members on verified domains"
 msgstr "Участники на подтверждённых доменах"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:105
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:107
 msgid "Members with an email on a verified domain must sign in with {providerName}. Their other sessions end."
 msgstr "Участники с адресом электронной почты в подтверждённом домене должны входить через {providerName}. Их другие сеансы будут завершены."
 
@@ -14088,11 +14295,11 @@ msgstr "Сообщение"
 msgid "Message after confirming"
 msgstr "Сообщение после подтверждения"
 
-#: src/components/routes/admin/Messages/index.tsx:76
+#: src/components/routes/admin/Messages/index.tsx:81
 msgid "Message approved successfully"
 msgstr ""
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr ""
 
@@ -14108,6 +14315,7 @@ msgstr ""
 msgid "Message buyer"
 msgstr ""
 
+#: src/components/routes/admin/Messages/index.tsx:91
 #: src/components/routes/event/messages.tsx:45
 msgid "Message cancelled"
 msgstr "Сообщение отменено"
@@ -14116,11 +14324,11 @@ msgstr "Сообщение отменено"
 msgid "Message cannot exceed 5000 characters"
 msgstr ""
 
-#: src/components/routes/admin/Messages/index.tsx:362
+#: src/components/routes/admin/Messages/index.tsx:388
 msgid "Message Content"
 msgstr ""
 
-#: src/components/routes/admin/Messages/index.tsx:314
+#: src/components/routes/admin/Messages/index.tsx:340
 msgid "Message Details"
 msgstr ""
 
@@ -14168,12 +14376,12 @@ msgstr ""
 msgid "Messaging Service"
 msgstr "Messaging Service"
 
-#: src/components/common/AdminAccountsTable/index.tsx:99
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:244
+#: src/components/common/AdminAccountsTable/index.tsx:100
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:245
 msgid "Messaging Tier"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:56
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:57
 msgid "Messaging tier updated successfully"
 msgstr ""
 
@@ -14398,7 +14606,7 @@ msgstr "Переместить {0} на другое место"
 msgid "Move all dates earlier or later"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:430
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:431
 msgid "Move all events and organizer pages to draft and stop members signing in."
 msgstr "Перевести все мероприятия и страницы организатора в черновики и запретить участникам вход."
 
@@ -14472,6 +14680,22 @@ msgstr ""
 
 #: src/constants/eventCategories.ts:8
 msgid "Music"
+msgstr ""
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:65
+msgid "Must be 6-30 alphanumeric characters"
+msgstr ""
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:38
+msgid "Must be 9-20 digits"
+msgstr ""
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:47
+msgid "Must start with G- followed by 6-20 characters"
+msgstr ""
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:56
+msgid "Must start with GTM- followed by 4-20 characters"
 msgstr ""
 
 #: src/components/routes/event/Settings/Sections/SeoSettings/index.tsx:82
@@ -14674,7 +14898,7 @@ msgstr "Новые контакты, добавленные в стоп-лист
 msgid "New email campaign"
 msgstr "Новая email-кампания"
 
-#: src/components/modals/CreateEventModal/index.tsx:282
+#: src/components/modals/CreateEventModal/index.tsx:283
 msgid "New event"
 msgstr ""
 
@@ -14725,8 +14949,8 @@ msgstr "Новые заказы и так попадают в вашу ауди�
 msgid "New orders won't overwrite a name you set here."
 msgstr "Новые заказы не перезапишут имя, которое вы указали здесь."
 
-#: src/components/modals/CreateEventModal/index.tsx:255
-#: src/components/modals/CreateEventModal/index.tsx:275
+#: src/components/modals/CreateEventModal/index.tsx:256
+#: src/components/modals/CreateEventModal/index.tsx:276
 msgid "New organizer"
 msgstr ""
 
@@ -14857,7 +15081,7 @@ msgstr "Следующая отправка: {at}, после окончания
 msgid "Next send: {at}, before {title} on {date}."
 msgstr "Следующая отправка: {at}, перед мероприятием {title} ({date})."
 
-#: src/components/modals/CreateEventModal/index.tsx:483
+#: src/components/modals/CreateEventModal/index.tsx:484
 msgid "Next, you'll add tickets and set up your event page."
 msgstr ""
 
@@ -14890,7 +15114,7 @@ msgstr ""
 msgid "no"
 msgstr "нет"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:279
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:280
 #: src/components/routes/admin/Dashboard/index.tsx:311
 #: src/components/routes/event/Questions/questionTemplates.ts:64
 #: src/components/routes/event/Questions/questionTemplates.ts:66
@@ -14914,11 +15138,11 @@ msgstr "Аккаунт не найден"
 msgid "No account overrides. Add one from an account's admin page."
 msgstr "Нет переопределений для аккаунтов. Добавьте их на странице администрирования аккаунта."
 
-#: src/components/common/AdminUsersTable/index.tsx:155
+#: src/components/common/AdminUsersTable/index.tsx:156
 msgid "No accounts"
 msgstr ""
 
-#: src/components/common/AdminAccountsTable/index.tsx:21
+#: src/components/common/AdminAccountsTable/index.tsx:22
 msgid "No accounts found"
 msgstr ""
 
@@ -15112,7 +15336,7 @@ msgstr "Нет запланированных дат"
 msgid "No dates scheduled yet"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:203
+#: src/components/routes/admin/DeletionRequests/index.tsx:216
 msgid "No deletion requests found"
 msgstr ""
 
@@ -15128,7 +15352,7 @@ msgstr "Черновиков нет. Начните кампанию, и она 
 msgid "No email"
 msgstr "Без email"
 
-#: src/components/common/AdminOrdersTable/index.tsx:49
+#: src/components/common/AdminOrdersTable/index.tsx:50
 #: src/components/common/AttendeeTable/index.tsx:108
 #: src/components/common/OrderDetails/index.tsx:39
 #: src/components/common/OrdersTable/index.tsx:147
@@ -15169,7 +15393,7 @@ msgstr "В этот день нет даты мероприятия, поэто�
 msgid "No event page views in this period"
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:128
+#: src/components/common/AdminEventsTable/index.tsx:143
 msgid "No events found"
 msgstr ""
 
@@ -15225,7 +15449,7 @@ msgstr "Нет лицензии"
 msgid "No licence key is set, so reserved seating, the box office and enterprise single sign-on can't be set up. To unlock them, set APP_LICENCE_KEY in the backend environment and redeploy the backend. With Docker Compose, use docker compose up -d, because docker compose restart doesn't reload the environment."
 msgstr "Ключ лицензии не задан, поэтому продажу мест с рассадкой, кассу и корпоративный единый вход нельзя настроить. Чтобы разблокировать их, укажите APP_LICENCE_KEY в окружении бэкенда и заново разверните бэкенд. В Docker Compose используйте docker compose up -d, потому что docker compose restart не перезагружает окружение."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:343
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:344
 msgid "No lifecycle emails have been sent to this account."
 msgstr ""
 
@@ -15275,7 +15499,7 @@ msgstr ""
 msgid "No members yet."
 msgstr ""
 
-#: src/components/routes/admin/Messages/index.tsx:299
+#: src/components/routes/admin/Messages/index.tsx:325
 msgid "No messages found"
 msgstr ""
 
@@ -15316,7 +15540,7 @@ msgstr "Согласий и отписок пока нет."
 msgid "No order questions yet"
 msgstr "Вопросов к заказу пока нет"
 
-#: src/components/common/AdminOrdersTable/index.tsx:91
+#: src/components/common/AdminOrdersTable/index.tsx:92
 msgid "No orders found"
 msgstr ""
 
@@ -15356,7 +15580,7 @@ msgstr ""
 msgid "No overlap with your other events yet."
 msgstr "Пересечений с другими вашими мероприятиями пока нет."
 
-#: src/components/routes/admin/Messages/index.tsx:115
+#: src/components/routes/admin/Messages/index.tsx:131
 msgid "No Paid Orders"
 msgstr ""
 
@@ -15387,7 +15611,7 @@ msgstr ""
 msgid "No PIN"
 msgstr "Нет PIN"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:117
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "No platform fees were charged in this period."
 msgstr "За этот период комиссии платформы не взимались."
 
@@ -15464,6 +15688,7 @@ msgid "No response"
 msgstr ""
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:79
+#: src/components/modals/WebhookLogsModal/index.tsx:80
 msgid "No Response"
 msgstr ""
 
@@ -15629,7 +15854,7 @@ msgstr ""
 msgid "No upcoming events"
 msgstr "Нет предстоящих мероприятий"
 
-#: src/components/common/AdminUsersTable/index.tsx:19
+#: src/components/common/AdminUsersTable/index.tsx:20
 msgid "No users found"
 msgstr ""
 
@@ -15703,7 +15928,7 @@ msgstr "Этой выборке больше никто не соответст�
 msgid "Nobody on the lineup yet."
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:126
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:128
 msgid "Nobody on your team uses a verified domain yet. People who join from one will need to sign in with {providerName}."
 msgstr "Пока никто в вашей команде не использует подтверждённый домен. Люди, которые присоединятся с такого домена, должны будут входить через {providerName}."
 
@@ -16111,6 +16336,11 @@ msgstr ""
 msgid "Occurrence Schedule"
 msgstr ""
 
+#: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:78
+msgctxt "Export file name"
+msgid "occurrence_summary_report"
+msgstr ""
+
 #: src/components/common/OrderDetails/index.tsx:57
 #: src/components/modals/ManageOrderModal/index.tsx:160
 #: src/components/routes/event/Reports/index.tsx:55
@@ -16340,7 +16570,7 @@ msgstr "Одна колонка, сверху вниз"
 
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
-#: src/components/modals/CreateEventModal/index.tsx:226
+#: src/components/modals/CreateEventModal/index.tsx:227
 msgid "One date"
 msgstr ""
 
@@ -16447,7 +16677,7 @@ msgstr ""
 msgid "Only account admins can change billing. Ask an admin to upgrade from Settings → Billing."
 msgstr "Изменять оплату могут только администраторы аккаунта. Попросите администратора обновить тариф в разделе Настройки → Оплата."
 
-#: src/components/routes/settings/Account/index.tsx:113
+#: src/components/routes/settings/Account/index.tsx:111
 msgid "Only account admins can change these settings."
 msgstr ""
 
@@ -16459,7 +16689,7 @@ msgstr ""
 msgid "Only available as an add-on"
 msgstr ""
 
-#: src/components/routes/oauth/Connect/index.tsx:109
+#: src/components/routes/oauth/Connect/index.tsx:111
 msgid "Only continue if you just started connecting from an app on this computer, such as Claude Code or Cursor."
 msgstr "Продолжайте, только если вы только что начали подключение из приложения на этом компьютере, например Claude Code или Cursor."
 
@@ -16564,7 +16794,7 @@ msgstr ""
 msgid "Only visible with promo code"
 msgstr ""
 
-#: src/components/common/TeamAccessFields/index.tsx:119
+#: src/components/common/TeamAccessFields/index.tsx:123
 msgid "Only what you pick below."
 msgstr ""
 
@@ -16661,6 +16891,14 @@ msgstr ""
 msgid "Open homepage designer"
 msgstr "Открыть конструктор главной страницы"
 
+#: src/components/common/Editor/Editor.tsx:60
+msgid "Open link in a new tab"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:61
+msgid "Open link in the same tab"
+msgstr ""
+
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:217
 msgid "Open occurrence"
 msgstr ""
@@ -16690,7 +16928,7 @@ msgstr "Открыть страницу"
 msgid "Open this page in your browser"
 msgstr "Откройте эту страницу в браузере"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:98
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:100
 msgid "Open this payment in Stripe"
 msgstr "Открыть этот платёж в Stripe"
 
@@ -16897,7 +17135,7 @@ msgstr ""
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:261
 #: src/components/modals/ManageAttendeeModal/index.tsx:162
 #: src/components/routes/my-tickets/index.tsx:73
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:68
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:70
 msgid "Order"
 msgstr ""
 
@@ -16982,12 +17220,12 @@ msgstr "Заказ отменен и возвращен. Владелец зак
 msgid "Order has been canceled and the order owner has been notified."
 msgstr ""
 
-#: src/components/routes/admin/Messages/index.tsx:128
-#: src/components/routes/admin/Messages/index.tsx:284
+#: src/components/routes/admin/Messages/index.tsx:144
+#: src/components/routes/admin/Messages/index.tsx:310
 msgid "Order Holders"
 msgstr ""
 
-#: src/components/common/AdminOrdersTable/index.tsx:31
+#: src/components/common/AdminOrdersTable/index.tsx:32
 msgid "Order ID"
 msgstr ""
 
@@ -17051,7 +17289,7 @@ msgstr ""
 msgid "Order statuses"
 msgstr ""
 
-#: src/components/common/InlineOrderSummary/index.tsx:66
+#: src/components/common/InlineOrderSummary/index.tsx:68
 #: src/components/modals/ManageOrderModal/index.tsx:344
 msgid "Order Summary"
 msgstr "Сводка заказа"
@@ -17092,11 +17330,20 @@ msgstr "Заказали после получения письма. В этой
 msgid "Ordered after receiving the text"
 msgstr "Заказали после получения SMS"
 
+#: src/components/common/Editor/Editor.tsx:52
+msgid "Ordered list"
+msgstr ""
+
 #: src/components/routes/event/OccurrencesTab/index.tsx:454
 msgid "orders"
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:84
+#: src/components/routes/event/orders.tsx:161
+msgctxt "Export file name"
+msgid "orders"
+msgstr ""
+
+#: src/components/common/AdminEventsTable/index.tsx:99
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:65
 #: src/components/common/WidgetEditor/WidgetStats.tsx:16
 #: src/components/layouts/Admin/index.tsx:29
@@ -17164,12 +17411,12 @@ msgstr ""
 msgid "Organization Name"
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:51
+#: src/components/common/AdminEventsTable/index.tsx:66
 #: src/components/common/TeamAccessFields/index.tsx:36
-#: src/components/common/TeamAccessFields/index.tsx:96
+#: src/components/common/TeamAccessFields/index.tsx:100
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:36
 #: src/components/layouts/EventHomepage/index.tsx:219
-#: src/components/modals/CreateEventModal/index.tsx:271
+#: src/components/modals/CreateEventModal/index.tsx:272
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:37
 #: src/components/routes/admin/SpamEvents/index.tsx:148
 #: src/components/routes/admin/SpamEvents/index.tsx:334
@@ -17261,17 +17508,17 @@ msgid "Organizer/default template will be used"
 msgstr ""
 
 #: src/components/layouts/SettingsLayout/index.tsx:66
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:290
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:291
 #: src/components/routes/settings/Organizers/index.tsx:81
 #: src/components/routes/settings/Team/index.tsx:143
 msgid "Organizers"
 msgstr ""
 
-#: src/components/common/TeamAccessFields/index.tsx:138
+#: src/components/common/TeamAccessFields/index.tsx:142
 msgid "Organizers (includes all their events)"
 msgstr ""
 
-#: src/components/common/TeamAccessFields/index.tsx:234
+#: src/components/common/TeamAccessFields/index.tsx:238
 msgid "Organizers and events"
 msgstr ""
 
@@ -17283,7 +17530,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: src/components/common/TeamAccessFields/index.tsx:242
+#: src/components/common/TeamAccessFields/index.tsx:246
 msgid "Other events"
 msgstr ""
 
@@ -17303,7 +17550,7 @@ msgstr "Другой поставщик OIDC"
 msgid "Other orders from recipients"
 msgstr "Другие заказы получателей"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:126
+#: src/components/routes/admin/DeletionRequests/index.tsx:139
 msgid "Outcome"
 msgstr ""
 
@@ -17311,7 +17558,7 @@ msgstr ""
 msgid "Outdoors"
 msgstr ""
 
-#: src/components/routes/admin/Messages/index.tsx:248
+#: src/components/routes/admin/Messages/index.tsx:274
 msgid "Outgoing Messages"
 msgstr ""
 
@@ -17333,6 +17580,7 @@ msgid "Override the global default for this account."
 msgstr "Переопределить глобальное значение по умолчанию для этого аккаунта."
 
 #: src/components/layouts/Event/index.tsx:118
+#: src/components/layouts/OrganizerLayout/index.tsx:110
 #: src/components/layouts/OrganizerLayout/index.tsx:131
 msgid "Overview"
 msgstr "Обзор"
@@ -17346,9 +17594,9 @@ msgstr "Собственные мероприятия"
 msgid "Owner"
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:47
-msgid "Owns another Hi.Events account, so keeps signing in with a password until they connect {providerName} in their security settings."
-msgstr "Владеет другим аккаунтом Hi.Events, поэтому продолжает входить с паролем, пока не подключит {providerName} в настройках безопасности."
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:49
+msgid "Owns another {appName} account, so keeps signing in with a password until they connect {providerName} in their security settings."
+msgstr ""
 
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:118
 msgid "Padding"
@@ -17459,7 +17707,7 @@ msgstr ""
 #: src/components/routes/settings/Security/SignInMethods.tsx:93
 #: src/components/routes/settings/Team/index.tsx:204
 #: src/components/routes/settings/Team/MemberRow.tsx:39
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:199
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:201
 msgid "Password"
 msgstr ""
 
@@ -17536,7 +17784,7 @@ msgstr "Вставьте код ниже, затем обновите стран
 msgid "Paste this where the form should appear. It fits the width of its container."
 msgstr "Вставьте этот код туда, где должна появиться форма. Она подстраивается под ширину контейнера."
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:77
+#: src/components/common/WidgetEditor/InstallPanel.tsx:78
 msgid "Paste this where the widget should appear"
 msgstr "Вставьте это там, где должен отображаться виджет"
 
@@ -17605,6 +17853,7 @@ msgid "Pay what you want"
 msgstr "Заплатите, сколько хотите"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:107
+#: src/components/modals/WebhookLogsModal/index.tsx:111
 #: src/components/routes/admin/FailedJobs/index.tsx:268
 msgid "Payload"
 msgstr ""
@@ -17624,7 +17873,7 @@ msgstr ""
 msgid "Payment complete"
 msgstr "Оплата завершена"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:63
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:65
 msgid "Payment date"
 msgstr "Дата платежа"
 
@@ -17731,7 +17980,7 @@ msgstr ""
 msgid "Payouts"
 msgstr "Выплаты"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:190
+#: src/components/routes/admin/DeletionRequests/index.tsx:203
 #: src/components/routes/event/Resale/ResaleListingsTable.tsx:64
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
@@ -17755,13 +18004,14 @@ msgstr ""
 msgid "Pending review"
 msgstr "Ожидает проверки"
 
+#: src/components/common/AdminEventsTable/index.tsx:37
 #: src/components/layouts/Event/index.tsx:260
-#: src/components/routes/admin/Messages/index.tsx:270
+#: src/components/routes/admin/Messages/index.tsx:296
 #: src/utilites/eventSummary.ts:28
 msgid "Pending Review"
 msgstr ""
 
-#: src/components/common/EventStatusBadge/index.tsx:31
+#: src/components/common/EventStatusBadge/index.tsx:27
 msgid "PENDING REVIEW"
 msgstr "ОЖИДАЕТ ПРОВЕРКИ"
 
@@ -17921,7 +18171,7 @@ msgstr ""
 msgid "Permanently remove this date"
 msgstr ""
 
-#: src/components/common/TeamAccessFields/index.tsx:252
+#: src/components/common/TeamAccessFields/index.tsx:256
 msgid "Permissions"
 msgstr ""
 
@@ -18042,6 +18292,14 @@ msgstr "Розовый"
 msgid "Pinterest"
 msgstr ""
 
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:63
+msgid "Pixel ID"
+msgstr ""
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:36
+msgid "Pixel ID (numeric)"
+msgstr ""
+
 #: src/components/routes/product-widget/Payment/index.tsx:185
 msgid "Place order"
 msgstr "Оформить заказ"
@@ -18105,7 +18363,7 @@ msgstr ""
 msgid "Platform fee of {0} deducted from your payout"
 msgstr ""
 
-#: src/components/routes/organizer/Reports/index.tsx:72
+#: src/components/routes/organizer/Reports/index.tsx:74
 msgid "Platform fees"
 msgstr "Комиссии платформы"
 
@@ -18115,6 +18373,11 @@ msgstr "Комиссии платформы"
 #: src/components/routes/organizer/Settings/Sections/PlatformFeesSettings/index.tsx:38
 msgid "Platform Fees"
 msgstr "Комиссии платформы"
+
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:33
+msgctxt "Export file name"
+msgid "platform_fees"
+msgstr ""
 
 #: src/components/layouts/EventHomepage/Lineup/ProfileEmbed.tsx:66
 msgid "Play on {service}"
@@ -18287,7 +18550,7 @@ msgstr ""
 msgid "Pre Checkout message"
 msgstr "Сообщение перед оформлением заказа"
 
-#: src/components/routes/settings/Account/index.tsx:84
+#: src/components/routes/settings/Account/index.tsx:82
 msgid "Prefilled when you create an organizer."
 msgstr ""
 
@@ -18377,6 +18640,7 @@ msgstr ""
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:325
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
+#: src/components/layouts/AuthLayout/AuthShell.tsx:80
 msgid "Price"
 msgstr ""
 
@@ -18497,6 +18761,10 @@ msgstr "Ссылка на политику конфиденциальности"
 msgid "Process Refund"
 msgstr "Обработать возврат"
 
+#: src/components/common/ImageUploadDropzone/index.tsx:149
+msgid "Processing image..."
+msgstr ""
+
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:537
 msgid "Processing order"
 msgstr "Заказ обрабатывается"
@@ -18572,6 +18840,17 @@ msgstr ""
 
 #: src/components/routes/settings/Profile/index.tsx:255
 msgid "Product updates"
+msgstr ""
+
+#: src/components/routes/event/Reports/ProductSalesReport/index.tsx:36
+msgctxt "Export file name"
+msgid "product_sales_report"
+msgstr ""
+
+#: src/components/modals/ProductPurchasesModal/index.tsx:167
+#: src/components/routes/event/products.tsx:61
+msgctxt "Export file name"
+msgid "product-purchases"
 msgstr ""
 
 #: src/components/common/PromoCodeTable/index.tsx:107
@@ -18659,10 +18938,6 @@ msgstr "Промокод {0}"
 msgid "Promo code only"
 msgstr "Только по промокоду"
 
-#: src/components/forms/ProductForm/index.tsx:621
-msgid "Promo Code page"
-msgstr ""
-
 #: src/components/forms/ProductForm/ledgerSummaries.ts:181
 msgid "Promo code required"
 msgstr ""
@@ -18684,6 +18959,11 @@ msgstr ""
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 msgid "Promo Only"
+msgstr ""
+
+#: src/components/routes/event/Reports/PromoCodesReport/index.tsx:63
+msgctxt "Export file name"
+msgid "promo_codes_report"
 msgstr ""
 
 #: src/components/modals/SendMessageModal/index.tsx:598
@@ -18770,6 +19050,11 @@ msgstr "Фиолетовый"
 msgid "Put the new key in <0>APP_LICENCE_KEY</0> and redeploy the backend."
 msgstr "Укажите новый ключ в <0>APP_LICENCE_KEY</0> и заново разверните бэкенд."
 
+#: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:83
+msgctxt "Export file name"
+msgid "qr"
+msgstr ""
+
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:74
 msgid "QR code"
 msgstr "QR-код"
@@ -18785,6 +19070,11 @@ msgstr ""
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:76
 msgid "QR code for the form link"
 msgstr "QR-код ссылки на форму"
+
+#: src/components/modals/ShareModal/index.tsx:117
+msgctxt "Export file name"
+msgid "qr-code"
+msgstr ""
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:195
 #: src/components/modals/ProductPurchasesModal/index.tsx:94
@@ -18953,7 +19243,7 @@ msgstr "Повторно активирован участником коман�
 msgid "Read aloud to people who can't see images, and shown when images are blocked."
 msgstr "Зачитывается вслух людям, которые не видят изображения, и отображается, когда изображения заблокированы."
 
-#: src/components/routes/oauth/Connect/index.tsx:123
+#: src/components/routes/oauth/Connect/index.tsx:125
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:52
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:88
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:250
@@ -18965,7 +19255,7 @@ msgstr "Чтение и запись"
 msgid "Read more"
 msgstr "Читать далее"
 
-#: src/components/routes/oauth/Connect/index.tsx:129
+#: src/components/routes/oauth/Connect/index.tsx:131
 msgid "Read only"
 msgstr "Только чтение"
 
@@ -19036,7 +19326,7 @@ msgstr ""
 msgid "Reason for the organizer (optional)"
 msgstr "Причина для организатора (необязательно)"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:414
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:415
 msgid "Reason: {0}"
 msgstr "Причина: {0}"
 
@@ -19094,8 +19384,8 @@ msgstr "получателей"
 
 #: src/components/modals/MessageRecipientsModal/index.tsx:43
 #: src/components/modals/SendMessageModal/index.tsx:441
-#: src/components/routes/admin/Messages/index.tsx:171
-#: src/components/routes/admin/Messages/index.tsx:347
+#: src/components/routes/admin/Messages/index.tsx:187
+#: src/components/routes/admin/Messages/index.tsx:373
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:184
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:90
 msgid "Recipients"
@@ -19126,6 +19416,11 @@ msgstr "Резервный код"
 #: src/components/routes/settings/Security/index.tsx:140
 msgid "Recovery codes"
 msgstr "Резервные коды"
+
+#: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:37
+msgctxt "Export file name"
+msgid "recovery-codes"
+msgstr ""
 
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:80
 msgid "Rectangular"
@@ -19235,6 +19530,7 @@ msgstr "Сумма возврата"
 msgid "Refund failed"
 msgstr ""
 
+#: src/components/common/OrderStatusBadge/index.tsx:19
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:91
 msgid "Refund Failed"
 msgstr "Возврат не выполнен"
@@ -19270,7 +19566,7 @@ msgstr "Возврат запущен повторно. Он может заня
 msgid "Refund Status"
 msgstr "Статус возврата"
 
-#: src/components/common/TeamAccessFields/index.tsx:264
+#: src/components/common/TeamAccessFields/index.tsx:268
 msgid "Refund, cancel with a refund, and mark orders as paid."
 msgstr ""
 
@@ -19417,7 +19713,7 @@ msgstr "Удалить все"
 msgid "Remove card reader"
 msgstr "Удалить картридер"
 
-#: src/components/modals/CreateEventModal/index.tsx:366
+#: src/components/modals/CreateEventModal/index.tsx:367
 msgid "Remove description"
 msgstr ""
 
@@ -19456,6 +19752,10 @@ msgstr "Удалить ключ"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:461
 msgid "Remove label from all dates"
+msgstr ""
+
+#: src/components/common/Editor/Editor.tsx:54
+msgid "Remove link"
 msgstr ""
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:46
@@ -19557,7 +19857,7 @@ msgstr "Переименовать и сохранить"
 msgid "Rename widget"
 msgstr "Переименовать виджет"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:86
+#: src/components/common/WidgetEditor/InstallPanel.tsx:87
 msgid "Render it where the widget should appear"
 msgstr "Отрендерите его там, где должен отображаться виджет"
 
@@ -19594,7 +19894,7 @@ msgstr "Изменить порядок: {label}"
 msgid "Reorder option {position}"
 msgstr "Изменить порядок варианта {position}"
 
-#: src/components/modals/CreateEventModal/index.tsx:420
+#: src/components/modals/CreateEventModal/index.tsx:421
 msgid "Repeat"
 msgstr ""
 
@@ -19610,10 +19910,14 @@ msgstr "Доля повторных покупок, завсегдатаи, ко
 msgid "Repeated"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:905
 msgid "Repeats"
 msgstr "Повторение"
+
+#: src/components/common/ImageUploadDropzone/index.tsx:168
+msgid "Replace Image"
+msgstr ""
 
 #: src/components/common/AttendeeTable/index.tsx:257
 #: src/components/modals/ManageAttendeeModal/index.tsx:179
@@ -19658,7 +19962,7 @@ msgstr "Отчётный период: {currentLabel}"
 #: src/components/layouts/Event/index.tsx:122
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/routes/event/Reports/index.tsx:25
-#: src/components/routes/organizer/Reports/index.tsx:33
+#: src/components/routes/organizer/Reports/index.tsx:35
 msgid "Reports"
 msgstr "Отчёты"
 
@@ -19666,11 +19970,12 @@ msgstr "Отчёты"
 msgid "Request a new link"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:116
+#: src/components/routes/admin/DeletionRequests/index.tsx:27
+#: src/components/routes/admin/DeletionRequests/index.tsx:129
 msgid "Requested"
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:102
+#: src/components/routes/admin/DeletionRequests/index.tsx:115
 msgid "Requested by"
 msgstr ""
 
@@ -19678,17 +19983,17 @@ msgstr ""
 msgid "Require Billing Address"
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:102
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:114
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:182
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:104
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:116
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:184
 msgid "Require single sign-on"
 msgstr "Требовать единый вход"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:207
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:209
 msgid "Require SSO"
 msgstr "Требовать SSO"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:204
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:206
 msgid "Require SSO for {0}"
 msgstr "Требовать SSO для {0}"
 
@@ -19808,11 +20113,12 @@ msgstr ""
 msgid "Resend Ticket"
 msgstr "Отправить билет повторно"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr ""
 
 #: src/components/common/OrdersTable/index.tsx:50
+#: src/components/common/OrderStatusBadge/index.tsx:20
 msgid "Reserved"
 msgstr ""
 
@@ -19838,7 +20144,7 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: src/components/common/AdminUsersTable/index.tsx:83
+#: src/components/common/AdminUsersTable/index.tsx:84
 #: src/components/routes/admin/Users/index.tsx:35
 msgid "Reset 2FA"
 msgstr "Сбросить 2FA"
@@ -19889,6 +20195,7 @@ msgid "Resold to a new buyer"
 msgstr "Перепродан новому покупателю"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:116
+#: src/components/modals/WebhookLogsModal/index.tsx:125
 msgid "Response"
 msgstr ""
 
@@ -19981,11 +20288,11 @@ msgstr ""
 msgid "Returning"
 msgstr "Вернувшиеся"
 
-#: src/components/routes/oauth/Connect/index.tsx:79
+#: src/components/routes/oauth/Connect/index.tsx:81
 msgid "Returning you to {leavingTo}…"
 msgstr "Возвращаем вас на {leavingTo}…"
 
-#: src/components/routes/oauth/Connect/index.tsx:94
+#: src/components/routes/oauth/Connect/index.tsx:96
 msgid "Returns you to"
 msgstr "Вернёт вас на"
 
@@ -20020,7 +20327,7 @@ msgstr ""
 #: src/components/common/StatsCharts/index.tsx:70
 #: src/components/common/WidgetEditor/WidgetStats.tsx:18
 #: src/components/routes/admin/Attribution/index.tsx:134
-#: src/components/routes/organizer/Reports/index.tsx:43
+#: src/components/routes/organizer/Reports/index.tsx:45
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:193
 msgid "Revenue"
 msgstr "Выручка"
@@ -20029,7 +20336,12 @@ msgstr "Выручка"
 msgid "Revenue will appear here once orders are completed."
 msgstr "Выручка появится здесь после завершения заказов."
 
-#: src/components/common/TeamAccessFields/index.tsx:256
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:25
+msgctxt "Export file name"
+msgid "revenue_summary"
+msgstr ""
+
+#: src/components/common/TeamAccessFields/index.tsx:260
 msgid "Revenue, order totals, reports, payouts and payment settings."
 msgstr ""
 
@@ -20092,8 +20404,8 @@ msgstr "Справа"
 msgid "Right wing"
 msgstr "Правое крыло"
 
-#: src/components/common/TeamAccessFields/index.tsx:175
-#: src/components/common/TeamAccessFields/index.tsx:177
+#: src/components/common/TeamAccessFields/index.tsx:179
+#: src/components/common/TeamAccessFields/index.tsx:181
 #: src/components/common/TeamAccessPanel/index.tsx:113
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:255
 #: src/components/routes/settings/Team/index.tsx:217
@@ -20171,11 +20483,16 @@ msgstr ""
 msgid "Run sheet · {eventTitle}"
 msgstr ""
 
+#: src/utilites/lineup.ts:75
+msgctxt "Export file name"
+msgid "run-sheet"
+msgstr ""
+
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1073
 msgid "Runs"
 msgstr "Период"
 
-#: src/components/common/TeamAccessFields/index.tsx:98
+#: src/components/common/TeamAccessFields/index.tsx:102
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr ""
 
@@ -20231,7 +20548,7 @@ msgstr ""
 msgid "Sale window"
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:68
+#: src/components/common/AdminEventsTable/index.tsx:83
 #: src/components/common/AffiliateTable/index.tsx:99
 #: src/components/common/AffiliateTable/index.tsx:100
 #: src/components/routes/admin/Dashboard/index.tsx:230
@@ -20305,11 +20622,11 @@ msgstr "Продажи, посещаемость и регистрации на 
 msgid "Sales, availability and check-in switch to the date you pick."
 msgstr "Продажи, наличие и регистрация переключатся на выбранную дату."
 
-#: src/components/routes/organizer/Reports/index.tsx:51
+#: src/components/routes/organizer/Reports/index.tsx:53
 msgid "Sales, orders and page views for every event, across all time."
 msgstr "Продажи, заказы и просмотры страниц по каждому мероприятию за всё время."
 
-#: src/components/routes/organizer/Reports/index.tsx:44
+#: src/components/routes/organizer/Reports/index.tsx:46
 msgid "Sales, refunds, tax and fees from completed orders across all your events, day by day. Days are counted in UTC."
 msgstr "Продажи, возвраты, налоги и комиссии по завершённым заказам всех ваших мероприятий по дням. Дни считаются по UTC."
 
@@ -20348,6 +20665,8 @@ msgstr ""
 msgid "Saturday"
 msgstr "Суббота"
 
+#: src/components/common/Editor/Editor.tsx:62
+#: src/components/common/Editor/Editor.tsx:67
 #: src/components/common/QuestionAndAnswerList/index.tsx:119
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
@@ -20462,7 +20781,7 @@ msgstr "Сохранить шаблон"
 msgid "Save Template"
 msgstr ""
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:85
+#: src/components/common/WidgetEditor/InstallPanel.tsx:86
 msgid "Save this as HiEventsWidget.jsx"
 msgstr "Сохраните это как HiEventsWidget.jsx"
 
@@ -20639,7 +20958,7 @@ msgstr "Запланировать сообщение"
 msgid "Schedule preview"
 msgstr "Предпросмотр расписания"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 msgid "Schedule set up next"
 msgstr ""
 
@@ -20653,7 +20972,7 @@ msgstr ""
 
 #: src/components/common/MessageList/index.tsx:29
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:131
-#: src/components/routes/admin/Messages/index.tsx:271
+#: src/components/routes/admin/Messages/index.tsx:297
 #: src/components/routes/event/Lineup/LineupStats.tsx:43
 #: src/components/routes/event/messages.tsx:67
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:90
@@ -20669,7 +20988,7 @@ msgstr "Запланированные кампании приостановле
 msgid "Scheduled campaigns don't send while your licence is inactive."
 msgstr "Пока ваша лицензия неактивна, запланированные кампании не отправляются."
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:121
+#: src/components/routes/admin/DeletionRequests/index.tsx:134
 msgid "Scheduled deletion"
 msgstr ""
 
@@ -20697,7 +21016,7 @@ msgid "Search attendees"
 msgstr ""
 
 #: src/components/routes/admin/Accounts/index.tsx:61
-#: src/components/routes/admin/DeletionRequests/index.tsx:176
+#: src/components/routes/admin/DeletionRequests/index.tsx:189
 msgid "Search by account name or email..."
 msgstr ""
 
@@ -20776,7 +21095,7 @@ msgstr ""
 msgid "Search by subject or name"
 msgstr "Поиск по теме или названию"
 
-#: src/components/routes/admin/Messages/index.tsx:257
+#: src/components/routes/admin/Messages/index.tsx:283
 msgid "Search by subject, event, or account..."
 msgstr ""
 
@@ -20840,7 +21159,7 @@ msgstr "Поиск заказов"
 msgid "Search organizers"
 msgstr "Поиск организаторов"
 
-#: src/components/common/TeamAccessFields/index.tsx:236
+#: src/components/common/TeamAccessFields/index.tsx:240
 msgid "Search organizers and events"
 msgstr ""
 
@@ -20893,6 +21212,7 @@ msgstr ""
 
 #: src/components/common/AttendeeTable/index.tsx:222
 #: src/components/common/AttendeeTicket/index.tsx:152
+#: src/components/layouts/AuthLayout/AuthShell.tsx:76
 #: src/components/modals/ManageAttendeeModal/index.tsx:175
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -20987,6 +21307,11 @@ msgstr "Рассадка"
 msgid "Seating settings"
 msgstr "Настройки рассадки"
 
+#: src/ee/seating/components/routes/event/Reports/SeatingSalesReport/index.tsx:68
+msgctxt "Export file name"
+msgid "seating_sales_report"
+msgstr ""
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:72
 msgid "Seats"
 msgstr "Места"
@@ -21046,7 +21371,7 @@ msgstr "Настройки раздела: {label}"
 msgid "Sections"
 msgstr ""
 
-#: src/components/common/InlineOrderSummary/index.tsx:237
+#: src/components/common/InlineOrderSummary/index.tsx:239
 msgid "Secure Checkout"
 msgstr ""
 
@@ -21141,11 +21466,11 @@ msgstr "Выберите дату"
 msgid "Select a message to view its contents"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:258
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:259
 msgid "Select a tier"
 msgstr ""
 
-#: src/components/common/AdminUsersTable/index.tsx:112
+#: src/components/common/AdminUsersTable/index.tsx:113
 msgid "Select Account"
 msgstr ""
 
@@ -21225,7 +21550,7 @@ msgstr "Выберите товары"
 msgid "Select products..."
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:254
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:255
 msgid "Select the messaging tier for this account. This controls message limits and link permissions."
 msgstr ""
 
@@ -21522,7 +21847,7 @@ msgstr ""
 #: src/components/common/MessageList/index.tsx:27
 #: src/components/modals/MessageRecipientsModal/index.tsx:29
 #: src/components/routes/admin/EmailDelivery/index.tsx:73
-#: src/components/routes/admin/Messages/index.tsx:269
+#: src/components/routes/admin/Messages/index.tsx:295
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:42
 #: src/ee/crm/components/routes/AudienceCampaign/Report.tsx:29
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:91
@@ -21539,8 +21864,8 @@ msgstr "Отправлена кампания"
 msgid "Sent at 10:00 in the event's timezone"
 msgstr "Отправляется в 10:00 по часовому поясу мероприятия"
 
-#: src/components/routes/admin/Messages/index.tsx:195
-#: src/components/routes/admin/Messages/index.tsx:353
+#: src/components/routes/admin/Messages/index.tsx:211
+#: src/components/routes/admin/Messages/index.tsx:379
 msgid "Sent By"
 msgstr ""
 
@@ -21697,6 +22022,10 @@ msgstr ""
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:170
 msgid "Set PIN"
 msgstr "Задать PIN"
+
+#: src/components/common/Editor/Editor.tsx:68
+msgid "Set text color {color}"
+msgstr ""
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:408
 msgid "Set the end time of each date to be this long after its start time."
@@ -22427,11 +22756,11 @@ msgstr "Единый вход"
 msgid "Single sign-on connections keep signing people in. They can be switched off or deleted, but not changed or switched back on without a licence."
 msgstr "Через подключения единого входа по-прежнему можно входить. Их можно отключить или удалить, но без лицензии нельзя изменить или снова включить."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:72
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:74
 msgid "Single sign-on is no longer required"
 msgstr "Единый вход больше не обязателен"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:59
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:61
 msgid "Single sign-on is now required"
 msgstr "Единый вход теперь обязателен"
 
@@ -22564,6 +22893,7 @@ msgid "Sold out"
 msgstr "Распродано"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:128
+#: src/components/layouts/AuthLayout/AuthShell.tsx:121
 #: src/components/layouts/EventHomepage/index.tsx:133
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:221
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:34
@@ -22722,7 +23052,7 @@ msgstr ""
 msgid "Something went wrong."
 msgstr ""
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:141
+#: src/components/modals/JoinWaitlistModal/index.tsx:142
 msgid "Something went wrong. Please try again later."
 msgstr ""
 
@@ -22730,7 +23060,7 @@ msgstr ""
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
 #: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:197
-#: src/components/routes/admin/DeletionRequests/index.tsx:69
+#: src/components/routes/admin/DeletionRequests/index.tsx:82
 #: src/components/routes/admin/Users/index.tsx:33
 #: src/components/routes/auth/AcceptInvitation/index.tsx:98
 #: src/components/routes/auth/AcceptInvitation/index.tsx:107
@@ -22738,8 +23068,8 @@ msgstr ""
 #: src/components/routes/auth/Register/index.tsx:85
 #: src/components/routes/event/Resale/ResaleSettings.tsx:29
 #: src/components/routes/my-tickets/index.tsx:229
-#: src/components/routes/oauth/Connect/index.tsx:65
-#: src/components/routes/oauth/Connect/index.tsx:72
+#: src/components/routes/oauth/Connect/index.tsx:67
+#: src/components/routes/oauth/Connect/index.tsx:74
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:33
@@ -22760,7 +23090,7 @@ msgstr ""
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:27
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:61
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:72
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:19
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:20
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:53
 #: src/hooks/useLoginSteps.ts:68
 #: src/hooks/useSubscriptionRedirect.ts:25
@@ -22787,6 +23117,14 @@ msgstr "Сортировка"
 #: src/ee/crm/components/routes/AudienceContacts/ContactStack.tsx:98
 msgid "Sort by"
 msgstr "Сортировать по"
+
+#: src/components/common/SortArrows/index.tsx:44
+msgid "Sort Down"
+msgstr ""
+
+#: src/components/common/SortArrows/index.tsx:36
+msgid "Sort Up"
+msgstr ""
 
 #: src/components/common/TanStackTable/sorting.tsx:37
 msgid "Sorted ascending"
@@ -22829,7 +23167,7 @@ msgstr ""
 msgid "Specific accounts"
 msgstr ""
 
-#: src/components/common/TeamAccessFields/index.tsx:118
+#: src/components/common/TeamAccessFields/index.tsx:122
 msgid "Specific organizers and events"
 msgstr ""
 
@@ -22880,7 +23218,7 @@ msgstr ""
 
 #: src/components/routes/auth/Login/index.tsx:54
 #: src/components/routes/settings/Team/MemberRow.tsx:35
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:198
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:200
 msgid "SSO"
 msgstr "SSO"
 
@@ -23013,13 +23351,13 @@ msgstr "Начать"
 msgid "Start check-in"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:388
+#: src/components/modals/CreateEventModal/index.tsx:389
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:35
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:55
 msgid "Start date"
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:58
+#: src/components/common/AdminEventsTable/index.tsx:73
 #: src/components/modals/DuplicateEventModal/index.tsx:238
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:132
@@ -23030,7 +23368,7 @@ msgstr ""
 msgid "Start date & time"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:393
+#: src/components/modals/CreateEventModal/index.tsx:394
 msgid "Start date and time"
 msgstr ""
 
@@ -23136,8 +23474,8 @@ msgstr ""
 msgid "Stats"
 msgstr ""
 
-#: src/components/common/AdminEventsTable/index.tsx:92
-#: src/components/common/AdminOrdersTable/index.tsx:76
+#: src/components/common/AdminEventsTable/index.tsx:107
+#: src/components/common/AdminOrdersTable/index.tsx:77
 #: src/components/common/AffiliateTable/index.tsx:90
 #: src/components/common/AttendeeTable/index.tsx:246
 #: src/components/common/CapacityAssignmentList/index.tsx:94
@@ -23155,10 +23493,10 @@ msgstr ""
 #: src/components/modals/ManageOrderModal/index.tsx:134
 #: src/components/routes/admin/Announcements/index.tsx:132
 #: src/components/routes/admin/Announcements/index.tsx:479
-#: src/components/routes/admin/DeletionRequests/index.tsx:133
-#: src/components/routes/admin/Messages/index.tsx:177
-#: src/components/routes/admin/Messages/index.tsx:266
-#: src/components/routes/admin/Messages/index.tsx:341
+#: src/components/routes/admin/DeletionRequests/index.tsx:146
+#: src/components/routes/admin/Messages/index.tsx:193
+#: src/components/routes/admin/Messages/index.tsx:292
+#: src/components/routes/admin/Messages/index.tsx:367
 #: src/components/routes/event/OccurrencesTab/index.tsx:354
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:61
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:46
@@ -23223,7 +23561,7 @@ msgstr "Больше не получать маркетинговые SMS от {
 msgid "Stop receiving emails that help you set up and run your events. Emails about your orders and account will still be sent."
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:75
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:77
 msgid "Stop requiring"
 msgstr "Перестать требовать"
 
@@ -23235,7 +23573,7 @@ msgstr "Перестаньте требовать единый вход, пре�
 msgid "Stop requiring single sign-on before removing a verified domain."
 msgstr "Отключите обязательный единый вход, прежде чем удалять подтверждённый домен."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:70
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:72
 msgid "Stop requiring single sign-on? Members can sign in with their password again, or reset it if they never had one."
 msgstr "Перестать требовать единый вход? Участники снова смогут входить с паролем или сбросить его, если у них его не было."
 
@@ -23336,11 +23674,11 @@ msgstr "Stripe ещё не подтвердил ваш платёж. Обнов�
 msgid "Stripe is not configured on this installation, so card readers are unavailable."
 msgstr "Stripe не настроен в этой установке, поэтому картридеры недоступны."
 
-#: src/components/routes/admin/Messages/index.tsx:113
+#: src/components/routes/admin/Messages/index.tsx:129
 msgid "Stripe Not Connected"
 msgstr ""
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:90
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:92
 msgid "Stripe payment ID"
 msgstr "ID платежа Stripe"
 
@@ -23372,8 +23710,8 @@ msgstr "Студия"
 #: src/components/modals/SendMessageModal/index.tsx:496
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:141
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:174
-#: src/components/routes/admin/Messages/index.tsx:146
-#: src/components/routes/admin/Messages/index.tsx:320
+#: src/components/routes/admin/Messages/index.tsx:162
+#: src/components/routes/admin/Messages/index.tsx:346
 #: src/ee/crm/components/routes/AudienceAutomations/ConfirmAutomationModal.tsx:125
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:482
 msgid "Subject"
@@ -23434,7 +23772,7 @@ msgstr "Подписчики без билета"
 msgid "Subscription"
 msgstr "Подписка"
 
-#: src/components/common/InlineOrderSummary/index.tsx:156
+#: src/components/common/InlineOrderSummary/index.tsx:158
 #: src/components/common/OrderSummary/index.tsx:53
 msgid "Subtotal"
 msgstr ""
@@ -23447,10 +23785,6 @@ msgstr ""
 
 #: src/components/modals/InviteUserModal/index.tsx:43
 msgid "Success! {0} will receive an email shortly."
-msgstr ""
-
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
 msgstr ""
 
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
@@ -23582,7 +23916,7 @@ msgstr ""
 msgid "Successfully Updated Social Links"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:160
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:161
 msgid "Successfully Updated Tracking Settings"
 msgstr ""
 
@@ -23631,6 +23965,10 @@ msgstr ""
 msgid "Sunday"
 msgstr "Воскресенье"
 
+#: src/components/common/TeamAccessFields/index.tsx:41
+msgid "Superadmin"
+msgstr ""
+
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:59
 msgid "Support Email"
 msgstr ""
@@ -23652,19 +23990,19 @@ msgstr "Стоп-лист импортирован"
 msgid "Suspend {0}"
 msgstr "Заблокировать {0}"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:407
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:438
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:408
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:439
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:72
 msgid "Suspend account"
 msgstr "Заблокировать аккаунт"
 
-#: src/components/common/AdminAccountsTable/index.tsx:66
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:162
+#: src/components/common/AdminAccountsTable/index.tsx:67
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:163
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:21
 msgid "Suspended"
 msgstr "Приостановлен"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:411
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:412
 msgid "Suspended on {0}. Members can't sign in and its API keys are blocked."
 msgstr "Заблокирован {0}. Участники не могут войти, а его API-ключи заблокированы."
 
@@ -23803,7 +24141,7 @@ msgstr ""
 msgid "Targeting attendees across {0} selected sessions."
 msgstr ""
 
-#: src/components/common/AdminOrdersTable/index.tsx:70
+#: src/components/common/AdminOrdersTable/index.tsx:71
 #: src/components/common/OrdersTable/index.tsx:235
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:36
@@ -23812,7 +24150,7 @@ msgstr ""
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:28
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:42
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:67
-#: src/components/routes/organizer/Reports/index.tsx:57
+#: src/components/routes/organizer/Reports/index.tsx:59
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:31
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:31
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:91
@@ -23824,7 +24162,7 @@ msgstr "Налог"
 msgid "Tax collected"
 msgstr "Собранный налог"
 
-#: src/components/routes/organizer/Reports/index.tsx:58
+#: src/components/routes/organizer/Reports/index.tsx:60
 msgid "Tax collected on completed orders, by tax and event."
 msgstr "Налог, собранный с завершённых заказов, по налогам и мероприятиям."
 
@@ -23852,7 +24190,12 @@ msgstr "Налоговая ставка"
 msgid "Tax updated"
 msgstr ""
 
-#: src/components/common/InlineOrderSummary/index.tsx:195
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:29
+msgctxt "Export file name"
+msgid "tax_summary"
+msgstr ""
+
+#: src/components/common/InlineOrderSummary/index.tsx:197
 #: src/components/forms/ProductForm/index.tsx:500
 #: src/components/routes/settings/TaxesAndFees/index.tsx:123
 msgid "Taxes"
@@ -24010,6 +24353,10 @@ msgstr "Тестовое SMS отправлено"
 msgid "Text"
 msgstr "Текст"
 
+#: src/components/common/Editor/Editor.tsx:46
+msgid "Text color"
+msgstr ""
+
 #: src/components/routes/product-widget/CollectInformation/index.tsx:705
 msgid "Text me news and updates from {organizerName}"
 msgstr "Присылайте мне новости и обновления от {organizerName} по SMS"
@@ -24132,11 +24479,11 @@ msgstr ""
 msgid "The \"Powered by Hi.Events\" notice is shown again until you renew."
 msgstr "Надпись «Powered by Hi.Events» снова отображается, пока вы не продлите лицензию."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:454
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:455
 msgid "The account has completed orders, so it will be anonymised."
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:168
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:170
 msgid "The account owner ({0}) can still sign in with their password and two-factor authentication, so you can recover access if {providerName} is unavailable. Every admin is emailed when that happens."
 msgstr "Владелец аккаунта ({0}) по-прежнему может входить с паролем и двухфакторной аутентификацией, так что вы сможете восстановить доступ, если {providerName} недоступен. В таком случае всем администраторам отправляется письмо."
 
@@ -24152,7 +24499,7 @@ msgstr ""
 msgid "The account will be deleted as soon as the queue picks up the job."
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:455
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:456
 msgid "The account will be permanently deleted."
 msgstr ""
 
@@ -24229,7 +24576,7 @@ msgstr "Дата последнего мероприятия, на которо�
 msgid "The date's own prices, product visibility, capacity and label will be removed. This can't be undone."
 msgstr "Собственные цены даты, видимость товаров, вместимость и подпись будут удалены. Это действие необратимо."
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:187
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:184
 msgid "The day your calendars and date pickers start on."
 msgstr "День, с которого начинаются ваши календари и выбор дат."
 
@@ -24241,7 +24588,7 @@ msgstr "Значение по умолчанию действует для вс�
 msgid "The default currency for your events."
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:172
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:169
 msgid "The default timezone for your events."
 msgstr ""
 
@@ -24408,7 +24755,7 @@ msgstr "Другой адрес отписался. Если это произо
 msgid "The override is recorded in the order audit log."
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:169
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:171
 msgid "The owner can connect {providerName} in their security settings to sign in with it day to day."
 msgstr "Владелец может подключить {providerName} в настройках безопасности, чтобы входить через него в повседневной работе."
 
@@ -24721,7 +25068,7 @@ msgstr ""
 msgid "These events are not available"
 msgstr "Эти события недоступны"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:139
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:141
 msgid "These figures are a guide. Your Stripe dashboard has the complete payment history, and a tax adviser can confirm what to use in your accounts."
 msgstr "Эти данные носят справочный характер. Полную историю платежей можно найти в панели Stripe, а налоговый консультант подскажет, что использовать в вашей бухгалтерии."
 
@@ -24990,11 +25337,11 @@ msgstr ""
 msgid "This code will be used to track sales. Only letters, numbers, hyphens, and underscores allowed."
 msgstr ""
 
-#: src/components/routes/oauth/Connect/index.tsx:26
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "This connection link doesn't work"
 msgstr "Эта ссылка для подключения не работает"
 
-#: src/components/routes/oauth/Connect/index.tsx:26
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "This connection request has expired"
 msgstr "Срок действия запроса на подключение истёк"
 
@@ -25504,7 +25851,7 @@ msgstr ""
 msgid "This will be used for notifications and communication with your users."
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:223
+#: src/components/routes/admin/DeletionRequests/index.tsx:236
 msgid "This will cancel the scheduled deletion and reactivate the account. The account owner will be notified by email."
 msgstr ""
 
@@ -25512,7 +25859,7 @@ msgstr ""
 msgid "This will not be visible to customers, but helps you identify the affiliate."
 msgstr ""
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:224
+#: src/components/routes/admin/DeletionRequests/index.tsx:237
 msgid "This will permanently delete or anonymize the account immediately, without waiting for the scheduled date. This cannot be undone."
 msgstr ""
 
@@ -25555,7 +25902,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Отметил(а) флажок SMS при оформлении заказа"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr ""
 
@@ -25617,7 +25964,7 @@ msgstr "Данные билета изменены организатором"
 msgid "Ticket details changed by the buyer"
 msgstr "Данные билета изменены покупателем"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr ""
 
@@ -25638,8 +25985,8 @@ msgstr "Билет для {name} (гость)"
 msgid "Ticket holders"
 msgstr "Владельцы билетов"
 
-#: src/components/routes/admin/Messages/index.tsx:126
-#: src/components/routes/admin/Messages/index.tsx:283
+#: src/components/routes/admin/Messages/index.tsx:142
+#: src/components/routes/admin/Messages/index.tsx:309
 msgid "Ticket Holders"
 msgstr ""
 
@@ -25955,15 +26302,15 @@ msgid "Timetable"
 msgstr ""
 
 #: src/components/forms/OrganizerForm/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:428
 #: src/components/modals/CreateEventModal/index.tsx:429
+#: src/components/modals/CreateEventModal/index.tsx:430
 #: src/components/modals/CreateOrganizerModal/index.tsx:59
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:185
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:186
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:171
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:168
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:491
-#: src/components/routes/settings/Account/index.tsx:96
+#: src/components/routes/settings/Account/index.tsx:94
 #: src/components/routes/settings/Profile/index.tsx:243
 #: src/components/routes/welcome/FirstEventStep.tsx:276
 msgid "Timezone"
@@ -26105,8 +26452,8 @@ msgstr ""
 msgid "total"
 msgstr ""
 
-#: src/components/common/AdminOrdersTable/index.tsx:62
-#: src/components/common/InlineOrderSummary/index.tsx:225
+#: src/components/common/AdminOrdersTable/index.tsx:63
+#: src/components/common/InlineOrderSummary/index.tsx:227
 #: src/components/common/OrderSummary/index.tsx:104
 #: src/components/common/ReportView/index.tsx:152
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
@@ -26121,8 +26468,8 @@ msgstr "Итого"
 msgid "Total Entries"
 msgstr ""
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:87
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:122
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:89
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:124
 msgid "Total fee"
 msgstr "Общая комиссия"
 
@@ -26176,12 +26523,12 @@ msgstr ""
 msgid "Track account growth and performance by attribution source"
 msgstr ""
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:92
+#: src/components/common/WidgetEditor/InstallPanel.tsx:93
 msgid "Track sales in your own analytics"
 msgstr "Отслеживайте продажи в своей аналитике"
 
 #: src/components/routes/organizer/Settings/index.tsx:127
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:172
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:173
 msgid "Tracking & Analytics"
 msgstr "Отслеживание и аналитика"
 
@@ -26375,7 +26722,7 @@ msgstr "Включить"
 msgid "Turn on \"{confirmingName}\"?"
 msgstr "Включить «{confirmingName}»?"
 
-#: src/components/common/TeamAccessFields/index.tsx:265
+#: src/components/common/TeamAccessFields/index.tsx:269
 msgid "Turn on Can see financials to allow refunds."
 msgstr "Включите «Может видеть финансы», чтобы разрешить возвраты."
 
@@ -26387,7 +26734,7 @@ msgstr "Включите дополнительные разделы и пере
 msgid "Turn on resale"
 msgstr "Включить перепродажу"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:106
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:108
 msgid "Turn on sign-in with {providerName} and verify a domain first."
 msgstr "Сначала включите вход через {providerName} и подтвердите домен."
 
@@ -26505,9 +26852,9 @@ msgstr ""
 #: src/components/forms/TaxAndFeeForm/index.tsx:39
 #: src/components/routes/admin/Announcements/index.tsx:127
 #: src/components/routes/admin/Attribution/index.tsx:225
-#: src/components/routes/admin/Messages/index.tsx:166
-#: src/components/routes/admin/Messages/index.tsx:280
-#: src/components/routes/admin/Messages/index.tsx:335
+#: src/components/routes/admin/Messages/index.tsx:182
+#: src/components/routes/admin/Messages/index.tsx:306
+#: src/components/routes/admin/Messages/index.tsx:361
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:89
 msgid "Type"
 msgstr ""
@@ -26610,7 +26957,7 @@ msgstr ""
 msgid "Unable to find seats. Check the connection and try again."
 msgstr "Не удалось найти места. Проверьте подключение и попробуйте снова."
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:138
+#: src/components/modals/JoinWaitlistModal/index.tsx:139
 msgid "Unable to join waitlist"
 msgstr "Не удалось присоединиться к списку ожидания"
 
@@ -26687,6 +27034,10 @@ msgstr "В разделе Credentials создайте OAuth client ID для в
 #: src/ee/sso/components/SingleSignOn/providers.tsx:52
 msgid "Under Token configuration, add the optional claims email and xms_edov to the ID token."
 msgstr "В разделе Token configuration добавьте необязательные claims email и xms_edov в ID token."
+
+#: src/components/common/Editor/Editor.tsx:44
+msgid "Underline"
+msgstr ""
 
 #: src/ee/crm/components/routes/AudienceContacts/useBulkContactActions.tsx:66
 #: src/ee/crm/components/routes/AudienceContacts/useBulkContactActions.tsx:73
@@ -26799,7 +27150,7 @@ msgstr ""
 msgid "Unpaid orders"
 msgstr "Неоплаченные заказы"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:477
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:478
 msgid "Unpublish all events and delete or anonymise this account and its users."
 msgstr ""
 
@@ -26860,15 +27211,15 @@ msgstr "Отписан"
 msgid "Unsubscribed before it reached them"
 msgstr "Отписка до доставки сообщения"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:101
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:102
 msgid "Unsuspend"
 msgstr "Снять блокировку"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:423
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:424
 msgid "Unsuspend account"
 msgstr "Снять блокировку аккаунта"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:96
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:97
 msgid "Unsuspend this account? Its members can sign in again. Events and organizer pages stay in draft until they republish them."
 msgstr "Снять блокировку этого аккаунта? Его участники снова смогут войти. Мероприятия и страницы организатора останутся в черновиках, пока их не опубликуют повторно."
 
@@ -26901,11 +27252,11 @@ msgstr ""
 msgid "Untitled ticket"
 msgstr ""
 
-#: src/components/common/AdminAccountsTable/index.tsx:104
+#: src/components/common/AdminAccountsTable/index.tsx:105
 msgid "Untrusted"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:224
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:225
 msgid "Unverified"
 msgstr ""
 
@@ -27036,6 +27387,10 @@ msgstr ""
 
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:86
 msgid "Upload sponsor logos below."
+msgstr ""
+
+#: src/components/common/ImageUploadDropzone/index.tsx:159
+msgid "Uploaded preview"
 msgstr ""
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:143
@@ -27181,7 +27536,7 @@ msgstr ""
 msgid "Used for buttons, links and highlights"
 msgstr ""
 
-#: src/components/routes/settings/Account/index.tsx:97
+#: src/components/routes/settings/Account/index.tsx:95
 msgid "Used for dates in account emails, like deletion notices."
 msgstr ""
 
@@ -27209,15 +27564,32 @@ msgstr "Используются для измерения и персонали
 msgid "Used to sign in. Changing it sends a confirmation link to the new address."
 msgstr ""
 
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:47
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:54
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:57
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:62
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:67
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:74
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:77
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:78
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:83
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:97
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:101
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:102
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:103
+msgid "username"
+msgstr ""
+
 #: src/components/routes/admin/Dashboard/index.tsx:335
 msgid "users"
 msgstr ""
 
-#: src/components/common/AdminAccountsTable/index.tsx:92
-#: src/components/common/AdminAccountsTable/index.tsx:112
+#: src/components/common/AdminAccountsTable/index.tsx:93
+#: src/components/common/AdminAccountsTable/index.tsx:113
 #: src/components/layouts/Admin/index.tsx:27
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:211
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:373
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:212
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:374
 #: src/components/routes/admin/Users/index.tsx:51
 msgid "Users"
 msgstr "Пользователи"
@@ -27251,7 +27623,7 @@ msgid "Using your key"
 msgstr "Использование ключа"
 
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:168
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:182
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:179
 msgid "UTC"
 msgstr ""
 
@@ -27269,10 +27641,14 @@ msgid "Validating your VAT number..."
 msgstr ""
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
 msgid "Value"
 msgstr "Значение"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
+msgid "Value"
+msgstr "Эконом"
 
 #: src/components/forms/TaxAndFeeForm/index.tsx:63
 #: src/components/routes/admin/Accounts/AccountDetail/OrganizerAdminModal.tsx:105
@@ -27313,12 +27689,12 @@ msgstr ""
 msgid "VAT number validation failed. Please check your VAT number."
 msgstr ""
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:86
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:121
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:88
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:123
 msgid "VAT on fee"
 msgstr "НДС с комиссии"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:81
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:83
 msgid "VAT rate"
 msgstr "Ставка НДС"
 
@@ -27355,11 +27731,11 @@ msgstr ""
 msgid "VAT, GST or sales tax"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:313
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:314
 msgid "VAT: {0}"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:318
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:319
 msgid "VAT: not registered"
 msgstr ""
 
@@ -27380,7 +27756,7 @@ msgstr ""
 msgid "Venue Name"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:222
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:223
 msgid "Verification"
 msgstr ""
 
@@ -27393,15 +27769,15 @@ msgstr ""
 msgid "Verification email sent. Check your inbox."
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:224
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:225
 #: src/components/routes/admin/Attribution/index.tsx:128
 #: src/components/routes/admin/Dashboard/index.tsx:308
-#: src/components/routes/oauth/Connect/index.tsx:99
+#: src/components/routes/oauth/Connect/index.tsx:101
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:17
 msgid "Verified"
 msgstr ""
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:230
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:231
 msgid "Verified accounts can send messages to attendees and manage email templates. Connecting Stripe verifies an account automatically."
 msgstr ""
 
@@ -27500,7 +27876,7 @@ msgstr ""
 msgid "View all check-in lists"
 msgstr ""
 
-#: src/components/routes/admin/Messages/index.tsx:249
+#: src/components/routes/admin/Messages/index.tsx:275
 msgid "View all messages sent across the platform"
 msgstr ""
 
@@ -27528,7 +27904,7 @@ msgstr "Просмотр данных и экспорт. Изменять нич
 msgid "View details"
 msgstr ""
 
-#: src/components/common/AdminAccountsTable/index.tsx:76
+#: src/components/common/AdminAccountsTable/index.tsx:77
 #: src/components/routes/admin/FailedJobs/index.tsx:159
 #: src/components/routes/admin/SpamEvents/index.tsx:233
 msgid "View Details"
@@ -27542,7 +27918,7 @@ msgstr ""
 msgid "View event"
 msgstr "Посмотреть событие"
 
-#: src/components/common/AdminEventsTable/index.tsx:110
+#: src/components/common/AdminEventsTable/index.tsx:125
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:58
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 msgid "View Event"
@@ -27556,7 +27932,7 @@ msgstr ""
 msgid "View Event Page"
 msgstr ""
 
-#: src/components/routes/oauth/Connect/index.tsx:130
+#: src/components/routes/oauth/Connect/index.tsx:132
 msgid "View events, tickets and sales, without changing anything."
 msgstr "Просматривать события, билеты и продажи, ничего не изменяя."
 
@@ -27564,7 +27940,7 @@ msgstr "Просматривать события, билеты и продаж�
 msgid "View logs"
 msgstr ""
 
-#: src/components/routes/admin/Messages/index.tsx:235
+#: src/components/routes/admin/Messages/index.tsx:251
 msgid "View Message"
 msgstr ""
 
@@ -27633,7 +28009,7 @@ msgid "View, edit, and export your registered attendees."
 msgstr ""
 
 #: src/components/common/TeamAccessFields/index.tsx:34
-#: src/components/common/TeamAccessFields/index.tsx:102
+#: src/components/common/TeamAccessFields/index.tsx:106
 msgid "Viewer"
 msgstr ""
 
@@ -28314,11 +28690,11 @@ msgstr "Мы также отправим вам ссылку по email и пр�
 msgid "We'll email you to confirm. Unsubscribe anytime."
 msgstr "Мы отправим письмо для подтверждения. Отписаться можно в любой момент."
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:113
+#: src/components/modals/JoinWaitlistModal/index.tsx:114
 msgid "We'll notify you by email if a spot becomes available for {productDisplayName} on {occurrenceDate}."
 msgstr ""
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:114
+#: src/components/modals/JoinWaitlistModal/index.tsx:115
 msgid "We'll notify you by email if a spot becomes available for {productDisplayName}."
 msgstr ""
 
@@ -28487,7 +28863,7 @@ msgstr ""
 msgid "What products should this capacity apply to?"
 msgstr ""
 
-#: src/components/modals/CreateEventModal/index.tsx:351
+#: src/components/modals/CreateEventModal/index.tsx:352
 msgid "What should people expect?"
 msgstr ""
 
@@ -28604,7 +28980,7 @@ msgstr ""
 msgid "When an event is updated"
 msgstr ""
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:94
+#: src/components/common/WidgetEditor/InstallPanel.tsx:95
 msgid "When an order completes, the widget fires an hievents:order-completed event on your page with the order total and currency. This example sends it to Google Analytics and Meta."
 msgstr "Когда заказ завершён, виджет генерирует на вашей странице событие hievents:order-completed с суммой и валютой заказа. В этом примере оно отправляется в Google Analytics и Meta."
 
@@ -28712,7 +29088,7 @@ msgstr "Когда вы публикуете мероприятие · {audience
 msgid "When: {conditionValues}"
 msgstr "Если: {conditionValues}"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:60
+#: src/components/common/WidgetEditor/InstallPanel.tsx:61
 msgid "Where is your website?"
 msgstr "Где находится ваш сайт?"
 
@@ -28776,7 +29152,7 @@ msgstr ""
 msgid "Who's selling your tickets?"
 msgstr "Кто продаёт ваши билеты?"
 
-#: src/components/common/TeamAccessFields/index.tsx:112
+#: src/components/common/TeamAccessFields/index.tsx:116
 #: src/components/common/TeamAccessPanel/index.tsx:90
 #: src/components/routes/settings/Team/MemberRow.tsx:45
 msgid "Whole account"
@@ -28869,7 +29245,7 @@ msgstr ""
 #: src/components/modals/CreatePromoCodeModal/index.tsx:59
 #: src/components/modals/EditProductCategoryModal/index.tsx:73
 #: src/components/modals/EditPromoCodeModal/index.tsx:87
-#: src/components/modals/JoinWaitlistModal/index.tsx:207
+#: src/components/modals/JoinWaitlistModal/index.tsx:208
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
 msgstr ""
@@ -28954,7 +29330,7 @@ msgstr ""
 msgid "yes"
 msgstr "да"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:279
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:280
 #: src/components/routes/admin/Dashboard/index.tsx:310
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:221
 #: src/components/routes/event/Questions/questionTemplates.ts:64
@@ -29058,10 +29434,10 @@ msgid "You can configure additional service fees and taxes in your account setti
 msgstr ""
 
 #: src/components/forms/ProductForm/index.tsx:618
-msgid "You can create a promo code which targets this product on the"
+msgid "You can create a promo code which targets this product on the <0>Promo Code page</0>"
 msgstr ""
 
-#: src/components/routes/oauth/Connect/index.tsx:169
+#: src/components/routes/oauth/Connect/index.tsx:171
 msgid "You can disconnect it at any time from Settings → API keys."
 msgstr "Вы можете отключить его в любой момент в разделе Настройки → API-ключи."
 
@@ -29196,7 +29572,7 @@ msgstr "Вы не скопировали этот ключ. После закр�
 msgid "You must acknowledge that this email is not promotional"
 msgstr ""
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:145
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:146
 msgid "You must acknowledge your responsibilities before saving"
 msgstr ""
 
@@ -29276,7 +29652,7 @@ msgstr "Вы больше не сможете входить через {0}. Н�
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr ""
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:175
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:177
 msgid "You'll be signed out and will need to sign in again with {providerName}."
 msgstr "Вы выйдете из системы и должны будете снова войти через {providerName}."
 
@@ -29316,7 +29692,7 @@ msgstr "На следующем экране вы увидите, как опл�
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "На следующем экране вы увидите, как оплатить и какую сумму."
 
-#: src/components/modals/CreateEventModal/index.tsx:375
+#: src/components/modals/CreateEventModal/index.tsx:376
 msgid "You'll set the dates and schedule after the event is created."
 msgstr ""
 
@@ -29328,11 +29704,11 @@ msgstr ""
 msgid "You're going to {0}!"
 msgstr "Вы идёте на мероприятие «{0}»!"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:174
+#: src/components/modals/JoinWaitlistModal/index.tsx:175
 msgid "You're joining the waitlist for {occurrenceDate}."
 msgstr ""
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:109
+#: src/components/modals/JoinWaitlistModal/index.tsx:110
 msgid "You're on the waitlist!"
 msgstr "Вы в списке ожидания!"
 
@@ -29445,7 +29821,7 @@ msgstr "Ваш аккаунт неактивен"
 msgid "Your account isn't active. Ask the account owner to invite you again."
 msgstr "Ваш аккаунт неактивен. Попросите владельца аккаунта пригласить вас снова."
 
-#: src/components/routes/settings/Account/index.tsx:71
+#: src/components/routes/settings/Account/index.tsx:69
 msgid "Your account name and its default currency and timezone."
 msgstr ""
 
@@ -29487,6 +29863,10 @@ msgstr "Браузер заблокировал копирование. Выде
 
 #: src/components/modals/CheckInListSuccessModal/index.tsx:23
 msgid "Your check-in list has been created successfully. Share the link below with your check-in staff."
+msgstr ""
+
+#: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:392
+msgid "Your Company Ltd"
 msgstr ""
 
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:73
@@ -29700,7 +30080,7 @@ msgstr "Ваш пароль сброшен. Войдите с новым пар�
 msgid "Your payment is processing."
 msgstr ""
 
-#: src/components/common/InlineOrderSummary/index.tsx:239
+#: src/components/common/InlineOrderSummary/index.tsx:241
 msgid "Your payment is protected with bank-level encryption"
 msgstr ""
 

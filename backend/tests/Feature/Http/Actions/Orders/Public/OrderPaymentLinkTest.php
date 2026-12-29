@@ -397,6 +397,57 @@ class OrderPaymentLinkTest extends TestCase
         $this->assertSame('buyer@example.test', DB::table('orders')->where('id', $this->orderId)->value('email'));
     }
 
+    public function test_the_person_paying_does_not_see_the_attendees_or_the_buyers_phone(): void
+    {
+        $this->insertAttendee($this->orderId, $this->productId, $this->priceId, $this->occurrenceId);
+        $this->placeAsPayLater();
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'payment_link_created_at' => now()->startOfSecond(),
+            'phone' => '+353871234567',
+        ]);
+
+        $this->getJson($this->orderUrl().'?session_identifier='.$this->token())
+            ->assertOk()
+            ->assertJsonPath('data.is_payment_link_payer', true)
+            ->assertJsonPath('data.phone', null)
+            ->assertJsonMissingPath('data.attendees')
+            ->assertJsonMissingPath('data.transferred_tickets');
+
+        foreach ($this->app['router']->getRoutes()->getRoutes() as $route) {
+            $route->flushController();
+        }
+
+        $this->getJson($this->orderUrl())
+            ->assertOk()
+            ->assertJsonPath('data.phone', '+353871234567')
+            ->assertJsonCount(1, 'data.attendees');
+    }
+
+    public function test_choosing_offline_payment_does_not_show_the_person_paying_the_buyers_phone(): void
+    {
+        $this->postAsOwner($this->linkUrl())->assertOk();
+        DB::table('orders')->where('id', $this->orderId)->update(['phone' => '+353871234567']);
+
+        $this->postJson($this->orderUrl().'/await-offline-payment?session_identifier='.$this->token())
+            ->assertOk()
+            ->assertJsonPath('data.is_payment_link_payer', true)
+            ->assertJsonPath('data.phone', null);
+    }
+
+    public function test_reporting_a_payment_does_not_show_the_person_paying_the_buyers_phone(): void
+    {
+        $this->placeAsPayLater();
+        DB::table('orders')->where('id', $this->orderId)->update([
+            'payment_link_created_at' => now()->startOfSecond(),
+            'phone' => '+353871234567',
+        ]);
+
+        $this->postJson($this->orderUrl().'/report-offline-payment?session_identifier='.$this->token(), ['note' => null])
+            ->assertOk()
+            ->assertJsonPath('data.is_payment_link_payer', true)
+            ->assertJsonPath('data.phone', null);
+    }
+
     public function test_starting_another_order_does_not_discard_an_order_waiting_on_a_payment_link(): void
     {
         $this->postAsOwner($this->linkUrl())->assertOk();

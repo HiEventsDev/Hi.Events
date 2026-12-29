@@ -109,7 +109,7 @@ class OrderSummary extends BaseMail implements ContainsEventContent
         return [
             Attachment::fromData(
                 static fn () => $invoice->output(),
-                'invoice.pdf',
+                __('invoice').'.pdf',
             )->withMime('application/pdf'),
         ];
     }

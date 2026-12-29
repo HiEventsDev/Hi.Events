@@ -174,12 +174,12 @@ export const trackingSnippet = () => `<script>
 export const combinedSnippet = (attributes: [string, string][], scriptUrl: string) =>
     `${htmlWidgetTag(attributes)}\n${htmlScriptTag(scriptUrl)}`;
 
-const ATTRIBUTE_DESCRIPTIONS: Record<string, string> = {
+const attributeDescriptions = (appName: string): Record<string, string> => ({
     'data-hievents-id': 'The event to show.',
     'data-hievents-organizer-id': 'The organizer whose events are listed.',
     'data-hievents-widget-type': 'Widget mode: button, lineup, schedule or events. Omit for the ticket widget.',
-    'data-hievents-widget': 'A saved widget. Its settings come from the Hi.Events dashboard, and the other attributes on this element take priority over them.',
-    'data-hievents-theme': '"event" uses the colours and font of the Hi.Events event or organizer page.',
+    'data-hievents-widget': `A saved widget. Its settings come from the ${appName} dashboard, and the other attributes on this element take priority over them.`,
+    'data-hievents-theme': `"event" uses the colours and font of the ${appName} event or organizer page.`,
     'data-hievents-background-color': 'Widget background colour.',
     'data-hievents-primary-color': 'Border colour.',
     'data-hievents-primary-text-color': 'Text colour.',
@@ -206,7 +206,7 @@ const ATTRIBUTE_DESCRIPTIONS: Record<string, string> = {
     'data-hievents-event-category': 'Only list events in this category.',
     'data-hievents-show-past': '"true" adds a Past events tab.',
     'data-hievents-open-in': '"page" opens the event page instead of showing tickets in a pop-up.',
-};
+});
 
 const WIDGET_KIND: Record<WidgetType, string> = {
     TICKETS: 'ticket widget',
@@ -219,19 +219,20 @@ const WIDGET_KIND: Record<WidgetType, string> = {
 // eslint-disable-next-line no-control-regex
 const UNSAFE_BRIEF_CHARACTERS = /[\u0000-\u001f\u007f-\u009f\u2028\u2029`]/g;
 
-export const agentInstructions = (type: WidgetType, rawAttributes: [string, string][], scriptUrl: string) => {
+export const agentInstructions = (type: WidgetType, rawAttributes: [string, string][], scriptUrl: string, appName = 'Hi.Events') => {
     const attributes = rawAttributes.map(([name, value]): [string, string] => [name, value.replace(UNSAFE_BRIEF_CHARACTERS, '')]);
     const origin = new URL(scriptUrl, 'https://example.com').origin;
+    const descriptions = attributeDescriptions(appName);
     const elementLines = elementAttributeLines(attributes, '  ', (value) => `"${escapeHtmlAttribute(value)}"`);
     const reference = attributes
-        .map(([name, value]) => `- \`${name}="${value}"\`: ${ATTRIBUTE_DESCRIPTIONS[name] ?? ''}`)
+        .map(([name, value]) => `- \`${name}="${value}"\`: ${descriptions[name] ?? ''}`)
         .join('\n');
     const sellsTickets = type !== 'LINEUP' && type !== 'SCHEDULE';
     const fixedHeight = attributes.some(([name, value]) => name === 'data-hievents-autoresize' && value === 'false');
 
-    return `# Add the Hi.Events ${WIDGET_KIND[type]} to this website
+    return `# Add the ${appName} ${WIDGET_KIND[type]} to this website
 
-Embed the Hi.Events ${WIDGET_KIND[type]} on the page where it should appear. Copy the code exactly; don't change attribute values or rename attributes.
+Embed the ${appName} ${WIDGET_KIND[type]} on the page where it should appear. Copy the code exactly; don't change attribute values or rename attributes.
 
 ## 1. Load the script once per page
 

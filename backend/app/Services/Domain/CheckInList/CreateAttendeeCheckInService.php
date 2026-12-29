@@ -23,6 +23,7 @@ use HiEvents\Services\Domain\CheckInList\DTO\CheckInResultDTO;
 use HiEvents\Services\Domain\CheckInList\DTO\CreateAttendeeCheckInsResponseDTO;
 use HiEvents\Services\Domain\Order\MarkOrderAsPaidService;
 use HiEvents\Services\Domain\TicketResale\TicketResaleClosureService;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Collection;
@@ -39,6 +40,7 @@ class CreateAttendeeCheckInService
         private readonly CheckInListActivityValidator $checkInListActivityValidator,
         private readonly TicketResaleClosureService $resaleClosureService,
         private readonly OrderRepositoryInterface $orderRepository,
+        private readonly TransactionLockService $transactionLockService,
     ) {}
 
     /**
@@ -212,6 +214,10 @@ class CreateAttendeeCheckInService
 
         try {
             return $this->db->transaction(function () use ($attendee, $checkInList, $checkInAction, $checkInUserIpAddress, $eventSettings, $orderAwaitsOfflinePayment) {
+                if ($checkInAction === AttendeeCheckInActionType::CHECK_IN_AND_MARK_ORDER_AS_PAID) {
+                    $this->transactionLockService->lockEvent($attendee->getEventId());
+                }
+
                 $lockedAttendee = $this->resaleClosureService->lockForCheckIn($attendee->getId());
 
                 if ($error = $this->validateAttendeeStatus($lockedAttendee, $checkInAction, $eventSettings, $orderAwaitsOfflinePayment)) {

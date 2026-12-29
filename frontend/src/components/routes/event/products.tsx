@@ -58,7 +58,7 @@ export const Products = () => {
         setIsExporting(true);
         try {
             const blob = await productClient.exportPurchases(eventId, {statuses});
-            downloadBinary(blob, 'product-purchases.csv');
+            downloadBinary(blob, `${t({message: "product-purchases", context: "Export file name"})}.csv`);
         } catch {
             showError(t`Failed to export purchases. Please try again.`);
         } finally {

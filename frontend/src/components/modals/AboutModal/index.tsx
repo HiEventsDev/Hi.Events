@@ -1,4 +1,5 @@
 import {Modal} from "../../common/Modal";
+import {t} from "@lingui/macro";
 import {GenericModalProps} from "../../../types.ts";
 import classes from "./AboutModal.module.scss";
 
@@ -9,7 +10,7 @@ export const AboutModal = ({onClose}: GenericModalProps) => {
                 <iframe src={'https://hi.' +
                     'events/about-embedded'}
                         className={classes.aboutIframe}
-                        title="About"
+                        title={t`About`}
                         allowFullScreen
                 />
             </div>

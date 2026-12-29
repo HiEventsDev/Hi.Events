@@ -57,7 +57,7 @@ test.describe('api client auth error handling', () => {
   });
 
   test('access errors stay on the page everywhere', () => {
-    for (const code of ['FEATURE_UNAVAILABLE', 'ACCESS_RESTRICTED', 'PERMISSION_REQUIRED', 'READ_ONLY_ROLE', 'IMPERSONATION_NOT_ALLOWED']) {
+    for (const code of ['FEATURE_UNAVAILABLE', 'ACCESS_RESTRICTED', 'PERMISSION_REQUIRED', 'READ_ONLY_ROLE', 'IMPERSONATION_NOT_ALLOWED', 'CROSS_SITE_REQUEST_REFUSED']) {
       for (const path of ['/manage/event/1/dashboard', '/manage/organizer/1/widget', '/settings/team', '/widget/1']) {
         expect(resolveAuthErrorAction(403, code, path), `${code} ${path}`).toEqual(NONE);
       }

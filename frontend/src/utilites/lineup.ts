@@ -72,5 +72,5 @@ export const scheduleItemTitle = (item: ScheduleItem, entriesById: Map<number, L
 
 export const downloadRunSheet = async (event: Event) => downloadBinary(
     await lineupClient.exportRunSheet(event.id!),
-    `${event.slug || 'event'}-run-sheet.xlsx`,
+    `${event.slug || 'event'}-${t({message: "run-sheet", context: "Export file name"})}.xlsx`,
 );

@@ -3,7 +3,7 @@ import {useParams} from "react-router";
 import {Select} from "@mantine/core";
 import {t} from "@lingui/macro";
 import dayjs from "dayjs";
-import {Organizer} from "../../../../types.ts";
+import {Organizer, OrganizerReportTypes} from "../../../../types.ts";
 import {organizerClient} from "../../../../api/organizer.client.ts";
 import {useGetOrganizerReport} from "../../../../queries/useGetOrganizerReport.ts";
 import {useGetOrganizerStats} from "../../../../queries/useGetOrganizerStats.ts";
@@ -18,6 +18,23 @@ const ROWS_PER_PAGE = 1000;
 const EXPORT_TIMESTAMP_FORMAT = 'YYYY-MM-DD_HH-mm-ss';
 
 type CurrencyFilter = 'none' | 'optional' | 'required';
+
+const exportFileBaseName = (reportType: string): string => {
+    switch (reportType) {
+        case OrganizerReportTypes.RevenueSummary:
+            return t({message: "revenue_summary", context: "Export file name"});
+        case OrganizerReportTypes.EventsPerformance:
+            return t({message: "events_performance", context: "Export file name"});
+        case OrganizerReportTypes.TaxSummary:
+            return t({message: "tax_summary", context: "Export file name"});
+        case OrganizerReportTypes.CheckInSummary:
+            return t({message: "check_in_summary", context: "Export file name"});
+        case OrganizerReportTypes.PlatformFees:
+            return t({message: "platform_fees", context: "Export file name"});
+        default:
+            return reportType;
+    }
+};
 
 type OrganizerReportProps<T> = Pick<ReportViewProps<T>, 'columns' | 'description' | 'emptyMessage' | 'summary' | 'chart' | 'emptyRows' | 'rowCurrency' | 'notice'> & {
     organizer: Organizer;
@@ -72,7 +89,7 @@ export const OrganizerReport = <T extends object>({
             currency,
             eventId,
         );
-        downloadBinary(csv, `${reportType}_${dayjs().format(EXPORT_TIMESTAMP_FORMAT)}.csv`);
+        downloadBinary(csv, `${exportFileBaseName(reportType ?? '')}_${dayjs().format(EXPORT_TIMESTAMP_FORMAT)}.csv`);
     };
 
     const currencyOptions = currencyFilter === 'required'

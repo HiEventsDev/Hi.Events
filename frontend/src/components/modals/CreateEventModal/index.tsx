@@ -15,9 +15,9 @@ import classes from "./CreateEventModal.module.scss";
 import {OrganizerCreateForm} from "../../forms/OrganizerForm";
 import dayjs from "dayjs";
 import {getEventCategories} from "../../../constants/eventCategories.ts";
-import {currencies} from "../../../../data/currencies.ts";
 import {timezones} from "../../../../data/timezones.ts";
 import {htmlToText} from "../../../utilites/helpers.ts";
+import {getCurrencyOptions} from "../../../utilites/localizedNames.ts";
 import {Editor} from "../../common/Editor";
 import {ChipSelect, ChipSelectOption} from "./ChipSelect.tsx";
 import {DateTimeChip} from "./DateTimeChip.tsx";
@@ -55,10 +55,10 @@ const timezoneOptions: ChipSelectOption[] = timezones.map((timezone) => ({
     label: timezone.replace(/_/g, ' '),
 }));
 
-const currencyOptions: ChipSelectOption[] = Object.entries(currencies).map(([name, code]) => ({
-    value: code,
-    label: code,
-    description: name,
+const getCurrencyChipOptions = (): ChipSelectOption[] => getCurrencyOptions().map(({value, label}) => ({
+    value,
+    label: value,
+    description: label,
 }));
 
 const isMac = () => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
@@ -217,6 +217,7 @@ export const CreateEventModal = ({onClose, organizerId}: CreateEventModalProps) 
     const isRecurring = form.values.type === EventType.RECURRING;
     const selectedOrganizer = organizers.find((organizer) => String(organizer.id) === form.values.organizer_id);
 
+    const currencyOptions = getCurrencyChipOptions();
     const categoryOptions: ChipSelectOption[] = getEventCategories().map((category) => ({
         value: category.id,
         label: `${category.emoji} ${category.name}`,

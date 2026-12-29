@@ -34,6 +34,9 @@ paths:
 - A session comes from the six-digit code (`SelfServiceVerificationService`: hashed code, 10 minutes, 5 attempts, 30-minute session) or from a ticket lookup token. The code request never takes an email from the caller: it goes to the address on file for the link.
 - The code mail carries no event content and no name, so nothing in it can be withheld for an unpublished event.
 
+- Self-service edits and resends work only on placed orders (`COMPLETED` or `AWAITING_OFFLINE_PAYMENT`), and never on a cancelled ticket or date, or an order whose every date is cancelled (`SelfServiceValidationTrait`): anyone can type any address into an unpaid order, so emailing it would send a real-looking confirmation to a stranger.
+- A payment-link payer's order payload leaves out attendees, transferred tickets, the buyer's phone and online event details (`OrderResourcePublic`). Any handler that returns an order to a payer sets `setAccessedViaPaymentLink`.
+
 ## Changing who holds a ticket
 
 - Any change of an attendee's email (buyer edit, organizer edit, accepted transfer) replaces both `short_id` and `public_id` through `AttendeeCredentialRotationService`. The QR code is `public_id`, so the old one fails at the door at once. Wallet pass revocation, when it exists, hooks in here.

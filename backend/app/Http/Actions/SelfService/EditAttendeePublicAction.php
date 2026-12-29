@@ -2,6 +2,7 @@
 
 namespace HiEvents\Http\Actions\SelfService;
 
+use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Exceptions\SelfServiceVerificationRequiredException;
 use HiEvents\Exceptions\TicketListedForResaleException;
@@ -51,7 +52,7 @@ class EditAttendeePublicAction extends BaseAction
             return $this->jsonResponse($response);
         } catch (SelfServiceVerificationRequiredException $e) {
             throw ValidationException::withMessages(['email' => $e->getMessage()]);
-        } catch (TicketListedForResaleException $e) {
+        } catch (ResourceConflictException|TicketListedForResaleException $e) {
             return $this->errorResponse($e->getMessage(), ResponseCodes::HTTP_CONFLICT);
         } catch (SelfServiceDisabledException $e) {
             return $this->errorResponse($e->getMessage(), $e->getCode());

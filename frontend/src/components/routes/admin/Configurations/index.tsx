@@ -11,7 +11,7 @@ import {Modal, ModalFooter} from "../../../common/Modal";
 import {useForm} from "@mantine/form";
 import {showSuccess, showError} from "../../../../utilites/notifications";
 import {AccountConfiguration, isDefaultConfiguration} from "../../../../api/admin.client";
-import {currenciesMap} from "../../../../../data/currencies";
+import {getCurrencyOptions} from "../../../../utilites/localizedNames.ts";
 import {getCurrencySymbol} from "../../../../utilites/currency";
 import classes from "./Configurations.module.scss";
 
@@ -231,7 +231,7 @@ const ConfigurationModal = ({configuration, onClose}: ConfigurationModalProps) =
                     <Select
                         label={t`Fee Currency`}
                         description={t`The currency in which the fixed fee is defined. It will be converted to the order currency at checkout.`}
-                        data={currenciesMap}
+                        data={getCurrencyOptions()}
                         searchable
                         {...form.getInputProps('currency')}
                     />

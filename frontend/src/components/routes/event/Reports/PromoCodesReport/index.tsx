@@ -60,7 +60,7 @@ const PromoCodesReport = ({description}: { description: string }) => {
         <EventReport<PromoCodesRow>
             description={description}
             event={event}
-            fileName="promo_codes_report.csv"
+            fileName={`${t({message: "promo_codes_report", context: "Export file name"})}.csv`}
             columns={columns}
             emptyMessage={t`Create a promo code to see how it performs here.`}
             summary={sum => [

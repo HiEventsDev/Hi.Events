@@ -26,6 +26,7 @@ use HiEvents\Services\Domain\Order\OfflineApplicationFeeRecordService;
 use HiEvents\Services\Infrastructure\DomainEvents\DomainEventDispatcherService;
 use HiEvents\Services\Infrastructure\DomainEvents\Enums\DomainEventType;
 use HiEvents\Services\Infrastructure\DomainEvents\Events\OrderEvent;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Facades\Event;
 use Mockery;
@@ -92,6 +93,7 @@ class MarkOrderAsPaidServiceTest extends TestCase
             $this->offlineApplicationFeeRecordService,
             $this->sendOrderDetailsService,
             $this->occurrenceStatusValidator,
+            Mockery::mock(TransactionLockService::class)->shouldIgnoreMissing(),
         );
     }
 

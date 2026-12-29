@@ -77,7 +77,7 @@ test.describe('releasing reserved seats', () => {
     const confirm = authedPage.getByRole('dialog');
     await expect(confirm).toContainText('release seat Stalls · A-10');
     await confirm.getByRole('button', { name: 'Confirm' }).click();
-    await expect(authedPage.getByText('Successfully cancelled attendee')).toBeVisible();
+    await expect(authedPage.getByText('Attendee cancelled', { exact: true })).toBeVisible();
     await expect(attendees.rowByText(order.buyerEmail).getByText('Cancelled', { exact: true })).toBeVisible();
 
     await openPublicMap(page, event);
@@ -86,7 +86,7 @@ test.describe('releasing reserved seats', () => {
 
     await attendees.openRowAction(order.buyerEmail, 'Activate');
     await authedPage.getByRole('dialog').getByRole('button', { name: 'Confirm' }).click();
-    await expect(authedPage.getByText('Successfully activated attendee')).toBeVisible();
+    await expect(authedPage.getByText('Attendee activated', { exact: true })).toBeVisible();
 
     expect((await seatedAttendee(api, event, order.buyerEmail)).status).toBe('ACTIVE');
     expect(await occupiedUids(api, event)).toContain(A10);

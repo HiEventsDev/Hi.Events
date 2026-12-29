@@ -11,8 +11,9 @@
 
 @php
     $displayStart = $occurrence?->getStartDate() ?? $event->getStartDate();
-    $displayDate = (new Carbon(DateHelper::convertFromUTC($displayStart, $event->getTimezone())))->format('F j, Y');
-    $displayTime = (new Carbon(DateHelper::convertFromUTC($displayStart, $event->getTimezone())))->format('g:i A');
+    $localStart = new Carbon(DateHelper::convertFromUTC($displayStart, $event->getTimezone()));
+    $displayDate = DateHelper::formatDate($localStart);
+    $displayTime = DateHelper::formatTime($localStart);
 @endphp
 
 <x-mail::message>

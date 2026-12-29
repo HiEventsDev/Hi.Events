@@ -6,7 +6,7 @@ import {useEffect} from "react";
 import {LoadingContainer} from "../../common/LoadingContainer";
 import {t} from "@lingui/macro";
 import {Button, Select, Stack, TextInput} from "@mantine/core";
-import {currencies} from "../../../../data/currencies.ts";
+import {getCurrencyOptions} from "../../../utilites/localizedNames.ts";
 import {timezones} from "../../../../data/timezones.ts";
 import {useFormErrorResponseHandler} from "../../../hooks/useFormErrorResponseHandler.tsx";
 import {useGetMe} from "../../../queries/useGetMe.ts";
@@ -14,9 +14,9 @@ import {IconBuilding} from "@tabler/icons-react";
 import classes from "./OrganizerForm.module.scss";
 import {trackEvent, AnalyticsEvents} from "../../../utilites/analytics.ts";
 
-export const organizerCurrencyOptions = Object.entries(currencies).map(([key, value]) => ({
-    value: value,
-    label: `${key} (${value})`,
+export const getOrganizerCurrencyOptions = () => getCurrencyOptions().map(({value, label}) => ({
+    value,
+    label: `${label} (${value})`,
 }));
 
 interface OrganizerFormProps {
@@ -47,7 +47,7 @@ export const OrganizerForm = ({form}: { form: UseFormReturnType<Partial<Organize
                     {...form.getInputProps('currency')}
                     searchable
                     required
-                    data={organizerCurrencyOptions}
+                    data={getOrganizerCurrencyOptions()}
                     label={t`Currency`}
                     placeholder={t`Select currency`}
                     size="lg"

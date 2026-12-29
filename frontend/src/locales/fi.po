@@ -1,17 +1,18 @@
+#
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-08-11 20:35+0000\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"X-Generator: @lingui/cli\n"
-"Language: fi\n"
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-11 20:35+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: \n"
+"X-Generator: @lingui/cli\n"
 
 #: src/components/layouts/Event/index.tsx:263
 #: src/components/layouts/OrganizerLayout/index.tsx:299
@@ -269,7 +270,7 @@ msgstr "{0} palautui"
 msgid "{0} bounced, {1} marked as spam"
 msgstr "{0} palautui, {1} merkitty roskapostiksi"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:83
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:85
 msgid "{0} can sign in with their password"
 msgstr "{0} voi kirjautua sisään salasanallaan"
 
@@ -337,12 +338,16 @@ msgstr "{0} jäljellä"
 msgid "{0} left today"
 msgstr "{0} jäljellä tänään"
 
+#: src/components/common/ErrorDisplay/index.tsx:42
+#: src/components/common/GenericErrorPage/index.tsx:52
+#: src/components/common/Header/index.tsx:17
 #: src/components/layouts/AppLayout/Sidebar/index.tsx:117
+#: src/components/layouts/AppLayout/Topbar/index.tsx:45
 #: src/components/layouts/AuthLayout/AuthShell.tsx:168
 msgid "{0} logo"
 msgstr "{0}-logo"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:82
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:84
 msgid "{0} must now sign in with {providerName}"
 msgstr "{0} on nyt kirjauduttava sisään palvelun {providerName} kautta"
 
@@ -492,9 +497,9 @@ msgstr "{0}–{1}"
 msgid "{0} wants to give you a ticket for {1}."
 msgstr "{0} haluaa antaa sinulle lipun tapahtumaan {1}."
 
-#: src/components/routes/oauth/Connect/index.tsx:89
-msgid "{0} wants to use your Hi.Events account {1}. It will act as you, with the access you choose below."
-msgstr "{0} haluaa käyttää Hi.Events-tiliäsi {1}. Se toimii puolestasi alla valitsemillasi oikeuksilla."
+#: src/components/routes/oauth/Connect/index.tsx:91
+msgid "{0} wants to use your {appName} account {1}. It will act as you, with the access you choose below."
+msgstr "{0} haluaa käyttää {appName}-tiliäsi {1}. Se toimii puolestasi alla valitsemillasi oikeuksilla."
 
 #: src/components/routes/settings/Security/SignInMethods.tsx:139
 msgid "{0} was disconnected."
@@ -516,9 +521,22 @@ msgstr "{alternativeAddress} ei ole palautunut. Aseta se ensisijaiseksi osoittee
 msgid "{amount} estimated"
 msgstr "{amount} arvio"
 
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:80
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:122
+msgid "{appName} fee"
+msgstr "{appName}-maksu"
+
+#: src/components/routes/oauth/Connect/index.tsx:112
+msgid "{appName} hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
+msgstr "{appName} ei ole vahvistanut tätä sovellusta. Jatka vain, jos aloitit yhdistämisen itse ja luotat sovellukseen."
+
 #: src/components/common/CheckIn/CheckInInfoModal.tsx:101
 msgid "{appName} logo"
 msgstr "{appName}-logo"
+
+#: src/components/routes/organizer/Reports/index.tsx:75
+msgid "{appName} platform fees and the VAT charged on them, payment by payment."
+msgstr "{appName}-palvelumaksut ja niistä peritty ALV maksukohtaisesti."
 
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:19
 msgid "{appName} recovery codes"
@@ -678,7 +696,7 @@ msgstr "{diffMin}min sitten"
 msgid "{diffSec}s ago"
 msgstr "{diffSec}s sitten"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:127
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:129
 msgid "{enforcedCount, plural, one {# member will need to sign in with {providerName}.} other {# members will need to sign in with {providerName}.}}"
 msgstr "{enforcedCount, plural, one {# jäsenen on jatkossa kirjauduttava sisään palvelun {providerName} kautta.} other {# jäsenen on jatkossa kirjauduttava sisään palvelun {providerName} kautta.}}"
 
@@ -923,7 +941,7 @@ msgstr "{organizerCount, plural, one {# järjestäjä} other {# järjestäjää}
 msgid "{organizerName} can send marketing emails to {email} again. You can unsubscribe at any time from the link in their emails."
 msgstr "{organizerName} voi taas lähettää markkinointisähköposteja osoitteeseen {email}. Voit perua tilauksen milloin tahansa viestien linkistä."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:132
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:134
 msgid "{outsideDomainCount, plural, one {# member outside your verified domains keeps their current sign-in.} other {# members outside your verified domains keep their current sign-in.}}"
 msgstr "{outsideDomainCount, plural, one {# jäsen vahvistettujen verkkotunnustesi ulkopuolelta säilyttää nykyisen kirjautumistapansa.} other {# jäsentä vahvistettujen verkkotunnustesi ulkopuolelta säilyttää nykyisen kirjautumistapansa.}}"
 
@@ -1176,15 +1194,15 @@ msgstr "+ {formattedAmount} maksuja ja veroa"
 msgid "+ {formattedAmount} tax"
 msgstr "+ {formattedAmount} veroa"
 
-#: src/components/modals/CreateEventModal/index.tsx:449
+#: src/components/modals/CreateEventModal/index.tsx:450
 msgid "+ Category"
 msgstr "+ Kategoria"
 
-#: src/components/modals/CreateEventModal/index.tsx:460
+#: src/components/modals/CreateEventModal/index.tsx:461
 msgid "+ Description"
 msgstr "+ Kuvaus"
 
-#: src/components/modals/CreateEventModal/index.tsx:401
+#: src/components/modals/CreateEventModal/index.tsx:402
 msgid "+ End time"
 msgstr "+ Päättymisaika"
 
@@ -1480,7 +1498,7 @@ msgstr "24 tuntia sen jälkeen, kun järjestäjä luo maksullisen lipun tai aloi
 msgid "25 places per date, plus 30 T-shirts across the whole run."
 msgstr "25 paikkaa per päivämäärä sekä 30 T-paitaa koko sarjan aikana."
 
-#: src/components/common/AdminUsersTable/index.tsx:168
+#: src/components/common/AdminUsersTable/index.tsx:169
 msgid "2FA on"
 msgstr "2FA käytössä"
 
@@ -1677,6 +1695,7 @@ msgid "Abandon this sale? A card payment waiting on the reader is cancelled, and
 msgstr "Keskeytetäänkö myynti? Lukijalla odottava korttimaksu perutaan, ja sen liput ja paikat vapautetaan."
 
 #: src/components/common/OrdersTable/index.tsx:53
+#: src/components/common/OrderStatusBadge/index.tsx:21
 msgid "Abandoned"
 msgstr "Hylätty"
 
@@ -1691,6 +1710,7 @@ msgstr "Keskeytynyt kassa"
 
 #: src/components/layouts/EventHomepage/index.tsx:205
 #: src/components/layouts/OrganizerHomepage/index.tsx:211
+#: src/components/modals/AboutModal/index.tsx:13
 #: src/components/widget/WidgetSections/index.tsx:90
 #: src/utilites/homepageSections.ts:21
 msgid "About"
@@ -1699,6 +1719,10 @@ msgstr "Tietoja"
 #: src/components/layouts/EventHomepage/Lineup/LineupGrid.tsx:46
 msgid "About {name}"
 msgstr "Tietoa: {name}"
+
+#: src/components/common/GlobalMenu/index.tsx:96
+msgid "About & Support"
+msgstr "Tietoja ja tuki"
 
 #: src/ee/seating/components/SeatPicker/SeatPrices.tsx:166
 msgid "About the tickets"
@@ -1741,11 +1765,11 @@ msgstr "Hyväksy lippu"
 msgid "Accepting makes this ticket yours. The sender's copy stops working straight away. Accept before {0}."
 msgstr "Hyväksymällä lippu tulee sinulle. Lähettäjän kopio lakkaa toimimasta heti. Hyväksy ennen {0}."
 
-#: src/components/common/TeamAccessFields/index.tsx:205
-#: src/components/common/TeamAccessFields/index.tsx:207
+#: src/components/common/TeamAccessFields/index.tsx:209
+#: src/components/common/TeamAccessFields/index.tsx:211
 #: src/components/common/TeamAccessPanel/index.tsx:118
 #: src/components/forms/ProductForm/index.tsx:611
-#: src/components/routes/oauth/Connect/index.tsx:117
+#: src/components/routes/oauth/Connect/index.tsx:119
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:237
 #: src/components/routes/settings/Team/index.tsx:218
 #: src/components/routes/settings/Team/MemberRow.tsx:141
@@ -1776,13 +1800,13 @@ msgstr "esteetön"
 msgid "Accessible"
 msgstr "Esteetön"
 
-#: src/components/common/AdminOrdersTable/index.tsx:37
+#: src/components/common/AdminOrdersTable/index.tsx:38
 #: src/components/layouts/SettingsLayout/index.tsx:64
 #: src/components/routes/admin/Dashboard/index.tsx:66
 #: src/components/routes/admin/Dashboard/index.tsx:78
-#: src/components/routes/admin/DeletionRequests/index.tsx:80
-#: src/components/routes/admin/Messages/index.tsx:159
-#: src/components/routes/admin/Messages/index.tsx:329
+#: src/components/routes/admin/DeletionRequests/index.tsx:93
+#: src/components/routes/admin/Messages/index.tsx:175
+#: src/components/routes/admin/Messages/index.tsx:355
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:45
 #: src/components/routes/admin/SpamEvents/index.tsx:155
 #: src/components/routes/admin/SpamEvents/index.tsx:338
@@ -1798,7 +1822,7 @@ msgstr "Tili · {0}"
 msgid "Account · {0} · {1}"
 msgstr "Tili · {0} · {1}"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:83
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:84
 msgid "Account deletion cancelled"
 msgstr "Tilin poisto peruttu"
 
@@ -1811,24 +1835,24 @@ msgid "Account deletion is blocked"
 msgstr "Tilin poistaminen on estetty"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:28
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:75
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:76
 msgid "Account deletion queued"
 msgstr "Tilin poisto jonossa"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:168
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:169
 msgid "Account Information"
 msgstr "Tilitiedot"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:65
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:66
 msgid "Account marked as verified"
 msgstr "Tili vahvistettu"
 
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:183
-#: src/components/routes/settings/Account/index.tsx:77
+#: src/components/routes/settings/Account/index.tsx:75
 msgid "Account name"
 msgstr "Tilin nimi"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:134
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:135
 msgid "Account not found"
 msgstr "Tiliä ei löydy"
 
@@ -1840,7 +1864,7 @@ msgstr "Tiliin ei vielä luoteta"
 msgid "Account overrides ({overrideCount})"
 msgstr "Tilikohtaiset ohitukset ({overrideCount})"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:108
+#: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Account owner"
 msgstr "Tilin omistaja"
 
@@ -1856,15 +1880,15 @@ msgstr "Tiliasetukset"
 msgid "Account suspended"
 msgstr "Tili jäädytetty"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:98
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:99
 msgid "Account unsuspended"
 msgstr "Tilin jäädytys poistettu"
 
-#: src/components/routes/settings/Account/index.tsx:59
+#: src/components/routes/settings/Account/index.tsx:57
 msgid "Account updated successfully"
 msgstr "Tili päivitetty onnistuneesti"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:66
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:67
 msgid "Account verification revoked"
 msgstr "Tilin vahvistus peruttu"
 
@@ -1876,7 +1900,7 @@ msgstr "Tilin ensimmäinen kampanja"
 msgid "accounts"
 msgstr "tiliä"
 
-#: src/components/common/AdminUsersTable/index.tsx:139
+#: src/components/common/AdminUsersTable/index.tsx:140
 #: src/components/layouts/Admin/index.tsx:26
 #: src/components/routes/admin/Accounts/index.tsx:58
 #: src/components/routes/admin/Attribution/index.tsx:104
@@ -1908,8 +1932,8 @@ msgid "Action Required: VAT Information Needed"
 msgstr "Toimenpide vaaditaan: ALV-tiedot tarvitaan"
 
 #: src/components/common/ActionMenu/index.tsx:36
-#: src/components/common/AdminEventsTable/index.tsx:99
-#: src/components/common/AdminEventsTable/index.tsx:104
+#: src/components/common/AdminEventsTable/index.tsx:114
+#: src/components/common/AdminEventsTable/index.tsx:119
 #: src/components/common/AffiliateTable/index.tsx:134
 #: src/components/common/AffiliateTable/index.tsx:142
 #: src/components/common/AttendeeTable/index.tsx:328
@@ -1934,11 +1958,11 @@ msgstr "Toimenpide vaaditaan: ALV-tiedot tarvitaan"
 #: src/components/modals/OfferWaitlistModal/index.tsx:215
 #: src/components/routes/admin/Announcements/index.tsx:171
 #: src/components/routes/admin/Announcements/index.tsx:176
-#: src/components/routes/admin/DeletionRequests/index.tsx:140
+#: src/components/routes/admin/DeletionRequests/index.tsx:153
 #: src/components/routes/admin/FailedJobs/index.tsx:148
 #: src/components/routes/admin/FailedJobs/index.tsx:153
-#: src/components/routes/admin/Messages/index.tsx:209
-#: src/components/routes/admin/Messages/index.tsx:229
+#: src/components/routes/admin/Messages/index.tsx:225
+#: src/components/routes/admin/Messages/index.tsx:245
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:81
 #: src/components/routes/admin/SpamEvents/index.tsx:180
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:187
@@ -1959,7 +1983,7 @@ msgstr "Toiminnot: {0}"
 msgid "Actions for {name}"
 msgstr "Toiminnot: {name}"
 
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "Activate"
 msgstr "Aktivoi"
 
@@ -2120,7 +2144,7 @@ msgstr "Lisää otsikko tai valitse joku esiintyjälistalta"
 msgid "Add a tracking link"
 msgstr "Lisää seurantalinkki"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:96
+#: src/components/common/WidgetEditor/InstallPanel.tsx:97
 msgid "Add after the embed code"
 msgstr "Lisää upotuskoodin jälkeen"
 
@@ -2370,7 +2394,7 @@ msgstr "Lisää osallistuja silti (ohita osallistujaraja)"
 msgid "Add this event to your calendar"
 msgstr "Lisää tämä tapahtuma kalenteriisi"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:76
+#: src/components/common/WidgetEditor/InstallPanel.tsx:77
 msgid "Add this to your site's <head>"
 msgstr "Lisää tämä sivustosi <head>-osioon"
 
@@ -2416,11 +2440,11 @@ msgstr "Lisää automaattisesti uusiin tuotteisiin"
 msgid "Add to order"
 msgstr "Lisää tilaukseen"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:38
+#: src/components/common/WidgetEditor/InstallPanel.tsx:39
 msgid "Add to your site"
 msgstr "Lisää sivustollesi"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:173
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:174
 msgid "Add tracking pixels to your public event pages and organizer homepage. A cookie consent banner will be shown to visitors when tracking is active."
 msgstr "Lisää seurantapikseleitä julkisille tapahtumasivuillesi ja järjestäjäsivullesi. Vierailijoille näytetään evästeilmoitusbanneri, kun seuranta on aktiivista."
 
@@ -2544,9 +2568,9 @@ msgid "Adds the form under your upcoming events"
 msgstr "Lisää lomakkeen tulevien tapahtumiesi alle"
 
 #: src/components/common/TeamAccessFields/index.tsx:32
-#: src/components/common/TeamAccessFields/index.tsx:90
+#: src/components/common/TeamAccessFields/index.tsx:94
 #: src/components/layouts/Admin/index.tsx:24
-#: src/components/routes/admin/DeletionRequests/index.tsx:108
+#: src/components/routes/admin/DeletionRequests/index.tsx:121
 msgid "Admin"
 msgstr "Ylläpitäjä"
 
@@ -2564,6 +2588,11 @@ msgstr "Ylläpitohallintapaneeli"
 #: src/components/routes/settings/Team/index.tsx:165
 msgid "Admins"
 msgstr "Järjestelmänvalvojat"
+
+#: src/components/layouts/AuthLayout/AuthShell.tsx:65
+#: src/components/layouts/AuthLayout/AuthShell.tsx:87
+msgid "Admit One"
+msgstr "Pääsylippu"
 
 #: src/components/forms/ProductForm/index.tsx:234
 msgid "Admits attendees to your event"
@@ -2610,6 +2639,11 @@ msgstr "Kumppanin myyntiä ei seurata. Tämä deaktivoi kumppanin."
 #: src/components/modals/EditAffiliateModal/index.tsx:63
 msgid "Affiliate updated successfully"
 msgstr "Kumppani päivitetty onnistuneesti"
+
+#: src/components/routes/event/Affiliates/index.tsx:38
+msgctxt "Export file name"
+msgid "affiliates"
+msgstr "kumppanit"
 
 #: src/components/layouts/Event/index.tsx:148
 #: src/components/modals/DuplicateEventModal/index.tsx:126
@@ -2687,6 +2721,22 @@ msgstr "Tasaa pystysuunnassa keskelle"
 msgid "Align right"
 msgstr "Tasaa oikealle"
 
+#: src/components/common/Editor/Editor.tsx:56
+msgid "Align text: center"
+msgstr "Keskitä"
+
+#: src/components/common/Editor/Editor.tsx:58
+msgid "Align text: justify"
+msgstr "Tasaa molemmat reunat"
+
+#: src/components/common/Editor/Editor.tsx:55
+msgid "Align text: left"
+msgstr "Tasaa vasemmalle"
+
+#: src/components/common/Editor/Editor.tsx:57
+msgid "Align text: right"
+msgstr "Tasaa oikealle"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:157
 msgid "Align top"
 msgstr "Tasaa ylös"
@@ -2697,7 +2747,7 @@ msgstr "kaikki"
 
 #: src/components/layouts/CheckIn/tabs/SearchTab.tsx:135
 #: src/components/modals/ProductPurchasesModal/index.tsx:250
-#: src/components/routes/admin/DeletionRequests/index.tsx:193
+#: src/components/routes/admin/DeletionRequests/index.tsx:206
 #: src/components/routes/event/OccurrencesTab/index.tsx:522
 #: src/components/routes/event/Resale/index.tsx:97
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:88
@@ -2737,7 +2787,7 @@ msgstr "Kaikki muutokset tallennettu"
 msgid "All contacts"
 msgstr "Kaikki yhteystiedot"
 
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:80
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:97
 msgid "All currencies"
 msgstr "Kaikki valuutat"
 
@@ -2771,7 +2821,7 @@ msgstr "Kaikki päivät"
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:180
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:128
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:128
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:130
 msgid "All events"
 msgstr "Kaikki tapahtumat"
 
@@ -2841,7 +2891,7 @@ msgstr "Kaikki liput"
 
 #: src/components/routes/admin/Attribution/index.tsx:82
 #: src/components/routes/event/Reports/EventReport.tsx:66
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:87
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:104
 #: src/ee/box-office/components/modals/BoxOfficeStatsModal/index.tsx:66
 msgid "All time"
 msgstr "Koko ajalta"
@@ -3020,8 +3070,8 @@ msgstr "Maksettava summa"
 msgid "Amount off"
 msgstr "Alennus summana"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:77
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:79
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:121
 msgid "Amount paid"
 msgstr "Maksettu summa"
 
@@ -3037,7 +3087,7 @@ msgstr "Vastaanotettu summa"
 msgid "An account with this email already exists. Sign in instead."
 msgstr "Tällä sähköpostiosoitteella on jo tili. Kirjaudu sen sijaan sisään."
 
-#: src/components/routes/oauth/Connect/index.tsx:18
+#: src/components/routes/oauth/Connect/index.tsx:19
 msgid "an app on this computer"
 msgstr "tämän tietokoneen sovellus"
 
@@ -3053,7 +3103,7 @@ msgstr "Tyhjä viesti, valmiina sanoillesi."
 msgid "An empty plan. Draw your own rows, tables and standing areas."
 msgstr "Tyhjä pohjapiirros. Piirrä omat rivit, pöydät ja seisoma-alueet."
 
-#: src/mutations/useExportAnswers.ts:45
+#: src/mutations/useExportAnswers.ts:47
 msgid "An error occurred while checking export status."
 msgstr "Virhe viennin tilan tarkistamisessa."
 
@@ -3081,7 +3131,7 @@ msgstr "Valinnainen kuvaus tästä kategoriasta tapahtumasivulle."
 msgid "An optional message to display on the highlighted product, e.g. \"Selling fast 🔥\" or \"Best value\""
 msgstr "Valinnainen viesti korostetulle tuotteelle, esim. \"Myy nopeasti 🔥\" tai \"Paras arvo\""
 
-#: src/components/common/TeamAccessFields/index.tsx:235
+#: src/components/common/TeamAccessFields/index.tsx:239
 msgid "An organizer gives access to all of its events, including new ones."
 msgstr "Järjestäjä antaa pääsyn kaikkiin sen tapahtumiin, myös uusiin."
 
@@ -3130,7 +3180,7 @@ msgstr "Ilmoitus päivitetty"
 msgid "Announcements"
 msgstr "Ilmoitukset"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:129
+#: src/components/routes/admin/DeletionRequests/index.tsx:142
 msgid "Anonymize"
 msgstr "Anonymisoi"
 
@@ -3166,6 +3216,11 @@ msgstr "Tilauksen tekijä vastaa."
 #: src/components/routes/event/Questions/QuestionsBuilder.tsx:238
 msgid "Answered once for every ticket in the order."
 msgstr "Vastataan kerran jokaista tilauksen lippua kohden."
+
+#: src/mutations/useExportAnswers.ts:35
+msgctxt "Export file name"
+msgid "answers"
+msgstr "vastaukset"
 
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:246
 msgid "Answers"
@@ -3361,12 +3416,12 @@ msgstr "Hyväksy ja ajasta"
 msgid "Approve and send"
 msgstr "Hyväksy ja lähetä"
 
-#: src/components/routes/admin/Messages/index.tsx:214
-#: src/components/routes/admin/Messages/index.tsx:218
+#: src/components/routes/admin/Messages/index.tsx:230
+#: src/components/routes/admin/Messages/index.tsx:234
 msgid "Approve Message"
 msgstr "Hyväksy viesti"
 
-#: src/components/routes/admin/Messages/index.tsx:29
+#: src/components/routes/admin/Messages/index.tsx:34
 msgid "Approved automatically"
 msgstr "Hyväksytty automaattisesti"
 
@@ -3401,7 +3456,9 @@ msgstr "Arkistoi tämä tapahtuma piilottaaksesi sen yleisöltä. Voit palauttaa
 msgid "Archive this organizer. This will also archive all events belonging to this organizer."
 msgstr "Arkistoi tämä järjestäjä. Tämä arkistoi myös kaikki tähän järjestäjään kuuluvat tapahtumat."
 
+#: src/components/common/AdminEventsTable/index.tsx:35
 #: src/components/common/EventsStatusControl/index.tsx:33
+#: src/components/common/EventStatusBadge/index.tsx:33
 #: src/components/modals/SwitchOrganizerModal/index.tsx:67
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:12
 #: src/components/routes/settings/Organizers/index.tsx:21
@@ -3425,7 +3482,7 @@ msgstr "Oletko varma, ettei tämä tapahtuma ole roskapostia? Se julkaistaan vä
 msgid "Are you sure this organizer page is not spam? It will be published immediately."
 msgstr "Oletko varma, ettei tämä järjestäjän sivu ole roskasisältöä? Se julkaistaan välittömästi."
 
-#: src/hooks/useAttendeeActions.tsx:51
+#: src/hooks/useAttendeeActions.tsx:50
 msgid "Are you sure you want to activate this attendee?"
 msgstr "Haluatko varmasti aktivoida tämän osallistujan?"
 
@@ -3445,11 +3502,11 @@ msgstr "Haluatko varmasti arkistoida tämän järjestäjän? Tämä arkistoi my�
 msgid "Are you sure you want to cancel {count} date(s)? Affected attendees will be notified by email."
 msgstr "Haluatko varmasti peruuttaa {count} päivämäärän? Asiasta ilmoitetaan sähköpostitse kyseisille osallistujille."
 
-#: src/hooks/useAttendeeActions.tsx:49
+#: src/hooks/useAttendeeActions.tsx:48
 msgid "Are you sure you want to cancel this attendee? This will void their ticket"
 msgstr "Haluatko varmasti peruuttaa tämän osallistujan? Tämä mitätöi heidän lippunsa"
 
-#: src/hooks/useAttendeeActions.tsx:48
+#: src/hooks/useAttendeeActions.tsx:47
 msgid "Are you sure you want to cancel this attendee? This will void their ticket and release seat {seatLabel}, which may then be taken by someone else."
 msgstr "Haluatko varmasti peruuttaa tämän osallistujan? Tämä mitätöi hänen lippunsa ja vapauttaa paikan {seatLabel}, jonka joku muu voi sen jälkeen varata."
 
@@ -3711,7 +3768,7 @@ msgstr "Määritä eri suunnitelma"
 msgid "Assign plan"
 msgstr "Määritä suunnitelma"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:253
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:254
 msgid "Assigned Tier"
 msgstr "Määritetty taso"
 
@@ -3770,9 +3827,17 @@ msgstr "Osallistuja"
 msgid "Attendee {current} of {total}"
 msgstr "Osallistuja {current}/{total}"
 
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee activated"
+msgstr "Osallistuja aktivoitu"
+
 #: src/components/common/QuestionAndAnswerList/index.tsx:264
 msgid "Attendee answers"
 msgstr "Osallistujan vastaukset"
+
+#: src/hooks/useAttendeeActions.tsx:62
+msgid "Attendee cancelled"
+msgstr "Osallistuja peruutettu"
 
 #: src/components/forms/WebhookForm/index.tsx:115
 msgid "Attendee Cancelled"
@@ -3835,11 +3900,16 @@ msgstr "Osallistuja päivitetty onnistuneesti"
 msgid "Attendee's ticket not included in this list"
 msgstr "Osallistujan lippua ei ole tällä listalla"
 
+#: src/components/routes/event/attendees.tsx:156
+msgctxt "Export file name"
+msgid "attendees"
+msgstr "osallistujat"
+
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:194
 msgid "attendees"
 msgstr "osallistujaa"
 
-#: src/components/common/AdminEventsTable/index.tsx:76
+#: src/components/common/AdminEventsTable/index.tsx:91
 #: src/components/common/EventCard/index.tsx:135
 #: src/components/common/EventsTable/index.tsx:166
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:60
@@ -3850,8 +3920,8 @@ msgstr "osallistujaa"
 #: src/components/modals/ManageOccurrenceModal/index.tsx:179
 #: src/components/modals/ManageOrderModal/index.tsx:356
 #: src/components/routes/admin/Dashboard/index.tsx:285
-#: src/components/routes/admin/Messages/index.tsx:130
-#: src/components/routes/admin/Messages/index.tsx:285
+#: src/components/routes/admin/Messages/index.tsx:146
+#: src/components/routes/admin/Messages/index.tsx:311
 #: src/components/routes/event/attendees.tsx:206
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:61
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:65
@@ -3864,7 +3934,7 @@ msgstr "osallistujaa"
 msgid "Attendees"
 msgstr "Osallistujat"
 
-#: src/components/routes/organizer/Reports/index.tsx:66
+#: src/components/routes/organizer/Reports/index.tsx:68
 msgid "Attendees and check-ins for every event, across all time."
 msgstr "Osallistujat ja sisäänkirjaukset kaikista tapahtumista koko ajalta."
 
@@ -3975,8 +4045,8 @@ msgstr "Käsittele jonotuslista automaattisesti"
 msgid "Automated"
 msgstr "Automaattiset"
 
-#: src/components/routes/admin/Messages/index.tsx:38
-#: src/components/routes/admin/Messages/index.tsx:184
+#: src/components/routes/admin/Messages/index.tsx:43
+#: src/components/routes/admin/Messages/index.tsx:200
 msgid "Automatic check"
 msgstr "Automaattinen tarkistus"
 
@@ -4114,7 +4184,7 @@ msgstr "Awesome Organizer Ltd."
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:52
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:82
 #: src/components/layouts/SettingsLayout/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:252
+#: src/components/modals/CreateEventModal/index.tsx:253
 #: src/components/routes/sso/Callback/CompleteSignup.tsx:151
 #: src/ee/box-office/components/layouts/BoxOffice/AttendeeQuestionsStage.tsx:118
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:55
@@ -4124,7 +4194,7 @@ msgstr "Awesome Organizer Ltd."
 msgid "Back"
 msgstr "Takaisin"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:156
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:157
 msgid "Back to Accounts"
 msgstr "Takaisin tileihin"
 
@@ -4380,6 +4450,10 @@ msgstr "Sisältö"
 msgid "Body is required"
 msgstr "Viesti on pakollinen"
 
+#: src/components/common/Editor/Editor.tsx:42
+msgid "Bold"
+msgstr "Lihavointi"
+
 #: src/components/routes/event/OccurrencesTab/BookingSummary/index.tsx:81
 #: src/components/routes/event/OccurrencesTab/index.tsx:397
 msgid "Booked"
@@ -4575,6 +4649,10 @@ msgstr "Muokkaa päivämääriä joukkona"
 msgid "Bulk update failed."
 msgstr "Joukkopäivitys epäonnistui."
 
+#: src/components/common/Editor/Editor.tsx:51
+msgid "Bullet list"
+msgstr "Luettelomerkit"
+
 #: src/constants/eventCategories.ts:26
 msgid "Business"
 msgstr "Yritys"
@@ -4696,7 +4774,7 @@ msgstr "Tekijä: {user}"
 msgid "By a team member"
 msgstr "Tiimin jäsen"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:219
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:220
 msgid "By adding tracking pixels, you acknowledge that you and this platform are joint controllers of the data collected. You are responsible for ensuring you have a lawful basis for this processing under applicable privacy laws (GDPR, CCPA, etc.)."
 msgstr "Lisäämällä seurantapikseleitä vahvistat, että sinä ja tämä alusta olette yhteisiä kerättyjen tietojen rekisterinpitäjiä. Olet vastuussa siitä, että sinulla on laillinen käsittelyperuste sovellettavien tietosuojalakien (GDPR, CCPA jne.) mukaisesti."
 
@@ -4823,15 +4901,15 @@ msgstr "Kampanjat ohittavat kaikki tällä listalla olevat."
 msgid "Campaigns you already made from it aren't affected."
 msgstr "Tämä ei vaikuta kampanjoihin, jotka olet jo luonut siitä."
 
-#: src/components/common/TeamAccessFields/index.tsx:263
+#: src/components/common/TeamAccessFields/index.tsx:267
 msgid "Can issue refunds"
 msgstr "Voi tehdä hyvityksiä"
 
-#: src/components/common/TeamAccessFields/index.tsx:104
+#: src/components/common/TeamAccessFields/index.tsx:108
 msgid "Can see events, orders and attendees but can't change anything."
 msgstr "Voi nähdä tapahtumat, tilaukset ja osallistujat, mutta ei voi muuttaa mitään."
 
-#: src/components/common/TeamAccessFields/index.tsx:255
+#: src/components/common/TeamAccessFields/index.tsx:259
 #: src/components/routes/settings/Team/MemberRow.tsx:70
 msgid "Can see financials"
 msgstr "Voi nähdä taloustiedot"
@@ -4868,6 +4946,7 @@ msgstr "Etkö voi käyttää todennussovellusta tai palautuskoodeja?"
 #: src/components/common/ConfirmIdentity/ConfirmIdentityModal.tsx:58
 #: src/components/common/ContactOrganizerModal/index.tsx:107
 #: src/components/common/Editor/Controls/InsertButtonControl/index.tsx:61
+#: src/components/common/Editor/Editor.tsx:63
 #: src/components/common/EmailTemplateSettings/EmailTemplateSettingsBase.tsx:130
 #: src/components/common/LocationPicker/index.tsx:352
 #: src/components/common/PromoCodeTable/index.tsx:47
@@ -4883,7 +4962,7 @@ msgstr "Etkö voi käyttää todennussovellusta tai palautuskoodeja?"
 #: src/components/modals/CreateAttendeeModal/index.tsx:335
 #: src/components/modals/CreateCapacityAssignmentModal/index.tsx:75
 #: src/components/modals/CreateCheckInListModal/index.tsx:104
-#: src/components/modals/CreateEventModal/index.tsx:486
+#: src/components/modals/CreateEventModal/index.tsx:487
 #: src/components/modals/CreateOrganizerModal/index.tsx:66
 #: src/components/modals/CreateOrganizerWebhookModal/index.tsx:89
 #: src/components/modals/CreateProductCategoryModal/index.tsx:56
@@ -4910,7 +4989,7 @@ msgstr "Etkö voi käyttää todennussovellusta tai palautuskoodeja?"
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:65
 #: src/components/routes/admin/Announcements/index.tsx:510
 #: src/components/routes/admin/Configurations/index.tsx:269
-#: src/components/routes/admin/DeletionRequests/index.tsx:150
+#: src/components/routes/admin/DeletionRequests/index.tsx:163
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:380
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:221
@@ -4924,7 +5003,7 @@ msgstr "Etkö voi käyttää todennussovellusta tai palautuskoodeja?"
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:67
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1173
 #: src/components/routes/event/Settings/Sections/DangerZoneSettings/index.tsx:62
-#: src/components/routes/oauth/Connect/index.tsx:166
+#: src/components/routes/oauth/Connect/index.tsx:168
 #: src/components/routes/organizer/Settings/Sections/DangerZoneSettings/index.tsx:67
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditAttendeeModal/index.tsx:85
 #: src/components/routes/product-widget/OrderSummaryAndProducts/EditOrderModal/index.tsx:106
@@ -4959,8 +5038,8 @@ msgstr "Etkö voi käyttää todennussovellusta tai palautuskoodeja?"
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:108
 #: src/ee/seating/components/SeatPicker/SeatSheet.tsx:88
 #: src/ee/sso/components/SingleSignOn/ConnectionForm.tsx:213
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:180
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:182
+#: src/hooks/useAttendeeActions.tsx:109
 #: src/utilites/confirmationDialog.tsx:20
 #: src/utilites/confirmationDialog.tsx:57
 msgid "Cancel"
@@ -4994,19 +5073,27 @@ msgid "Cancel Date"
 msgstr "Peruuta päivämäärä"
 
 #: src/components/common/PendingDeletionBanner/index.tsx:39
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:470
-#: src/components/routes/admin/DeletionRequests/index.tsx:237
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:471
+#: src/components/routes/admin/DeletionRequests/index.tsx:250
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:101
 msgid "Cancel deletion"
 msgstr "Peruuta poistaminen"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:218
+#: src/components/routes/admin/DeletionRequests/index.tsx:231
 msgid "Cancel deletion request"
 msgstr "Peruuta poistopyyntö"
 
 #: src/components/routes/settings/Profile/index.tsx:191
 msgid "Cancel email change"
 msgstr "Peruuta sähköpostin vaihto"
+
+#: src/components/routes/admin/Messages/index.tsx:94
+msgid "Cancel message"
+msgstr "Peru viesti"
+
+#: src/components/routes/admin/Messages/index.tsx:260
+msgid "Cancel Message"
+msgstr "Peru viesti"
 
 #: src/hooks/useOrderActions.tsx:158
 msgid "Cancel order"
@@ -5020,7 +5107,7 @@ msgstr "Peruuta tilaus"
 msgid "Cancel Order {0}"
 msgstr "Peruuta tilaus {0}"
 
-#: src/components/routes/settings/Account/index.tsx:112
+#: src/components/routes/settings/Account/index.tsx:110
 msgid "Cancel the account deletion to make changes."
 msgstr "Peru tilin poisto tehdäksesi muutoksia."
 
@@ -5032,6 +5119,10 @@ msgstr "Perutaanko tämä automaattinen sähköposti?"
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:358
 msgid "Cancel this email"
 msgstr "Peru tämä sähköposti"
+
+#: src/components/routes/admin/Messages/index.tsx:89
+msgid "Cancel this message? It will not be sent."
+msgstr "Perutaanko tämä viesti? Sitä ei lähetetä."
 
 #: src/hooks/useTicketTransferActions.tsx:79
 msgid "Cancel this transfer? The link we emailed will stop working."
@@ -5058,8 +5149,9 @@ msgstr "Peruuttaminen peruuttaa kaikki tähän tilaukseen liittyvät osallistuja
 #: src/components/modals/ProductPurchasesModal/index.tsx:75
 #: src/components/modals/ProductPurchasesModal/index.tsx:210
 #: src/components/modals/ProductPurchasesModal/index.tsx:249
-#: src/components/routes/admin/DeletionRequests/index.tsx:192
-#: src/components/routes/admin/Messages/index.tsx:272
+#: src/components/routes/admin/DeletionRequests/index.tsx:29
+#: src/components/routes/admin/DeletionRequests/index.tsx:205
+#: src/components/routes/admin/Messages/index.tsx:298
 #: src/components/routes/event/attendees.tsx:30
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:219
 #: src/components/routes/event/orders.tsx:31
@@ -5199,7 +5291,7 @@ msgid "Categories reordered successfully."
 msgstr "Kategoriat järjestettiin uudelleen onnistuneesti."
 
 #: src/components/common/WidgetEditor/ContentFields.tsx:178
-#: src/components/modals/CreateEventModal/index.tsx:450
+#: src/components/modals/CreateEventModal/index.tsx:451
 #: src/components/routes/event/products.tsx:151
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:90
 #: src/components/routes/welcome/FirstEventStep.tsx:245
@@ -5329,6 +5421,14 @@ msgstr "Muutokset tapahtumapaikan istumakarttaan"
 msgid "Changes saved"
 msgstr "Muutokset tallennettu"
 
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:65
+msgid "channel"
+msgstr "kanava"
+
+#: src/components/common/Editor/Editor.tsx:138
+msgid "Character limit exceeded: {htmlLength}/{maxLength}"
+msgstr "Merkkiraja ylitetty: {htmlLength}/{maxLength}"
+
 #: src/ee/box-office/components/layouts/BoxOffice/CartBar.tsx:28
 msgid "Charge"
 msgstr "Veloita"
@@ -5456,6 +5556,11 @@ msgstr "Tarkista postilaatikkosi! Jos tähän sähköpostiin liittyy lippuja, sa
 msgid "Check your name and we'll create your account."
 msgstr "Tarkista nimesi, niin luomme tilisi."
 
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:31
+msgctxt "Export file name"
+msgid "check_in_summary"
+msgstr "sisaankirjausten_yhteenveto"
+
 #: src/components/layouts/CheckIn/index.tsx:167
 msgid "Check-in"
 msgstr "Sisäänkirjaus"
@@ -5518,6 +5623,10 @@ msgstr "Sisäänkirjauslista ei ole aktiivinen"
 msgid "Check-in list not found"
 msgstr "Sisäänkirjauslista ei löydy"
 
+#: src/components/layouts/CheckIn/index.tsx:146
+msgid "Check-in list will activate in"
+msgstr "Aikaa sisäänkirjauslistan aktivoitumiseen:"
+
 #: src/components/modals/DuplicateEventModal/index.tsx:137
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:41
 msgid "Check-in lists"
@@ -5556,7 +5665,7 @@ msgstr "Sisäänkirjautumisen tila"
 msgid "Check-In URL copied to clipboard"
 msgstr "Sisäänkirjautumislinkki kopioitiin leikepöydälle"
 
-#: src/components/routes/organizer/Reports/index.tsx:65
+#: src/components/routes/organizer/Reports/index.tsx:67
 #: src/ee/crm/components/ContactDrawer/index.tsx:177
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:63
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:143
@@ -5577,7 +5686,7 @@ msgstr "Valintaruudut"
 msgid "Checked"
 msgstr "Tarkistettu"
 
-#: src/components/routes/admin/Messages/index.tsx:48
+#: src/components/routes/admin/Messages/index.tsx:53
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:107
 msgid "Checked {checked}, {confidence}% confident."
 msgstr "Tarkistettu {checked}, varmuus {confidence} %."
@@ -5798,7 +5907,7 @@ msgstr "Valitse ”Code”, liitä alla oleva koodi ja napsauta ”Update”."
 msgid "Choose dates"
 msgstr "Valitse päivämäärät"
 
-#: src/components/modals/CreateEventModal/index.tsx:270
+#: src/components/modals/CreateEventModal/index.tsx:271
 msgid "Choose organizer"
 msgstr "Valitse järjestäjä"
 
@@ -5896,10 +6005,18 @@ msgstr "Tyhjennä"
 msgid "Clear all"
 msgstr "Poista kaikki valinnat"
 
+#: src/components/common/Editor/Editor.tsx:64
+msgid "Clear color"
+msgstr "Poista väri"
+
 #: src/ee/crm/components/routes/AudienceContacts/ContactFilters.tsx:40
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:308
 msgid "Clear filter"
 msgstr "Tyhjennä suodatin"
+
+#: src/components/common/Editor/Editor.tsx:45
+msgid "Clear formatting"
+msgstr "Poista muotoilut"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:477
 msgid "Clear location — fall back to the event default"
@@ -5962,6 +6079,10 @@ msgstr "Napsauta lisätäksesi pöydän. Muuta sen tuolit ja muoto oikealla."
 msgid "Click to reopen for new sales"
 msgstr "Napsauta avataksesi uudelleen uutta myyntiä varten"
 
+#: src/components/common/ImageUploadDropzone/index.tsx:180
+msgid "Click to upload"
+msgstr "Lataa napsauttamalla"
+
 #: src/components/common/AttendeeTable/index.tsx:181
 msgid "Click to view notes"
 msgstr "Napsauta nähdäksesi muistiinpanot"
@@ -6005,9 +6126,9 @@ msgstr "sulje"
 #: src/components/layouts/EventHomepage/Lineup/ProfileModal.tsx:56
 #: src/components/layouts/EventHomepage/Lineup/SessionModal.tsx:86
 #: src/components/layouts/EventHomepage/Sections/GallerySection.tsx:122
-#: src/components/modals/CreateEventModal/index.tsx:289
-#: src/components/modals/JoinWaitlistModal/index.tsx:117
-#: src/components/modals/JoinWaitlistModal/index.tsx:144
+#: src/components/modals/CreateEventModal/index.tsx:290
+#: src/components/modals/JoinWaitlistModal/index.tsx:118
+#: src/components/modals/JoinWaitlistModal/index.tsx:145
 #: src/components/modals/RefundOrderModal/index.tsx:172
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:892
 #: src/components/routes/product-widget/SelectProducts/index.tsx:1245
@@ -6092,7 +6213,7 @@ msgstr "Koodin on oltava enintään 20 merkkiä pitkä"
 msgid "Code of conduct"
 msgstr "Käytössäännöt"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:81
+#: src/components/common/WidgetEditor/InstallPanel.tsx:82
 msgid "Code to paste"
 msgstr "Liitettävä koodi"
 
@@ -6124,6 +6245,14 @@ msgstr "Väri"
 #: src/components/common/ThemeColorControls/index.tsx:133
 msgid "Color Mode"
 msgstr "Väritila"
+
+#: src/components/common/Editor/Editor.tsx:66
+msgid "Color palette"
+msgstr "Väripaletti"
+
+#: src/components/common/Editor/Editor.tsx:65
+msgid "Color picker"
+msgstr "Värinvalitsin"
 
 #: src/ee/seating/components/SeatMapDesigner/BandsPanel.tsx:29
 msgid "Colour for {0}"
@@ -6235,7 +6364,8 @@ msgstr "Suorita maksusi varmistaaksesi liput."
 #: src/components/common/OrdersTable/index.tsx:49
 #: src/components/common/OrderStatusBadge/index.tsx:8
 #: src/components/modals/SendMessageModal/index.tsx:482
-#: src/components/routes/admin/DeletionRequests/index.tsx:191
+#: src/components/routes/admin/DeletionRequests/index.tsx:31
+#: src/components/routes/admin/DeletionRequests/index.tsx:204
 #: src/components/routes/event/orders.tsx:30
 #: src/components/routes/my-tickets/index.tsx:38
 msgid "Completed"
@@ -6433,8 +6563,8 @@ msgstr "Onnittelut! Tapahtumasi on nyt julkisesti nähtävillä."
 msgid "Connect"
 msgstr "Yhdistä"
 
-#: src/components/routes/oauth/Connect/index.tsx:88
-#: src/components/routes/oauth/Connect/index.tsx:153
+#: src/components/routes/oauth/Connect/index.tsx:90
+#: src/components/routes/oauth/Connect/index.tsx:155
 #: src/components/routes/settings/Security/SignInMethods.tsx:246
 msgid "Connect {0}"
 msgstr "Yhdistä {0}"
@@ -6591,6 +6721,12 @@ msgstr "Yhteystieto palautettu"
 msgid "Contact your account administrator or our support team. Once they've confirmed it's you, they can reset two-factor authentication so you can sign in with your password and set it up again."
 msgstr "Ota yhteyttä tilisi ylläpitäjään tai tukitiimiimme. Kun he ovat varmistaneet henkilöllisyytesi, he voivat nollata kaksivaiheisen tunnistautumisen, jolloin voit kirjautua salasanallasi ja ottaa sen uudelleen käyttöön."
 
+#: src/ee/crm/mutations/useCrmBulkMutations.ts:47
+#: src/ee/crm/mutations/useExportCrmContacts.ts:16
+msgctxt "Export file name"
+msgid "contacts"
+msgstr "yhteystiedot"
+
 #: src/components/layouts/OrganizerLayout/index.tsx:138
 #: src/ee/crm/components/AudienceShell/index.tsx:37
 #: src/ee/crm/components/routes/AudienceContacts/ContactsHeaderActions.tsx:38
@@ -6609,6 +6745,10 @@ msgstr "Estetyt yhteystiedot"
 #: src/ee/crm/components/routes/AudienceContacts/index.tsx:208
 msgid "Contacts to show"
 msgstr "Näytettävät yhteystiedot"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:54
+msgid "Container ID"
+msgstr "Säilön tunnus"
 
 #: src/components/routes/admin/Announcements/index.tsx:399
 #: src/components/routes/admin/Announcements/index.tsx:408
@@ -6715,7 +6855,7 @@ msgstr "Evästeasetukset"
 #: src/components/common/TanStackTable/cells.tsx:93
 #: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:84
 #: src/components/common/WidgetEditor/index.tsx:221
-#: src/components/common/WidgetEditor/InstallPanel.tsx:52
+#: src/components/common/WidgetEditor/InstallPanel.tsx:53
 #: src/components/modals/CheckInListSuccessModal/index.tsx:42
 #: src/components/modals/EventLiveCelebrationModal/index.tsx:74
 #: src/components/modals/ManageOrderModal/index.tsx:240
@@ -6742,7 +6882,7 @@ msgstr "Kopioitu leikepöydälle"
 msgid "Copied!"
 msgstr "Kopioitu!"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:42
+#: src/components/common/WidgetEditor/InstallPanel.tsx:43
 msgid "Copies step-by-step instructions to paste into ChatGPT, Claude, Cursor or your site builder's AI assistant"
 msgstr "Kopioi vaiheittaiset ohjeet liitettäväksi ChatGPT:hen, Claudeen, Cursoriin tai sivustotyökalusi tekoälyavustajaan"
 
@@ -6821,7 +6961,7 @@ msgstr "Kopioi tiedot ensimmäiselle osallistujalle"
 msgid "Copy Email"
 msgstr "Kopioi sähköpostiosoite"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:52
+#: src/components/common/WidgetEditor/InstallPanel.tsx:53
 msgid "Copy for AI agent"
 msgstr "Kopioi tekoälyagentille"
 
@@ -7210,7 +7350,7 @@ msgstr "Luo tapahtuma, niin sen sisäänkirjaukset näkyvät tässä."
 msgid "Create and change events, orders, attendees and more."
 msgstr "Luo ja muokkaa tapahtumia, tilauksia, osallistujia ja muuta."
 
-#: src/components/routes/oauth/Connect/index.tsx:124
+#: src/components/routes/oauth/Connect/index.tsx:126
 msgid "Create and change events, tickets, questions and settings."
 msgstr "Luoda ja muuttaa tapahtumia, lippuja, kysymyksiä ja asetuksia."
 
@@ -7291,7 +7431,7 @@ msgstr "Luo päivämäärä"
 msgid "Create discounts, access codes for hidden tickets, and special offers."
 msgstr "Luo alennuksia, pääsykoodeja piilotettuihin lippuihin ja erikoistarjouksia."
 
-#: src/components/modals/CreateEventModal/index.tsx:500
+#: src/components/modals/CreateEventModal/index.tsx:501
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:412
 #: src/components/routes/welcome/FirstEventStep.tsx:300
 msgid "Create event"
@@ -7433,9 +7573,9 @@ msgstr "Luo oma tapahtumasi"
 #: src/components/common/LocationsTable/index.tsx:69
 #: src/components/common/OrdersTable/index.tsx:341
 #: src/components/common/OrdersTable/index.tsx:342
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:177
-#: src/components/routes/admin/Messages/index.tsx:202
-#: src/components/routes/admin/Messages/index.tsx:357
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:178
+#: src/components/routes/admin/Messages/index.tsx:218
+#: src/components/routes/admin/Messages/index.tsx:383
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:69
 #: src/components/routes/settings/ApiKeys/index.tsx:175
 msgid "Created"
@@ -7475,18 +7615,18 @@ msgid "CTA label is required"
 msgstr "CTA-etiketti on pakollinen"
 
 #: src/components/forms/OrganizerForm/index.tsx:51
-#: src/components/modals/CreateEventModal/index.tsx:438
 #: src/components/modals/CreateEventModal/index.tsx:439
+#: src/components/modals/CreateEventModal/index.tsx:440
 #: src/components/modals/CreateOrganizerModal/index.tsx:50
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:194
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:195
 #: src/components/routes/admin/Dashboard/index.tsx:200
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:145
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:63
-#: src/components/routes/organizer/Reports/OrganizerReport.tsx:113
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:76
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:130
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:78
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:33
 #: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:153
-#: src/components/routes/settings/Account/index.tsx:83
+#: src/components/routes/settings/Account/index.tsx:81
 #: src/components/routes/welcome/FirstEventStep.tsx:268
 #: src/ee/crm/components/SegmentBuilder/index.tsx:198
 msgid "Currency"
@@ -7581,7 +7721,7 @@ msgstr "Omat säännöt"
 msgid "Custom template"
 msgstr "Mukautettu malli"
 
-#: src/components/common/AdminOrdersTable/index.tsx:44
+#: src/components/common/AdminOrdersTable/index.tsx:45
 #: src/components/common/OrdersTable/index.tsx:198
 #: src/components/common/OrdersTable/index.tsx:199
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:171
@@ -7645,6 +7785,11 @@ msgstr "Päivittäinen"
 msgid "Daily sales"
 msgstr "Päivittäinen myynti"
 
+#: src/components/routes/event/Reports/DailySalesReport/index.tsx:48
+msgctxt "Export file name"
+msgid "daily_sales_report"
+msgstr "paivittainen_myyntiraportti"
+
 #: src/constants/eventCategories.ts:13
 msgid "Dance"
 msgstr "Tanssi"
@@ -7694,7 +7839,7 @@ msgstr "Tumma"
 msgid "Dashboard"
 msgstr "Hallintapaneeli"
 
-#: src/components/common/AdminOrdersTable/index.tsx:83
+#: src/components/common/AdminOrdersTable/index.tsx:84
 #: src/components/common/AttendeeTable/index.tsx:227
 #: src/components/common/CheckInListTable/index.tsx:90
 #: src/components/common/EventsTable/index.tsx:127
@@ -7983,8 +8128,8 @@ msgstr "Poistetaanko {profileName} kaikkialta? Hänet poistetaan tämän järjes
 msgid "Delete {spaceName}? Time slots on it stay on the schedule without a stage."
 msgstr "Poistetaanko {spaceName}? Sen aikavälit jäävät aikatauluun ilman lavaa."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:447
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:485
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:448
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:486
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:112
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:158
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:171
@@ -8094,8 +8239,8 @@ msgid "Delete note"
 msgstr "Poista muistiinpano"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:88
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:78
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:463
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:79
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:464
 msgid "Delete now"
 msgstr "Poista nyt"
 
@@ -8154,7 +8299,7 @@ msgstr "Poistetaanko tunniste ”{tagName}”?"
 msgid "Delete the template \"{name}\"?"
 msgstr "Poistetaanko malli \"{name}\"?"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:73
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:74
 msgid "Delete this account now instead of waiting for the grace period? This cannot be undone."
 msgstr "Poistetaanko tämä tili nyt odottamatta harkinta-aikaa? Tätä ei voi perua."
 
@@ -8210,7 +8355,7 @@ msgstr "Poista webhook"
 msgid "Deleted {0} date(s)"
 msgstr "Poistettiin {0} päivää"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:85
+#: src/components/routes/admin/DeletionRequests/index.tsx:98
 msgid "Deleted account"
 msgstr "Tilin poisto peruutettu"
 
@@ -8246,20 +8391,20 @@ msgstr "Poistettu aiemmin: pysyvät poistettuina ja estettyinä"
 msgid "Deleted segment"
 msgstr "Poistettu segmentti"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:451
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:452
 msgid "Deletion is scheduled for {0}."
 msgstr "Poisto on ajastettu ajankohtaan {0}."
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:61
+#: src/components/routes/admin/DeletionRequests/index.tsx:74
 msgid "Deletion queued for execution"
 msgstr "Poisto odottaa suoritusta"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:60
+#: src/components/routes/admin/DeletionRequests/index.tsx:73
 msgid "Deletion request cancelled"
 msgstr "Poistopyyntö peruutettu"
 
 #: src/components/layouts/Admin/index.tsx:36
-#: src/components/routes/admin/DeletionRequests/index.tsx:169
+#: src/components/routes/admin/DeletionRequests/index.tsx:182
 msgid "Deletion Requests"
 msgstr "Poistopyynnöt"
 
@@ -8286,7 +8431,7 @@ msgstr "Toimituksen tila henkilöittäin"
 msgid "Depth"
 msgstr "Syvyys"
 
-#: src/components/modals/CreateEventModal/index.tsx:477
+#: src/components/modals/CreateEventModal/index.tsx:478
 msgid "Describe your event to Claude or ChatGPT and it sets it up for you, tickets and all."
 msgstr "Kuvaile tapahtumasi Claudelle tai ChatGPT:lle, niin se määrittää sen puolestasi lippuineen kaikkineen."
 
@@ -8296,7 +8441,7 @@ msgstr "Kuvaile tapahtumasi Claudelle tai ChatGPT:lle, niin se määrittää sen
 #: src/components/forms/ProductForm/index.tsx:413
 #: src/components/forms/QuestionForm/index.tsx:123
 #: src/components/forms/TaxAndFeeForm/index.tsx:106
-#: src/components/modals/CreateEventModal/index.tsx:352
+#: src/components/modals/CreateEventModal/index.tsx:353
 #: src/components/modals/DuplicateEventModal/index.tsx:252
 #: src/components/routes/admin/SpamEvents/index.tsx:324
 #: src/components/routes/event/Lineup/ScheduleBuilder/ScheduleItemModal.tsx:200
@@ -8528,8 +8673,8 @@ msgstr "Onko sinulla saavutettavuuteen liittyviä tarpeita?"
 msgid "Document Label"
 msgstr "Asiakirjan huomautus"
 
-#: src/components/modals/CreateEventModal/index.tsx:226
-#: src/components/modals/CreateEventModal/index.tsx:419
+#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:420
 msgid "Doesn't repeat"
 msgstr "Ei toistu"
 
@@ -8576,6 +8721,10 @@ msgstr "Lahjoitus"
 #: src/ee/crm/components/ImportProgress/index.tsx:79
 msgid "Done"
 msgstr "Valmis"
+
+#: src/components/layouts/AuthLayout/AuthShell.tsx:72
+msgid "Door"
+msgstr "Ovi"
 
 #: src/components/common/CheckIn/CheckInDescriptionModal.tsx:20
 msgid "Door staff instructions"
@@ -8638,6 +8787,8 @@ msgstr "Lataa taulukko (.xlsx)"
 msgid "Downloading Invoice"
 msgstr "Ladataan laskua"
 
+#: src/components/common/AdminEventsTable/index.tsx:33
+#: src/components/common/EventStatusBadge/index.tsx:31
 #: src/components/layouts/Event/index.tsx:262
 #: src/components/layouts/OrganizerLayout/index.tsx:298
 #: src/components/routes/admin/Announcements/index.tsx:134
@@ -8660,6 +8811,10 @@ msgstr "Luonnos tallennettu"
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:89
 msgid "Drafts"
 msgstr "Luonnokset"
+
+#: src/components/common/ImageUploadDropzone/index.tsx:200
+msgid "Drag & drop or click to upload"
+msgstr "Vedä ja pudota tai lataa napsauttamalla"
 
 #: src/components/common/WidgetEditor/installGuides.ts:49
 msgid "Drag a Code Embed element onto the page where the widget should appear."
@@ -8961,7 +9116,7 @@ msgstr "Varhaisen oston etu"
 #: src/ee/crm/components/routes/AudienceTemplates/index.tsx:129
 #: src/ee/crm/components/SmsSettings/index.tsx:267
 #: src/ee/seating/components/routes/organizer/SeatMaps/index.tsx:195
-#: src/hooks/useAttendeeActions.tsx:95
+#: src/hooks/useAttendeeActions.tsx:87
 #: src/hooks/useOrderActions.tsx:108
 msgid "Edit"
 msgstr "Muokkaa"
@@ -9198,7 +9353,7 @@ msgstr "Koulutus"
 msgid "Eligibility"
 msgstr "Osallistumisoikeus"
 
-#: src/components/routes/admin/Messages/index.tsx:372
+#: src/components/routes/admin/Messages/index.tsx:398
 msgid "Eligibility Failures"
 msgstr "Kelpoisuusvirheet"
 
@@ -9210,10 +9365,11 @@ msgstr "Kelpoiset sisäänkirjautumislistat"
 #: src/components/common/TicketHistory/index.tsx:69
 #: src/components/forms/AffiliateForm/index.tsx:89
 #: src/components/modals/InviteUserModal/index.tsx:61
-#: src/components/modals/JoinWaitlistModal/index.tsx:190
+#: src/components/modals/JoinWaitlistModal/index.tsx:191
 #: src/components/modals/ManageAttendeeModal/index.tsx:191
 #: src/components/modals/ManageOrderModal/index.tsx:150
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:173
+#: src/components/modals/ShareModal/platforms.ts:76
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:174
 #: src/components/routes/admin/Dashboard/index.tsx:88
 #: src/components/routes/admin/EmailDelivery/index.tsx:67
 #: src/components/routes/auth/ForgotPassword/index.tsx:69
@@ -9515,14 +9671,14 @@ msgstr "Loppu"
 msgid "End can be after midnight. Separate several people with a semicolon."
 msgstr "Loppu voi olla keskiyön jälkeen. Erota useat henkilöt puolipisteellä."
 
-#: src/components/common/AdminEventsTable/index.tsx:63
+#: src/components/common/AdminEventsTable/index.tsx:78
 #: src/components/modals/DuplicateEventModal/index.tsx:243
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:453
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:137
 msgid "End Date"
 msgstr "Päättymispäivä"
 
-#: src/components/modals/CreateEventModal/index.tsx:409
+#: src/components/modals/CreateEventModal/index.tsx:410
 msgid "End date and time"
 msgstr "Päättymispäivä ja -aika"
 
@@ -9551,7 +9707,7 @@ msgstr "Päättyi {0}"
 msgid "Ends"
 msgstr "Päättyy"
 
-#: src/components/modals/CreateEventModal/index.tsx:400
+#: src/components/modals/CreateEventModal/index.tsx:401
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:46
 msgid "Ends {0}"
 msgstr "Päättyy {0}"
@@ -9719,6 +9875,10 @@ msgstr "Anna myöntäjän URL, joka alkaa https://."
 msgid "Enter unique affiliate code"
 msgstr "Anna uniikki kumppanikoodi"
 
+#: src/components/common/Editor/Editor.tsx:59
+msgid "Enter URL"
+msgstr "Anna URL-osoite"
+
 #: src/components/common/ContactOrganizerModal/index.tsx:83
 #: src/components/routes/auth/Login/index.tsx:248
 #: src/components/routes/my-tickets/index.tsx:276
@@ -9797,6 +9957,10 @@ msgstr "Virhe sähköpostin vaihdon vahvistuksessa"
 msgid "Error loading logs"
 msgstr "Virhe lokien latauksessa"
 
+#: src/hooks/useFormErrorResponseHandler.tsx:35
+msgid "Error: {0}"
+msgstr "Virhe: {0}"
+
 #: src/components/forms/ProductForm/ProductDrawer.tsx:100
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:890
 msgid "Esc to close"
@@ -9816,7 +9980,7 @@ msgid "Estimated total"
 msgstr "Arvioitu kokonaissumma"
 
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:154
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:167
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:164
 msgid "EUR"
 msgstr "EUR"
 
@@ -9824,18 +9988,18 @@ msgstr "EUR"
 msgid "Even numbers only"
 msgstr "Vain parilliset numerot"
 
-#: src/components/common/AdminOrdersTable/index.tsx:55
+#: src/components/common/AdminOrdersTable/index.tsx:56
 #: src/components/common/EventsTable/index.tsx:60
 #: src/components/routes/admin/Dashboard/index.tsx:50
-#: src/components/routes/admin/Messages/index.tsx:152
-#: src/components/routes/admin/Messages/index.tsx:325
+#: src/components/routes/admin/Messages/index.tsx:168
+#: src/components/routes/admin/Messages/index.tsx:351
 #: src/components/routes/admin/SpamEvents/index.tsx:140
 #: src/components/routes/admin/SpamEvents/index.tsx:319
 #: src/components/routes/events/Dashboard/index.tsx:149
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:32
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:52
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:60
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:127
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:62
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:129
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:30
 #: src/components/routes/ticket-transfer/Claim/index.tsx:138
 #: src/ee/box-office/components/layouts/BoxOffice/index.tsx:252
@@ -9843,7 +10007,7 @@ msgstr "Vain parilliset numerot"
 msgid "Event"
 msgstr "Tapahtuma"
 
-#: src/components/common/TeamAccessFields/index.tsx:155
+#: src/components/common/TeamAccessFields/index.tsx:159
 msgid "Event #{0}"
 msgstr "Tapahtuma #{0}"
 
@@ -9930,7 +10094,7 @@ msgstr "Tapahtumatiedot"
 msgid "Event duplicated"
 msgstr "Tapahtuma kopioitu"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:358
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:359
 msgid "Event ID: {0}"
 msgstr "Tapahtuman tunnus: {0}"
 
@@ -9942,8 +10106,8 @@ msgstr "Tapahtuman elinkaari"
 msgid "Event location & venue details"
 msgstr "Tapahtuman sijainti ja tila"
 
-#: src/components/modals/CreateEventModal/index.tsx:330
 #: src/components/modals/CreateEventModal/index.tsx:331
+#: src/components/modals/CreateEventModal/index.tsx:332
 #: src/components/routes/welcome/FirstEventStep.tsx:214
 msgid "Event name"
 msgstr "Tapahtuman nimi"
@@ -9997,7 +10161,7 @@ msgstr "Tapahtuman tilan päivitys epäonnistui. Yritä myöhemmin uudelleen"
 msgid "Event status updated"
 msgstr "Tapahtuman tila päivitetty"
 
-#: src/components/common/AdminEventsTable/index.tsx:45
+#: src/components/common/AdminEventsTable/index.tsx:60
 msgid "Event Title"
 msgstr "Tapahtuman otsikko"
 
@@ -10005,7 +10169,7 @@ msgstr "Tapahtuman otsikko"
 msgid "Event title, date and image"
 msgstr "Tapahtuman nimi, päivämäärä ja kuva"
 
-#: src/components/routes/admin/Messages/index.tsx:117
+#: src/components/routes/admin/Messages/index.tsx:133
 msgid "Event Too New"
 msgstr "Tapahtuma on liian uusi"
 
@@ -10027,12 +10191,12 @@ msgstr "Tapahtumatyypit"
 msgid "Event Updated"
 msgstr "Tapahtuma päivitetty"
 
-#: src/components/common/AdminAccountsTable/index.tsx:85
+#: src/components/common/AdminAccountsTable/index.tsx:86
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:127
 #: src/components/layouts/Admin/index.tsx:28
 #: src/components/layouts/OrganizerHomepage/index.tsx:143
 #: src/components/layouts/OrganizerLayout/index.tsx:125
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:204
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:205
 #: src/components/routes/admin/Attribution/index.tsx:110
 #: src/components/routes/admin/Dashboard/index.tsx:322
 #: src/components/routes/admin/Events/index.tsx:80
@@ -10040,7 +10204,7 @@ msgstr "Tapahtuma päivitetty"
 #: src/components/routes/events/Dashboard/index.tsx:81
 #: src/components/routes/organizer/Events/index.tsx:34
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:84
-#: src/components/routes/organizer/Reports/index.tsx:50
+#: src/components/routes/organizer/Reports/index.tsx:52
 #: src/ee/crm/components/ContactDrawer/index.tsx:175
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:61
 #: src/ee/crm/components/routes/AudienceContacts/ContactsTable.tsx:141
@@ -10059,6 +10223,11 @@ msgstr "Tapahtumia per henkilö"
 #: src/components/common/WidgetEditor/index.tsx:189
 msgid "Events Widget"
 msgstr "Tapahtumawidget"
+
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:27
+msgctxt "Export file name"
+msgid "events_performance"
+msgstr "tapahtumien_tulokset"
 
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:915
 msgid "Every"
@@ -10126,7 +10295,7 @@ msgstr "Jokaisella tapahtumalla on sisäänkirjauslista"
 msgid "Every order, ticket, check-in and waitlist join, across all your events."
 msgstr "Jokainen tilaus, lippu, sisäänkirjaus ja jonotuslistalle liittyminen kaikista tapahtumistasi."
 
-#: src/components/common/TeamAccessFields/index.tsx:113
+#: src/components/common/TeamAccessFields/index.tsx:117
 msgid "Every organizer and event, including new ones."
 msgstr "Kaikki järjestäjät ja tapahtumat, myös uudet."
 
@@ -10240,27 +10409,27 @@ msgstr "Excel (.xlsx) tai CSV. Näet tarkasti, mitä muuttuu, ennen kuin mitää
 msgid "Exception"
 msgstr "Poikkeus"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:237
+#: src/components/routes/admin/DeletionRequests/index.tsx:250
 msgid "Execute deletion"
 msgstr "Suorita poisto"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:218
+#: src/components/routes/admin/DeletionRequests/index.tsx:231
 msgid "Execute deletion now"
 msgstr "Suorita poisto nyt"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:159
+#: src/components/routes/admin/DeletionRequests/index.tsx:172
 msgid "Execute now"
 msgstr "Suorita nyt"
 
 #: src/components/routes/settings/Team/MemberRow.tsx:37
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:153
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:199
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:207
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:155
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:201
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:209
 msgid "Exempt"
 msgstr "Vapautettu"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:155
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:204
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:157
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:206
 msgid "Exempt {0}"
 msgstr "Vapauta {0} SSO:sta"
 
@@ -10327,7 +10496,7 @@ msgstr "Vie vastaukset"
 msgid "Export CSV"
 msgstr "Vie CSV-muodossa"
 
-#: src/mutations/useExportAnswers.ts:39
+#: src/mutations/useExportAnswers.ts:41
 msgid "Export failed. Please try again."
 msgstr "Vienti epäonnistui. Yritä uudelleen."
 
@@ -10371,7 +10540,7 @@ msgstr "Facebook"
 #: src/components/common/MessageList/index.tsx:31
 #: src/components/layouts/CheckIn/tabs/ScanTab.tsx:144
 #: src/components/modals/MessageRecipientsModal/index.tsx:18
-#: src/components/routes/admin/Messages/index.tsx:273
+#: src/components/routes/admin/Messages/index.tsx:299
 #: src/components/routes/event/Resale/ResaleListingsTable.tsx:68
 #: src/ee/crm/components/ImportContactsModal/index.tsx:39
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:19
@@ -10396,7 +10565,7 @@ msgstr "Epäonnistuneet tehtävät"
 msgid "Failed to abandon order. Please try again."
 msgstr "Tilauksen hylkääminen epäonnistui. Yritä uudelleen."
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to activate attendee"
 msgstr "Osallistujan aktivointi epäonnistui"
 
@@ -10412,11 +10581,11 @@ msgstr "Järjestäjän sivun hyväksyminen epäonnistui"
 msgid "Failed to assign configuration"
 msgstr "Määrityksen kohdistaminen epäonnistui"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:84
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:85
 msgid "Failed to cancel account deletion"
 msgstr "Tilin poiston peruminen epäonnistui"
 
-#: src/hooks/useAttendeeActions.tsx:75
+#: src/hooks/useAttendeeActions.tsx:67
 msgid "Failed to cancel attendee"
 msgstr "Osallistujan peruutus epäonnistui"
 
@@ -10430,6 +10599,7 @@ msgstr "Päivän peruutus epäonnistui"
 msgid "Failed to cancel dates"
 msgstr "Päivien peruutus epäonnistui"
 
+#: src/components/routes/admin/Messages/index.tsx:92
 #: src/components/routes/event/messages.tsx:46
 msgid "Failed to cancel message"
 msgstr "Viestin peruutus epäonnistui"
@@ -10469,7 +10639,7 @@ msgid "Failed to create template"
 msgstr "Mallin luonti epäonnistui"
 
 #: src/components/routes/admin/Accounts/AccountDetail/DeleteAccountModal.tsx:33
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:76
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:77
 msgid "Failed to delete account"
 msgstr "Tilin poistaminen epäonnistui"
 
@@ -10602,7 +10772,7 @@ msgstr "Tilausvahvistuksen uudelleenlähetys epäonnistui"
 msgid "Failed to resend ticket"
 msgstr "Liput uudelleenlähetys epäonnistui"
 
-#: src/hooks/useAttendeeActions.tsx:40
+#: src/hooks/useAttendeeActions.tsx:39
 msgid "Failed to resend ticket email"
 msgstr "Lippusähköpostin uudelleenlähetys epäonnistui"
 
@@ -10667,11 +10837,11 @@ msgstr "Henkilöitymisen lopettaminen epäonnistui. Yritä uudelleen."
 msgid "Failed to suspend account"
 msgstr "Tilin jäädyttäminen epäonnistui"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:99
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:100
 msgid "Failed to unsuspend account"
 msgstr "Tilin jäädytyksen poistaminen epäonnistui"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:68
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:69
 msgid "Failed to update account verification"
 msgstr "Tilin vahvistamisen päivittäminen epäonnistui"
 
@@ -10703,7 +10873,7 @@ msgstr "Tapahtuman tilan päivitys epäonnistui"
 msgid "Failed to update feature flag"
 msgstr "Ominaisuuslipun päivitys epäonnistui"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:57
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:58
 msgid "Failed to update messaging tier"
 msgstr "Viestitasojen päivitys epäonnistui"
 
@@ -10752,7 +10922,7 @@ msgstr "UKK"
 msgid "Fast payouts to your bank"
 msgstr "Nopeat tilitykset pankkiisi"
 
-#: src/components/modals/CreateEventModal/index.tsx:476
+#: src/components/modals/CreateEventModal/index.tsx:477
 msgid "Faster with an AI assistant"
 msgstr "Nopeammin tekoälyavustajalla"
 
@@ -10818,7 +10988,7 @@ msgstr "Maksu päivitetty"
 msgid "Feed"
 msgstr "Syöte"
 
-#: src/components/common/InlineOrderSummary/index.tsx:164
+#: src/components/common/InlineOrderSummary/index.tsx:166
 #: src/components/common/OrdersTable/index.tsx:235
 #: src/components/forms/ProductForm/index.tsx:503
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:88
@@ -10995,7 +11165,7 @@ msgstr "Ensimmäiset 90 päivää"
 msgid "First attendee"
 msgstr "Ensimmäinen osallistuja"
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:186
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:183
 msgid "First day of the week"
 msgstr "Viikon ensimmäinen päivä"
 
@@ -11032,7 +11202,7 @@ msgstr "Etunimi"
 
 #: src/components/modals/EditUserModal/index.tsx:87
 #: src/components/modals/InviteUserModal/index.tsx:54
-#: src/components/modals/JoinWaitlistModal/index.tsx:180
+#: src/components/modals/JoinWaitlistModal/index.tsx:181
 #: src/components/routes/auth/AcceptInvitation/index.tsx:226
 #: src/components/routes/auth/Register/index.tsx:144
 #: src/components/routes/product-widget/CollectInformation/index.tsx:546
@@ -11375,7 +11545,7 @@ msgstr "Etuosan permanto"
 msgid "Front right"
 msgstr "Edessä oikealla"
 
-#: src/components/common/TeamAccessFields/index.tsx:92
+#: src/components/common/TeamAccessFields/index.tsx:96
 msgid "Full access to every event, the team, payments and account settings."
 msgstr "Täysi pääsy kaikkiin tapahtumiin, tiimiin, maksuihin ja tilin asetuksiin."
 
@@ -11402,7 +11572,7 @@ msgstr "Vain tulevat päivät"
 #: src/components/layouts/SettingsLayout/index.tsx:65
 #: src/components/routes/event/Settings/index.tsx:45
 #: src/components/routes/organizer/Settings/index.tsx:37
-#: src/components/routes/settings/Account/index.tsx:70
+#: src/components/routes/settings/Account/index.tsx:68
 msgid "General"
 msgstr "Yleiset"
 
@@ -11560,7 +11730,7 @@ msgstr "Anna tapahtumallesi nimi"
 msgid "Gluten-free"
 msgstr "Gluteeniton"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:229
+#: src/components/routes/admin/DeletionRequests/index.tsx:242
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:157
 msgid "Go back"
 msgstr "Palaa takaisin"
@@ -11578,7 +11748,7 @@ msgstr "Palaa takaisin"
 msgid "Go back to profile"
 msgstr "Palaa profiiliin"
 
-#: src/components/routes/oauth/Connect/index.tsx:27
+#: src/components/routes/oauth/Connect/index.tsx:28
 msgid "Go back to the app you were connecting and start again."
 msgstr "Palaa sovellukseen, jota olit yhdistämässä, ja aloita alusta."
 
@@ -11740,7 +11910,7 @@ msgstr "Oli lippu tapahtumaan"
 msgid "Halal"
 msgstr "Halal"
 
-#: src/components/routes/admin/Messages/index.tsx:29
+#: src/components/routes/admin/Messages/index.tsx:34
 msgid "Handed to a person"
 msgstr "Siirretty henkilön käsiteltäväksi"
 
@@ -11759,7 +11929,7 @@ msgstr "pysyvät palautukset"
 msgid "Hard bounces"
 msgstr "Pysyvät palautukset"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:128
+#: src/components/routes/admin/DeletionRequests/index.tsx:141
 msgid "Hard delete"
 msgstr "Poista pysyvästi"
 
@@ -11787,6 +11957,22 @@ msgstr "Pääpöytä"
 #: src/ee/crm/components/routes/AudienceForms/SignupFormModal.tsx:102
 msgid "Heading"
 msgstr "Otsikko"
+
+#: src/components/common/Editor/Editor.tsx:47
+msgid "Heading 1"
+msgstr "Otsikko 1"
+
+#: src/components/common/Editor/Editor.tsx:48
+msgid "Heading 2"
+msgstr "Otsikko 2"
+
+#: src/components/common/Editor/Editor.tsx:49
+msgid "Heading 3"
+msgstr "Otsikko 3"
+
+#: src/components/common/Editor/Editor.tsx:50
+msgid "Heading 4"
+msgstr "Otsikko 4"
 
 #: src/utilites/lineup.ts:45
 msgid "Headliner"
@@ -11860,19 +12046,6 @@ msgstr "Hi.Events-brändäys palaa tämän päivän jälkeen. Voit jatkaa tilaus
 #: src/ee/licensing/components/routes/admin/Licence/index.tsx:52
 msgid "Hi.Events Cloud"
 msgstr "Hi.Events Cloud"
-
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:78
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:120
-msgid "Hi.Events fee"
-msgstr "Hi.Events-maksu"
-
-#: src/components/routes/oauth/Connect/index.tsx:110
-msgid "Hi.Events hasn't verified this app. Only continue if you started connecting it yourself and you trust it."
-msgstr "Hi.Events ei ole vahvistanut tätä sovellusta. Jatka vain, jos aloitit yhdistämisen itse ja luotat sovellukseen."
-
-#: src/components/routes/organizer/Reports/index.tsx:73
-msgid "Hi.Events platform fees and the VAT charged on them, payment by payment."
-msgstr "Hi.Events-palvelumaksut ja niistä veloitettu ALV maksu kerrallaan."
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:137
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
@@ -12238,7 +12411,7 @@ msgstr "Miten haluat aloittaa?"
 msgid "How you sign in, and two-factor authentication. They protect every account you belong to."
 msgstr "Kirjautumistavat ja kaksivaiheinen tunnistautuminen. Ne suojaavat kaikkia tilejä, joihin kuulut."
 
-#: src/components/common/Editor/Editor.tsx:131
+#: src/components/common/Editor/Editor.tsx:164
 msgid "HTML character limit exceeded: {htmlLength}/{maxLength}"
 msgstr "HTML-merkkiraja ylittyi: {htmlLength}/{maxLength}"
 
@@ -12258,7 +12431,7 @@ msgstr "https://webhook-domain.com/webhook"
 msgid "Hungarian"
 msgstr "Unkari"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:218
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:219
 msgid "I acknowledge my responsibilities as a data controller"
 msgstr "Vahvistan vastuuni rekisterinpitäjänä"
 
@@ -12266,7 +12439,7 @@ msgstr "Vahvistan vastuuni rekisterinpitäjänä"
 msgid "I agree to follow the event code of conduct"
 msgstr "Sitoudun noudattamaan tapahtuman käytössääntöjä"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:196
+#: src/components/modals/JoinWaitlistModal/index.tsx:197
 msgid "I agree to receive email notifications related to this event"
 msgstr "Hyväksyn vastaanottaa sähköpostitiedotteita tähän tapahtumaan liittyen"
 
@@ -12363,14 +12536,18 @@ msgstr "Kuvat"
 msgid "Images from other sites can't be used, so we removed them. Upload them instead."
 msgstr "Muilta sivustoilta peräisin olevia kuvia ei voi käyttää, joten poistimme ne. Lataa ne sen sijaan."
 
-#: src/components/common/AdminAccountsTable/index.tsx:137
-#: src/components/common/AdminUsersTable/index.tsx:96
-#: src/components/common/AdminUsersTable/index.tsx:108
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:394
+#: src/components/common/ImageUploadDropzone/index.tsx:208
+msgid "Images only · Max 5MB"
+msgstr "Vain kuvat · Enint. 5 Mt"
+
+#: src/components/common/AdminAccountsTable/index.tsx:138
+#: src/components/common/AdminUsersTable/index.tsx:97
+#: src/components/common/AdminUsersTable/index.tsx:109
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:395
 msgid "Impersonate"
 msgstr "Impersonoi"
 
-#: src/components/common/AdminEventsTable/index.tsx:117
+#: src/components/common/AdminEventsTable/index.tsx:132
 msgid "Impersonate User"
 msgstr "Impersonoi käyttäjä"
 
@@ -12627,6 +12804,11 @@ msgstr "Lisää painike"
 msgid "Insert divider"
 msgstr "Lisää erotin"
 
+#: src/components/common/Editor/Controls/InsertImageControl/index.tsx:96
+#: src/components/common/Editor/Controls/InsertImageControl/index.tsx:97
+msgid "Insert image"
+msgstr "Lisää kuva"
+
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:109
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:132
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:165
@@ -12733,6 +12915,7 @@ msgid "Invited"
 msgstr "Kutsuttu"
 
 #: src/components/common/OrdersTable/index.tsx:331
+#: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:335
 msgid "Invoice"
 msgstr "Lasku"
 
@@ -12851,6 +13034,10 @@ msgstr "Se näytetään ohjeidesi yläpuolella, jotta voit yhdistää jokaisen m
 msgid "Italian"
 msgstr "Italia"
 
+#: src/components/common/Editor/Editor.tsx:43
+msgid "Italic"
+msgstr "Kursivointi"
+
 #: src/components/routes/product-widget/CollectInformation/index.tsx:766
 msgid "Item"
 msgstr "Tuote"
@@ -12924,11 +13111,11 @@ msgid "Join from anywhere"
 msgstr "Liity mistä tahansa"
 
 #: src/components/common/JoinWaitlistButton/index.tsx:38
-#: src/components/modals/JoinWaitlistModal/index.tsx:208
+#: src/components/modals/JoinWaitlistModal/index.tsx:209
 msgid "Join Waitlist"
 msgstr "Liity jonolistalle"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:157
+#: src/components/modals/JoinWaitlistModal/index.tsx:158
 msgid "Join Waitlist for {productDisplayName}"
 msgstr "Liity jonolistalle tuotteelle {productDisplayName}"
 
@@ -13002,6 +13189,10 @@ msgstr "Pidä se lyhyenä — bannerit näyttävät yhden rivin. {0}/200"
 msgid "Keep me updated on news and events from {0}"
 msgstr "Pidä minut ajan tasalla uutisista ja tapahtumista kohteessa {0}"
 
+#: src/components/routes/admin/Messages/index.tsx:94
+msgid "Keep message"
+msgstr "Säilytä viesti"
+
 #: src/components/common/TicketResale/SellTicketModal.tsx:111
 msgid "Keep my ticket"
 msgstr "Pidän lippuni"
@@ -13015,7 +13206,7 @@ msgstr "Säilytä voitto."
 msgid "Keep them off the public lineup and schedule until you're ready to announce"
 msgstr "Pidä heidät pois julkiselta esiintyjälistalta ja aikataulusta, kunnes olet valmis julkistamaan"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:46
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:48
 msgid "Keeps signing in with a password. {providerName} can't be used to sign this member in."
 msgstr "Kirjautuu edelleen salasanalla. Palvelua {providerName} ei voi käyttää tämän jäsenen kirjautumiseen."
 
@@ -13183,7 +13374,7 @@ msgstr "Sukunimi"
 
 #: src/components/modals/EditUserModal/index.tsx:88
 #: src/components/modals/InviteUserModal/index.tsx:55
-#: src/components/modals/JoinWaitlistModal/index.tsx:185
+#: src/components/modals/JoinWaitlistModal/index.tsx:186
 #: src/components/routes/auth/AcceptInvitation/index.tsx:232
 #: src/components/routes/auth/Register/index.tsx:150
 #: src/components/routes/product-widget/CollectInformation/index.tsx:553
@@ -13218,6 +13409,10 @@ msgid "Last Triggered"
 msgstr "Viimeisin käynnistys"
 
 #: src/components/common/SsoButtons/index.tsx:126
+msgctxt "Sign-in method badge"
+msgid "Last used"
+msgstr "Viimeksi käytetty"
+
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:54
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:73
 #: src/components/routes/settings/ApiKeys/index.tsx:176
@@ -13453,7 +13648,7 @@ msgid "Licence key not recognised"
 msgstr "Lisenssiavainta ei tunnistettu"
 
 #: src/components/layouts/Admin/index.tsx:34
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:341
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:342
 #: src/components/routes/admin/LifecycleEmails/index.tsx:39
 msgid "Lifecycle Emails"
 msgstr "Elinkaarisähköpostit"
@@ -13510,6 +13705,7 @@ msgstr "Esiintyjät on piilotettu tapahtumasivulta, joten widget ei voi näyttä
 
 #: src/components/common/AffiliateTable/index.tsx:119
 #: src/components/common/Editor/Controls/InsertButtonControl/index.tsx:51
+#: src/components/common/Editor/Editor.tsx:53
 #: src/components/modals/ShareModal/index.tsx:221
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:62
 msgid "Link"
@@ -13559,7 +13755,7 @@ msgstr "Linkit"
 msgid "Links"
 msgstr "Linkit"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:277
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:278
 msgid "Links Allowed"
 msgstr "Linkit sallittu"
 
@@ -13611,15 +13807,21 @@ msgstr "Ilmoitus suljettu. Myyjälle on lähetetty sähköposti."
 msgid "Listing withdrawn. Your ticket works again."
 msgstr "Ilmoitus peruttu. Lippusi toimii taas."
 
+#: src/components/common/AdminEventsTable/index.tsx:31
+#: src/components/common/EventStatusBadge/index.tsx:29
 #: src/components/layouts/Event/index.tsx:264
 #: src/components/layouts/OrganizerLayout/index.tsx:300
 #: src/components/routes/event/EventDashboard/SetupChecklist.tsx:122
 #: src/components/routes/event/Lineup/EventStatusBadge.tsx:8
 #: src/components/routes/settings/Organizers/index.tsx:19
 #: src/ee/crm/components/routes/AudienceForms/index.tsx:134
-#: src/utilites/eventSummary.ts:34
 msgid "Live"
 msgstr "Live"
+
+#: src/utilites/eventSummary.ts:34
+msgctxt "Event happening now"
+msgid "Live"
+msgstr "Käynnissä"
 
 #: src/components/routes/admin/Dashboard/index.tsx:458
 msgid "Live dates starting in the next 7 days, largest first. Expect check-in and page traffic around these."
@@ -13681,6 +13883,7 @@ msgid "Loading tokens..."
 msgstr "Tokeneita ladataan..."
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:144
+#: src/components/modals/WebhookLogsModal/index.tsx:158
 msgid "Loading webhook logs..."
 msgstr "Webhook-lokeja ladataan..."
 
@@ -13852,7 +14055,7 @@ msgstr "Tee tapahtumasivuistasi, widgeteistäsi, lipuistasi ja sähköposteistas
 #: src/components/common/PromoCodeTable/index.tsx:135
 #: src/components/common/WebhookTable/index.tsx:176
 #: src/components/layouts/OrganizerLayout/index.tsx:124
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:328
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:329
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:89
 #: src/components/routes/event/Questions/QuestionRow.tsx:162
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:199
@@ -13863,7 +14066,7 @@ msgstr "Hallinnoi"
 msgid "Manage {0}"
 msgstr "Hallinnoi {0}"
 
-#: src/hooks/useAttendeeActions.tsx:88
+#: src/hooks/useAttendeeActions.tsx:80
 msgid "Manage attendee"
 msgstr "Hallinnoi osallistujaa"
 
@@ -13952,7 +14155,7 @@ msgstr "Lisää osallistuja manuaalisesti"
 msgid "Manually Add Attendee"
 msgstr "Lisää osallistuja manuaalisesti"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:229
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:230
 msgid "Manually verified"
 msgstr "Manuaalisesti vahvistettu"
 
@@ -14012,11 +14215,11 @@ msgstr "Sama kuin sivusi"
 msgid "Matching contacts"
 msgstr "Vastaavat yhteystiedot"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:265
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:266
 msgid "Max Messages / 24h"
 msgstr "Enimmäisviestit / 24 h"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:271
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:272
 msgid "Max Recipients / Message"
 msgstr "Enimmäisvastaanottajat / viesti"
 
@@ -14035,6 +14238,10 @@ msgstr "Enimmäismäärä paikkoja tilausta kohti"
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:82
 msgid "May"
 msgstr "toukokuu"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:45
+msgid "Measurement ID"
+msgstr "Mittaustunnus"
 
 #: src/components/routes/admin/Attribution/index.tsx:220
 msgid "Medium"
@@ -14056,11 +14263,11 @@ msgstr "Jäsen aktivoitu uudelleen"
 msgid "Members change their own email in <0>profile settings</0>."
 msgstr "Jäsenet vaihtavat sähköpostinsa itse <0>profiiliasetuksissa</0>."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:189
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:191
 msgid "Members on verified domains"
 msgstr "Vahvistettujen verkkotunnusten jäsenet"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:105
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:107
 msgid "Members with an email on a verified domain must sign in with {providerName}. Their other sessions end."
 msgstr "Jäsenten, joilla on vahvistetun verkkotunnuksen sähköpostiosoite, on kirjauduttava sisään palvelun {providerName} kautta. Heidän muut istuntonsa päättyvät."
 
@@ -14090,11 +14297,11 @@ msgstr "Viestitä"
 msgid "Message after confirming"
 msgstr "Viesti vahvistuksen jälkeen"
 
-#: src/components/routes/admin/Messages/index.tsx:76
+#: src/components/routes/admin/Messages/index.tsx:81
 msgid "Message approved successfully"
 msgstr "Viestin hyväksyntä onnistui"
 
-#: src/hooks/useAttendeeActions.tsx:103
+#: src/hooks/useAttendeeActions.tsx:95
 msgid "Message attendee"
 msgstr "Lähetä viesti osallistujalle"
 
@@ -14110,6 +14317,7 @@ msgstr "Viestitä osallistujille, joilla on tietyt liput"
 msgid "Message buyer"
 msgstr "Viestitä ostajalle"
 
+#: src/components/routes/admin/Messages/index.tsx:91
 #: src/components/routes/event/messages.tsx:45
 msgid "Message cancelled"
 msgstr "Viestintä peruutettu"
@@ -14118,11 +14326,11 @@ msgstr "Viestintä peruutettu"
 msgid "Message cannot exceed 5000 characters"
 msgstr "Viestin enimmäispituus on 5000 merkkiä"
 
-#: src/components/routes/admin/Messages/index.tsx:362
+#: src/components/routes/admin/Messages/index.tsx:388
 msgid "Message Content"
 msgstr "Viestin sisältö"
 
-#: src/components/routes/admin/Messages/index.tsx:314
+#: src/components/routes/admin/Messages/index.tsx:340
 msgid "Message Details"
 msgstr "Viestin tiedot"
 
@@ -14170,12 +14378,12 @@ msgstr "Hyväksyttävät viestit"
 msgid "Messaging Service"
 msgstr "Messaging Service"
 
-#: src/components/common/AdminAccountsTable/index.tsx:99
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:244
+#: src/components/common/AdminAccountsTable/index.tsx:100
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:245
 msgid "Messaging Tier"
 msgstr "Viestintätaso"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:56
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:57
 msgid "Messaging tier updated successfully"
 msgstr "Viestintätaso päivitettiin onnistuneesti"
 
@@ -14400,7 +14608,7 @@ msgstr "Siirrä {0} toiselle paikalle"
 msgid "Move all dates earlier or later"
 msgstr "Siirrä kaikkia päivämääriä aikaisemmaksi tai myöhemmäksi"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:430
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:431
 msgid "Move all events and organizer pages to draft and stop members signing in."
 msgstr "Siirrä kaikki tapahtumat ja järjestäjäsivut luonnoksiksi ja estä jäseniä kirjautumasta."
 
@@ -14475,6 +14683,22 @@ msgstr "Useita lipputyyppejä"
 #: src/constants/eventCategories.ts:8
 msgid "Music"
 msgstr "Musiikki"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:65
+msgid "Must be 6-30 alphanumeric characters"
+msgstr "Pituuden on oltava 6–30 kirjainta tai numeroa"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:38
+msgid "Must be 9-20 digits"
+msgstr "Pituuden on oltava 9–20 numeroa"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:47
+msgid "Must start with G- followed by 6-20 characters"
+msgstr "Alussa on oltava G- ja sen jälkeen 6–20 merkkiä"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:56
+msgid "Must start with GTM- followed by 4-20 characters"
+msgstr "Alussa on oltava GTM- ja sen jälkeen 4–20 merkkiä"
 
 #: src/components/routes/event/Settings/Sections/SeoSettings/index.tsx:82
 msgid "My amazing event description..."
@@ -14676,7 +14900,7 @@ msgstr "Uudet yhteystiedot lisätty estettyinä"
 msgid "New email campaign"
 msgstr "Uusi sähköpostikampanja"
 
-#: src/components/modals/CreateEventModal/index.tsx:282
+#: src/components/modals/CreateEventModal/index.tsx:283
 msgid "New event"
 msgstr "Uusi tapahtuma"
 
@@ -14727,8 +14951,8 @@ msgstr "Uudet tilaukset päätyvät yleisöösi automaattisesti. Käytä tätä,
 msgid "New orders won't overwrite a name you set here."
 msgstr "Uudet tilaukset eivät korvaa tässä asettamaasi nimeä."
 
-#: src/components/modals/CreateEventModal/index.tsx:255
-#: src/components/modals/CreateEventModal/index.tsx:275
+#: src/components/modals/CreateEventModal/index.tsx:256
+#: src/components/modals/CreateEventModal/index.tsx:276
 msgid "New organizer"
 msgstr "Uusi järjestäjä"
 
@@ -14859,7 +15083,7 @@ msgstr "Seuraava lähetys: {at}, kun {title} ({date}) on päättynyt."
 msgid "Next send: {at}, before {title} on {date}."
 msgstr "Seuraava lähetys: {at}, ennen tapahtumaa {title} ({date})."
 
-#: src/components/modals/CreateEventModal/index.tsx:483
+#: src/components/modals/CreateEventModal/index.tsx:484
 msgid "Next, you'll add tickets and set up your event page."
 msgstr "Seuraavaksi lisäät lippuja ja määrität tapahtumasivusi."
 
@@ -14892,7 +15116,7 @@ msgstr "Yöelämä"
 msgid "no"
 msgstr "ei"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:279
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:280
 #: src/components/routes/admin/Dashboard/index.tsx:311
 #: src/components/routes/event/Questions/questionTemplates.ts:64
 #: src/components/routes/event/Questions/questionTemplates.ts:66
@@ -14916,11 +15140,11 @@ msgstr "Tiliä ei löytynyt"
 msgid "No account overrides. Add one from an account's admin page."
 msgstr "Ei tilikohtaisia ohituksia. Lisää ohitus tilin hallintasivulta."
 
-#: src/components/common/AdminUsersTable/index.tsx:155
+#: src/components/common/AdminUsersTable/index.tsx:156
 msgid "No accounts"
 msgstr "Ei tilejä"
 
-#: src/components/common/AdminAccountsTable/index.tsx:21
+#: src/components/common/AdminAccountsTable/index.tsx:22
 msgid "No accounts found"
 msgstr "Tilejä ei löytynyt"
 
@@ -15114,7 +15338,7 @@ msgstr "Ei ajastettuja päiviä"
 msgid "No dates scheduled yet"
 msgstr "Päiviä ei ole vielä ajastettu"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:203
+#: src/components/routes/admin/DeletionRequests/index.tsx:216
 msgid "No deletion requests found"
 msgstr "Poistopyyntöjä ei löytynyt"
 
@@ -15130,7 +15354,7 @@ msgstr "Ei luonnoksia. Aloita kampanja, niin se säilyy täällä, kunnes lähet
 msgid "No email"
 msgstr "Ei sähköpostia"
 
-#: src/components/common/AdminOrdersTable/index.tsx:49
+#: src/components/common/AdminOrdersTable/index.tsx:50
 #: src/components/common/AttendeeTable/index.tsx:108
 #: src/components/common/OrderDetails/index.tsx:39
 #: src/components/common/OrdersTable/index.tsx:147
@@ -15171,7 +15395,7 @@ msgstr "Tapahtumallasi ei ole päivämäärää tänä päivänä, joten se ei n
 msgid "No event page views in this period"
 msgstr "Ei tapahtumasivun katseluita tällä jaksolla"
 
-#: src/components/common/AdminEventsTable/index.tsx:128
+#: src/components/common/AdminEventsTable/index.tsx:143
 msgid "No events found"
 msgstr "Tapahtumia ei löytynyt"
 
@@ -15227,7 +15451,7 @@ msgstr "Ei lisenssiä"
 msgid "No licence key is set, so reserved seating, the box office and enterprise single sign-on can't be set up. To unlock them, set APP_LICENCE_KEY in the backend environment and redeploy the backend. With Docker Compose, use docker compose up -d, because docker compose restart doesn't reload the environment."
 msgstr "Lisenssiavainta ei ole asetettu, joten varattuja istumapaikkoja, lipunmyyntiä ovella ja yritysten kertakirjautumista ei voi määrittää. Avaa ne asettamalla APP_LICENCE_KEY taustajärjestelmän ympäristöön ja ottamalla taustajärjestelmä uudelleen käyttöön. Docker Composea käytettäessä käytä komentoa docker compose up -d, koska docker compose restart ei lataa ympäristöä uudelleen."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:343
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:344
 msgid "No lifecycle emails have been sent to this account."
 msgstr "Tälle tilille ei ole lähetetty elinkaarisähköposteja."
 
@@ -15277,7 +15501,7 @@ msgstr "Haullasi ei löytynyt jäseniä."
 msgid "No members yet."
 msgstr "Ei vielä jäseniä."
 
-#: src/components/routes/admin/Messages/index.tsx:299
+#: src/components/routes/admin/Messages/index.tsx:325
 msgid "No messages found"
 msgstr "Viestitietoja ei löytynyt"
 
@@ -15318,7 +15542,7 @@ msgstr "Lupia tai peruutuksia ei ole vielä kirjattu."
 msgid "No order questions yet"
 msgstr "Ei tilauskysymyksiä vielä"
 
-#: src/components/common/AdminOrdersTable/index.tsx:91
+#: src/components/common/AdminOrdersTable/index.tsx:92
 msgid "No orders found"
 msgstr "Tilauksia ei löytynyt"
 
@@ -15358,7 +15582,7 @@ msgstr "Ei muita järjestäjiä saatavilla"
 msgid "No overlap with your other events yet."
 msgstr "Ei vielä päällekkäisyyttä muiden tapahtumiesi kanssa."
 
-#: src/components/routes/admin/Messages/index.tsx:115
+#: src/components/routes/admin/Messages/index.tsx:131
 msgid "No Paid Orders"
 msgstr "Ei maksettuja tilauksia"
 
@@ -15389,7 +15613,7 @@ msgstr "Ei kuvaa"
 msgid "No PIN"
 msgstr "Ei PIN-koodia"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:117
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:119
 msgid "No platform fees were charged in this period."
 msgstr "Tältä jaksolta ei veloitettu palvelumaksuja."
 
@@ -15466,6 +15690,7 @@ msgid "No response"
 msgstr "Ei vastausta"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:79
+#: src/components/modals/WebhookLogsModal/index.tsx:80
 msgid "No Response"
 msgstr "Ei vastausta"
 
@@ -15631,7 +15856,7 @@ msgstr "Ei tulevia päivämääriä"
 msgid "No upcoming events"
 msgstr "Ei tulevia tapahtumia"
 
-#: src/components/common/AdminUsersTable/index.tsx:19
+#: src/components/common/AdminUsersTable/index.tsx:20
 msgid "No users found"
 msgstr "Käyttäjiä ei löytynyt"
 
@@ -15705,7 +15930,7 @@ msgstr "Kukaan ei enää vastaa tätä valintaa"
 msgid "Nobody on the lineup yet."
 msgstr "Esiintyjälistalla ei ole vielä ketään."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:126
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:128
 msgid "Nobody on your team uses a verified domain yet. People who join from one will need to sign in with {providerName}."
 msgstr "Kukaan tiimissäsi ei käytä vielä vahvistettua verkkotunnusta. Sellaisesta liittyvien on kirjauduttava sisään palvelun {providerName} kautta."
 
@@ -16113,6 +16338,11 @@ msgstr "Ajankohta peruttu"
 msgid "Occurrence Schedule"
 msgstr "Ajankohdan aikataulu"
 
+#: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:78
+msgctxt "Export file name"
+msgid "occurrence_summary_report"
+msgstr "ajankohtien_yhteenvetoraportti"
+
 #: src/components/common/OrderDetails/index.tsx:57
 #: src/components/modals/ManageOrderModal/index.tsx:160
 #: src/components/routes/event/Reports/index.tsx:55
@@ -16342,7 +16572,7 @@ msgstr "Yksi sarake ylhäältä alas"
 
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:97
 #: src/components/common/WidgetEditor/CustomiseGroups.tsx:118
-#: src/components/modals/CreateEventModal/index.tsx:226
+#: src/components/modals/CreateEventModal/index.tsx:227
 msgid "One date"
 msgstr "Yksi päivämäärä"
 
@@ -16449,7 +16679,7 @@ msgstr "Vain tilin ylläpitäjät voivat poistaa tai arkistoida järjestäjiä. 
 msgid "Only account admins can change billing. Ask an admin to upgrade from Settings → Billing."
 msgstr "Vain tilin ylläpitäjät voivat muuttaa laskutusta. Pyydä ylläpitäjää päivittämään kohdasta Asetukset → Laskutus."
 
-#: src/components/routes/settings/Account/index.tsx:113
+#: src/components/routes/settings/Account/index.tsx:111
 msgid "Only account admins can change these settings."
 msgstr "Vain tilin ylläpitäjät voivat muuttaa näitä asetuksia."
 
@@ -16461,7 +16691,7 @@ msgstr "Vain järjestelmänvalvojat voivat hallita tiimin pääsyä."
 msgid "Only available as an add-on"
 msgstr "Saatavilla vain lisäosana"
 
-#: src/components/routes/oauth/Connect/index.tsx:109
+#: src/components/routes/oauth/Connect/index.tsx:111
 msgid "Only continue if you just started connecting from an app on this computer, such as Claude Code or Cursor."
 msgstr "Jatka vain, jos aloitit juuri yhdistämisen tämän tietokoneen sovelluksesta, kuten Claude Codesta tai Cursorista."
 
@@ -16566,7 +16796,7 @@ msgstr "Näkyy vain ostajille, joilla on voimassa oleva alennuskoodi."
 msgid "Only visible with promo code"
 msgstr "Näkyy vain alennuskoodilla"
 
-#: src/components/common/TeamAccessFields/index.tsx:119
+#: src/components/common/TeamAccessFields/index.tsx:123
 msgid "Only what you pick below."
 msgstr "Vain se, mitä valitset alta."
 
@@ -16663,6 +16893,14 @@ msgstr "Avaa tapahtumasivu"
 msgid "Open homepage designer"
 msgstr "Avaa etusivun suunnittelija"
 
+#: src/components/common/Editor/Editor.tsx:60
+msgid "Open link in a new tab"
+msgstr "Avaa linkki uudessa välilehdessä"
+
+#: src/components/common/Editor/Editor.tsx:61
+msgid "Open link in the same tab"
+msgstr "Avaa linkki samassa välilehdessä"
+
 #: src/components/routes/event/EventDashboard/NextOccurrenceHero/index.tsx:217
 msgid "Open occurrence"
 msgstr "Avaa ajankohta"
@@ -16692,7 +16930,7 @@ msgstr "Avaa sivu"
 msgid "Open this page in your browser"
 msgstr "Avaa tämä sivu selaimessasi"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:98
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:100
 msgid "Open this payment in Stripe"
 msgstr "Avaa tämä maksu Stripessä"
 
@@ -16899,9 +17137,9 @@ msgstr "tilaus"
 #: src/components/layouts/CheckIn/AttendeeDetailSheet.tsx:261
 #: src/components/modals/ManageAttendeeModal/index.tsx:162
 #: src/components/routes/my-tickets/index.tsx:73
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:68
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:70
 msgid "Order"
-msgstr "Tila"
+msgstr "Tilaus"
 
 #: src/ee/box-office/components/layouts/BoxOffice/TenderStage.tsx:190
 msgid "Order {0}"
@@ -16984,12 +17222,12 @@ msgstr "Tilaus on peruutettu ja hyvitetty. Tilauksen omistajalle on ilmoitettu."
 msgid "Order has been canceled and the order owner has been notified."
 msgstr "Tilaus on peruutettu ja tilauksen omistajalle on ilmoitettu."
 
-#: src/components/routes/admin/Messages/index.tsx:128
-#: src/components/routes/admin/Messages/index.tsx:284
+#: src/components/routes/admin/Messages/index.tsx:144
+#: src/components/routes/admin/Messages/index.tsx:310
 msgid "Order Holders"
 msgstr "Tilausten haltijat"
 
-#: src/components/common/AdminOrdersTable/index.tsx:31
+#: src/components/common/AdminOrdersTable/index.tsx:32
 msgid "Order ID"
 msgstr "Tilaus-ID"
 
@@ -17053,7 +17291,7 @@ msgstr "Tilaustila"
 msgid "Order statuses"
 msgstr "Tilaustilat"
 
-#: src/components/common/InlineOrderSummary/index.tsx:66
+#: src/components/common/InlineOrderSummary/index.tsx:68
 #: src/components/modals/ManageOrderModal/index.tsx:344
 msgid "Order Summary"
 msgstr "Tilausyhteenveto"
@@ -17094,11 +17332,20 @@ msgstr "Tilasi viestin saatuaan. Klikkauksia ei seurata tässä asennuksessa, jo
 msgid "Ordered after receiving the text"
 msgstr "Tilasi tekstiviestin saatuaan"
 
+#: src/components/common/Editor/Editor.tsx:52
+msgid "Ordered list"
+msgstr "Numeroitu luettelo"
+
 #: src/components/routes/event/OccurrencesTab/index.tsx:454
 msgid "orders"
 msgstr "tilaukset"
 
-#: src/components/common/AdminEventsTable/index.tsx:84
+#: src/components/routes/event/orders.tsx:161
+msgctxt "Export file name"
+msgid "orders"
+msgstr "tilaukset"
+
+#: src/components/common/AdminEventsTable/index.tsx:99
 #: src/components/common/OccurrenceAttendeesAndOrders/index.tsx:65
 #: src/components/common/WidgetEditor/WidgetStats.tsx:16
 #: src/components/layouts/Admin/index.tsx:29
@@ -17166,12 +17413,12 @@ msgstr "Organisaation tiedot"
 msgid "Organization Name"
 msgstr "Organisaation nimi"
 
-#: src/components/common/AdminEventsTable/index.tsx:51
+#: src/components/common/AdminEventsTable/index.tsx:66
 #: src/components/common/TeamAccessFields/index.tsx:36
-#: src/components/common/TeamAccessFields/index.tsx:96
+#: src/components/common/TeamAccessFields/index.tsx:100
 #: src/components/common/WidgetEditor/SectionsPicker.tsx:36
 #: src/components/layouts/EventHomepage/index.tsx:219
-#: src/components/modals/CreateEventModal/index.tsx:271
+#: src/components/modals/CreateEventModal/index.tsx:272
 #: src/components/routes/admin/SpamEvents/FlaggedOrganizers.tsx:37
 #: src/components/routes/admin/SpamEvents/index.tsx:148
 #: src/components/routes/admin/SpamEvents/index.tsx:334
@@ -17263,17 +17510,17 @@ msgid "Organizer/default template will be used"
 msgstr "Järjestäjän/oletuspohja käytetään."
 
 #: src/components/layouts/SettingsLayout/index.tsx:66
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:290
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:291
 #: src/components/routes/settings/Organizers/index.tsx:81
 #: src/components/routes/settings/Team/index.tsx:143
 msgid "Organizers"
 msgstr "Järjestäjät"
 
-#: src/components/common/TeamAccessFields/index.tsx:138
+#: src/components/common/TeamAccessFields/index.tsx:142
 msgid "Organizers (includes all their events)"
 msgstr "Järjestäjät (sisältää kaikki niiden tapahtumat)"
 
-#: src/components/common/TeamAccessFields/index.tsx:234
+#: src/components/common/TeamAccessFields/index.tsx:238
 msgid "Organizers and events"
 msgstr "Järjestäjät ja tapahtumat"
 
@@ -17285,7 +17532,7 @@ msgstr "Järjestäjät ja tapahtumat"
 msgid "Other"
 msgstr "Muut"
 
-#: src/components/common/TeamAccessFields/index.tsx:242
+#: src/components/common/TeamAccessFields/index.tsx:246
 msgid "Other events"
 msgstr "Muut tapahtumat"
 
@@ -17305,7 +17552,7 @@ msgstr "Muu OIDC-palveluntarjoaja"
 msgid "Other orders from recipients"
 msgstr "Muut vastaanottajien tilaukset"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:126
+#: src/components/routes/admin/DeletionRequests/index.tsx:139
 msgid "Outcome"
 msgstr "Lopputulos"
 
@@ -17313,7 +17560,7 @@ msgstr "Lopputulos"
 msgid "Outdoors"
 msgstr "Ulkona"
 
-#: src/components/routes/admin/Messages/index.tsx:248
+#: src/components/routes/admin/Messages/index.tsx:274
 msgid "Outgoing Messages"
 msgstr "Lähtevät viestit"
 
@@ -17335,6 +17582,7 @@ msgid "Override the global default for this account."
 msgstr "Ohita globaali oletus tälle tilille."
 
 #: src/components/layouts/Event/index.tsx:118
+#: src/components/layouts/OrganizerLayout/index.tsx:110
 #: src/components/layouts/OrganizerLayout/index.tsx:131
 msgid "Overview"
 msgstr "Yleiskatsaus"
@@ -17348,9 +17596,9 @@ msgstr "Omat tapahtumat"
 msgid "Owner"
 msgstr "Omistaja"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:47
-msgid "Owns another Hi.Events account, so keeps signing in with a password until they connect {providerName} in their security settings."
-msgstr "Omistaa toisen Hi.Events-tilin, joten kirjautuu salasanalla, kunnes yhdistää palvelun {providerName} suojausasetuksissaan."
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:49
+msgid "Owns another {appName} account, so keeps signing in with a password until they connect {providerName} in their security settings."
+msgstr "Omistaa toisen {appName}-tilin, joten kirjautuu salasanalla, kunnes yhdistää palvelun {providerName} suojausasetuksissaan."
 
 #: src/components/common/WidgetEditor/AppearancePanel.tsx:118
 msgid "Padding"
@@ -17461,7 +17709,7 @@ msgstr "Peri ostajalta"
 #: src/components/routes/settings/Security/SignInMethods.tsx:93
 #: src/components/routes/settings/Team/index.tsx:204
 #: src/components/routes/settings/Team/MemberRow.tsx:39
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:199
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:201
 msgid "Password"
 msgstr "Salasana"
 
@@ -17538,7 +17786,7 @@ msgstr "Liitä alla oleva koodi ja päivitä sitten sivu."
 msgid "Paste this where the form should appear. It fits the width of its container."
 msgstr "Liitä tämä kohtaan, jossa lomakkeen pitäisi näkyä. Se mukautuu säiliönsä leveyteen."
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:77
+#: src/components/common/WidgetEditor/InstallPanel.tsx:78
 msgid "Paste this where the widget should appear"
 msgstr "Liitä tämä kohtaan, jossa widgetin pitää näkyä"
 
@@ -17607,6 +17855,7 @@ msgid "Pay what you want"
 msgstr "Maksa mitä haluat"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:107
+#: src/components/modals/WebhookLogsModal/index.tsx:111
 #: src/components/routes/admin/FailedJobs/index.tsx:268
 msgid "Payload"
 msgstr "Payload"
@@ -17626,7 +17875,7 @@ msgstr "Maksut ja laskutus"
 msgid "Payment complete"
 msgstr "Maksu suoritettu"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:63
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:65
 msgid "Payment date"
 msgstr "Maksupäivä"
 
@@ -17733,7 +17982,7 @@ msgstr "Maksut eivät ole saatavilla"
 msgid "Payouts"
 msgstr "Tilitykset"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:190
+#: src/components/routes/admin/DeletionRequests/index.tsx:203
 #: src/components/routes/event/Resale/ResaleListingsTable.tsx:64
 #: src/components/routes/organizer/OrganizerDashboard/index.tsx:445
 #: src/components/routes/organizer/Payments/CapabilityList.tsx:60
@@ -17757,13 +18006,14 @@ msgstr "Odottavat kutsut"
 msgid "Pending review"
 msgstr "Odottaa tarkistusta"
 
+#: src/components/common/AdminEventsTable/index.tsx:37
 #: src/components/layouts/Event/index.tsx:260
-#: src/components/routes/admin/Messages/index.tsx:270
+#: src/components/routes/admin/Messages/index.tsx:296
 #: src/utilites/eventSummary.ts:28
 msgid "Pending Review"
 msgstr "Odottaa tarkistusta"
 
-#: src/components/common/EventStatusBadge/index.tsx:31
+#: src/components/common/EventStatusBadge/index.tsx:27
 msgid "PENDING REVIEW"
 msgstr "ODOTTAA TARKISTUSTA"
 
@@ -17923,7 +18173,7 @@ msgstr "Poista tämä järjestäjä ja kaikki sen tapahtumat pysyvästi."
 msgid "Permanently remove this date"
 msgstr "Poista tämä päivä pysyvästi"
 
-#: src/components/common/TeamAccessFields/index.tsx:252
+#: src/components/common/TeamAccessFields/index.tsx:256
 msgid "Permissions"
 msgstr "Käyttöoikeudet"
 
@@ -18044,6 +18294,14 @@ msgstr "Pinkki"
 msgid "Pinterest"
 msgstr "Pinterest"
 
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:63
+msgid "Pixel ID"
+msgstr "Pikselin tunnus"
+
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:36
+msgid "Pixel ID (numeric)"
+msgstr "Pikselin tunnus (numeerinen)"
+
 #: src/components/routes/product-widget/Payment/index.tsx:185
 msgid "Place order"
 msgstr "Tee tilaus"
@@ -18107,7 +18365,7 @@ msgstr "Palvelumaksu"
 msgid "Platform fee of {0} deducted from your payout"
 msgstr "Palvelumaksu {0} vähennetään tilityksestäsi"
 
-#: src/components/routes/organizer/Reports/index.tsx:72
+#: src/components/routes/organizer/Reports/index.tsx:74
 msgid "Platform fees"
 msgstr "Alustamaksut"
 
@@ -18117,6 +18375,11 @@ msgstr "Alustamaksut"
 #: src/components/routes/organizer/Settings/Sections/PlatformFeesSettings/index.tsx:38
 msgid "Platform Fees"
 msgstr "Palvelumaksut"
+
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:33
+msgctxt "Export file name"
+msgid "platform_fees"
+msgstr "palvelumaksut"
 
 #: src/components/layouts/EventHomepage/Lineup/ProfileEmbed.tsx:66
 msgid "Play on {service}"
@@ -18289,7 +18552,7 @@ msgstr "Powered by"
 msgid "Pre Checkout message"
 msgstr "Kassaa edeltävä viesti"
 
-#: src/components/routes/settings/Account/index.tsx:84
+#: src/components/routes/settings/Account/index.tsx:82
 msgid "Prefilled when you create an organizer."
 msgstr "Esitäytetään, kun luot järjestäjän."
 
@@ -18379,6 +18642,7 @@ msgstr "Edellinen kuva"
 #: src/components/common/ProductsTable/index.tsx:93
 #: src/components/forms/ProductForm/index.tsx:325
 #: src/components/forms/ProductForm/ProductPriceTierForm.tsx:173
+#: src/components/layouts/AuthLayout/AuthShell.tsx:80
 msgid "Price"
 msgstr "Hinta"
 
@@ -18499,6 +18763,10 @@ msgstr "Tietosuojaselosteen linkki"
 msgid "Process Refund"
 msgstr "Käsittele hyvitys"
 
+#: src/components/common/ImageUploadDropzone/index.tsx:149
+msgid "Processing image..."
+msgstr "Käsitellään kuvaa..."
+
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:537
 msgid "Processing order"
 msgstr "Tilauksen käsittely"
@@ -18575,6 +18843,17 @@ msgstr "Tuotetta päivitetty"
 #: src/components/routes/settings/Profile/index.tsx:255
 msgid "Product updates"
 msgstr "Tuoteuutiset"
+
+#: src/components/routes/event/Reports/ProductSalesReport/index.tsx:36
+msgctxt "Export file name"
+msgid "product_sales_report"
+msgstr "tuotemyyntiraportti"
+
+#: src/components/modals/ProductPurchasesModal/index.tsx:167
+#: src/components/routes/event/products.tsx:61
+msgctxt "Export file name"
+msgid "product-purchases"
+msgstr "tuoteostot"
 
 #: src/components/common/PromoCodeTable/index.tsx:107
 msgid "Product(s)"
@@ -18661,10 +18940,6 @@ msgstr "Kampanjakoodi {0}"
 msgid "Promo code only"
 msgstr "Vain kampanjakoodilla"
 
-#: src/components/forms/ProductForm/index.tsx:621
-msgid "Promo Code page"
-msgstr "Kampanjakoodisivu"
-
 #: src/components/forms/ProductForm/ledgerSummaries.ts:181
 msgid "Promo code required"
 msgstr "Kampanjakoodi on pakollinen"
@@ -18687,6 +18962,11 @@ msgstr "Kampanjakoodeja voi käyttää alennusten tarjoamiseen, ennakkopääsyn 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:474
 msgid "Promo Only"
 msgstr "Vain kampanja"
+
+#: src/components/routes/event/Reports/PromoCodesReport/index.tsx:63
+msgctxt "Export file name"
+msgid "promo_codes_report"
+msgstr "kampanjakoodiraportti"
 
 #: src/components/modals/SendMessageModal/index.tsx:598
 msgid "Promotional emails may result in account suspension"
@@ -18772,6 +19052,11 @@ msgstr "Violetti"
 msgid "Put the new key in <0>APP_LICENCE_KEY</0> and redeploy the backend."
 msgstr "Aseta uusi avain muuttujaan <0>APP_LICENCE_KEY</0> ja ota taustajärjestelmä uudelleen käyttöön."
 
+#: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:83
+msgctxt "Export file name"
+msgid "qr"
+msgstr "qr"
+
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:74
 msgid "QR code"
 msgstr "QR-koodi"
@@ -18787,6 +19072,11 @@ msgstr "QR-koodilla sisäänkirjautuminen"
 #: src/ee/crm/components/routes/AudienceForms/ShareSignupFormModal.tsx:76
 msgid "QR code for the form link"
 msgstr "Lomakkeen linkin QR-koodi"
+
+#: src/components/modals/ShareModal/index.tsx:117
+msgctxt "Export file name"
+msgid "qr-code"
+msgstr "qr-koodi"
 
 #: src/components/modals/OfferWaitlistModal/index.tsx:195
 #: src/components/modals/ProductPurchasesModal/index.tsx:94
@@ -18955,7 +19245,7 @@ msgstr "Tiimin jäsen aktivoi uudelleen"
 msgid "Read aloud to people who can't see images, and shown when images are blocked."
 msgstr "Luetaan ääneen ihmisille, jotka eivät näe kuvia, ja näytetään, kun kuvat on estetty."
 
-#: src/components/routes/oauth/Connect/index.tsx:123
+#: src/components/routes/oauth/Connect/index.tsx:125
 #: src/components/routes/settings/ApiKeys/ApiKeyRow.tsx:52
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:88
 #: src/components/routes/settings/ApiKeys/CreateApiKeyModal.tsx:250
@@ -18967,7 +19257,7 @@ msgstr "Luku ja kirjoitus"
 msgid "Read more"
 msgstr "Lue lisää"
 
-#: src/components/routes/oauth/Connect/index.tsx:129
+#: src/components/routes/oauth/Connect/index.tsx:131
 msgid "Read only"
 msgstr "Vain luku"
 
@@ -19038,7 +19328,7 @@ msgstr "Syy (valinnainen)"
 msgid "Reason for the organizer (optional)"
 msgstr "Syy järjestäjälle (valinnainen)"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:414
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:415
 msgid "Reason: {0}"
 msgstr "Syy: {0}"
 
@@ -19096,8 +19386,8 @@ msgstr "vastaanottajat"
 
 #: src/components/modals/MessageRecipientsModal/index.tsx:43
 #: src/components/modals/SendMessageModal/index.tsx:441
-#: src/components/routes/admin/Messages/index.tsx:171
-#: src/components/routes/admin/Messages/index.tsx:347
+#: src/components/routes/admin/Messages/index.tsx:187
+#: src/components/routes/admin/Messages/index.tsx:373
 #: src/ee/crm/components/routes/AdminCampaignReview/index.tsx:184
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:90
 msgid "Recipients"
@@ -19128,6 +19418,11 @@ msgstr "Palautuskoodi"
 #: src/components/routes/settings/Security/index.tsx:140
 msgid "Recovery codes"
 msgstr "Palautuskoodit"
+
+#: src/components/common/TwoFactor/RecoveryCodesDisplay.tsx:37
+msgctxt "Export file name"
+msgid "recovery-codes"
+msgstr "palautuskoodit"
 
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:80
 msgid "Rectangular"
@@ -19237,6 +19532,7 @@ msgstr "Hyvityssumma"
 msgid "Refund failed"
 msgstr "Hyvitys epäonnistui"
 
+#: src/components/common/OrderStatusBadge/index.tsx:19
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:91
 msgid "Refund Failed"
 msgstr "Hyvitys epäonnistui"
@@ -19272,7 +19568,7 @@ msgstr "Hyvitystä yritetään uudelleen. Sen läpimeno voi kestää muutaman mi
 msgid "Refund Status"
 msgstr "Hyvityksen tila"
 
-#: src/components/common/TeamAccessFields/index.tsx:264
+#: src/components/common/TeamAccessFields/index.tsx:268
 msgid "Refund, cancel with a refund, and mark orders as paid."
 msgstr "Hyvitä, peru hyvityksellä ja merkitse tilaukset maksetuiksi."
 
@@ -19419,7 +19715,7 @@ msgstr "Poista kaikki"
 msgid "Remove card reader"
 msgstr "Poista kortinlukija"
 
-#: src/components/modals/CreateEventModal/index.tsx:366
+#: src/components/modals/CreateEventModal/index.tsx:367
 msgid "Remove description"
 msgstr "Poista kuvaus"
 
@@ -19459,6 +19755,10 @@ msgstr "Poista avain"
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:461
 msgid "Remove label from all dates"
 msgstr "Poista merkintä kaikilta päiviltä"
+
+#: src/components/common/Editor/Editor.tsx:54
+msgid "Remove link"
+msgstr "Poista linkki"
 
 #: src/components/routes/event/Lineup/ProfileLinksField.tsx:46
 msgid "Remove link {linkNumber}"
@@ -19559,7 +19859,7 @@ msgstr "Nimeä uudelleen ja tallenna"
 msgid "Rename widget"
 msgstr "Nimeä widget uudelleen"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:86
+#: src/components/common/WidgetEditor/InstallPanel.tsx:87
 msgid "Render it where the widget should appear"
 msgstr "Renderöi se kohtaan, jossa widgetin pitää näkyä"
 
@@ -19596,7 +19896,7 @@ msgstr "Järjestä uudelleen: {label}"
 msgid "Reorder option {position}"
 msgstr "Järjestä vaihtoehto {position} uudelleen"
 
-#: src/components/modals/CreateEventModal/index.tsx:420
+#: src/components/modals/CreateEventModal/index.tsx:421
 msgid "Repeat"
 msgstr "Toista"
 
@@ -19612,10 +19912,14 @@ msgstr "Paluuprosentti, etääntyneet vakiokävijät ja ne, jotka eivät koskaan
 msgid "Repeated"
 msgstr "Toistuva"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:905
 msgid "Repeats"
 msgstr "Toistuu"
+
+#: src/components/common/ImageUploadDropzone/index.tsx:168
+msgid "Replace Image"
+msgstr "Vaihda kuva"
 
 #: src/components/common/AttendeeTable/index.tsx:257
 #: src/components/modals/ManageAttendeeModal/index.tsx:179
@@ -19660,7 +19964,7 @@ msgstr "Raportointijakso: {currentLabel}"
 #: src/components/layouts/Event/index.tsx:122
 #: src/components/layouts/OrganizerLayout/index.tsx:119
 #: src/components/routes/event/Reports/index.tsx:25
-#: src/components/routes/organizer/Reports/index.tsx:33
+#: src/components/routes/organizer/Reports/index.tsx:35
 msgid "Reports"
 msgstr "Raportit"
 
@@ -19668,11 +19972,12 @@ msgstr "Raportit"
 msgid "Request a new link"
 msgstr "Pyydä uusi linkki"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:116
+#: src/components/routes/admin/DeletionRequests/index.tsx:27
+#: src/components/routes/admin/DeletionRequests/index.tsx:129
 msgid "Requested"
 msgstr "Pyydetty"
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:102
+#: src/components/routes/admin/DeletionRequests/index.tsx:115
 msgid "Requested by"
 msgstr "Pyydetty käyttäjän toimesta"
 
@@ -19680,17 +19985,17 @@ msgstr "Pyydetty käyttäjän toimesta"
 msgid "Require Billing Address"
 msgstr "Vaadi laskutusosoite"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:102
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:114
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:182
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:104
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:116
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:184
 msgid "Require single sign-on"
 msgstr "Vaadi kertakirjautuminen"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:207
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:209
 msgid "Require SSO"
 msgstr "Vaadi SSO"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:204
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:206
 msgid "Require SSO for {0}"
 msgstr "Vaadi SSO käyttäjältä {0}"
 
@@ -19810,11 +20115,12 @@ msgstr "Lähetä tilausviesti uudelleen"
 msgid "Resend Ticket"
 msgstr "Lähetä lippu uudelleen"
 
-#: src/hooks/useAttendeeActions.tsx:110
+#: src/hooks/useAttendeeActions.tsx:102
 msgid "Resend ticket email"
 msgstr "Lähetä lippusähköposti uudelleen"
 
 #: src/components/common/OrdersTable/index.tsx:50
+#: src/components/common/OrderStatusBadge/index.tsx:20
 msgid "Reserved"
 msgstr "Varattu"
 
@@ -19840,7 +20146,7 @@ msgstr "Varattu asti"
 msgid "Reset"
 msgstr "Palauta"
 
-#: src/components/common/AdminUsersTable/index.tsx:83
+#: src/components/common/AdminUsersTable/index.tsx:84
 #: src/components/routes/admin/Users/index.tsx:35
 msgid "Reset 2FA"
 msgstr "Nollaa 2FA"
@@ -19891,6 +20197,7 @@ msgid "Resold to a new buyer"
 msgstr "Myyty edelleen uudelle ostajalle"
 
 #: src/components/modals/OrganizerWebhookLogsModal/index.tsx:116
+#: src/components/modals/WebhookLogsModal/index.tsx:125
 msgid "Response"
 msgstr "Vastaus"
 
@@ -19983,11 +20290,11 @@ msgstr "Palaa tapahtumasivulle"
 msgid "Returning"
 msgstr "Palaavat"
 
-#: src/components/routes/oauth/Connect/index.tsx:79
+#: src/components/routes/oauth/Connect/index.tsx:81
 msgid "Returning you to {leavingTo}…"
 msgstr "Palataan kohteeseen {leavingTo}…"
 
-#: src/components/routes/oauth/Connect/index.tsx:94
+#: src/components/routes/oauth/Connect/index.tsx:96
 msgid "Returns you to"
 msgstr "Palauttaa sinut kohteeseen"
 
@@ -20022,7 +20329,7 @@ msgstr "Käytä Stripe-yhteyttä toiselta järjestäjältä tässä tilissä."
 #: src/components/common/StatsCharts/index.tsx:70
 #: src/components/common/WidgetEditor/WidgetStats.tsx:18
 #: src/components/routes/admin/Attribution/index.tsx:134
-#: src/components/routes/organizer/Reports/index.tsx:43
+#: src/components/routes/organizer/Reports/index.tsx:45
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:193
 msgid "Revenue"
 msgstr "Tuotot"
@@ -20031,7 +20338,12 @@ msgstr "Tuotot"
 msgid "Revenue will appear here once orders are completed."
 msgstr "Tulot näkyvät tässä, kun tilauksia on toteutunut."
 
-#: src/components/common/TeamAccessFields/index.tsx:256
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:25
+msgctxt "Export file name"
+msgid "revenue_summary"
+msgstr "tuottojen_yhteenveto"
+
+#: src/components/common/TeamAccessFields/index.tsx:260
 msgid "Revenue, order totals, reports, payouts and payment settings."
 msgstr "Tulot, tilausten summat, raportit, tilitykset ja maksuasetukset."
 
@@ -20094,8 +20406,8 @@ msgstr "Oikea"
 msgid "Right wing"
 msgstr "Oikea siipi"
 
-#: src/components/common/TeamAccessFields/index.tsx:175
-#: src/components/common/TeamAccessFields/index.tsx:177
+#: src/components/common/TeamAccessFields/index.tsx:179
+#: src/components/common/TeamAccessFields/index.tsx:181
 #: src/components/common/TeamAccessPanel/index.tsx:113
 #: src/components/routes/event/Lineup/ProfileDrawer.tsx:255
 #: src/components/routes/settings/Team/index.tsx:217
@@ -20173,11 +20485,16 @@ msgstr "Ohjelmarunko"
 msgid "Run sheet · {eventTitle}"
 msgstr "Ohjelmakaavio · {eventTitle}"
 
+#: src/utilites/lineup.ts:75
+msgctxt "Export file name"
+msgid "run-sheet"
+msgstr "ohjelmarunko"
+
 #: src/components/routes/event/OccurrencesTab/RecurrenceScheduleDrawer/index.tsx:1073
 msgid "Runs"
 msgstr "Toistuu"
 
-#: src/components/common/TeamAccessFields/index.tsx:98
+#: src/components/common/TeamAccessFields/index.tsx:102
 msgid "Runs events: products, orders, attendees, messages and check-in."
 msgstr "Hoitaa tapahtumia: tuotteet, tilaukset, osallistujat, viestit ja sisäänkirjautuminen."
 
@@ -20233,7 +20550,7 @@ msgstr "Myynti alkaa {0}"
 msgid "Sale window"
 msgstr "Myyntiaika"
 
-#: src/components/common/AdminEventsTable/index.tsx:68
+#: src/components/common/AdminEventsTable/index.tsx:83
 #: src/components/common/AffiliateTable/index.tsx:99
 #: src/components/common/AffiliateTable/index.tsx:100
 #: src/components/routes/admin/Dashboard/index.tsx:230
@@ -20307,11 +20624,11 @@ msgstr "Myynti, osallistuminen ja sisäänkirjaukset tämän tapahtuman jokaisel
 msgid "Sales, availability and check-in switch to the date you pick."
 msgstr "Myynti, saatavuus ja sisäänkirjaus vaihtuvat valitsemallesi päivämäärälle."
 
-#: src/components/routes/organizer/Reports/index.tsx:51
+#: src/components/routes/organizer/Reports/index.tsx:53
 msgid "Sales, orders and page views for every event, across all time."
 msgstr "Myynti, tilaukset ja sivunäytöt kaikista tapahtumista koko ajalta."
 
-#: src/components/routes/organizer/Reports/index.tsx:44
+#: src/components/routes/organizer/Reports/index.tsx:46
 msgid "Sales, refunds, tax and fees from completed orders across all your events, day by day. Days are counted in UTC."
 msgstr "Toteutuneiden tilausten myynti, hyvitykset, verot ja maksut kaikista tapahtumistasi päivittäin. Päivät lasketaan UTC-ajassa."
 
@@ -20350,6 +20667,8 @@ msgstr "La"
 msgid "Saturday"
 msgstr "Lauantai"
 
+#: src/components/common/Editor/Editor.tsx:62
+#: src/components/common/Editor/Editor.tsx:67
 #: src/components/common/QuestionAndAnswerList/index.tsx:119
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:215
 #: src/components/routes/event/Lineup/ScheduleBuilder/SpaceModal.tsx:98
@@ -20464,7 +20783,7 @@ msgstr "Tallenna malli"
 msgid "Save Template"
 msgstr "Tallenna mallipohja"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:85
+#: src/components/common/WidgetEditor/InstallPanel.tsx:86
 msgid "Save this as HiEventsWidget.jsx"
 msgstr "Tallenna tämä nimellä HiEventsWidget.jsx"
 
@@ -20641,7 +20960,7 @@ msgstr "Aikatauluta viesti"
 msgid "Schedule preview"
 msgstr "Aikataulun esikatselu"
 
-#: src/components/modals/CreateEventModal/index.tsx:227
+#: src/components/modals/CreateEventModal/index.tsx:228
 msgid "Schedule set up next"
 msgstr "Aikataulu määritetään seuraavaksi"
 
@@ -20655,7 +20974,7 @@ msgstr "Aikataulu alkaa"
 
 #: src/components/common/MessageList/index.tsx:29
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:131
-#: src/components/routes/admin/Messages/index.tsx:271
+#: src/components/routes/admin/Messages/index.tsx:297
 #: src/components/routes/event/Lineup/LineupStats.tsx:43
 #: src/components/routes/event/messages.tsx:67
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:90
@@ -20671,7 +20990,7 @@ msgstr "Ajastetut kampanjat on keskeytetty"
 msgid "Scheduled campaigns don't send while your licence is inactive."
 msgstr "Ajastettuja kampanjoita ei lähetetä, kun lisenssisi ei ole voimassa."
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:121
+#: src/components/routes/admin/DeletionRequests/index.tsx:134
 msgid "Scheduled deletion"
 msgstr "Aikataulutettu poisto"
 
@@ -20699,7 +21018,7 @@ msgid "Search attendees"
 msgstr "Hae osallistujia"
 
 #: src/components/routes/admin/Accounts/index.tsx:61
-#: src/components/routes/admin/DeletionRequests/index.tsx:176
+#: src/components/routes/admin/DeletionRequests/index.tsx:189
 msgid "Search by account name or email..."
 msgstr "Hae tilin nimellä tai sähköpostilla..."
 
@@ -20778,7 +21097,7 @@ msgstr "Hae tilausnumerolla, asiakkaan nimellä tai sähköpostilla..."
 msgid "Search by subject or name"
 msgstr "Hae aiheen tai nimen perusteella"
 
-#: src/components/routes/admin/Messages/index.tsx:257
+#: src/components/routes/admin/Messages/index.tsx:283
 msgid "Search by subject, event, or account..."
 msgstr "Hae aiheella, tapahtumalla tai tilillä..."
 
@@ -20842,7 +21161,7 @@ msgstr "Hae tilauksia"
 msgid "Search organizers"
 msgstr "Hae järjestäjiä"
 
-#: src/components/common/TeamAccessFields/index.tsx:236
+#: src/components/common/TeamAccessFields/index.tsx:240
 msgid "Search organizers and events"
 msgstr "Hae järjestäjiä ja tapahtumia"
 
@@ -20895,6 +21214,7 @@ msgstr "Sesonkiaikainen"
 
 #: src/components/common/AttendeeTable/index.tsx:222
 #: src/components/common/AttendeeTicket/index.tsx:152
+#: src/components/layouts/AuthLayout/AuthShell.tsx:76
 #: src/components/modals/ManageAttendeeModal/index.tsx:175
 #: src/ee/seating/components/ManualSeatField/index.tsx:42
 #: src/ee/seating/components/routes/event/SeatingPrint/index.tsx:339
@@ -20989,6 +21309,11 @@ msgstr "Istumapaikat"
 msgid "Seating settings"
 msgstr "Istumapaikka-asetukset"
 
+#: src/ee/seating/components/routes/event/Reports/SeatingSalesReport/index.tsx:68
+msgctxt "Export file name"
+msgid "seating_sales_report"
+msgstr "istumapaikkojen_myyntiraportti"
+
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:72
 msgid "Seats"
 msgstr "Paikat"
@@ -21048,7 +21373,7 @@ msgstr "Osion asetukset: {label}"
 msgid "Sections"
 msgstr "Osiot"
 
-#: src/components/common/InlineOrderSummary/index.tsx:237
+#: src/components/common/InlineOrderSummary/index.tsx:239
 msgid "Secure Checkout"
 msgstr "Turvallinen kassa"
 
@@ -21143,11 +21468,11 @@ msgstr "Valitse päivämäärä"
 msgid "Select a message to view its contents"
 msgstr "Valitse viesti nähdäksesi sen sisällön"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:258
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:259
 msgid "Select a tier"
 msgstr "Valitse taso"
 
-#: src/components/common/AdminUsersTable/index.tsx:112
+#: src/components/common/AdminUsersTable/index.tsx:113
 msgid "Select Account"
 msgstr "Valitse tili"
 
@@ -21227,7 +21552,7 @@ msgstr "Valitse tuotteet"
 msgid "Select products..."
 msgstr "Valitse tuotteet..."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:254
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:255
 msgid "Select the messaging tier for this account. This controls message limits and link permissions."
 msgstr "Valitse tämän tilin viestintätaso. Tämä vaikuttaa viestien määrään ja linkkien käyttöoikeuksiin."
 
@@ -21524,7 +21849,7 @@ msgstr "lähetetty"
 #: src/components/common/MessageList/index.tsx:27
 #: src/components/modals/MessageRecipientsModal/index.tsx:29
 #: src/components/routes/admin/EmailDelivery/index.tsx:73
-#: src/components/routes/admin/Messages/index.tsx:269
+#: src/components/routes/admin/Messages/index.tsx:295
 #: src/ee/crm/components/routes/AudienceCampaign/Recipients.tsx:42
 #: src/ee/crm/components/routes/AudienceCampaign/Report.tsx:29
 #: src/ee/crm/components/routes/AudienceCampaigns/index.tsx:91
@@ -21541,8 +21866,8 @@ msgstr "Sai kampanjan"
 msgid "Sent at 10:00 in the event's timezone"
 msgstr "Lähetetään klo 10.00 tapahtuman aikavyöhykkeellä"
 
-#: src/components/routes/admin/Messages/index.tsx:195
-#: src/components/routes/admin/Messages/index.tsx:353
+#: src/components/routes/admin/Messages/index.tsx:211
+#: src/components/routes/admin/Messages/index.tsx:379
 msgid "Sent By"
 msgstr "Lähettäjä"
 
@@ -21699,6 +22024,10 @@ msgstr "Aseta tai poista päivämäärän nimike"
 #: src/ee/box-office/components/common/BoxOfficeTable/index.tsx:170
 msgid "Set PIN"
 msgstr "Aseta PIN-koodi"
+
+#: src/components/common/Editor/Editor.tsx:68
+msgid "Set text color {color}"
+msgstr "Aseta tekstin väriksi {color}"
 
 #: src/components/routes/event/OccurrencesTab/OccurrenceBulkEditModal/index.tsx:408
 msgid "Set the end time of each date to be this long after its start time."
@@ -22429,11 +22758,11 @@ msgstr "Kertakirjautuminen"
 msgid "Single sign-on connections keep signing people in. They can be switched off or deleted, but not changed or switched back on without a licence."
 msgstr "Kertakirjautumisyhteydet kirjaavat käyttäjiä edelleen sisään. Ne voi kytkeä pois päältä tai poistaa, mutta niitä ei voi muuttaa tai ottaa uudelleen käyttöön ilman lisenssiä."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:72
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:74
 msgid "Single sign-on is no longer required"
 msgstr "Kertakirjautumista ei enää vaadita"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:59
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:61
 msgid "Single sign-on is now required"
 msgstr "Kertakirjautuminen on nyt pakollinen"
 
@@ -22566,6 +22895,7 @@ msgid "Sold out"
 msgstr "Loppuunmyyty"
 
 #: src/components/common/ProductsTable/SortableProduct/index.tsx:128
+#: src/components/layouts/AuthLayout/AuthShell.tsx:121
 #: src/components/layouts/EventHomepage/index.tsx:133
 #: src/components/routes/event/OccurrencesTab/OccurrenceMenu.tsx:221
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:34
@@ -22724,7 +23054,7 @@ msgstr "Jotain meni pieleen! Yritä uudelleen"
 msgid "Something went wrong."
 msgstr "Jotain meni pieleen."
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:141
+#: src/components/modals/JoinWaitlistModal/index.tsx:142
 msgid "Something went wrong. Please try again later."
 msgstr "Jotain meni pieleen. Yritä myöhemmin uudelleen."
 
@@ -22732,7 +23062,7 @@ msgstr "Jotain meni pieleen. Yritä myöhemmin uudelleen."
 #: src/components/common/TwoFactor/TwoFactorSetupFlow.tsx:30
 #: src/components/layouts/Event/index.tsx:104
 #: src/components/layouts/OrganizerLayout/index.tsx:197
-#: src/components/routes/admin/DeletionRequests/index.tsx:69
+#: src/components/routes/admin/DeletionRequests/index.tsx:82
 #: src/components/routes/admin/Users/index.tsx:33
 #: src/components/routes/auth/AcceptInvitation/index.tsx:98
 #: src/components/routes/auth/AcceptInvitation/index.tsx:107
@@ -22740,8 +23070,8 @@ msgstr "Jotain meni pieleen. Yritä myöhemmin uudelleen."
 #: src/components/routes/auth/Register/index.tsx:85
 #: src/components/routes/event/Resale/ResaleSettings.tsx:29
 #: src/components/routes/my-tickets/index.tsx:229
-#: src/components/routes/oauth/Connect/index.tsx:65
-#: src/components/routes/oauth/Connect/index.tsx:72
+#: src/components/routes/oauth/Connect/index.tsx:67
+#: src/components/routes/oauth/Connect/index.tsx:74
 #: src/components/routes/product-widget/SelectProducts/index.tsx:383
 #: src/components/routes/settings/Account/DeleteAccountSection.tsx:79
 #: src/components/routes/settings/ApiKeys/ConnectedApps.tsx:33
@@ -22762,7 +23092,7 @@ msgstr "Jotain meni pieleen. Yritä myöhemmin uudelleen."
 #: src/ee/sso/components/SingleSignOn/AccessSettings.tsx:27
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:61
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:72
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:19
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:20
 #: src/ee/sso/components/SingleSignOn/SsoSetupDrawer.tsx:53
 #: src/hooks/useLoginSteps.ts:68
 #: src/hooks/useSubscriptionRedirect.ts:25
@@ -22789,6 +23119,14 @@ msgstr "Lajittele"
 #: src/ee/crm/components/routes/AudienceContacts/ContactStack.tsx:98
 msgid "Sort by"
 msgstr "Lajitteluperuste"
+
+#: src/components/common/SortArrows/index.tsx:44
+msgid "Sort Down"
+msgstr "Siirrä alas"
+
+#: src/components/common/SortArrows/index.tsx:36
+msgid "Sort Up"
+msgstr "Siirrä ylös"
 
 #: src/components/common/TanStackTable/sorting.tsx:37
 msgid "Sorted ascending"
@@ -22831,7 +23169,7 @@ msgstr "Puhujat, artistit ja juontajat, jotka voit lisätä mihin tahansa tämä
 msgid "Specific accounts"
 msgstr "Tietyt tilit"
 
-#: src/components/common/TeamAccessFields/index.tsx:118
+#: src/components/common/TeamAccessFields/index.tsx:122
 msgid "Specific organizers and events"
 msgstr "Tietyt järjestäjät ja tapahtumat"
 
@@ -22882,7 +23220,7 @@ msgstr "Neliö, vähintään 200 × 200 px"
 
 #: src/components/routes/auth/Login/index.tsx:54
 #: src/components/routes/settings/Team/MemberRow.tsx:35
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:198
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:200
 msgid "SSO"
 msgstr "SSO"
 
@@ -23015,13 +23353,13 @@ msgstr "Aloita"
 msgid "Start check-in"
 msgstr "Aloita sisäänkirjautuminen"
 
-#: src/components/modals/CreateEventModal/index.tsx:388
+#: src/components/modals/CreateEventModal/index.tsx:389
 #: src/components/routes/organizer/Reports/CheckInSummaryReport/index.tsx:35
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:55
 msgid "Start date"
 msgstr "Alkamispäivä"
 
-#: src/components/common/AdminEventsTable/index.tsx:58
+#: src/components/common/AdminEventsTable/index.tsx:73
 #: src/components/modals/DuplicateEventModal/index.tsx:238
 #: src/components/routes/event/OccurrencesTab/OccurrenceEditModal/index.tsx:448
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:132
@@ -23032,7 +23370,7 @@ msgstr "Aloituspäivä"
 msgid "Start date & time"
 msgstr "Aloituspäivä ja -aika"
 
-#: src/components/modals/CreateEventModal/index.tsx:393
+#: src/components/modals/CreateEventModal/index.tsx:394
 msgid "Start date and time"
 msgstr "Alkamispäivä ja -aika"
 
@@ -23138,8 +23476,8 @@ msgstr "Tilastot perustuvat tilin luontipäivään"
 msgid "Stats"
 msgstr "Tilastot"
 
-#: src/components/common/AdminEventsTable/index.tsx:92
-#: src/components/common/AdminOrdersTable/index.tsx:76
+#: src/components/common/AdminEventsTable/index.tsx:107
+#: src/components/common/AdminOrdersTable/index.tsx:77
 #: src/components/common/AffiliateTable/index.tsx:90
 #: src/components/common/AttendeeTable/index.tsx:246
 #: src/components/common/CapacityAssignmentList/index.tsx:94
@@ -23157,10 +23495,10 @@ msgstr "Tilastot"
 #: src/components/modals/ManageOrderModal/index.tsx:134
 #: src/components/routes/admin/Announcements/index.tsx:132
 #: src/components/routes/admin/Announcements/index.tsx:479
-#: src/components/routes/admin/DeletionRequests/index.tsx:133
-#: src/components/routes/admin/Messages/index.tsx:177
-#: src/components/routes/admin/Messages/index.tsx:266
-#: src/components/routes/admin/Messages/index.tsx:341
+#: src/components/routes/admin/DeletionRequests/index.tsx:146
+#: src/components/routes/admin/Messages/index.tsx:193
+#: src/components/routes/admin/Messages/index.tsx:292
+#: src/components/routes/admin/Messages/index.tsx:367
 #: src/components/routes/event/OccurrencesTab/index.tsx:354
 #: src/components/routes/event/Reports/OccurrenceSummaryReport/index.tsx:61
 #: src/components/routes/event/Reports/PromoCodesReport/index.tsx:46
@@ -23225,7 +23563,7 @@ msgstr "Lopeta markkinointitekstiviestit järjestäjältä {organizer}."
 msgid "Stop receiving emails that help you set up and run your events. Emails about your orders and account will still be sent."
 msgstr "Lopeta tapahtumiesi määrittämisessä ja järjestämisessä auttavien sähköpostien vastaanottaminen. Tilauksiisi ja tiliisi liittyviä sähköposteja lähetetään edelleen."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:75
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:77
 msgid "Stop requiring"
 msgstr "Lopeta vaatiminen"
 
@@ -23237,7 +23575,7 @@ msgstr "Lopeta kertakirjautumisen vaatiminen ennen yhteyden poistamista."
 msgid "Stop requiring single sign-on before removing a verified domain."
 msgstr "Lopeta kertakirjautumisen vaatiminen ennen kuin poistat vahvistetun verkkotunnuksen."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:70
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:72
 msgid "Stop requiring single sign-on? Members can sign in with their password again, or reset it if they never had one."
 msgstr "Lopetetaanko kertakirjautumisen vaatiminen? Jäsenet voivat taas kirjautua salasanallaan tai nollata sen, jos heillä ei ollut sellaista."
 
@@ -23338,11 +23676,11 @@ msgstr "Stripe ei ole vielä vahvistanut maksuasi. Päivitä tämä sivu muutama
 msgid "Stripe is not configured on this installation, so card readers are unavailable."
 msgstr "Stripeä ei ole määritetty tässä asennuksessa, joten kortinlukijat eivät ole käytettävissä."
 
-#: src/components/routes/admin/Messages/index.tsx:113
+#: src/components/routes/admin/Messages/index.tsx:129
 msgid "Stripe Not Connected"
 msgstr "Stripe ei ole yhdistetty"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:90
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:92
 msgid "Stripe payment ID"
 msgstr "Stripe-maksun tunnus"
 
@@ -23374,8 +23712,8 @@ msgstr "Studio"
 #: src/components/modals/SendMessageModal/index.tsx:496
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:141
 #: src/components/routes/admin/LifecycleEmails/LifecycleEmailEditor.tsx:174
-#: src/components/routes/admin/Messages/index.tsx:146
-#: src/components/routes/admin/Messages/index.tsx:320
+#: src/components/routes/admin/Messages/index.tsx:162
+#: src/components/routes/admin/Messages/index.tsx:346
 #: src/ee/crm/components/routes/AudienceAutomations/ConfirmAutomationModal.tsx:125
 #: src/ee/crm/components/routes/AudienceCampaign/index.tsx:482
 msgid "Subject"
@@ -23436,7 +23774,7 @@ msgstr "Tilaajat ilman lippua"
 msgid "Subscription"
 msgstr "Tilaus"
 
-#: src/components/common/InlineOrderSummary/index.tsx:156
+#: src/components/common/InlineOrderSummary/index.tsx:158
 #: src/components/common/OrderSummary/index.tsx:53
 msgid "Subtotal"
 msgstr "Välisumma"
@@ -23450,10 +23788,6 @@ msgstr "Onnistui"
 #: src/components/modals/InviteUserModal/index.tsx:43
 msgid "Success! {0} will receive an email shortly."
 msgstr "Onnistui! {0} saa pian sähköpostin."
-
-#: src/hooks/useAttendeeActions.tsx:65
-msgid "Successfully {0} attendee"
-msgstr "Osallistuja {0} onnistuneesti"
 
 #: src/components/routes/profile/ConfirmEmailAddress/index.tsx:23
 msgid "Successfully confirmed email address"
@@ -23584,7 +23918,7 @@ msgstr "Asetukset päivitetty onnistuneesti"
 msgid "Successfully Updated Social Links"
 msgstr "Sosiaalisen median linkit päivitetty onnistuneesti"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:160
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:161
 msgid "Successfully Updated Tracking Settings"
 msgstr "Seurantasetukset päivitetty onnistuneesti"
 
@@ -23633,6 +23967,10 @@ msgstr "Su"
 msgid "Sunday"
 msgstr "Sunnuntai"
 
+#: src/components/common/TeamAccessFields/index.tsx:41
+msgid "Superadmin"
+msgstr "Pääylläpitäjä"
+
 #: src/components/routes/event/Settings/Sections/EmailSettings/GeneralEmailSettings.tsx:59
 msgid "Support Email"
 msgstr "Tukisähköposti"
@@ -23654,19 +23992,19 @@ msgstr "Estolista tuotu"
 msgid "Suspend {0}"
 msgstr "Jäädytä {0}"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:407
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:438
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:408
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:439
 #: src/components/routes/admin/Accounts/AccountDetail/SuspendAccountModal.tsx:72
 msgid "Suspend account"
 msgstr "Jäädytä tili"
 
-#: src/components/common/AdminAccountsTable/index.tsx:66
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:162
+#: src/components/common/AdminAccountsTable/index.tsx:67
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:163
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:21
 msgid "Suspended"
 msgstr "Jäädytetty"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:411
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:412
 msgid "Suspended on {0}. Members can't sign in and its API keys are blocked."
 msgstr "Jäädytetty {0}. Jäsenet eivät voi kirjautua sisään ja sen API-avaimet on estetty."
 
@@ -23805,7 +24143,7 @@ msgstr "Kohdista käyttäjät"
 msgid "Targeting attendees across {0} selected sessions."
 msgstr "Kohdennetaan osallistujia {0} valitun istunnon yli."
 
-#: src/components/common/AdminOrdersTable/index.tsx:70
+#: src/components/common/AdminOrdersTable/index.tsx:71
 #: src/components/common/OrdersTable/index.tsx:235
 #: src/components/forms/TaxAndFeeForm/index.tsx:21
 #: src/components/routes/event/Reports/DailySalesReport/index.tsx:36
@@ -23814,7 +24152,7 @@ msgstr "Kohdennetaan osallistujia {0} valitun istunnon yli."
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:28
 #: src/components/routes/event/Reports/ProductSalesReport/index.tsx:42
 #: src/components/routes/organizer/Reports/EventsPerformanceReport/index.tsx:67
-#: src/components/routes/organizer/Reports/index.tsx:57
+#: src/components/routes/organizer/Reports/index.tsx:59
 #: src/components/routes/organizer/Reports/RevenueSummaryReport/index.tsx:31
 #: src/components/routes/organizer/Reports/TaxSummaryReport/index.tsx:31
 #: src/components/routes/product-widget/SelectProducts/Prices/Tiered/index.tsx:91
@@ -23826,7 +24164,7 @@ msgstr "Vero"
 msgid "Tax collected"
 msgstr "Kerätty vero"
 
-#: src/components/routes/organizer/Reports/index.tsx:58
+#: src/components/routes/organizer/Reports/index.tsx:60
 msgid "Tax collected on completed orders, by tax and event."
 msgstr "Toteutuneista tilauksista kerätty vero veron ja tapahtuman mukaan."
 
@@ -23854,7 +24192,12 @@ msgstr "Verokanta"
 msgid "Tax updated"
 msgstr "Vero päivitetty"
 
-#: src/components/common/InlineOrderSummary/index.tsx:195
+#: src/components/routes/organizer/Reports/OrganizerReport.tsx:29
+msgctxt "Export file name"
+msgid "tax_summary"
+msgstr "verojen_yhteenveto"
+
+#: src/components/common/InlineOrderSummary/index.tsx:197
 #: src/components/forms/ProductForm/index.tsx:500
 #: src/components/routes/settings/TaxesAndFees/index.tsx:123
 msgid "Taxes"
@@ -24012,6 +24355,10 @@ msgstr "Testiviesti lähetetty"
 msgid "Text"
 msgstr "Teksti"
 
+#: src/components/common/Editor/Editor.tsx:46
+msgid "Text color"
+msgstr "Tekstin väri"
+
 #: src/components/routes/product-widget/CollectInformation/index.tsx:705
 msgid "Text me news and updates from {organizerName}"
 msgstr "Lähetä minulle uutisia ja päivityksiä tekstiviestillä järjestäjältä {organizerName}"
@@ -24134,11 +24481,11 @@ msgstr "Se on paketissa"
 msgid "The \"Powered by Hi.Events\" notice is shown again until you renew."
 msgstr "”Powered by Hi.Events” -ilmoitus näytetään taas, kunnes jatkat lisenssiä."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:454
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:455
 msgid "The account has completed orders, so it will be anonymised."
 msgstr "Tilillä on valmiita tilauksia, joten se anonymisoidaan."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:168
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:170
 msgid "The account owner ({0}) can still sign in with their password and two-factor authentication, so you can recover access if {providerName} is unavailable. Every admin is emailed when that happens."
 msgstr "Tilin omistaja ({0}) voi edelleen kirjautua salasanalla ja kaksivaiheisella tunnistautumisella, joten pääset takaisin tilille, jos {providerName} ei ole käytettävissä. Kaikille ylläpitäjille lähetetään tällöin sähköposti."
 
@@ -24154,7 +24501,7 @@ msgstr "Tilin omistajan roolia ja pääsyä ei voi muuttaa."
 msgid "The account will be deleted as soon as the queue picks up the job."
 msgstr "Tili poistetaan heti, kun jono käsittelee tehtävän."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:455
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:456
 msgid "The account will be permanently deleted."
 msgstr "Tili poistetaan pysyvästi."
 
@@ -24231,7 +24578,7 @@ msgstr "Viimeisimmän tapahtuman päivämäärä, johon hänet on kirjattu sisä
 msgid "The date's own prices, product visibility, capacity and label will be removed. This can't be undone."
 msgstr "Päivämäärän omat hinnat, tuotteiden näkyvyys, kapasiteetti ja nimike poistetaan. Tätä ei voi perua."
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:187
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:184
 msgid "The day your calendars and date pickers start on."
 msgstr "Päivä, josta kalenterisi ja päivämäärävalitsimesi alkavat."
 
@@ -24243,7 +24590,7 @@ msgstr "Oletus koskee kaikkia tilejä. Tilikohtainen ohitus menee aina oletuksen
 msgid "The default currency for your events."
 msgstr "Tapahtumiesi oletusvaluutta."
 
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:172
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:169
 msgid "The default timezone for your events."
 msgstr "Tapahtumiesi oletusaikavyöhyke."
 
@@ -24410,7 +24757,7 @@ msgstr "Toinen osoite peruutti tilauksen. Jos se tapahtui sen jälkeen, kun {kep
 msgid "The override is recorded in the order audit log."
 msgstr "Ohitus kirjataan tilauksen tarkastuslokiin."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:169
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:171
 msgid "The owner can connect {providerName} in their security settings to sign in with it day to day."
 msgstr "Omistaja voi yhdistää palvelun {providerName} suojausasetuksissaan ja käyttää sitä päivittäiseen kirjautumiseen."
 
@@ -24723,7 +25070,7 @@ msgstr "Nämä tiedot korvaavat tapahtumapaikan tiedot kyseisinä päivinä ja n
 msgid "These events are not available"
 msgstr "Nämä tapahtumat eivät ole saatavilla"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:139
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:141
 msgid "These figures are a guide. Your Stripe dashboard has the complete payment history, and a tax adviser can confirm what to use in your accounts."
 msgstr "Nämä luvut ovat suuntaa antavia. Täydellinen maksuhistoria löytyy Stripe-hallintapaneelistasi, ja veroneuvoja voi vahvistaa, mitä kirjanpidossasi kannattaa käyttää."
 
@@ -24992,11 +25339,11 @@ msgstr "Tämä sisäänkirjautumislista koskee peruttua istuntoa, joten sitä ei
 msgid "This code will be used to track sales. Only letters, numbers, hyphens, and underscores allowed."
 msgstr "Tätä koodia käytetään myynnin seurantaan. Vain kirjaimet, numerot, yhdysmerkit ja alaviivat ovat sallittuja."
 
-#: src/components/routes/oauth/Connect/index.tsx:26
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "This connection link doesn't work"
 msgstr "Tämä yhteyslinkki ei toimi"
 
-#: src/components/routes/oauth/Connect/index.tsx:26
+#: src/components/routes/oauth/Connect/index.tsx:27
 msgid "This connection request has expired"
 msgstr "Tämä yhteyspyyntö on vanhentunut"
 
@@ -25506,7 +25853,7 @@ msgstr "Tämä vaikuttaa {loadedAffectedCount} päivämäärään."
 msgid "This will be used for notifications and communication with your users."
 msgstr "Tätä käytetään ilmoituksiin ja viestintään käyttäjiesi kanssa."
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:223
+#: src/components/routes/admin/DeletionRequests/index.tsx:236
 msgid "This will cancel the scheduled deletion and reactivate the account. The account owner will be notified by email."
 msgstr "Tämä peruuttaa ajastetun poiston ja aktivoi tilin uudelleen. Tilin omistajalle ilmoitetaan sähköpostitse."
 
@@ -25514,7 +25861,7 @@ msgstr "Tämä peruuttaa ajastetun poiston ja aktivoi tilin uudelleen. Tilin omi
 msgid "This will not be visible to customers, but helps you identify the affiliate."
 msgstr "Tämä ei näy asiakkaille, mutta auttaa sinua tunnistamaan kumppanin."
 
-#: src/components/routes/admin/DeletionRequests/index.tsx:224
+#: src/components/routes/admin/DeletionRequests/index.tsx:237
 msgid "This will permanently delete or anonymize the account immediately, without waiting for the scheduled date. This cannot be undone."
 msgstr "Tämä poistaa tai anonymisoi tilin pysyvästi välittömästi odottamatta ajastettua päivämäärää. Tätä toimintoa ei voi kumota."
 
@@ -25557,7 +25904,7 @@ msgid "Ticked the text message box at checkout"
 msgstr "Valitsi tekstiviestiruudun kassalla"
 
 #: src/components/routes/my-tickets/index.tsx:105
-#: src/hooks/useAttendeeActions.tsx:117
+#: src/hooks/useAttendeeActions.tsx:109
 msgid "ticket"
 msgstr "lippu"
 
@@ -25619,7 +25966,7 @@ msgstr "Järjestäjä muutti lipun tietoja"
 msgid "Ticket details changed by the buyer"
 msgstr "Ostaja muutti lipun tietoja"
 
-#: src/hooks/useAttendeeActions.tsx:39
+#: src/hooks/useAttendeeActions.tsx:38
 msgid "Ticket email has been resent to attendee"
 msgstr "Lippu on lähetetty uudelleen osallistujalle sähköpostitse"
 
@@ -25640,8 +25987,8 @@ msgstr "Lippu henkilölle {name} (vieras)"
 msgid "Ticket holders"
 msgstr "Lipunhaltijat"
 
-#: src/components/routes/admin/Messages/index.tsx:126
-#: src/components/routes/admin/Messages/index.tsx:283
+#: src/components/routes/admin/Messages/index.tsx:142
+#: src/components/routes/admin/Messages/index.tsx:309
 msgid "Ticket Holders"
 msgstr "Lipunhaltijat"
 
@@ -25957,15 +26304,15 @@ msgid "Timetable"
 msgstr "Aikataulu"
 
 #: src/components/forms/OrganizerForm/index.tsx:60
-#: src/components/modals/CreateEventModal/index.tsx:428
 #: src/components/modals/CreateEventModal/index.tsx:429
+#: src/components/modals/CreateEventModal/index.tsx:430
 #: src/components/modals/CreateOrganizerModal/index.tsx:59
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:185
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:186
 #: src/components/routes/auth/AcceptInvitation/index.tsx:243
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:159
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:171
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:168
 #: src/components/routes/product-widget/OrderSummaryAndProducts/index.tsx:491
-#: src/components/routes/settings/Account/index.tsx:96
+#: src/components/routes/settings/Account/index.tsx:94
 #: src/components/routes/settings/Profile/index.tsx:243
 #: src/components/routes/welcome/FirstEventStep.tsx:276
 msgid "Timezone"
@@ -26107,8 +26454,8 @@ msgstr "Myydyimmät tapahtumat"
 msgid "total"
 msgstr "yhteensä"
 
-#: src/components/common/AdminOrdersTable/index.tsx:62
-#: src/components/common/InlineOrderSummary/index.tsx:225
+#: src/components/common/AdminOrdersTable/index.tsx:63
+#: src/components/common/InlineOrderSummary/index.tsx:227
 #: src/components/common/OrderSummary/index.tsx:104
 #: src/components/common/ReportView/index.tsx:152
 #: src/components/layouts/CheckIn/tabs/StatsTab.tsx:99
@@ -26123,8 +26470,8 @@ msgstr "Yhteensä"
 msgid "Total Entries"
 msgstr "Merkintöjä yhteensä"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:87
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:122
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:89
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:124
 msgid "Total fee"
 msgstr "Maksu yhteensä"
 
@@ -26178,12 +26525,12 @@ msgstr "Kierrokset"
 msgid "Track account growth and performance by attribution source"
 msgstr "Seuraa tilien kasvua ja suorituskykyä lähteen mukaan"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:92
+#: src/components/common/WidgetEditor/InstallPanel.tsx:93
 msgid "Track sales in your own analytics"
 msgstr "Seuraa myyntiä omassa analytiikassasi"
 
 #: src/components/routes/organizer/Settings/index.tsx:127
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:172
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:173
 msgid "Tracking & Analytics"
 msgstr "Seuranta ja analytiikka"
 
@@ -26377,7 +26724,7 @@ msgstr "Ota käyttöön"
 msgid "Turn on \"{confirmingName}\"?"
 msgstr "Otetaanko \"{confirmingName}\" käyttöön?"
 
-#: src/components/common/TeamAccessFields/index.tsx:265
+#: src/components/common/TeamAccessFields/index.tsx:269
 msgid "Turn on Can see financials to allow refunds."
 msgstr "Ota ”Voi nähdä taloustiedot” käyttöön, jotta hyvitykset sallitaan."
 
@@ -26389,7 +26736,7 @@ msgstr "Ota lisäosioita käyttöön ja vedä ne haluamaasi järjestykseen."
 msgid "Turn on resale"
 msgstr "Ota jälleenmyynti käyttöön"
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:106
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:108
 msgid "Turn on sign-in with {providerName} and verify a domain first."
 msgstr "Ota käyttöön kirjautuminen palvelulla {providerName} ja vahvista ensin verkkotunnus."
 
@@ -26507,9 +26854,9 @@ msgstr "Kaksivaiheinen käytössä"
 #: src/components/forms/TaxAndFeeForm/index.tsx:39
 #: src/components/routes/admin/Announcements/index.tsx:127
 #: src/components/routes/admin/Attribution/index.tsx:225
-#: src/components/routes/admin/Messages/index.tsx:166
-#: src/components/routes/admin/Messages/index.tsx:280
-#: src/components/routes/admin/Messages/index.tsx:335
+#: src/components/routes/admin/Messages/index.tsx:182
+#: src/components/routes/admin/Messages/index.tsx:306
+#: src/components/routes/admin/Messages/index.tsx:361
 #: src/ee/seating/components/SeatMapDesigner/Inspector.tsx:89
 msgid "Type"
 msgstr "Tyyppi"
@@ -26612,7 +26959,7 @@ msgstr "Osallistujan tietojen hakeminen ei onnistu"
 msgid "Unable to find seats. Check the connection and try again."
 msgstr "Paikkoja ei löytynyt. Tarkista yhteys ja yritä uudelleen."
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:138
+#: src/components/modals/JoinWaitlistModal/index.tsx:139
 msgid "Unable to join waitlist"
 msgstr "Jonotuslistalle liittyminen ei onnistu"
 
@@ -26689,6 +27036,10 @@ msgstr "Luo kohdassa Credentials OAuth-asiakastunnus verkkosovellukselle ja lis�
 #: src/ee/sso/components/SingleSignOn/providers.tsx:52
 msgid "Under Token configuration, add the optional claims email and xms_edov to the ID token."
 msgstr "Lisää kohdassa Token configuration valinnaiset väitteet email ja xms_edov ID tokeniin."
+
+#: src/components/common/Editor/Editor.tsx:44
+msgid "Underline"
+msgstr "Alleviivaus"
 
 #: src/ee/crm/components/routes/AudienceContacts/useBulkContactActions.tsx:66
 #: src/ee/crm/components/routes/AudienceContacts/useBulkContactActions.tsx:73
@@ -26801,7 +27152,7 @@ msgstr "Maksamaton tilaus"
 msgid "Unpaid orders"
 msgstr "Maksamattomat tilaukset"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:477
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:478
 msgid "Unpublish all events and delete or anonymise this account and its users."
 msgstr "Poista kaikkien tapahtumien julkaisu ja poista tai anonymisoi tämä tili ja sen käyttäjät."
 
@@ -26862,15 +27213,15 @@ msgstr "Tilaus peruttu"
 msgid "Unsubscribed before it reached them"
 msgstr "Perui tilauksen ennen kuin viesti ehti perille"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:101
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:102
 msgid "Unsuspend"
 msgstr "Poista jäädytys"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:423
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:424
 msgid "Unsuspend account"
 msgstr "Poista tilin jäädytys"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:96
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:97
 msgid "Unsuspend this account? Its members can sign in again. Events and organizer pages stay in draft until they republish them."
 msgstr "Poistetaanko tämän tilin jäädytys? Sen jäsenet voivat kirjautua uudelleen. Tapahtumat ja järjestäjäsivut pysyvät luonnoksina, kunnes ne julkaistaan uudelleen."
 
@@ -26903,11 +27254,11 @@ msgstr "Nimetön tuote"
 msgid "Untitled ticket"
 msgstr "Nimetön lippu"
 
-#: src/components/common/AdminAccountsTable/index.tsx:104
+#: src/components/common/AdminAccountsTable/index.tsx:105
 msgid "Untrusted"
 msgstr "Epäluotettu"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:224
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:225
 msgid "Unverified"
 msgstr "Vahvistamaton"
 
@@ -27039,6 +27390,10 @@ msgstr "Lataa sponsorien logot"
 #: src/components/routes/event/HomepageDesigner/SectionsEditor/sectionEmptyState.ts:86
 msgid "Upload sponsor logos below."
 msgstr "Lataa alle sponsorien logot."
+
+#: src/components/common/ImageUploadDropzone/index.tsx:159
+msgid "Uploaded preview"
+msgstr "Ladatun kuvan esikatselu"
 
 #: src/components/common/Editor/Controls/InsertImageControl/index.tsx:143
 msgid "Uploading image..."
@@ -27183,7 +27538,7 @@ msgstr "Käytetään reunuksiin, korostuksiin ja QR-koodin tyylittelyyn"
 msgid "Used for buttons, links and highlights"
 msgstr "Käytetään painikkeissa, linkeissä ja korostuksissa"
 
-#: src/components/routes/settings/Account/index.tsx:97
+#: src/components/routes/settings/Account/index.tsx:95
 msgid "Used for dates in account emails, like deletion notices."
 msgstr "Käytetään tilin sähköpostien päivämäärissä, kuten poistoilmoituksissa."
 
@@ -27211,15 +27566,32 @@ msgstr "Käytetään mainosten mittaamiseen ja personointiin."
 msgid "Used to sign in. Changing it sends a confirmation link to the new address."
 msgstr "Käytetään kirjautumiseen. Kun vaihdat sen, uuteen osoitteeseen lähetetään vahvistuslinkki."
 
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:47
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:54
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:57
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:62
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:67
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:74
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:77
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:78
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:83
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:97
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:100
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:101
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:102
+#: src/components/routes/organizer/Settings/Sections/SocialLinks/index.tsx:103
+msgid "username"
+msgstr "käyttäjänimi"
+
 #: src/components/routes/admin/Dashboard/index.tsx:335
 msgid "users"
 msgstr "käyttäjää"
 
-#: src/components/common/AdminAccountsTable/index.tsx:92
-#: src/components/common/AdminAccountsTable/index.tsx:112
+#: src/components/common/AdminAccountsTable/index.tsx:93
+#: src/components/common/AdminAccountsTable/index.tsx:113
 #: src/components/layouts/Admin/index.tsx:27
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:211
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:373
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:212
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:374
 #: src/components/routes/admin/Users/index.tsx:51
 msgid "Users"
 msgstr "Käyttäjät"
@@ -27253,7 +27625,7 @@ msgid "Using your key"
 msgstr "Avaimen käyttö"
 
 #: src/components/routes/event/Settings/Sections/EventDetailsForm/index.tsx:168
-#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:182
+#: src/components/routes/organizer/Settings/Sections/BasicSettings/index.tsx:179
 msgid "UTC"
 msgstr "UTC"
 
@@ -27271,8 +27643,12 @@ msgid "Validating your VAT number..."
 msgstr "Vahvistetaan ALV-tunnistettasi..."
 
 #: src/ee/crm/components/SegmentBuilder/index.tsx:175
-#: src/ee/seating/components/lib/templates.ts:30
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:113
+msgid "Value"
+msgstr "Arvo"
+
+#: src/ee/seating/components/lib/templates.ts:30
+msgctxt "Seat price band"
 msgid "Value"
 msgstr "Edullinen"
 
@@ -27315,12 +27691,12 @@ msgstr "ALV-tunnisteen vahvistaminen epäonnistui"
 msgid "VAT number validation failed. Please check your VAT number."
 msgstr "ALV-tunnisteen vahvistaminen epäonnistui. Tarkista ALV-tunnisteesi."
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:86
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:121
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:88
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:123
 msgid "VAT on fee"
 msgstr "Maksun ALV"
 
-#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:81
+#: src/components/routes/organizer/Reports/PlatformFeesReport/index.tsx:83
 msgid "VAT rate"
 msgstr "ALV-kanta"
 
@@ -27357,11 +27733,11 @@ msgstr "ALV-tunnisteen vahvistuspalvelu ei ole tilapäisesti käytettävissä"
 msgid "VAT, GST or sales tax"
 msgstr "ALV tai myyntivero"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:313
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:314
 msgid "VAT: {0}"
 msgstr "ALV: {0}"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:318
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:319
 msgid "VAT: not registered"
 msgstr "ALV: ei rekisteröity"
 
@@ -27382,7 +27758,7 @@ msgstr "Tapahtumapaikka"
 msgid "Venue Name"
 msgstr "Tapahtumapaikan nimi"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:222
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:223
 msgid "Verification"
 msgstr "Vahvistus"
 
@@ -27395,15 +27771,15 @@ msgstr "Vahvistuskoodi"
 msgid "Verification email sent. Check your inbox."
 msgstr "Vahvistussähköposti lähetetty. Tarkista saapuneet viestisi."
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:224
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:225
 #: src/components/routes/admin/Attribution/index.tsx:128
 #: src/components/routes/admin/Dashboard/index.tsx:308
-#: src/components/routes/oauth/Connect/index.tsx:99
+#: src/components/routes/oauth/Connect/index.tsx:101
 #: src/ee/sso/components/SingleSignOn/DomainList.tsx:17
 msgid "Verified"
 msgstr "Vahvistettu"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:230
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:231
 msgid "Verified accounts can send messages to attendees and manage email templates. Connecting Stripe verifies an account automatically."
 msgstr "Vahvistetut käyttäjät voivat lähtettää osallistujille sähköpostiviestejä ja hallita viestipohjia. Stripen yhdistäminen vahvistaa tilin automaattisesti."
 
@@ -27502,7 +27878,7 @@ msgstr "Näytä kaikki ominaisuudet"
 msgid "View all check-in lists"
 msgstr "Näytä kaikki sisäänkirjautumislistat"
 
-#: src/components/routes/admin/Messages/index.tsx:249
+#: src/components/routes/admin/Messages/index.tsx:275
 msgid "View all messages sent across the platform"
 msgstr "Näytä kaikki alustalla lähetetyt viestit"
 
@@ -27530,7 +27906,7 @@ msgstr "Tarkastele tietoja ja suorita vientejä. Ei voi muuttaa mitään."
 msgid "View details"
 msgstr "Näytä tiedot"
 
-#: src/components/common/AdminAccountsTable/index.tsx:76
+#: src/components/common/AdminAccountsTable/index.tsx:77
 #: src/components/routes/admin/FailedJobs/index.tsx:159
 #: src/components/routes/admin/SpamEvents/index.tsx:233
 msgid "View Details"
@@ -27544,7 +27920,7 @@ msgstr "Näytä kohteen {0} {1} tiedot"
 msgid "View event"
 msgstr "Näytä tapahtuma"
 
-#: src/components/common/AdminEventsTable/index.tsx:110
+#: src/components/common/AdminEventsTable/index.tsx:125
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:58
 #: src/components/common/EmailTemplateEditor/EmailTemplateEditor.tsx:72
 msgid "View Event"
@@ -27558,7 +27934,7 @@ msgstr "Näytä tapahtumasivu"
 msgid "View Event Page"
 msgstr "Näytä tapahtumasivu"
 
-#: src/components/routes/oauth/Connect/index.tsx:130
+#: src/components/routes/oauth/Connect/index.tsx:132
 msgid "View events, tickets and sales, without changing anything."
 msgstr "Tarkastella tapahtumia, lippuja ja myyntiä muuttamatta mitään."
 
@@ -27566,7 +27942,7 @@ msgstr "Tarkastella tapahtumia, lippuja ja myyntiä muuttamatta mitään."
 msgid "View logs"
 msgstr "Näytä lokit"
 
-#: src/components/routes/admin/Messages/index.tsx:235
+#: src/components/routes/admin/Messages/index.tsx:251
 msgid "View Message"
 msgstr "Näytä viesti"
 
@@ -27635,7 +28011,7 @@ msgid "View, edit, and export your registered attendees."
 msgstr "Näytä, muokkaa ja vie ilmoittautuneiden osallistujien tiedot."
 
 #: src/components/common/TeamAccessFields/index.tsx:34
-#: src/components/common/TeamAccessFields/index.tsx:102
+#: src/components/common/TeamAccessFields/index.tsx:106
 msgid "Viewer"
 msgstr "Katselija"
 
@@ -28316,11 +28692,11 @@ msgstr "Lähetämme linkin myös sinulle sähköpostilla ja lähetämme tilausva
 msgid "We'll email you to confirm. Unsubscribe anytime."
 msgstr "Lähetämme sinulle vahvistussähköpostin. Voit perua tilauksen milloin tahansa."
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:113
+#: src/components/modals/JoinWaitlistModal/index.tsx:114
 msgid "We'll notify you by email if a spot becomes available for {productDisplayName} on {occurrenceDate}."
 msgstr "Ilmoitamme sinulle sähköpostitse, jos tuotteelle {productDisplayName} vapautuu paikka päivänä {occurrenceDate}."
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:114
+#: src/components/modals/JoinWaitlistModal/index.tsx:115
 msgid "We'll notify you by email if a spot becomes available for {productDisplayName}."
 msgstr "Ilmoitamme sinulle sähköpostitse, jos tuotteelle {productDisplayName} vapautuu paikka."
 
@@ -28489,7 +28865,7 @@ msgstr "Mitä tuotteita tämä koodi koskee? (Oletusarvoisesti koskee kaikkia tu
 msgid "What products should this capacity apply to?"
 msgstr "Mitä tuotteita tämän kapasiteetin tulee koskea?"
 
-#: src/components/modals/CreateEventModal/index.tsx:351
+#: src/components/modals/CreateEventModal/index.tsx:352
 msgid "What should people expect?"
 msgstr "Mitä osallistujat voivat odottaa?"
 
@@ -28606,7 +28982,7 @@ msgstr "Kun tapahtuma arkistoidaan"
 msgid "When an event is updated"
 msgstr "Kun tapahtumaa päivitetään"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:94
+#: src/components/common/WidgetEditor/InstallPanel.tsx:95
 msgid "When an order completes, the widget fires an hievents:order-completed event on your page with the order total and currency. This example sends it to Google Analytics and Meta."
 msgstr "Kun tilaus valmistuu, widget lähettää sivullesi hievents:order-completed-tapahtuman, jossa on tilauksen kokonaissumma ja valuutta. Tämä esimerkki lähettää sen Google Analyticsiin ja Metaan."
 
@@ -28714,7 +29090,7 @@ msgstr "Kun julkaiset tapahtuman · {audience}"
 msgid "When: {conditionValues}"
 msgstr "Kun: {conditionValues}"
 
-#: src/components/common/WidgetEditor/InstallPanel.tsx:60
+#: src/components/common/WidgetEditor/InstallPanel.tsx:61
 msgid "Where is your website?"
 msgstr "Missä sivustosi on?"
 
@@ -28778,7 +29154,7 @@ msgstr "Kuka esiintyy?"
 msgid "Who's selling your tickets?"
 msgstr "Kuka myy lippujasi?"
 
-#: src/components/common/TeamAccessFields/index.tsx:112
+#: src/components/common/TeamAccessFields/index.tsx:116
 #: src/components/common/TeamAccessPanel/index.tsx:90
 #: src/components/routes/settings/Team/MemberRow.tsx:45
 msgid "Whole account"
@@ -28871,7 +29247,7 @@ msgstr "Käsitellään"
 #: src/components/modals/CreatePromoCodeModal/index.tsx:59
 #: src/components/modals/EditProductCategoryModal/index.tsx:73
 #: src/components/modals/EditPromoCodeModal/index.tsx:87
-#: src/components/modals/JoinWaitlistModal/index.tsx:207
+#: src/components/modals/JoinWaitlistModal/index.tsx:208
 #: src/components/routes/auth/Register/index.tsx:189
 msgid "Working..."
 msgstr "Käsitellään..."
@@ -28956,7 +29332,7 @@ msgstr "vuotta"
 msgid "yes"
 msgstr "kyllä"
 
-#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:279
+#: src/components/routes/admin/Accounts/AccountDetail/index.tsx:280
 #: src/components/routes/admin/Dashboard/index.tsx:310
 #: src/components/routes/event/Lineup/ImportLineupModal.tsx:221
 #: src/components/routes/event/Questions/questionTemplates.ts:64
@@ -29060,10 +29436,10 @@ msgid "You can configure additional service fees and taxes in your account setti
 msgstr "Voit määrittää lisäpalvelumaksut ja verot tilisi asetuksissa."
 
 #: src/components/forms/ProductForm/index.tsx:618
-msgid "You can create a promo code which targets this product on the"
-msgstr "Voit luoda tähän tuotteeseen kohdistuvan kampanjakoodin täällä:"
+msgid "You can create a promo code which targets this product on the <0>Promo Code page</0>"
+msgstr "Voit luoda tähän tuotteeseen kohdistuvan kampanjakoodin <0>kampanjakoodisivulla</0>"
 
-#: src/components/routes/oauth/Connect/index.tsx:169
+#: src/components/routes/oauth/Connect/index.tsx:171
 msgid "You can disconnect it at any time from Settings → API keys."
 msgstr "Voit katkaista yhteyden milloin tahansa kohdassa Asetukset → API-avaimet."
 
@@ -29198,7 +29574,7 @@ msgstr "Et ole kopioinut tätä avainta. Kun suljet tämän ikkunan, sitä ei vo
 msgid "You must acknowledge that this email is not promotional"
 msgstr "Sinun on vahvistettava, että tämä sähköposti ei ole markkinointiviesti"
 
-#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:145
+#: src/components/routes/organizer/Settings/Sections/TrackingPixelSettings/index.tsx:146
 msgid "You must acknowledge your responsibilities before saving"
 msgstr "Sinun on vahvistettava vastuusi ennen tallentamista"
 
@@ -29278,7 +29654,7 @@ msgstr "Et voi enää kirjautua palvelulla {0}. Tiliisi kirjautuneet muut laitte
 msgid "You won't receive any more of these emails. Emails about your orders and account will still be sent."
 msgstr "Et saa enää näitä sähköposteja. Tilauksiisi ja tiliisi liittyviä sähköposteja lähetetään edelleen."
 
-#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:175
+#: src/ee/sso/components/SingleSignOn/EnforcementPanel.tsx:177
 msgid "You'll be signed out and will need to sign in again with {providerName}."
 msgstr "Sinut kirjataan ulos ja sinun on kirjauduttava uudelleen sisään palvelun {providerName} kautta."
 
@@ -29318,7 +29694,7 @@ msgstr "Näet seuraavalla näytöllä, miten maksat ja paljonko maksettavaa on, 
 msgid "You'll see how to pay and the amount due on the next screen."
 msgstr "Näet seuraavalla näytöllä, miten maksat ja paljonko maksettavaa on."
 
-#: src/components/modals/CreateEventModal/index.tsx:375
+#: src/components/modals/CreateEventModal/index.tsx:376
 msgid "You'll set the dates and schedule after the event is created."
 msgstr "Määrität päivämäärät ja aikataulun, kun tapahtuma on luotu."
 
@@ -29330,11 +29706,11 @@ msgstr "Olet muuttamassa istuntojen aikoja"
 msgid "You're going to {0}!"
 msgstr "Olet menossa tapahtumaan {0}!"
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:174
+#: src/components/modals/JoinWaitlistModal/index.tsx:175
 msgid "You're joining the waitlist for {occurrenceDate}."
 msgstr "Liityt päivämäärän {occurrenceDate} jonotuslistalle."
 
-#: src/components/modals/JoinWaitlistModal/index.tsx:109
+#: src/components/modals/JoinWaitlistModal/index.tsx:110
 msgid "You're on the waitlist!"
 msgstr "Olet jonotuslistalla!"
 
@@ -29447,7 +29823,7 @@ msgstr "Tilisi ei ole aktiivinen"
 msgid "Your account isn't active. Ask the account owner to invite you again."
 msgstr "Tilisi ei ole aktiivinen. Pyydä tilin omistajaa kutsumaan sinut uudelleen."
 
-#: src/components/routes/settings/Account/index.tsx:71
+#: src/components/routes/settings/Account/index.tsx:69
 msgid "Your account name and its default currency and timezone."
 msgstr "Tilisi nimi sekä sen oletusvaluutta ja aikavyöhyke."
 
@@ -29490,6 +29866,10 @@ msgstr "Selaimesi esti kopioinnin. Valitse avain ja kopioi se itse."
 #: src/components/modals/CheckInListSuccessModal/index.tsx:23
 msgid "Your check-in list has been created successfully. Share the link below with your check-in staff."
 msgstr "Sisäänkirjautumislista luotiin onnistuneesti. Jaa alla oleva linkki sisäänkirjautumishenkilökunnallesi."
+
+#: src/components/routes/event/Settings/Sections/PaymentSettings/index.tsx:392
+msgid "Your Company Ltd"
+msgstr "Yrityksesi Oy"
 
 #: src/components/routes/event/HomepageDesigner/LayoutPicker/index.tsx:73
 msgid "Your cover image is landscape, so it will look small here. Flyer works best with square or portrait artwork."
@@ -29702,7 +30082,7 @@ msgstr "Salasanasi on nollattu. Kirjaudu uudella salasanallasi."
 msgid "Your payment is processing."
 msgstr "Maksuasi käsitellään."
 
-#: src/components/common/InlineOrderSummary/index.tsx:239
+#: src/components/common/InlineOrderSummary/index.tsx:241
 msgid "Your payment is protected with bank-level encryption"
 msgstr "Maksusi on suojattu pankkitason salauksella"
 

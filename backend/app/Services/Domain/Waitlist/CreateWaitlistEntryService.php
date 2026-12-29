@@ -14,6 +14,7 @@ use HiEvents\Helper\EmailHelper;
 use HiEvents\Jobs\Waitlist\SendWaitlistConfirmationEmailJob;
 use HiEvents\Repository\Interfaces\WaitlistEntryRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Waitlist\DTO\CreateWaitlistEntryDTO;
+use HiEvents\Services\Domain\Product\HiddenCategoryProductService;
 use Illuminate\Database\DatabaseManager;
 use Illuminate\Support\Str;
 
@@ -23,6 +24,7 @@ class CreateWaitlistEntryService
         private readonly WaitlistEntryRepositoryInterface $waitlistEntryRepository,
         private readonly DatabaseManager $databaseManager,
         private readonly SeatedProductLookupService $seatedProductLookup,
+        private readonly HiddenCategoryProductService $hiddenCategoryProductService,
     ) {}
 
     /**
@@ -85,7 +87,10 @@ class CreateWaitlistEntryService
         ProductPriceDomainObject $productPrice,
         ?PromoCodeDomainObject $promoCode,
     ): void {
-        if (! $product->isOnPublicSale($promoCode) || ! $productPrice->isOnSale()) {
+        if (! $product->isOnPublicSale($promoCode)
+            || ! $productPrice->isOnSale()
+            || $this->hiddenCategoryProductService->isInHiddenCategory($product)
+        ) {
             throw new ResourceConflictException(__('Waitlist is not enabled for this product'));
         }
     }

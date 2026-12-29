@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Application\Handlers\SelfService;
 
+use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
 use HiEvents\Exceptions\SelfServiceVerificationRequiredException;
 use HiEvents\Repository\Interfaces\EventRepositoryInterface;
@@ -23,6 +24,7 @@ class EditOrderPublicHandler
     ) {}
 
     /**
+     * @throws ResourceConflictException
      * @throws SelfServiceDisabledException
      * @throws SelfServiceVerificationRequiredException
      */
@@ -30,6 +32,7 @@ class EditOrderPublicHandler
     {
         $this->loadAndValidateEvent($dto->eventId);
         $order = $this->loadAndValidateOrder($dto->orderShortId, $dto->eventId);
+        $this->assertOrderHasAnActiveDate($order);
 
         if ($dto->email !== null && $dto->email !== $order->getEmail()) {
             $this->verifiedTicketAccessService->assertControlsOrder($dto->sessionToken, $order);
