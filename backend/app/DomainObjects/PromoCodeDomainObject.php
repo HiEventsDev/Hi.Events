@@ -47,6 +47,10 @@ class PromoCodeDomainObject extends Generated\PromoCodeDomainObjectAbstract impl
 
     public function isValid(): bool
     {
+        if ($this->getStartDate() !== null && (new Carbon($this->getStartDate()))->isFuture()) {
+            return false;
+        }
+
         if ($this->getExpiryDate() !== null && (new Carbon($this->getExpiryDate()))->isPast()) {
             return false;
         }

@@ -2096,6 +2096,7 @@ export interface PromoCode {
     code: string;
     discount?: number;
     applicable_product_ids?: number[] | string[];
+    start_date?: string;
     expiry_date?: string;
     event_id?: number;
     discount_type?: PromoCodeDiscountType | null;

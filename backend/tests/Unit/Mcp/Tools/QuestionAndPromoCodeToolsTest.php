@@ -123,6 +123,7 @@ class QuestionAndPromoCodeToolsTest extends McpToolTestCase
             'event_id' => 12, 'code' => 'EARLY20', 'discount_type' => 'PERCENTAGE', 'discount' => 20,
         ])));
 
+        $this->assertSame('2027-04-30T20:00:00-04:00', $result['promo_code']['start_date']);
         $this->assertSame('2027-05-31T20:00:00-04:00', $result['promo_code']['expiry_date']);
     }
 
@@ -138,6 +139,7 @@ class QuestionAndPromoCodeToolsTest extends McpToolTestCase
                 'discount' => 20,
                 'discount_applies_to' => 'ORDER',
                 'applicable_product_ids' => [5],
+                'start_date' => '2027-04-30 20:00',
                 'expiry_date' => '2027-05-31 20:00',
                 'max_allowed_usages' => 100,
             ])
@@ -170,6 +172,7 @@ class QuestionAndPromoCodeToolsTest extends McpToolTestCase
             'discount' => 20,
             'discount_applies_to' => 'ORDER',
             'applicable_product_ids' => [5],
+            'start_date' => '2027-05-01 00:00:00',
             'expiry_date' => '2027-06-01 00:00:00',
             'max_allowed_usages' => null,
             ...$overrides,

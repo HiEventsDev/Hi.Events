@@ -96,7 +96,7 @@ class DuplicateEventServiceTest extends TestCase
         $this->assertSame('2030-03-09 18:00:00', $newPrice->sale_end_date);
     }
 
-    public function test_promo_code_expiry_keeps_the_same_instant_in_a_non_utc_event(): void
+    public function test_promo_code_dates_keep_the_same_instant_in_a_non_utc_event(): void
     {
         $eventId = $this->insertEvent(timezone: 'America/New_York');
         DB::table('promo_codes')->insert([
@@ -104,6 +104,7 @@ class DuplicateEventServiceTest extends TestCase
             'code' => 'earlybird',
             'discount' => 10,
             'discount_type' => 'PERCENTAGE',
+            'start_date' => '2030-02-01 14:00:00',
             'expiry_date' => '2030-03-01 14:00:00',
             'applicable_product_ids' => json_encode([]),
             'created_at' => now(),
@@ -112,10 +113,9 @@ class DuplicateEventServiceTest extends TestCase
 
         $newEvent = $this->duplicate($eventId, duplicatePromoCodes: true);
 
-        $this->assertSame(
-            '2030-03-01 14:00:00',
-            Carbon::parse(DB::table('promo_codes')->where('event_id', $newEvent->getId())->value('expiry_date'))->utc()->toDateTimeString(),
-        );
+        $newPromoCode = DB::table('promo_codes')->where('event_id', $newEvent->getId())->first();
+        $this->assertSame('2030-02-01 14:00:00', Carbon::parse($newPromoCode->start_date)->utc()->toDateTimeString());
+        $this->assertSame('2030-03-01 14:00:00', Carbon::parse($newPromoCode->expiry_date)->utc()->toDateTimeString());
     }
 
     public function test_product_categories_keep_their_order(): void

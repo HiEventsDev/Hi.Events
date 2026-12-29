@@ -110,6 +110,15 @@ export const PromoCodeTable = ({event, promoCodes, openCreateModal, isRefreshing
             },
         },
         {
+            id: 'starts',
+            header: t`Starts`,
+            cell: ({row: {original: code}}) => code.start_date ? (
+                <Tooltip label={prettyDate(String(code.start_date), event.timezone)} withArrow>
+                    <span>{relativeDate(String(code.start_date))}</span>
+                </Tooltip>
+            ) : <CellText muted>{t`Immediately`}</CellText>,
+        },
+        {
             id: 'expires',
             header: t`Expires`,
             cell: ({row: {original: code}}) => code.expiry_date ? (

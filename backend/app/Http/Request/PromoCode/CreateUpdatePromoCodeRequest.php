@@ -24,6 +24,11 @@ class CreateUpdatePromoCodeRequest extends BaseRequest
                     }
                 },
             ],
+            'start_date' => [
+                'nullable',
+                'date',
+                Rule::when($this->filled('expiry_date'), 'before:expiry_date'),
+            ],
             'expiry_date' => 'date|nullable',
             'max_allowed_usages' => 'nullable|gte:1|max:9999999',
             'discount_type' => [

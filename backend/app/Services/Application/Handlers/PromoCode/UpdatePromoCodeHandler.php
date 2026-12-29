@@ -64,6 +64,9 @@ readonly class UpdatePromoCodeHandler
             PromoCodeDomainObjectAbstract::DISCOUNT_TYPE => $promoCodeDTO->discount_type?->name,
             PromoCodeDomainObjectAbstract::DISCOUNT_APPLIES_TO => $promoCodeDTO->discount_applies_to?->name
                 ?? $promoCode->getDiscountAppliesTo(),
+            PromoCodeDomainObjectAbstract::START_DATE => $promoCodeDTO->start_date
+                ? DateHelper::convertToUTC($promoCodeDTO->start_date, $event->getTimezone())
+                : null,
             PromoCodeDomainObjectAbstract::EXPIRY_DATE => $promoCodeDTO->expiry_date
                 ? DateHelper::convertToUTC($promoCodeDTO->expiry_date, $event->getTimezone())
                 : null,

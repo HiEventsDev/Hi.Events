@@ -45,6 +45,9 @@ class CreatePromoCodeService
                 : $promoCode->getDiscount(),
             PromoCodeDomainObjectAbstract::DISCOUNT_TYPE => $promoCode->getDiscountType(),
             PromoCodeDomainObjectAbstract::DISCOUNT_APPLIES_TO => $promoCode->getDiscountAppliesTo(),
+            PromoCodeDomainObjectAbstract::START_DATE => $promoCode->getStartDate()
+                ? DateHelper::convertToUTC($promoCode->getStartDate(), $event->getTimezone())
+                : null,
             PromoCodeDomainObjectAbstract::EXPIRY_DATE => $promoCode->getExpiryDate()
                 ? DateHelper::convertToUTC($promoCode->getExpiryDate(), $event->getTimezone())
                 : null,

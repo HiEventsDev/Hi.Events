@@ -22,6 +22,7 @@ interface PromoCodeFormProps {
 const hasAdvancedValuesSet = (form: UseFormReturnType<PromoCode>): boolean => {
     return !!(
         (form.values.applicable_product_ids?.length ?? 0) > 0
+        || form.values.start_date
         || form.values.expiry_date
         || form.values.max_allowed_usages
     );
@@ -37,7 +38,7 @@ export const PromoCodeForm = ({form}: PromoCodeFormProps) => {
         if (hasAdvancedValuesSet(form)) {
             setShowAdvanced(true);
         }
-    }, [form.values.applicable_product_ids, form.values.expiry_date, form.values.max_allowed_usages]);
+    }, [form.values.applicable_product_ids, form.values.start_date, form.values.expiry_date, form.values.max_allowed_usages]);
 
     const currencySymbol = getCurrencySymbol(event?.currency as string);
 
@@ -165,15 +166,20 @@ export const PromoCodeForm = ({form}: PromoCodeFormProps) => {
 
                 <InputGroup>
                     <DateTimeField
+                               {...form.getInputProps('start_date')}
+                               label={t`Start Date`}
+                    />
+                    <DateTimeField
                                {...form.getInputProps('expiry_date')}
                                label={t`Expiry Date`}
                                defaultTime="23:59"
                     />
-                    <NumberInput min={1}
-                                 placeholder={t`Unlimited`}
-                                 {...form.getInputProps('max_allowed_usages')}
-                                 label={t`How many times can this code be used?`}/>
                 </InputGroup>
+
+                <NumberInput min={1}
+                             placeholder={t`Unlimited`}
+                             {...form.getInputProps('max_allowed_usages')}
+                             label={t`How many times can this code be used?`}/>
             </AdvancedOptions>
         </>
     );

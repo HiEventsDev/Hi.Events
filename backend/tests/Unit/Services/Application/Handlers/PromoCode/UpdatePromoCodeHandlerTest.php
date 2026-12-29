@@ -2,6 +2,7 @@
 
 namespace Tests\Unit\Services\Application\Handlers\PromoCode;
 
+use Carbon\Carbon;
 use HiEvents\DomainObjects\Enums\PromoCodeDiscountAppliesToEnum;
 use HiEvents\DomainObjects\Enums\PromoCodeDiscountTypeEnum;
 use HiEvents\DomainObjects\EventDomainObject;
@@ -206,6 +207,42 @@ class UpdatePromoCodeHandlerTest extends TestCase
             ->once()
             ->with($promoCodeId, m::on(
                 static fn (array $attributes) => $attributes['discount_applies_to'] === PromoCodeDiscountAppliesToEnum::ORDER->name
+            ))
+            ->andReturn($existingPromoCode);
+
+        $this->assertSame($existingPromoCode, $this->handler->handle($promoCodeId, $dto));
+    }
+
+    public function test_handle_stores_the_start_and_expiry_dates_in_utc(): void
+    {
+        $promoCodeId = 1;
+        $dto = new UpsertPromoCodeDTO(
+            code: 'testcode',
+            event_id: 2,
+            applicable_product_ids: [],
+            discount_type: PromoCodeDiscountTypeEnum::PERCENTAGE,
+            discount: 10.0,
+            expiry_date: '2026-11-30T23:59',
+            max_allowed_usages: null,
+            discount_applies_to: PromoCodeDiscountAppliesToEnum::EACH_PRODUCT,
+            start_date: '2026-11-27T00:00',
+        );
+
+        $existingPromoCode = (new PromoCodeDomainObject)->setId($promoCodeId);
+
+        $this->promoCodeRepository->shouldReceive('findFirstWhere')->twice()->andReturn($existingPromoCode);
+        $this->eventProductValidationService->shouldReceive('validateProductIds')->once();
+        $this->eventRepository
+            ->shouldReceive('findById')
+            ->once()
+            ->andReturn((new EventDomainObject)->setTimezone('America/New_York'));
+
+        $this->promoCodeRepository
+            ->shouldReceive('updateFromArray')
+            ->once()
+            ->with($promoCodeId, m::on(
+                static fn (array $attributes) => Carbon::parse($attributes['start_date'])->toIso8601String() === '2026-11-27T05:00:00+00:00'
+                    && Carbon::parse($attributes['expiry_date'])->toIso8601String() === '2026-12-01T04:59:00+00:00'
             ))
             ->andReturn($existingPromoCode);
 
