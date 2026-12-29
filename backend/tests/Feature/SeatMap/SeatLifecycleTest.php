@@ -16,6 +16,7 @@ use HiEvents\Enterprise\Seating\Services\Application\Handlers\DTO\BandProductLin
 use HiEvents\Enterprise\Seating\Services\Application\Handlers\DTO\BandProductsDTO;
 use HiEvents\Enterprise\Seating\Services\Application\Handlers\UpdateEventSeatMapBandProductsHandler;
 use HiEvents\Enterprise\Seating\Services\Domain\DTO\OccupiedSeatDTO;
+use HiEvents\Enterprise\Seating\Services\Domain\DTO\SeatBlockResultDTO;
 use HiEvents\Enterprise\Seating\Services\Domain\DTO\SeatSelectionDTO;
 use HiEvents\Enterprise\Seating\Services\Domain\SeatAvailabilityService;
 use HiEvents\Enterprise\Seating\Services\Domain\SeatClaimService;
@@ -150,7 +151,7 @@ class SeatLifecycleTest extends TestCase
         $this->assertSame(
             [$this->productId],
             collect($updated->getEventSeatMapBandProducts())
-                ->map(fn (EventSeatMapBandProductDomainObject $link) => $link->getProductId())
+                ->map(fn (EventSeatMapBandProductDomainObject $link): int => $link->getProductId())
                 ->all(),
         );
     }
@@ -319,14 +320,14 @@ class SeatLifecycleTest extends TestCase
         return app(UpdateEventSeatMapBandProductsHandler::class)->handle($this->eventId, collect([
             new BandProductsDTO(
                 band_key: 'b_premium',
-                products: collect($productIds)->map(fn (int $productId) => new BandProductLinkDTO(product_id: $productId)),
+                products: collect($productIds)->map(fn (int $productId): BandProductLinkDTO => new BandProductLinkDTO(product_id: $productId)),
             ),
         ]));
     }
 
     private function block(int $occurrenceId, string $seatUid): void
     {
-        DB::transaction(fn () => $this->seatClaimService->block($this->eventId, [$occurrenceId], [$seatUid], 'Held back'));
+        DB::transaction(fn (): SeatBlockResultDTO => $this->seatClaimService->block($this->eventId, [$occurrenceId], [$seatUid], 'Held back'));
     }
 
     private function weeklyRule(int $count): array
@@ -366,7 +367,7 @@ class SeatLifecycleTest extends TestCase
     private function occupiedSeatUids(int $occurrenceId): array
     {
         return app(SeatAvailabilityService::class)->occupiedSeats($occurrenceId)
-            ->map(fn (OccupiedSeatDTO $seat) => $seat->seat_uid)
+            ->map(fn (OccupiedSeatDTO $seat): string => $seat->seat_uid)
             ->all();
     }
 
@@ -399,7 +400,7 @@ class SeatLifecycleTest extends TestCase
 
     private function claim(OrderDomainObject $order, array $seatUids, int $occurrenceId): void
     {
-        $this->seatClaimService->claimForOrder($order, collect($seatUids)->map(fn (string $seatUid) => new SeatSelectionDTO(
+        $this->seatClaimService->claimForOrder($order, collect($seatUids)->map(fn (string $seatUid): SeatSelectionDTO => new SeatSelectionDTO(
             seat_uid: $seatUid,
             event_occurrence_id: $occurrenceId,
             product_id: $this->productId,

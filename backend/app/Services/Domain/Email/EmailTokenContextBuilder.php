@@ -137,7 +137,7 @@ class EmailTokenContextBuilder
         $baseContext = $this->buildOrderConfirmationContext($order, $event, $organizer, $eventSettings, $occurrence);
 
         /** @var OrderItemDomainObject $orderItem */
-        $orderItem = $order->getOrderItems()->first(fn (OrderItemDomainObject $item) => $item->getProductPriceId() === $attendee->getProductPriceId());
+        $orderItem = $order->getOrderItems()->first(fn (OrderItemDomainObject $item): bool => $item->getProductPriceId() === $attendee->getProductPriceId());
 
         $ticketPrice = Currency::format($orderItem?->getPrice() ?? 0, $event->getCurrency());
         $ticketName = $orderItem?->getItemName();

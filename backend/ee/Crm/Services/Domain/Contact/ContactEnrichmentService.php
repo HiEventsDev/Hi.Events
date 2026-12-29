@@ -25,11 +25,11 @@ class ContactEnrichmentService
             return;
         }
 
-        $contactIds = $contacts->map(static fn (CrmContactDomainObject $contact) => $contact->getId())->all();
+        $contactIds = $contacts->map(static fn (CrmContactDomainObject $contact): int => $contact->getId())->all();
         $tags = $this->contactRepository->findTagsForContacts($contactIds);
         $spend = $this->contactRepository->findSpendForContacts($contactIds);
 
-        $contacts->each(static fn (CrmContactDomainObject $contact) => $contact
+        $contacts->each(static fn (CrmContactDomainObject $contact): CrmContactDomainObject => $contact
             ->setTags($tags->get($contact->getId(), collect()))
             ->setSpend($spend->get($contact->getId(), collect())));
     }
@@ -41,10 +41,10 @@ class ContactEnrichmentService
     {
         $details = $this->suppressionRepository->findDetailsForContacts(
             $organizerId,
-            $contacts->map(static fn (CrmContactDomainObject $contact) => $contact->getId())->all(),
+            $contacts->map(static fn (CrmContactDomainObject $contact): int => $contact->getId())->all(),
         );
 
-        $contacts->each(static fn (CrmContactDomainObject $contact) => $contact->setSuppression($details->get($contact->getId())));
+        $contacts->each(static fn (CrmContactDomainObject $contact): CrmContactDomainObject => $contact->setSuppression($details->get($contact->getId())));
     }
 
     public function attachProfile(CrmContactDomainObject $contact): void

@@ -22,7 +22,7 @@ class RefundOccurrenceOrdersListenerTest extends TestCase
 
         Bus::assertDispatched(
             RefundOccurrenceOrdersJob::class,
-            fn (RefundOccurrenceOrdersJob $job) => $job->eventId === 5 && $job->occurrenceId === 42,
+            fn (RefundOccurrenceOrdersJob $job): bool => $job->eventId === 5 && $job->occurrenceId === 42,
         );
     }
 

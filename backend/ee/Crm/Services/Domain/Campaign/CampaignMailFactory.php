@@ -239,7 +239,7 @@ class CampaignMailFactory
             return __('Online');
         }
 
-        $parts = array_filter([$card->location_name, $card->city], static fn ($part) => is_string($part) && trim($part) !== '');
+        $parts = array_filter([$card->location_name, $card->city], static fn ($part): bool => is_string($part) && trim($part) !== '');
 
         return $parts === [] ? null : $this->onOneLine(implode(', ', array_unique($parts)));
     }

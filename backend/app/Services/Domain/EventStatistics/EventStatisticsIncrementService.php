@@ -89,10 +89,10 @@ class EventStatisticsIncrementService
         ]);
 
         $productsSold = $order->getOrderItems()
-            ?->sum(fn (OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+            ?->sum(fn (OrderItemDomainObject $orderItem): int => $orderItem->getQuantity()) ?? 0;
 
         $attendeesRegistered = $order->getTicketOrderItems()
-            ?->sum(fn (OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+            ?->sum(fn (OrderItemDomainObject $orderItem): int => $orderItem->getQuantity()) ?? 0;
 
         if ($eventStatistics === null) {
             $this->eventStatisticsRepository->create([
@@ -173,10 +173,10 @@ class EventStatisticsIncrementService
         ]);
 
         $productsSold = $order->getOrderItems()
-            ?->sum(fn (OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+            ?->sum(fn (OrderItemDomainObject $orderItem): int => $orderItem->getQuantity()) ?? 0;
 
         $attendeesRegistered = $order->getTicketOrderItems()
-            ?->sum(fn (OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+            ?->sum(fn (OrderItemDomainObject $orderItem): int => $orderItem->getQuantity()) ?? 0;
 
         if ($eventDailyStatistic === null) {
             $this->eventDailyStatisticRepository->create([
@@ -261,15 +261,15 @@ class EventStatisticsIncrementService
         }
 
         foreach ($itemsByOccurrence as $occurrenceId => $items) {
-            $productsSold = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getQuantity(), $items));
+            $productsSold = array_sum(array_map(fn (OrderItemDomainObject $i): int => $i->getQuantity(), $items));
             $attendeesRegistered = array_sum(array_map(
-                fn (OrderItemDomainObject $i) => $i->getProductType() === ProductType::TICKET->name ? $i->getQuantity() : 0,
+                fn (OrderItemDomainObject $i): int => $i->getProductType() === ProductType::TICKET->name ? $i->getQuantity() : 0,
                 $items,
             ));
-            $totalGross = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalGross(), $items));
-            $totalBeforeAdditions = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalBeforeAdditions(), $items));
-            $totalTax = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalTax() ?? 0, $items));
-            $totalFee = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalServiceFee() ?? 0, $items));
+            $totalGross = array_sum(array_map(fn (OrderItemDomainObject $i): ?float => $i->getTotalGross(), $items));
+            $totalBeforeAdditions = array_sum(array_map(fn (OrderItemDomainObject $i): float => $i->getTotalBeforeAdditions(), $items));
+            $totalTax = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalTax() ?? 0, $items));
+            $totalFee = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalServiceFee() ?? 0, $items));
 
             $existing = $this->eventOccurrenceStatisticRepository->findFirstWhere([
                 'event_id' => $order->getEventId(),
@@ -337,15 +337,15 @@ class EventStatisticsIncrementService
         }
 
         foreach ($itemsByOccurrence as $occurrenceId => $items) {
-            $productsSold = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getQuantity(), $items));
+            $productsSold = array_sum(array_map(fn (OrderItemDomainObject $i): int => $i->getQuantity(), $items));
             $attendeesRegistered = array_sum(array_map(
-                fn (OrderItemDomainObject $i) => $i->getProductType() === ProductType::TICKET->name ? $i->getQuantity() : 0,
+                fn (OrderItemDomainObject $i): int => $i->getProductType() === ProductType::TICKET->name ? $i->getQuantity() : 0,
                 $items,
             ));
-            $totalGross = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalGross(), $items));
-            $totalBeforeAdditions = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalBeforeAdditions(), $items));
-            $totalTax = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalTax() ?? 0, $items));
-            $totalFee = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getTotalServiceFee() ?? 0, $items));
+            $totalGross = array_sum(array_map(fn (OrderItemDomainObject $i): ?float => $i->getTotalGross(), $items));
+            $totalBeforeAdditions = array_sum(array_map(fn (OrderItemDomainObject $i): float => $i->getTotalBeforeAdditions(), $items));
+            $totalTax = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalTax() ?? 0, $items));
+            $totalFee = array_sum(array_map(fn (OrderItemDomainObject $i): float|int => $i->getTotalServiceFee() ?? 0, $items));
 
             $existing = $this->eventOccurrenceDailyStatisticRepository->findFirstWhere([
                 'event_occurrence_id' => $occurrenceId,
@@ -408,7 +408,7 @@ class EventStatisticsIncrementService
         }
 
         $attendeeCount = $order->getOrderItems()
-            ?->sum(fn (OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+            ?->sum(fn (OrderItemDomainObject $orderItem): int => $orderItem->getQuantity()) ?? 0;
 
         $columns = [PromoCodeDomainObjectAbstract::ORDER_USAGE_COUNT => 1];
 

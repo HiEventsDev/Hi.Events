@@ -174,7 +174,7 @@ class CheckInListRepository extends BaseRepository implements CheckInListReposit
         $query = $this->db->select($sql, array_merge($checkInListIds, $checkInListIds, $checkInListIds));
 
         return collect($query)->map(
-            static fn ($item) => new CheckedInAttendeesCountDTO(
+            static fn ($item): CheckedInAttendeesCountDTO => new CheckedInAttendeesCountDTO(
                 checkInListId: $item->check_in_list_id,
                 checkedInCount: $item->checked_in_attendees,
                 totalAttendeesCount: $item->total_attendees,
@@ -263,7 +263,7 @@ class CheckInListRepository extends BaseRepository implements CheckInListReposit
         );
 
         return collect($rows)->map(
-            static fn ($row) => new CheckInListProductStatDTO(
+            static fn ($row): CheckInListProductStatDTO => new CheckInListProductStatDTO(
                 productId: (int) $row->product_id,
                 productTitle: $row->product_title,
                 totalAttendees: (int) $row->total_attendees,
@@ -304,7 +304,7 @@ class CheckInListRepository extends BaseRepository implements CheckInListReposit
         ], $clause->bindings));
 
         return collect($rows)->map(
-            static fn ($row) => new CheckInListRecentCheckInDTO(
+            static fn ($row): CheckInListRecentCheckInDTO => new CheckInListRecentCheckInDTO(
                 attendeePublicId: $row->attendee_public_id,
                 firstName: $row->first_name ?? '',
                 lastName: $row->last_name ?? '',

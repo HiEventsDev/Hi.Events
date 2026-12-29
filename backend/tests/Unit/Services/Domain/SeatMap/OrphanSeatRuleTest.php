@@ -17,7 +17,7 @@ class OrphanSeatRuleTest extends TestCase
             JSON_THROW_ON_ERROR,
         );
 
-        return array_combine(array_column($cases, 'name'), array_map(static fn (array $case) => [$case], $cases));
+        return array_combine(array_column($cases, 'name'), array_map(static fn (array $case): array => [$case], $cases));
     }
 
     #[DataProvider('sharedCases')]

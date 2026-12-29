@@ -54,7 +54,7 @@ class CreateSubscriptionPortalSessionHandlerTest extends TestCase
 
         $this->sessions->shouldReceive('create')
             ->once()
-            ->withArgs(fn (array $params) => $params['customer'] === 'cus_1'
+            ->withArgs(fn (array $params): bool => $params['customer'] === 'cus_1'
                 && str_ends_with($params['return_url'], '/settings/billing'))
             ->andReturn(Session::constructFrom(['url' => 'https://billing.stripe.com/p/session_1']));
 

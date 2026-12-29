@@ -35,7 +35,7 @@ class TwilioSmsWebhookPublicAction extends BaseAction
 
     public function __invoke(Request $request, string $publicId, string $kind): Response
     {
-        $params = array_map(static fn (mixed $value) => is_scalar($value) ? (string) $value : '', $request->post());
+        $params = array_map(static fn (mixed $value): string => is_scalar($value) ? (string) $value : '', $request->post());
         $isInbound = $kind === self::KIND_INBOUND;
         $connection = $this->webhookService->authenticate($publicId, $isInbound, $params, (string) $request->header('X-Twilio-Signature'));
 

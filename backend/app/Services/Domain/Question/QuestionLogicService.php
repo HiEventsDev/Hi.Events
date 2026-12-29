@@ -78,7 +78,7 @@ class QuestionLogicService
             return;
         }
 
-        $questionsById = $eventQuestions->keyBy(fn (QuestionDomainObject $eventQuestion) => $eventQuestion->getId());
+        $questionsById = $eventQuestions->keyBy(fn (QuestionDomainObject $eventQuestion): int => $eventQuestion->getId());
 
         /** @var QuestionDomainObject|null $parent */
         $parent = $questionsById->get($parentId);
@@ -151,8 +151,8 @@ class QuestionLogicService
 
         while (true) {
             $childIds = $questionsById
-                ->filter(fn (QuestionDomainObject $candidate) => in_array($candidate->getConditionQuestionId(), $parentIds, true))
-                ->map(fn (QuestionDomainObject $candidate) => $candidate->getId())
+                ->filter(fn (QuestionDomainObject $candidate): bool => in_array($candidate->getConditionQuestionId(), $parentIds, true))
+                ->map(fn (QuestionDomainObject $candidate): int => $candidate->getId())
                 ->diff($seenIds)
                 ->values()
                 ->all();
@@ -224,7 +224,7 @@ class QuestionLogicService
         }
 
         $hasOrderDependents = $dependents->contains(
-            fn (QuestionDomainObject $dependent) => $dependent->getBelongsTo() === QuestionBelongsTo::ORDER->name
+            fn (QuestionDomainObject $dependent): bool => $dependent->getBelongsTo() === QuestionBelongsTo::ORDER->name
         );
 
         if ($hasOrderDependents && $question->getBelongsTo() === QuestionBelongsTo::PRODUCT->name) {

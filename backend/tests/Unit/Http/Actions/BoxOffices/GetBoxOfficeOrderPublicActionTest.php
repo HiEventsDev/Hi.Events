@@ -26,7 +26,7 @@ class GetBoxOfficeOrderPublicActionTest extends TestCase
         $handler = Mockery::mock(GetBoxOfficeOrderPublicHandler::class);
         $handler->shouldReceive('handle')->andThrow(new ResourceConflictException('Unable to reach Stripe: timeout'));
         $logger = Mockery::mock(LoggerInterface::class);
-        $logger->shouldReceive('warning')->once()->withArgs(fn (string $message, array $context) => $context['order_short_id'] === 'o_door');
+        $logger->shouldReceive('warning')->once()->withArgs(fn (string $message, array $context): bool => $context['order_short_id'] === 'o_door');
 
         $request = Request::create('/public/box-offices/bo_x/orders/o_door');
         $request->attributes->set(AuthenticateBoxOfficeSession::BOX_OFFICE_ATTRIBUTE, (new BoxOfficeDomainObject)->setId(1)->setEventId(7));

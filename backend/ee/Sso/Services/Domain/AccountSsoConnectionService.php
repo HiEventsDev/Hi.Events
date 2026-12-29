@@ -283,7 +283,7 @@ class AccountSsoConnectionService
     {
         return $this->userIdentityRepository
             ->findWhere(['account_sso_connection_id' => $connection->getId()])
-            ->map(fn (UserIdentityDomainObject $identity) => $identity->getUserId())
+            ->map(fn (UserIdentityDomainObject $identity): int => $identity->getUserId())
             ->unique()
             ->values()
             ->all();

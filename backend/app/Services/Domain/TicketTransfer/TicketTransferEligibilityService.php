@@ -62,7 +62,7 @@ class TicketTransferEligibilityService
         $limit = $context->event->getEventSettings()?->getMaxTransfersPerTicket();
 
         return $limit !== null && $context->transfers
-            ->filter(fn (TicketTransferDomainObject $transfer) => $transfer->getStatus() === TicketTransferStatus::ACCEPTED->name)
+            ->filter(fn (TicketTransferDomainObject $transfer): bool => $transfer->getStatus() === TicketTransferStatus::ACCEPTED->name)
             ->count() >= $limit;
     }
 
@@ -71,7 +71,7 @@ class TicketTransferEligibilityService
         $since = Carbon::now()->subDay();
 
         return $context->transfers
-            ->filter(fn (TicketTransferDomainObject $transfer) => Carbon::parse($transfer->getCreatedAt())->isAfter($since))
+            ->filter(fn (TicketTransferDomainObject $transfer): bool => Carbon::parse($transfer->getCreatedAt())->isAfter($since))
             ->count();
     }
 }

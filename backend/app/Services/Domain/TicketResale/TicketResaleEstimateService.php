@@ -77,8 +77,8 @@ class TicketResaleEstimateService
     private function addOnNames(OrderDomainObject $order): array
     {
         return ($order->getOrderItems() ?? collect())
-            ->filter(fn (OrderItemDomainObject $item) => $item->getProductType() !== ProductType::TICKET->name)
-            ->map(fn (OrderItemDomainObject $item) => (string) $item->getItemName())
+            ->filter(fn (OrderItemDomainObject $item): bool => $item->getProductType() !== ProductType::TICKET->name)
+            ->map(fn (OrderItemDomainObject $item): string => (string) $item->getItemName())
             ->unique()
             ->values()
             ->all();

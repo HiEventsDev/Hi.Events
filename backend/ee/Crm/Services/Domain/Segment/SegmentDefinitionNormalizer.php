@@ -93,7 +93,7 @@ class SegmentDefinitionNormalizer
     {
         return [
             ...$definition,
-            'rules' => array_values(array_filter(self::rulesOf($definition), static fn (mixed $rule) => ! self::isFinancialRule($rule))),
+            'rules' => array_values(array_filter(self::rulesOf($definition), static fn (mixed $rule): bool => ! self::isFinancialRule($rule))),
         ];
     }
 
@@ -183,7 +183,7 @@ class SegmentDefinitionNormalizer
                     CrmSegmentField::SMS_MARKETING_STATUS => CrmSmsMarketingStatus::valuesArray(),
                     default => CrmContactSource::valuesArray(),
                 };
-                if (! is_array($value) || $value === [] || array_filter($value, static fn ($option) => ! is_string($option) || ! in_array($option, $allowed, true)) !== []) {
+                if (! is_array($value) || $value === [] || array_filter($value, static fn ($option): bool => ! is_string($option) || ! in_array($option, $allowed, true)) !== []) {
                     return __('Choose at least one option.');
                 }
                 $normalized['value'] = array_values(array_unique($value));

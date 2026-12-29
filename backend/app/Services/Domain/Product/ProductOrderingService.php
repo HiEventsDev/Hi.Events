@@ -17,6 +17,6 @@ class ProductOrderingService
             'event_id' => $eventId,
             'product_category_id' => $productCategoryId,
         ])
-            ->max((static fn (ProductDomainObject $product) => $product->getOrder())) ?? 0) + 1;
+            ->max((static fn (ProductDomainObject $product): int => $product->getOrder())) ?? 0) + 1;
     }
 }

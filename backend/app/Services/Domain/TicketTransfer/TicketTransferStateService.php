@@ -30,24 +30,24 @@ class TicketTransferStateService
     public function describe(Collection $attendees, OrderDomainObject $order, EventDomainObject $event): void
     {
         $describable = $attendees->filter(
-            fn (AttendeeDomainObject $attendee) => $attendee->getProduct() !== null && $attendee->getEventOccurrence() !== null
+            fn (AttendeeDomainObject $attendee): bool => $attendee->getProduct() !== null && $attendee->getEventOccurrence() !== null
         );
 
         if ($describable->isEmpty() || $event->getEventSettings() === null) {
             return;
         }
 
-        $attendeeIds = $describable->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->values()->all();
+        $attendeeIds = $describable->map(fn (AttendeeDomainObject $attendee): int => $attendee->getId())->values()->all();
 
         $transfersByAttendee = $this->ticketTransferRepository
             ->findWhereIn('attendee_id', $attendeeIds)
-            ->groupBy(fn (TicketTransferDomainObject $transfer) => $transfer->getAttendeeId());
+            ->groupBy(fn (TicketTransferDomainObject $transfer): int => $transfer->getAttendeeId());
 
         $listedAttendeeIds = $this->ticketResaleListingRepository
             ->findWhereIn(TicketResaleListingDomainObjectAbstract::ATTENDEE_ID, $attendeeIds, [
                 TicketResaleListingDomainObjectAbstract::STATUS => TicketResaleListingStatus::LISTED->name,
             ])
-            ->map(fn (TicketResaleListingDomainObject $listing) => $listing->getAttendeeId());
+            ->map(fn (TicketResaleListingDomainObject $listing): int => $listing->getAttendeeId());
 
         $describable->each(function (AttendeeDomainObject $attendee) use ($order, $event, $transfersByAttendee, $listedAttendeeIds): void {
             $context = new TicketTransferContextDTO(

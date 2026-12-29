@@ -29,7 +29,7 @@ class AnnouncementUserRepository extends BaseRepository implements AnnouncementU
         $now = Carbon::now();
 
         $this->model->insertOrIgnore(
-            collect($announcementIds)->map(fn ($announcementId) => [
+            collect($announcementIds)->map(fn ($announcementId): array => [
                 'announcement_id' => $announcementId,
                 'user_id' => $userId,
                 'first_seen_at' => $now,

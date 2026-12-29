@@ -31,8 +31,8 @@ class AccountUserAccessGrantRepository extends BaseRepository implements Account
         return $this->runQuery(fn () => $this->handleResults(
             $this->model
                 ->whereIn('account_user_id', $accountUserIds)
-                ->where(fn (Builder $query) => $this->targetIsLive($query, 'event_id', 'events'))
-                ->where(fn (Builder $query) => $this->targetIsLive($query, 'organizer_id', 'organizers'))
+                ->where(fn (Builder $query): Builder => $this->targetIsLive($query, 'event_id', 'events'))
+                ->where(fn (Builder $query): Builder => $this->targetIsLive($query, 'organizer_id', 'organizers'))
                 ->get()
         ));
     }

@@ -41,9 +41,9 @@ class EventLineupCloneServiceTest extends TestCase
         $spaces->shouldReceive('create')->once()->with(['event_id' => 2, 'name' => 'Main Stage', 'event_location_id' => null])
             ->andReturn((new EventSpaceDomainObject)->setId(31));
 
-        $occurrences->shouldReceive('findWhere')->with(m::on(fn ($where) => $where === ['event_id' => 1]), m::any(), m::any(), 1)
+        $occurrences->shouldReceive('findWhere')->with(m::on(fn ($where): bool => $where === ['event_id' => 1]), m::any(), m::any(), 1)
             ->andReturn(new Collection([(new EventOccurrenceDomainObject)->setStartDate('2030-06-14 19:00:00')]));
-        $occurrences->shouldReceive('findWhere')->with(m::on(fn ($where) => $where === ['event_id' => 2]), m::any(), m::any(), 1)
+        $occurrences->shouldReceive('findWhere')->with(m::on(fn ($where): bool => $where === ['event_id' => 2]), m::any(), m::any(), 1)
             ->andReturn(new Collection([(new EventOccurrenceDomainObject)->setStartDate('2030-06-21 19:00:00')]));
 
         $items->shouldReceive('loadRelation')->andReturnSelf();

@@ -238,7 +238,7 @@ class OrderDiscountAllocationServiceTest extends TestCase
     private function toArrays(array $lineAllocations): array
     {
         return array_map(
-            static fn (OrderLineDiscountAllocationDTO $allocation) => [$allocation->per_unit_discount, $allocation->quantity],
+            static fn (OrderLineDiscountAllocationDTO $allocation): array => [$allocation->per_unit_discount, $allocation->quantity],
             $lineAllocations,
         );
     }

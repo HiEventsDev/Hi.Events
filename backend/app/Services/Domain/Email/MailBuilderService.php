@@ -66,8 +66,8 @@ class MailBuilderService
     ): array {
         $attendees = $attendees
             ->sortBy([
-                fn (AttendeeDomainObject $a, AttendeeDomainObject $b) => $a->getEventOccurrence()?->getStartDate() <=> $b->getEventOccurrence()?->getStartDate(),
-                fn (AttendeeDomainObject $a, AttendeeDomainObject $b) => $a->getId() <=> $b->getId(),
+                fn (AttendeeDomainObject $a, AttendeeDomainObject $b): int => $a->getEventOccurrence()?->getStartDate() <=> $b->getEventOccurrence()?->getStartDate(),
+                fn (AttendeeDomainObject $a, AttendeeDomainObject $b): int => $a->getId() <=> $b->getId(),
             ])
             ->values();
 
@@ -75,7 +75,7 @@ class MailBuilderService
 
         if ($template !== null || $attendees->count() === 1) {
             return $attendees
-                ->map(fn (AttendeeDomainObject $attendee) => $this->makeAttendeeTicketMail(
+                ->map(fn (AttendeeDomainObject $attendee): AttendeeTicketMail => $this->makeAttendeeTicketMail(
                     $template,
                     $attendee,
                     $order,
@@ -144,7 +144,7 @@ class MailBuilderService
         ?EventOccurrenceDomainObject $occurrence,
         ?string $locale,
     ): ?EmailLineupHighlightsDTO {
-        return $this->withLocale($locale, fn () => $this->lineupHighlightsService->build($event, $eventSettings, $occurrence));
+        return $this->withLocale($locale, fn (): ?EmailLineupHighlightsDTO => $this->lineupHighlightsService->build($event, $eventSettings, $occurrence));
     }
 
     /**
@@ -152,7 +152,7 @@ class MailBuilderService
      */
     private function sharedOccurrence(Collection $attendees): ?EventOccurrenceDomainObject
     {
-        $occurrenceIds = $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getEventOccurrenceId())->unique();
+        $occurrenceIds = $attendees->map(fn (AttendeeDomainObject $attendee): ?int => $attendee->getEventOccurrenceId())->unique();
 
         return $occurrenceIds->count() === 1 ? $attendees->first()->getEventOccurrence() : null;
     }
@@ -207,7 +207,7 @@ class MailBuilderService
         OrganizerDomainObject $organizer,
         ?EventOccurrenceDomainObject $occurrence = null,
     ): RenderedEmailTemplateDTO {
-        $context = $this->withLocale($attendee->getLocale(), fn () => $this->tokenContextBuilder->buildAttendeeTicketContext(
+        $context = $this->withLocale($attendee->getLocale(), fn (): array => $this->tokenContextBuilder->buildAttendeeTicketContext(
             $attendee,
             $order,
             $event,
@@ -239,7 +239,7 @@ class MailBuilderService
             return null;
         }
 
-        $context = $this->withLocale($order->getLocale(), fn () => $this->tokenContextBuilder->buildOrderConfirmationContext(
+        $context = $this->withLocale($order->getLocale(), fn (): array => $this->tokenContextBuilder->buildOrderConfirmationContext(
             $order,
             $event,
             $organizer,
@@ -270,7 +270,7 @@ class MailBuilderService
         );
 
         $startDate = new Carbon(DateHelper::convertFromUTC($occurrence->getStartDate(), $event->getTimezone()));
-        $formattedDate = $this->withLocale($locale, fn () => DateHelper::formatLocalized($startDate, 'LL LT'));
+        $formattedDate = $this->withLocale($locale, fn (): string => DateHelper::formatLocalized($startDate, 'LL LT'));
 
         return new OccurrenceCancellationMail(
             event: $event,
@@ -302,7 +302,7 @@ class MailBuilderService
             return null;
         }
 
-        $context = $this->withLocale($locale, fn () => $this->tokenContextBuilder->buildOccurrenceCancellationContext(
+        $context = $this->withLocale($locale, fn (): array => $this->tokenContextBuilder->buildOccurrenceCancellationContext(
             $event,
             $occurrence,
             $organizer,

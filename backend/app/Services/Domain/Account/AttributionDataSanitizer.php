@@ -40,9 +40,9 @@ class AttributionDataSanitizer
         }
 
         $sanitized = collect($utmRaw)
-            ->filter(fn (mixed $value, mixed $key) => is_string($key) && is_scalar($value))
+            ->filter(fn (mixed $value, mixed $key): bool => is_string($key) && is_scalar($value))
             ->take(self::MAX_UTM_RAW_PARAMS)
-            ->mapWithKeys(fn (mixed $value, string $key) => [
+            ->mapWithKeys(fn (mixed $value, string $key): array => [
                 mb_substr($key, 0, self::MAX_UTM_RAW_LENGTH) => mb_substr((string) $value, 0, self::MAX_UTM_RAW_LENGTH),
             ])
             ->all();

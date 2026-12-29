@@ -206,14 +206,14 @@ class SeatMapLayoutValidatorTest extends TestCase
             JSON_THROW_ON_ERROR,
         );
 
-        return collect($cases)->mapWithKeys(fn (array $case) => [$case['name'] => [$case]])->all();
+        return collect($cases)->mapWithKeys(fn (array $case): array => [$case['name'] => [$case]])->all();
     }
 
     #[DataProvider('numberingCaseProvider')]
     public function test_every_numbering_scheme_in_the_shared_fixture_is_accepted(array $case): void
     {
         $element = $case['element'];
-        $element['seats'] = array_map(fn (array $seat) => [
+        $element['seats'] = array_map(fn (array $seat): array => [
             'uid' => $seat['uid'],
             'row' => (int) explode('.', $seat['uid'])[1],
             'n' => $seat['n'],

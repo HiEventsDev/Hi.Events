@@ -40,9 +40,9 @@ class ContactSyncTest extends TestCase
     public static function domainEvents(): array
     {
         return [
-            'an order' => [static fn (int $orderId, int $attendeeId, int $checkInId) => new OrderEvent(DomainEventType::ORDER_CREATED, $orderId)],
-            'an attendee' => [static fn (int $orderId, int $attendeeId, int $checkInId) => new AttendeeEvent(DomainEventType::ATTENDEE_UPDATED, $attendeeId)],
-            'a check-in' => [static fn (int $orderId, int $attendeeId, int $checkInId) => new CheckinEvent(DomainEventType::CHECKIN_CREATED, $checkInId)],
+            'an order' => [static fn (int $orderId, int $attendeeId, int $checkInId): OrderEvent => new OrderEvent(DomainEventType::ORDER_CREATED, $orderId)],
+            'an attendee' => [static fn (int $orderId, int $attendeeId, int $checkInId): AttendeeEvent => new AttendeeEvent(DomainEventType::ATTENDEE_UPDATED, $attendeeId)],
+            'a check-in' => [static fn (int $orderId, int $attendeeId, int $checkInId): CheckinEvent => new CheckinEvent(DomainEventType::CHECKIN_CREATED, $checkInId)],
         ];
     }
 
@@ -57,7 +57,7 @@ class ContactSyncTest extends TestCase
         event($event($orderId, $attendeeId, $checkInId));
 
         Bus::assertDispatchedTimes(SyncContactsForOrderJob::class, 1);
-        Bus::assertDispatched(SyncContactsForOrderJob::class, static fn (SyncContactsForOrderJob $job) => $job->orderId === $orderId && $job->afterCommit === true);
+        Bus::assertDispatched(SyncContactsForOrderJob::class, static fn (SyncContactsForOrderJob $job): bool => $job->orderId === $orderId && $job->afterCommit === true);
 
         DB::table('crm_organizer_states')->where('organizer_id', $this->organizerId)->delete();
         event($event($orderId, $attendeeId, $checkInId));
@@ -99,7 +99,7 @@ class ContactSyncTest extends TestCase
         $this->assertNull(app(ContactReconcileService::class)->reconcile($this->organizerId, null));
 
         Bus::assertNotDispatched(ProjectOrdersJob::class);
-        Bus::assertBatched(fn (PendingBatch $batch) => $batch->name === 'crm-contact-sync-'.$this->organizerId
+        Bus::assertBatched(fn (PendingBatch $batch): bool => $batch->name === 'crm-contact-sync-'.$this->organizerId
             && $batch->jobs->sole() instanceof SeedContactSyncJob);
         $state = DB::table('crm_organizer_states')->where('organizer_id', $this->organizerId)->sole();
         $this->assertNotNull($state->sync_job_uuid);

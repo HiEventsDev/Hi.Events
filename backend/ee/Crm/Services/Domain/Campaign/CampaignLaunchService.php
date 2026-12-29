@@ -189,7 +189,7 @@ class CampaignLaunchService
         }
 
         return $this->earlyAccessService->findTickets((int) $campaign->getEventId(), $campaign->earlyAccessProductIds())
-            ->map(static fn (ProductDomainObject $product) => [
+            ->map(static fn (ProductDomainObject $product): array => [
                 'id' => $product->getId(),
                 'title' => $product->getTitle(),
                 'is_hidden' => (bool) $product->getIsHiddenWithoutPromoCode(),

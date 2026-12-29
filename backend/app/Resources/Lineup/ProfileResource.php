@@ -28,7 +28,7 @@ class ProfileResource extends BaseResource
             'appearances' => $this->when(
                 $this->getLineupEntries() !== null,
                 fn () => $this->getLineupEntries()
-                    ->map(fn (EventLineupEntryDomainObject $entry) => [
+                    ->map(fn (EventLineupEntryDomainObject $entry): array => [
                         'event_id' => $entry->getEventId(),
                         'event_title' => $entry->getEvent()?->getTitle(),
                         /** @var 'DRAFT'|'LIVE'|'ARCHIVED'|'PENDING_MANUAL_REVIEW' */

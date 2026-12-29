@@ -39,24 +39,24 @@ class ContactResource extends BaseResource
             'last_attended_at' => $this->getLastAttendedAt(),
             'last_activity_at' => $this->getLastActivityAt(),
             'created_at' => $this->getCreatedAt(),
-            'tags' => ($this->getTags() ?? collect())->map(static fn (object $tag) => [
+            'tags' => ($this->getTags() ?? collect())->map(static fn (object $tag): array => [
                 'id' => (int) $tag->id,
                 'name' => $tag->name,
                 'color' => $tag->color,
             ])->values(),
-            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
-                'spend' => ($this->getSpend() ?? collect())->map(static fn (object $spend) => [
+            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn (): array => [
+                'spend' => ($this->getSpend() ?? collect())->map(static fn (object $spend): array => [
                     'currency' => $spend->currency,
                     'total_gross' => (float) $spend->total_gross,
                     'total_refunded' => (float) $spend->total_refunded,
                     'net' => round((float) $spend->total_gross - (float) $spend->total_refunded, 2),
                 ])->values(),
             ]),
-            $this->mergeWhen($this->getSuppression() !== null, fn () => [
+            $this->mergeWhen($this->getSuppression() !== null, fn (): array => [
                 'suppression' => new SuppressionDetailResource($this->getSuppression()),
             ]),
-            $this->mergeWhen($this->getEmails() !== null, fn () => [
-                'emails' => $this->getEmails()->map(fn (object $email) => [
+            $this->mergeWhen($this->getEmails() !== null, fn (): array => [
+                'emails' => $this->getEmails()->map(fn (object $email): array => [
                     'id' => (int) $email->id,
                     'email' => $email->email,
                     'is_primary' => $email->email === $this->getEmail(),
@@ -66,7 +66,7 @@ class ContactResource extends BaseResource
                     'preference_action' => $email->preference_action,
                     'preference_at' => $email->preference_at,
                 ])->values(),
-                'names' => ($this->getNames() ?? collect())->map(static fn (object $name) => [
+                'names' => ($this->getNames() ?? collect())->map(static fn (object $name): array => [
                     'first_name' => $name->first_name,
                     'last_name' => $name->last_name,
                     /** @var 'SELF'|'GUEST' */

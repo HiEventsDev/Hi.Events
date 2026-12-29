@@ -85,7 +85,7 @@ class SeatSelectionValidationService
             return;
         }
 
-        $bands = array_unique(array_map(fn (string $seatUid) => $index->bandOf($seatUid), $seatUids));
+        $bands = array_unique(array_map(fn (string $seatUid): string => $index->bandOf($seatUid), $seatUids));
 
         if (count($bands) > 1) {
             throw new SeatSelectionInvalidException(__('Seats from different price bands cannot share one ticket line'));
@@ -103,7 +103,7 @@ class SeatSelectionValidationService
     {
         $maxSeats = $eventSeatMap?->getMaxSeatsPerOrder();
         $requested = collect($products)->sum(
-            fn (array $product) => collect($product['quantities'])->sum(fn (array $line) => count($line['seat_uids'] ?? []))
+            fn (array $product) => collect($product['quantities'])->sum(fn (array $line): int => count($line['seat_uids'] ?? []))
         );
 
         if ($maxSeats !== null && $requested > $maxSeats) {

@@ -32,7 +32,7 @@ class CreateOrganizerHandler
     public function handle(CreateOrganizerDTO $organizerData): OrganizerDomainObject
     {
         return $this->databaseManager->transaction(
-            fn () => $this->createOrganizer($organizerData)
+            fn (): OrganizerDomainObject => $this->createOrganizer($organizerData)
         );
     }
 

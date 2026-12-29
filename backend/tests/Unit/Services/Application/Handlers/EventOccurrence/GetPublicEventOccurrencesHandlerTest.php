@@ -126,7 +126,7 @@ class GetPublicEventOccurrencesHandlerTest extends TestCase
 
         $this->assertSame($event, $result->event);
         $this->assertTrue($result->occurrences->contains(
-            fn (EventOccurrenceDomainObject $o) => $o->getId() === 10
+            fn (EventOccurrenceDomainObject $o): bool => $o->getId() === 10
         ));
         $this->assertSame(GetPublicEventHandler::MAX_PUBLIC_OCCURRENCES, $capturedLimit);
 

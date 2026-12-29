@@ -39,24 +39,24 @@ class AttendeeResourcePublic extends JsonResource
             'seat_label' => $this->getSeatLabel(),
             'product_id' => $this->getProductId(),
             'product_price_id' => $this->getProductPriceId(),
-            'product' => $this->when((bool) $this->getProduct(), fn () => new ProductMinimalResourcePublic($this->getProduct())),
+            'product' => $this->when((bool) $this->getProduct(), fn (): ProductMinimalResourcePublic => new ProductMinimalResourcePublic($this->getProduct())),
             'event_occurrence_id' => $this->getEventOccurrenceId(),
             'event_occurrence' => $this->when(
                 (bool) $this->getEventOccurrence(),
-                fn () => new EventOccurrenceResourcePublic(
+                fn (): EventOccurrenceResourcePublic => new EventOccurrenceResourcePublic(
                     $this->getEventOccurrence(),
                     includeOnlineConnectionDetails: $includeOnlineConnectionDetails,
                 ),
             ),
             'locale' => $this->getLocale(),
-            'transfer' => $this->when($this->getTransferState() !== null, fn () => [
+            'transfer' => $this->when($this->getTransferState() !== null, fn (): array => [
                 'can_start' => $this->getTransferState()->can_start,
                 'blocked_reason' => $this->getTransferState()->blocked_reason,
                 'pending' => $this->getTransferState()->pending === null
                     ? null
                     : new TicketTransferResourcePublic($this->getTransferState()->pending),
             ]),
-            'resale' => $this->when($this->getResaleState() !== null, fn () => new TicketResaleStateResourcePublic($this->getResaleState())),
+            'resale' => $this->when($this->getResaleState() !== null, fn (): TicketResaleStateResourcePublic => new TicketResaleStateResourcePublic($this->getResaleState())),
             'is_checked_in' => $this->when(
                 $this->getCheckIns() !== null,
                 fn () => $this->getCheckIns()->isNotEmpty(),

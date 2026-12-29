@@ -191,7 +191,7 @@ class InsightsCachingTest extends TestCase
 
     public static function audienceWrites(): array
     {
-        $selection = static fn (self $test) => ['mode' => 'ids', 'contact_ids' => [$test->contactId], 'confirmation_count' => 1];
+        $selection = static fn (self $test): array => ['mode' => 'ids', 'contact_ids' => [$test->contactId], 'confirmation_count' => 1];
         $csvUpload = static fn (string $csv) => UploadedFile::fake()->createWithContent('contacts.csv', $csv);
 
         return [

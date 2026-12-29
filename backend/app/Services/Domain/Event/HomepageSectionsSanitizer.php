@@ -86,7 +86,7 @@ class HomepageSectionsSanitizer
                 'enabled' => $type === $required || (bool) ($section['enabled'] ?? true),
                 'heading' => $type === HomepageSectionType::TICKETS ? null : $this->plainText($section['heading'] ?? null),
                 ...$this->content($type, $section, $galleryImageIds, $sponsorImageIds),
-            ], static fn ($value) => $value !== null);
+            ], static fn ($value): bool => $value !== null);
         }
 
         if (! in_array($required, $seenBuiltIns, true)) {
@@ -105,29 +105,29 @@ class HomepageSectionsSanitizer
         return match ($type) {
             HomepageSectionType::TEXT => ['body' => $this->html($section['body'] ?? null)],
             HomepageSectionType::FAQ => ['faqs' => collect($section['faqs'] ?? [])
-                ->map(fn (array $faq) => [
+                ->map(fn (array $faq): array => [
                     'question' => $this->plainText($faq['question'] ?? null),
                     'answer' => $this->html($faq['answer'] ?? null),
                 ])
-                ->filter(fn (array $faq) => $faq['question'] !== null)
+                ->filter(fn (array $faq): bool => $faq['question'] !== null)
                 ->values()
                 ->all()],
             HomepageSectionType::VIDEO => ['video_url' => isset($section['video_url']) && HomepageSectionType::isVideoUrl($section['video_url'])
                 ? trim($section['video_url'])
                 : null],
             HomepageSectionType::GALLERY => ['image_ids' => collect($section['image_ids'] ?? [])
-                ->map(fn ($id) => (int) $id)
-                ->filter(fn (int $id) => in_array($id, $galleryImageIds, true))
+                ->map(fn ($id): int => (int) $id)
+                ->filter(fn (int $id): bool => in_array($id, $galleryImageIds, true))
                 ->unique()
                 ->values()
                 ->all()],
             HomepageSectionType::SPONSORS => ['sponsors' => collect($section['sponsors'] ?? [])
-                ->filter(fn (array $sponsor) => in_array((int) ($sponsor['image_id'] ?? 0), $sponsorImageIds, true))
-                ->map(fn (array $sponsor) => array_filter([
+                ->filter(fn (array $sponsor): bool => in_array((int) ($sponsor['image_id'] ?? 0), $sponsorImageIds, true))
+                ->map(fn (array $sponsor): array => array_filter([
                     'image_id' => (int) $sponsor['image_id'],
                     'name' => $this->plainText($sponsor['name'] ?? null),
                     'url' => isset($sponsor['url']) && str_starts_with(trim($sponsor['url']), 'https://') ? trim($sponsor['url']) : null,
-                ], static fn ($value) => $value !== null))
+                ], static fn ($value): bool => $value !== null))
                 ->values()
                 ->all()],
             default => [],
@@ -145,7 +145,7 @@ class HomepageSectionsSanitizer
                 ImageDomainObjectAbstract::ENTITY_TYPE => $entityType,
                 ImageDomainObjectAbstract::TYPE => $type->name,
             ])
-            ->map(fn (ImageDomainObject $image) => $image->getId())
+            ->map(fn (ImageDomainObject $image): int => $image->getId())
             ->all();
     }
 

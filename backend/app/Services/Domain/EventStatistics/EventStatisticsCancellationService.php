@@ -165,7 +165,7 @@ class EventStatisticsCancellationService
         $activeAttendeeCount = $activeAttendees->count();
 
         $productsSold = $order->getOrderItems()
-            ?->sum(fn (OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+            ?->sum(fn (OrderItemDomainObject $orderItem): int => $orderItem->getQuantity()) ?? 0;
 
         $attendeesRegistered = $activeAttendeeCount;
 
@@ -446,7 +446,7 @@ class EventStatisticsCancellationService
                 continue;
             }
 
-            $productsSold = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getQuantity(), $items));
+            $productsSold = array_sum(array_map(fn (OrderItemDomainObject $i): int => $i->getQuantity(), $items));
             $attendeesRegistered = $this->countActiveAttendeesForOccurrence($order->getId(), $occurrenceId);
 
             $updates = [
@@ -511,7 +511,7 @@ class EventStatisticsCancellationService
                 continue;
             }
 
-            $productsSold = array_sum(array_map(fn (OrderItemDomainObject $i) => $i->getQuantity(), $items));
+            $productsSold = array_sum(array_map(fn (OrderItemDomainObject $i): int => $i->getQuantity(), $items));
             $attendeesRegistered = $this->countActiveAttendeesForOccurrence($order->getId(), $occurrenceId);
 
             $updates = [
@@ -583,7 +583,7 @@ class EventStatisticsCancellationService
         }
 
         $attendeeCount = $order->getOrderItems()
-            ?->sum(fn (OrderItemDomainObject $orderItem) => $orderItem->getQuantity()) ?? 0;
+            ?->sum(fn (OrderItemDomainObject $orderItem): int => $orderItem->getQuantity()) ?? 0;
 
         $columns = [PromoCodeDomainObjectAbstract::ORDER_USAGE_COUNT => 1];
 

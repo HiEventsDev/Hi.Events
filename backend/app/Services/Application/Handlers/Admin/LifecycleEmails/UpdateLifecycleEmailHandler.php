@@ -30,6 +30,6 @@ class UpdateLifecycleEmailHandler
         );
 
         return $this->getLifecycleEmailsHandler->handle()
-            ->first(fn (AdminLifecycleEmailDTO $email) => $email->template->nudgeType === $content->nudgeType);
+            ->first(fn (AdminLifecycleEmailDTO $email): bool => $email->template->nudgeType === $content->nudgeType);
     }
 }

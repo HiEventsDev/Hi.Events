@@ -20,7 +20,7 @@ class GetAutomationTemplatesAction extends BaseCrmAction
         $this->authorizeCrm($organizerId);
 
         return $this->jsonResponse(
-            array_map(static fn (AutomationTemplateDTO $template) => $template->toArray(), $this->defaults->templates()),
+            array_map(static fn (AutomationTemplateDTO $template): array => $template->toArray(), $this->defaults->templates()),
             wrapInData: true,
         );
     }

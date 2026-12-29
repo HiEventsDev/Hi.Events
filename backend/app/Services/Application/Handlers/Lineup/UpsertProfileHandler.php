@@ -60,7 +60,7 @@ class UpsertProfileHandler
     {
         $this->lineupEntryRepository
             ->findWhere([EventLineupEntryDomainObjectAbstract::PROFILE_ID => $profileId])
-            ->map(fn (EventLineupEntryDomainObject $entry) => $entry->getEventId())
+            ->map(fn (EventLineupEntryDomainObject $entry): int => $entry->getEventId())
             ->unique()
             ->each(fn (int $eventId) => $this->spamCheckDispatchService->dispatchForEvent($eventId));
     }

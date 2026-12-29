@@ -29,7 +29,7 @@ class GetLifecycleEmailsHandler
         $counts = $this->nudgeRepository->countsByType(Carbon::now()->subDays(30));
 
         return $this->templateService->findAll()->map(
-            fn (LifecycleEmailTemplateDTO $template) => $this->toAdminDTO($template, $counts[$template->nudgeType->name] ?? null),
+            fn (LifecycleEmailTemplateDTO $template): AdminLifecycleEmailDTO => $this->toAdminDTO($template, $counts[$template->nudgeType->name] ?? null),
         );
     }
 

@@ -42,7 +42,7 @@ class LicenceSalesServiceTest extends TestCase
 
         $this->assertSame(
             [['2026-10-01', '2027-10-01', true], ['2025-10-01', '2026-10-01', false]],
-            array_map(static fn (LicenceSalesPeriodDTO $period) => [
+            array_map(static fn (LicenceSalesPeriodDTO $period): array => [
                 $period->starts_at->toDateString(),
                 $period->ends_at->toDateString(),
                 $period->is_current,
@@ -68,7 +68,7 @@ class LicenceSalesServiceTest extends TestCase
 
         $this->assertSame(
             [['2027-02-28', '2028-02-29'], ['2026-02-28', '2027-02-28']],
-            array_map(static fn (LicenceSalesPeriodDTO $period) => [
+            array_map(static fn (LicenceSalesPeriodDTO $period): array => [
                 $period->starts_at->toDateString(),
                 $period->ends_at->toDateString(),
             ], $periods),
@@ -98,8 +98,8 @@ class LicenceSalesServiceTest extends TestCase
         $this->orderRepository->shouldReceive('getNetSalesByCurrency')
             ->once()
             ->with(
-                Mockery::on(static fn (CarbonImmutable $date) => $date->toDateTimeString() === "$from 00:00:00"),
-                Mockery::on(static fn (CarbonImmutable $date) => $date->toDateTimeString() === "$to 00:00:00"),
+                Mockery::on(static fn (CarbonImmutable $date): bool => $date->toDateTimeString() === "$from 00:00:00"),
+                Mockery::on(static fn (CarbonImmutable $date): bool => $date->toDateTimeString() === "$to 00:00:00"),
             )
             ->andReturn(collect());
     }

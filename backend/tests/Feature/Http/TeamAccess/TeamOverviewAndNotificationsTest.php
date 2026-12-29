@@ -105,7 +105,7 @@ class TeamOverviewAndNotificationsTest extends TestCase
 
         $recipients = $this->app->make(TeamOrderNotificationRecipientService::class)->recipientsFor($this->event(), null);
 
-        $this->assertSame([strtolower($subscribed->email)], array_map(fn (UserDomainObject $user) => strtolower($user->getEmail()), $recipients));
+        $this->assertSame([strtolower($subscribed->email)], array_map(fn (UserDomainObject $user): string => strtolower($user->getEmail()), $recipients));
     }
 
     public function test_the_organizer_address_is_not_emailed_twice(): void
@@ -166,7 +166,7 @@ class TeamOverviewAndNotificationsTest extends TestCase
             'role' => Role::ADMIN->value,
         ], $this->headersFor($admin, $this->accountId))->assertCreated();
 
-        Mail::assertQueued(AdminAccessGrantedMail::class, fn (AdminAccessGrantedMail $mail) => $mail->hasTo($this->owner->email)
+        Mail::assertQueued(AdminAccessGrantedMail::class, fn (AdminAccessGrantedMail $mail): bool => $mail->hasTo($this->owner->email)
             && $mail->content()->with['isInvitation'] === true);
     }
 
@@ -181,7 +181,7 @@ class TeamOverviewAndNotificationsTest extends TestCase
             'role' => Role::ADMIN->value,
         ], $this->headersFor($admin, $this->accountId))->assertOk();
 
-        Mail::assertQueued(AdminAccessGrantedMail::class, fn (AdminAccessGrantedMail $mail) => $mail->content()->with['isInvitation'] === true);
+        Mail::assertQueued(AdminAccessGrantedMail::class, fn (AdminAccessGrantedMail $mail): bool => $mail->content()->with['isInvitation'] === true);
     }
 
     public function test_promoting_an_active_member_is_reported_as_admin_access(): void
@@ -196,7 +196,7 @@ class TeamOverviewAndNotificationsTest extends TestCase
             'status' => 'ACTIVE',
         ], $this->headersFor($admin, $this->accountId))->assertOk();
 
-        Mail::assertQueued(AdminAccessGrantedMail::class, fn (AdminAccessGrantedMail $mail) => $mail->content()->with['isInvitation'] === false);
+        Mail::assertQueued(AdminAccessGrantedMail::class, fn (AdminAccessGrantedMail $mail): bool => $mail->content()->with['isInvitation'] === false);
     }
 
     private function subscribedMember(User $user): User

@@ -137,7 +137,7 @@ class SubscriptionPriceServiceTest extends TestCase
                 'lookup_key' => $price[0],
                 'unit_amount' => $price[1],
                 'currency' => 'eur',
-                'currency_options' => array_map(fn (int $amount) => ['unit_amount' => $amount], $price[2])
+                'currency_options' => array_map(fn (int $amount): array => ['unit_amount' => $amount], $price[2])
                     + ['eur' => ['unit_amount' => $price[1]]],
             ]), $prices),
         ]);
@@ -145,6 +145,6 @@ class SubscriptionPriceServiceTest extends TestCase
 
     private function summarise(array $prices): array
     {
-        return array_map(fn ($price) => [$price->interval, $price->unitAmount, $price->currency], $prices);
+        return array_map(fn ($price): array => [$price->interval, $price->unitAmount, $price->currency], $prices);
     }
 }

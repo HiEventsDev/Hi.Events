@@ -51,7 +51,7 @@ class OrderCheckoutAccessServiceTest extends TestCase
         $order = (new OrderDomainObject)->setSessionId('owner')->setStatus($status->name);
 
         $session = Mockery::mock(CheckoutSessionManagementService::class);
-        $session->shouldReceive('verifySession')->andReturnUsing(fn (string $id) => $id === $requestSession);
+        $session->shouldReceive('verifySession')->andReturnUsing(fn (string $id): bool => $id === $requestSession);
         $session->shouldReceive('getSessionId')->andReturn($requestSession);
 
         $tokens = Mockery::mock(OrderPaymentLinkTokenService::class);

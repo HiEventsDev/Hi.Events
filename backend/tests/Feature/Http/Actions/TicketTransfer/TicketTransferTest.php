@@ -282,9 +282,9 @@ class TicketTransferTest extends TestCase
         $this->accept('tt_mails')->assertOk();
 
         Mail::assertQueued(AttendeeTicketMail::class, fn ($mail) => $mail->hasTo(self::RECIPIENT_EMAIL));
-        Mail::assertQueued(TicketTransferNoticeMail::class, fn ($mail) => $mail->hasTo(self::GUEST_EMAIL)
+        Mail::assertQueued(TicketTransferNoticeMail::class, fn ($mail): bool => $mail->hasTo(self::GUEST_EMAIL)
             && $mail->envelope()->subject === TicketTransferNotice::ACCEPTED_FOR_SENDER->subject());
-        Mail::assertQueued(TicketTransferNoticeMail::class, fn ($mail) => $mail->hasTo(self::BUYER_EMAIL)
+        Mail::assertQueued(TicketTransferNoticeMail::class, fn ($mail): bool => $mail->hasTo(self::BUYER_EMAIL)
             && $mail->envelope()->subject === TicketTransferNotice::ACCEPTED_FOR_BUYER->subject());
         $this->assertContains(DomainEventType::ATTENDEE_TRANSFERRED, $events);
         $this->assertContains(DomainEventType::ATTENDEE_UPDATED, $events);
@@ -354,7 +354,7 @@ class TicketTransferTest extends TestCase
 
         $this->postJson('/public/ticket-transfers/tt_decline/decline')->assertNoContent();
 
-        Mail::assertQueued(TicketTransferNoticeMail::class, fn ($mail) => $mail->hasTo(self::BUYER_EMAIL)
+        Mail::assertQueued(TicketTransferNoticeMail::class, fn ($mail): bool => $mail->hasTo(self::BUYER_EMAIL)
             && $mail->envelope()->subject === TicketTransferNotice::DECLINED_FOR_SENDER->subject());
         $this->assertDatabaseHas('ticket_transfers', ['attendee_id' => $this->attendee['id'], 'status' => TicketTransferStatus::DECLINED->name]);
         $this->assertDatabaseHas('attendees', ['id' => $this->attendee['id'], 'email' => self::GUEST_EMAIL, 'public_id' => $this->attendee['public_id']]);

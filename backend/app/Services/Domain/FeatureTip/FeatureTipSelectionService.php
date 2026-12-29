@@ -146,13 +146,13 @@ class FeatureTipSelectionService
     {
         $tickets = $this->tickets();
 
-        if ($tickets->contains(static fn (ProductDomainObject $product) => $product->getWaitlistEnabled() === true)) {
+        if ($tickets->contains(static fn (ProductDomainObject $product): bool => $product->getWaitlistEnabled() === true)) {
             return null;
         }
 
         $seatedProductIds = array_keys($this->seatedProductLookup->bandKeysByProduct($this->event->getId()));
         $candidates = $tickets->reject(
-            static fn (ProductDomainObject $product) => $product->getIsHidden() || in_array($product->getId(), $seatedProductIds, true)
+            static fn (ProductDomainObject $product): bool => $product->getIsHidden() || in_array($product->getId(), $seatedProductIds, true)
         );
 
         if ($candidates->isEmpty()) {
@@ -312,7 +312,7 @@ class FeatureTipSelectionService
     private function hiddenTickets(): ?FeatureTipDTO
     {
         $hasHiddenProduct = $this->products()->contains(
-            static fn (ProductDomainObject $product) => $product->getIsHiddenWithoutPromoCode()
+            static fn (ProductDomainObject $product): bool => $product->getIsHiddenWithoutPromoCode()
         );
 
         if ($hasHiddenProduct || $this->promoCodeRepository->countWhere(['event_id' => $this->event->getId()]) === 0) {
@@ -325,7 +325,7 @@ class FeatureTipSelectionService
     private function sequentialTiers(): ?FeatureTipDTO
     {
         $product = $this->tickets()->first(
-            static fn (ProductDomainObject $product) => $product->getType() === ProductPriceType::TIERED->name
+            static fn (ProductDomainObject $product): bool => $product->getType() === ProductPriceType::TIERED->name
                 && ! $product->getSequentialTierReleaseEnabled()
                 && ($product->getProductPrices()?->count() ?? 0) >= 2
         );
@@ -343,7 +343,7 @@ class FeatureTipSelectionService
     private function addons(): ?FeatureTipDTO
     {
         $hasAddons = $this->products()->contains(
-            static fn (ProductDomainObject $product) => $product->getIsAddonOnly() || ($product->getAddons()?->isNotEmpty() ?? false)
+            static fn (ProductDomainObject $product): bool => $product->getIsAddonOnly() || ($product->getAddons()?->isNotEmpty() ?? false)
         );
 
         if ($hasAddons || $this->tickets()->isEmpty()) {
@@ -381,7 +381,7 @@ class FeatureTipSelectionService
     private function tickets(): Collection
     {
         return $this->products()->filter(
-            static fn (ProductDomainObject $product) => $product->getProductType() === ProductType::TICKET->name
+            static fn (ProductDomainObject $product): bool => $product->getProductType() === ProductType::TICKET->name
         );
     }
 

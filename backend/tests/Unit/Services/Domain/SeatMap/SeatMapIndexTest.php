@@ -24,7 +24,7 @@ class SeatMapIndexTest extends TestCase
     public function test_rows_are_split_into_segments_at_aisles_and_tables_are_exempt(): void
     {
         $theatre = SeatMapIndex::fromLayout($this->fixture('theatre'));
-        $firstRow = array_values(array_filter($theatre->segments(), fn (array $segment) => str_starts_with($segment[0], 'e2.0.')));
+        $firstRow = array_values(array_filter($theatre->segments(), fn (array $segment): bool => str_starts_with($segment[0], 'e2.0.')));
 
         $this->assertSame([7, 7, 6], array_map('count', $firstRow));
         $this->assertSame('e2.0.0', $firstRow[0][0]);

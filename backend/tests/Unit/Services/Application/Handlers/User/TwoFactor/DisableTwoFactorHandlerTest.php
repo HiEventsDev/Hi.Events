@@ -142,7 +142,7 @@ class DisableTwoFactorHandlerTest extends TestCase
     private function passwordLoginPolicy(): PasswordLoginPolicy
     {
         $policy = m::mock(PasswordLoginPolicy::class);
-        $policy->shouldReceive('canConfirmWithPassword')->andReturnUsing(fn (UserDomainObject $user) => $user->getPassword() !== null);
+        $policy->shouldReceive('canConfirmWithPassword')->andReturnUsing(fn (UserDomainObject $user): bool => $user->getPassword() !== null);
 
         return $policy;
     }

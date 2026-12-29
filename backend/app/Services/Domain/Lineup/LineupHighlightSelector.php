@@ -26,7 +26,7 @@ class LineupHighlightSelector
         $highlighted = $this->highlightedEntries($entries);
         $slots = $this->slotRows($items, $entries, $highlighted);
         $namedInSlots = $slots
-            ->filter(fn (array $slot) => $slot['item']->getTitle() === null)
+            ->filter(fn (array $slot): bool => $slot['item']->getTitle() === null)
             ->reduce(fn (Collection $named, array $slot) => $named->union($slot['people']), collect());
 
         return new LineupHighlightSelectionDTO(
@@ -38,7 +38,7 @@ class LineupHighlightSelector
     private function highlightedEntries(Collection $entries): Collection
     {
         foreach ([LineupBillingTier::HEADLINER, LineupBillingTier::FEATURED] as $tier) {
-            $matches = $entries->filter(fn (EventLineupEntryDomainObject $entry) => $entry->getBillingTier() === $tier->value);
+            $matches = $entries->filter(fn (EventLineupEntryDomainObject $entry): bool => $entry->getBillingTier() === $tier->value);
 
             if ($matches->isNotEmpty()) {
                 return $matches;
@@ -50,17 +50,17 @@ class LineupHighlightSelector
 
     private function slotRows(Collection $items, Collection $entries, Collection $highlighted): Collection
     {
-        $entryKeysById = $entries->map(fn (EventLineupEntryDomainObject $entry) => $entry->getId())->flip();
+        $entryKeysById = $entries->map(fn (EventLineupEntryDomainObject $entry): int => $entry->getId())->flip();
 
         $rows = $items
-            ->map(fn (EventScheduleItemDomainObject $item) => [
+            ->map(fn (EventScheduleItemDomainObject $item): array => [
                 'item' => $item,
                 'people' => collect($item->getPerformers() ?? [])
                     ->map(fn (EventScheduleItemPerformerDomainObject $performer) => $entryKeysById->get($performer->getEventLineupEntryId()))
-                    ->reject(fn (?int $entryKey) => $entryKey === null)
-                    ->mapWithKeys(fn (int $entryKey) => [$entryKey => $entries->get($entryKey)]),
+                    ->reject(fn (?int $entryKey): bool => $entryKey === null)
+                    ->mapWithKeys(fn (int $entryKey): array => [$entryKey => $entries->get($entryKey)]),
             ])
-            ->filter(fn (array $row) => $row['item']->getTitle() !== null || $row['people']->isNotEmpty());
+            ->filter(fn (array $row): bool => $row['item']->getTitle() !== null || $row['people']->isNotEmpty());
 
         $featured = $rows->filter(fn (array $row) => $row['people']->intersectByKeys($highlighted)->isNotEmpty());
 

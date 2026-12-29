@@ -216,7 +216,7 @@ class CreateOrderPaymentLinkPublicHandler
     private function earliestUpcomingOccurrenceStart(OrderDomainObject $order): ?Carbon
     {
         $occurrenceIds = $order->getOrderItems()
-            ?->map(fn (OrderItemDomainObject $item) => $item->getEventOccurrenceId())
+            ?->map(fn (OrderItemDomainObject $item): ?int => $item->getEventOccurrenceId())
             ->filter()
             ->unique()
             ->values()
@@ -228,8 +228,8 @@ class CreateOrderPaymentLinkPublicHandler
 
         return $this->eventOccurrenceRepository
             ->findWhereIn('id', $occurrenceIds)
-            ->map(fn (EventOccurrenceDomainObject $occurrence) => Carbon::parse($occurrence->getStartDate(), 'UTC'))
-            ->filter(fn (Carbon $start) => $start->isFuture())
+            ->map(fn (EventOccurrenceDomainObject $occurrence): Carbon => Carbon::parse($occurrence->getStartDate(), 'UTC'))
+            ->filter(fn (Carbon $start): bool => $start->isFuture())
             ->sort()
             ->first();
     }

@@ -51,19 +51,19 @@ class EventResource extends BaseResource
             'images' => $this->when((bool) $this->getImages(), fn () => ImageResource::collection($this->getImages())),
             'event_location' => $this->when(
                 condition: $this->getEventLocation() !== null,
-                value: fn () => new EventLocationResource($this->getEventLocation()),
+                value: fn (): EventLocationResource => new EventLocationResource($this->getEventLocation()),
             ),
             'settings' => $this->when(
                 condition: ! is_null($this->getEventSettings()),
-                value: fn () => new EventSettingsResource($this->getEventSettings())
+                value: fn (): EventSettingsResource => new EventSettingsResource($this->getEventSettings())
             ),
             'organizer' => $this->when(
                 condition: ! is_null($this->getOrganizer()),
-                value: fn () => new OrganizerResource($this->getOrganizer())
+                value: fn (): OrganizerResource => new OrganizerResource($this->getOrganizer())
             ),
             'statistics' => $this->when(
                 condition: ! is_null($this->getEventStatistics()),
-                value: fn () => new EventStatisticsResource($this->getEventStatistics())
+                value: fn (): EventStatisticsResource => new EventStatisticsResource($this->getEventStatistics())
             ),
             'occurrences' => $this->when(
                 condition: ! is_null($this->getEventOccurrences()) && $this->getEventOccurrences()->isNotEmpty(),

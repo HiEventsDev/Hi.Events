@@ -166,7 +166,7 @@ class BulkCancelOccurrencesJobTest extends TestCase
         $job = new BulkCancelOccurrencesJob(1, [10], refundOrders: true);
         $job->handle($this->occurrenceRepository, $this->exclusionService, $this->cancelAttendeesService, $this->transactionLockService);
 
-        Event::assertDispatched(OccurrenceCancelledEvent::class, fn ($e) => $e->occurrenceId === 10 && $e->refundOrders === true);
+        Event::assertDispatched(OccurrenceCancelledEvent::class, fn ($e): bool => $e->occurrenceId === 10 && $e->refundOrders === true);
     }
 
     public function test_handle_dispatches_event_with_refund_flag_false(): void
@@ -187,7 +187,7 @@ class BulkCancelOccurrencesJobTest extends TestCase
         $job = new BulkCancelOccurrencesJob(1, [10], refundOrders: false);
         $job->handle($this->occurrenceRepository, $this->exclusionService, $this->cancelAttendeesService, $this->transactionLockService);
 
-        Event::assertDispatched(OccurrenceCancelledEvent::class, fn ($e) => $e->refundOrders === false);
+        Event::assertDispatched(OccurrenceCancelledEvent::class, fn ($e): bool => $e->refundOrders === false);
     }
 
     protected function tearDown(): void

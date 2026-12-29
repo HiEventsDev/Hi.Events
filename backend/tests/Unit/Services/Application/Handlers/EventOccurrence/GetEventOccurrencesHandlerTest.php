@@ -40,7 +40,7 @@ class GetEventOccurrencesHandlerTest extends TestCase
         $this->occurrenceRepository->shouldReceive('findByEventId')->once()->with(1, $queryParams)->andReturn($paginator);
         $this->bookingLimitsService->shouldReceive('attachTo')
             ->once()
-            ->withArgs(fn ($occurrences, int $eventId) => $occurrences->first() === $occurrence && $eventId === 1);
+            ->withArgs(fn ($occurrences, int $eventId): bool => $occurrences->first() === $occurrence && $eventId === 1);
 
         $result = $this->handler->handle(1, $queryParams);
 

@@ -94,7 +94,7 @@ class ProductPriceUpdateService
      */
     private function validatePriceIdsBelongToProduct(Collection $prices, Collection $existingPrices): void
     {
-        $existingIds = $existingPrices->map(fn (ProductPriceDomainObject $price) => $price->getId())->all();
+        $existingIds = $existingPrices->map(fn (ProductPriceDomainObject $price): int => $price->getId())->all();
 
         foreach ($prices as $index => $price) {
             if ($price->id !== null && ! in_array($price->id, $existingIds, true)) {
@@ -116,11 +116,11 @@ class ProductPriceUpdateService
         ProductQuantityAppliesTo $defaultAppliesTo,
     ): void {
         $perOccurrencePriceIds = $prices
-            ->filter(fn (ProductPriceDTO $price) => $isRecurring
+            ->filter(fn (ProductPriceDTO $price): bool => $isRecurring
                 && $price->id !== null
                 && $price->initial_quantity_available !== null
                 && ($price->quantity_applies_to ?? $defaultAppliesTo) === ProductQuantityAppliesTo::OCCURRENCE)
-            ->map(fn (ProductPriceDTO $price) => $price->id)
+            ->map(fn (ProductPriceDTO $price): ?int => $price->id)
             ->values()
             ->all();
 
@@ -134,7 +134,7 @@ class ProductPriceUpdateService
             }
 
             /** @var ProductPriceDomainObject|null $existingPrice */
-            $existingPrice = $existingPrices->first(fn (ProductPriceDomainObject $p) => $p->getId() === $price->id);
+            $existingPrice = $existingPrices->first(fn (ProductPriceDomainObject $p): bool => $p->getId() === $price->id);
 
             if ($existingPrice === null) {
                 continue;

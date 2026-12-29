@@ -170,7 +170,7 @@ class OrganizerResaleListingsTest extends TestCase
             'order_id' => $this->sellerOrderId,
             'action' => OrderAuditAction::TICKET_RESALE_CLOSED->value,
         ]);
-        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail) => $mail->hasTo(self::SELLER_EMAIL)
+        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail): bool => $mail->hasTo(self::SELLER_EMAIL)
             && $mail->envelope()->subject === TicketResaleNotice::CLOSED_FOR_SELLER->subject());
     }
 

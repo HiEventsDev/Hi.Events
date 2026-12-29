@@ -119,7 +119,7 @@ readonly class CreateUserHandler
             return null;
         }
 
-        if ($existingUser->accounts->some(fn ($account) => $account->getId() === $userData->account_id)) {
+        if ($existingUser->accounts->some(fn ($account): bool => $account->getId() === $userData->account_id)) {
             throw new ResourceConflictException(
                 __('The email :email already exists on this account', [
                     'email' => $userData->email,

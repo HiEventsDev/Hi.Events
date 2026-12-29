@@ -174,7 +174,7 @@ class CreateOrderHandlerPromoCodeTest extends TestCase
         );
 
         $dto = new CreateOrderPublicDTO(
-            products: $products->map(fn (ProductDomainObject $product) => new ProductOrderDetailsDTO(
+            products: $products->map(fn (ProductDomainObject $product): ProductOrderDetailsDTO => new ProductOrderDetailsDTO(
                 product_id: $product->getId(),
                 quantities: collect(),
             )),

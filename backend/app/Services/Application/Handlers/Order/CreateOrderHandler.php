@@ -12,6 +12,7 @@ use HiEvents\DomainObjects\Generated\AffiliateDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\ProductDomainObjectAbstract;
 use HiEvents\DomainObjects\Generated\PromoCodeDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\ProductDomainObject;
 use HiEvents\DomainObjects\PromoCodeDomainObject;
 use HiEvents\DomainObjects\Status\AffiliateStatus;
@@ -109,7 +110,7 @@ class CreateOrderHandler
 
             $this->seatClaimService->claimForOrderItems($order, $orderItems, enforceSelectionRules: true);
 
-            $items = $orderItems->map(fn (ProcessedOrderItemDTO $item) => $item->order_item);
+            $items = $orderItems->map(fn (ProcessedOrderItemDTO $item): OrderItemDomainObject => $item->order_item);
 
             return $this->orderManagementService
                 ->updateOrderTotals(
@@ -150,7 +151,7 @@ class CreateOrderHandler
                 values: $createOrderPublicDTO->products->pluck('product_id')->unique()->values()->all(),
                 additionalWhere: [ProductDomainObjectAbstract::EVENT_ID => $eventId],
             )
-            ->first(fn (ProductDomainObject $product) => $product->getIsHiddenWithoutPromoCode()
+            ->first(fn (ProductDomainObject $product): bool => $product->getIsHiddenWithoutPromoCode()
                 && ! ($promoCode && $promoCode->appliesToProduct($product)));
 
         if ($lockedProduct === null) {
@@ -220,7 +221,7 @@ class CreateOrderHandler
     private function validateProductAvailability(int $eventId, CreateOrderPublicDTO $createOrderPublicDTO): Collection
     {
         $productsByOccurrence = $createOrderPublicDTO->products->groupBy(
-            fn (DTO\ProductOrderDetailsDTO $p) => $p->event_occurrence_id
+            fn (DTO\ProductOrderDetailsDTO $p): ?int => $p->event_occurrence_id
         );
 
         $resaleDemand = collect();
@@ -263,8 +264,8 @@ class CreateOrderHandler
                 $this->requestedQuantities($createOrderPublicDTO->products),
                 $this->availableProductQuantitiesFetchService->getAvailableProductQuantities($eventId, ignoreCache: true),
                 $resaleDemand
-                    ->groupBy(fn (ResaleDemandDTO $line) => $line->product_price_id)
-                    ->map(fn (Collection $lines) => $lines->sum(fn (ResaleDemandDTO $line) => $line->quantity))
+                    ->groupBy(fn (ResaleDemandDTO $line): int => $line->product_price_id)
+                    ->map(fn (Collection $lines) => $lines->sum(fn (ResaleDemandDTO $line): int => $line->quantity))
                     ->all(),
                 ignoreSeats: true,
             );
@@ -343,7 +344,7 @@ class CreateOrderHandler
         }
 
         $quantityByProductId = array_map(
-            fn (array $priceQuantities) => array_sum($priceQuantities) - array_sum(array_intersect_key($resaleUnits, $priceQuantities)),
+            fn (array $priceQuantities): int|float => array_sum($priceQuantities) - array_sum(array_intersect_key($resaleUnits, $priceQuantities)),
             $requestedQuantities,
         );
 
@@ -357,13 +358,13 @@ class CreateOrderHandler
     private function sumTicketQuantities(Collection $products, AvailableProductQuantitiesResponseDTO $availability): int
     {
         $ticketProductIds = $availability->productQuantities
-            ->filter(fn (AvailableProductQuantitiesDTO $dto) => $dto->product_type === ProductType::TICKET->name)
+            ->filter(fn (AvailableProductQuantitiesDTO $dto): bool => $dto->product_type === ProductType::TICKET->name)
             ->pluck('product_id')
             ->unique()
             ->all();
 
         return (int) $products
-            ->filter(fn (DTO\ProductOrderDetailsDTO $product) => in_array($product->product_id, $ticketProductIds, true))
+            ->filter(fn (DTO\ProductOrderDetailsDTO $product): bool => in_array($product->product_id, $ticketProductIds, true))
             ->sum(fn (DTO\ProductOrderDetailsDTO $product) => $product->quantities->sum('quantity'));
     }
 }

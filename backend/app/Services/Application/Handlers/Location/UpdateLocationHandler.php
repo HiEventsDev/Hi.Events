@@ -30,7 +30,7 @@ class UpdateLocationHandler
     public function handle(int $locationId, UpsertLocationDTO $dto): LocationDomainObject
     {
         try {
-            return $this->databaseManager->transaction(fn () => $this->update($locationId, $dto));
+            return $this->databaseManager->transaction(fn (): LocationDomainObject => $this->update($locationId, $dto));
         } catch (UniqueConstraintViolationException $exception) {
             throw new ResourceConflictException(__('Another saved location already uses this place.'), previous: $exception);
         }

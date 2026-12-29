@@ -109,7 +109,7 @@ class BulkUpdateOccurrencesHandlerTest extends TestCase
         $this->occurrenceRepository
             ->shouldReceive('updateWhere')
             ->with(
-                Mockery::on(fn (array $attrs) => array_keys($attrs) === [EventOccurrenceDomainObjectAbstract::STATUS]),
+                Mockery::on(fn (array $attrs): bool => array_keys($attrs) === [EventOccurrenceDomainObjectAbstract::STATUS]),
                 Mockery::any(),
             )
             ->zeroOrMoreTimes()
@@ -232,7 +232,7 @@ class BulkUpdateOccurrencesHandlerTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn (array $attrs) => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true),
+                Mockery::on(fn (array $attrs): bool => $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true),
                 Mockery::any(),
             );
 
@@ -654,7 +654,7 @@ class BulkUpdateOccurrencesHandlerTest extends TestCase
         $this->boxOfficeRepository
             ->shouldReceive('findWhereIn')
             ->once()
-            ->withArgs(fn ($field, $values, $additionalWhere = [], $columns = []) => $field === 'event_occurrence_id' && $values === [10, 11])
+            ->withArgs(fn ($field, $values, $additionalWhere = [], $columns = []): bool => $field === 'event_occurrence_id' && $values === [10, 11])
             ->andReturn(new Collection([(new BoxOfficeDomainObject)->setEventOccurrenceId(11)]));
 
         $this->occurrenceRepository
@@ -783,7 +783,7 @@ class BulkUpdateOccurrencesHandlerTest extends TestCase
             ->shouldReceive('updateWhere')
             ->times(3)
             ->with(
-                Mockery::on(fn (array $attrs) => array_key_exists(EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID, $attrs)
+                Mockery::on(fn (array $attrs): bool => array_key_exists(EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID, $attrs)
                     && $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true),
                 Mockery::any(),
             );
@@ -826,7 +826,7 @@ class BulkUpdateOccurrencesHandlerTest extends TestCase
             ->shouldReceive('updateWhere')
             ->times(2)
             ->with(
-                Mockery::on(fn (array $attrs) => array_key_exists(EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID, $attrs)
+                Mockery::on(fn (array $attrs): bool => array_key_exists(EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID, $attrs)
                     && $attrs[EventOccurrenceDomainObjectAbstract::EVENT_LOCATION_ID] === null
                     && $attrs[EventOccurrenceDomainObjectAbstract::IS_OVERRIDDEN] === true),
                 Mockery::any(),
@@ -835,7 +835,7 @@ class BulkUpdateOccurrencesHandlerTest extends TestCase
         $this->eventLocationCleaner
             ->shouldReceive('deleteIfOrphaned')
             ->twice()
-            ->with(Mockery::on(fn ($id) => $id === 200 || $id === 201));
+            ->with(Mockery::on(fn ($id): bool => $id === 200 || $id === 201));
 
         $result = $this->handler->handle($dto);
 

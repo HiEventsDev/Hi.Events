@@ -171,7 +171,7 @@ class AccountSsoDomainService
     {
         return $this->domainRepository
             ->findWhere(['account_id' => $accountId, ['verified_at', 'not null', null]])
-            ->filter(fn (AccountSsoDomainDomainObject $domain) => $domain->isUsable())
+            ->filter(fn (AccountSsoDomainDomainObject $domain): bool => $domain->isUsable())
             ->values();
     }
 

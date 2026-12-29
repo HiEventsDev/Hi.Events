@@ -62,14 +62,14 @@ class CancelOccurrenceAttendeesService
             ],
         );
 
-        $attendeeIds = $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->all();
+        $attendeeIds = $attendees->map(fn (AttendeeDomainObject $attendee): int => $attendee->getId())->all();
 
         $this->seatClaimService->releaseForAttendees($attendeeIds);
         $this->resaleClosureService->closeForAttendees($attendeeIds, TicketResaleCloseReason::DATE_CANCELLED);
 
         $ordersById = $this->orderRepository
-            ->findWhereIn('id', $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getOrderId())->unique()->values()->all())
-            ->keyBy(fn (OrderDomainObject $order) => $order->getId());
+            ->findWhereIn('id', $attendees->map(fn (AttendeeDomainObject $attendee): int => $attendee->getOrderId())->unique()->values()->all())
+            ->keyBy(fn (OrderDomainObject $order): int => $order->getId());
 
         $inventoryBackedAttendees = $attendees->filter(function (AttendeeDomainObject $attendee) use ($ordersById) {
             $order = $ordersById->get($attendee->getOrderId());
@@ -81,7 +81,7 @@ class CancelOccurrenceAttendeesService
         });
 
         $soldCountsByProductPrice = $inventoryBackedAttendees
-            ->map(fn (AttendeeDomainObject $attendee) => $attendee->getProductPriceId())
+            ->map(fn (AttendeeDomainObject $attendee): int => $attendee->getProductPriceId())
             ->countBy();
 
         foreach ($soldCountsByProductPrice as $productPriceId => $count) {
@@ -108,7 +108,7 @@ class CancelOccurrenceAttendeesService
         }
 
         $productIds = $inventoryBackedAttendees
-            ->map(fn (AttendeeDomainObject $attendee) => $attendee->getProductId())
+            ->map(fn (AttendeeDomainObject $attendee): int => $attendee->getProductId())
             ->unique()
             ->values()
             ->all();
@@ -123,7 +123,7 @@ class CancelOccurrenceAttendeesService
         }
 
         return [
-            'attendee_ids' => $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->values()->all(),
+            'attendee_ids' => $attendees->map(fn (AttendeeDomainObject $attendee): int => $attendee->getId())->values()->all(),
             'sales_backed_count' => $inventoryBackedAttendees->count(),
         ];
     }
@@ -139,7 +139,7 @@ class CancelOccurrenceAttendeesService
         Collection $ordersById,
     ): void {
         $countsByOrderId = $attendees
-            ->groupBy(fn (AttendeeDomainObject $attendee) => $attendee->getOrderId())
+            ->groupBy(fn (AttendeeDomainObject $attendee): int => $attendee->getOrderId())
             ->map->count();
 
         foreach ($countsByOrderId as $orderId => $attendeeCount) {

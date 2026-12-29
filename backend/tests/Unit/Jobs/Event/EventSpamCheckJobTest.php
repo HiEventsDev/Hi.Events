@@ -132,7 +132,7 @@ class EventSpamCheckJobTest extends TestCase
         $this->eventSpamCheckRepository
             ->shouldReceive('create')
             ->once()
-            ->with(Mockery::on(fn ($attrs) => $attrs['status'] === EventSpamCheckStatus::CLEAN->name));
+            ->with(Mockery::on(fn ($attrs): bool => $attrs['status'] === EventSpamCheckStatus::CLEAN->name));
 
         $this->eventRepository->shouldNotReceive('updateWhere');
         $this->mailer->shouldNotReceive('to');
@@ -189,7 +189,7 @@ class EventSpamCheckJobTest extends TestCase
         $this->eventSpamCheckRepository
             ->shouldReceive('create')
             ->once()
-            ->with(Mockery::on(fn ($attrs) => $attrs['status'] === EventSpamCheckStatus::FLAGGED->name));
+            ->with(Mockery::on(fn ($attrs): bool => $attrs['status'] === EventSpamCheckStatus::FLAGGED->name));
         $this->accountRepository->shouldReceive('findByEventId')->andReturn(new AccountDomainObject);
 
         $this->expectMail('support@example.com', EventFlaggedAsSpamMail::class);
@@ -316,7 +316,7 @@ class EventSpamCheckJobTest extends TestCase
         $this->eventSpamCheckRepository
             ->shouldReceive('create')
             ->once()
-            ->with(Mockery::on(fn ($attrs) => $attrs['status'] === EventSpamCheckStatus::FLAGGED->name
+            ->with(Mockery::on(fn ($attrs): bool => $attrs['status'] === EventSpamCheckStatus::FLAGGED->name
                 && $attrs['previous_event_status'] === $status));
     }
 

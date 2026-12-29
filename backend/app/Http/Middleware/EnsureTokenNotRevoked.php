@@ -97,6 +97,6 @@ class EnsureTokenNotRevoked
     private function routeRequiresAuthentication(Request $request): bool
     {
         return collect($request->route()?->gatherMiddleware() ?? [])
-            ->contains(fn ($middleware) => is_string($middleware) && str_starts_with($middleware, 'auth:'));
+            ->contains(fn ($middleware): bool => is_string($middleware) && str_starts_with($middleware, 'auth:'));
     }
 }

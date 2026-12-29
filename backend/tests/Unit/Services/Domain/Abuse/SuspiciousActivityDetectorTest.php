@@ -70,7 +70,7 @@ class SuspiciousActivityDetectorTest extends TestCase
     public function test_flags_a_signup_spike(): void
     {
         $this->repository->shouldReceive('countAccountsCreatedBetween')
-            ->andReturnUsing(fn (CarbonImmutable $from, CarbonImmutable $to) => $to->eq($this->now) ? 400 : 1300);
+            ->andReturnUsing(fn (CarbonImmutable $from, CarbonImmutable $to): int => $to->eq($this->now) ? 400 : 1300);
         $this->repository->shouldReceive('findRecentAccountNamesAndEmailDomains')->andReturn(collect([
             (object) ['total' => 390, 'name' => 'Your crypto purchase', 'email_domain' => 'gmail.com'],
         ]));
@@ -87,7 +87,7 @@ class SuspiciousActivityDetectorTest extends TestCase
     public function test_does_not_flag_normal_signup_volume(): void
     {
         $this->repository->shouldReceive('countAccountsCreatedBetween')
-            ->andReturnUsing(fn (CarbonImmutable $from, CarbonImmutable $to) => $to->eq($this->now) ? 12 : 13000);
+            ->andReturnUsing(fn (CarbonImmutable $from, CarbonImmutable $to): int => $to->eq($this->now) ? 12 : 13000);
 
         $this->assertCount(0, $this->detector->detect($this->now));
     }
@@ -105,7 +105,7 @@ class SuspiciousActivityDetectorTest extends TestCase
 
         $this->assertSame('suspicious_names', $finding->type);
         $this->assertContains('Organizer 9746: "Your crypto purchase USD 364 success via Geek Squad"', $this->labels($finding));
-        $this->assertEqualsCanonicalizing([501, 502], array_map(fn (SuspiciousActivityItemDTO $item) => $item->accountId, $finding->items));
+        $this->assertEqualsCanonicalizing([501, 502], array_map(fn (SuspiciousActivityItemDTO $item): ?int => $item->accountId, $finding->items));
         $this->assertSame('suspicious_names|organizer:9746,user:14738', $finding->fingerprint);
     }
 
@@ -204,7 +204,7 @@ class SuspiciousActivityDetectorTest extends TestCase
      */
     private function labels(SuspiciousActivityFindingDTO $finding): array
     {
-        return array_map(fn (SuspiciousActivityItemDTO $item) => $item->label, $finding->items);
+        return array_map(fn (SuspiciousActivityItemDTO $item): string => $item->label, $finding->items);
     }
 
     private function singleFinding(): SuspiciousActivityFindingDTO

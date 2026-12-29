@@ -40,7 +40,7 @@ class AccountUserAccessGrantRepositoryTest extends TestCase
 
         $this->assertEqualsCanonicalizing(
             [['event', $liveEvent], ['organizer', $liveOrganizer]],
-            $grants->map(fn (AccountUserAccessGrantDomainObject $grant) => $grant->getEventId() !== null
+            $grants->map(fn (AccountUserAccessGrantDomainObject $grant): array => $grant->getEventId() !== null
                 ? ['event', $grant->getEventId()]
                 : ['organizer', $grant->getOrganizerId()])->all(),
         );
@@ -56,7 +56,7 @@ class AccountUserAccessGrantRepositoryTest extends TestCase
 
         $this->app->make(AccountUserAccessGrantRepository::class)->findLiveGrantsForAccountUsers([1]);
 
-        $sql = collect($queries)->first(fn (string $sql) => str_contains($sql, 'account_user_access_grants'));
+        $sql = collect($queries)->first(fn (string $sql): bool => str_contains($sql, 'account_user_access_grants'));
 
         $this->assertNotNull($sql);
         $this->assertStringNotContainsString('in (select', $sql);

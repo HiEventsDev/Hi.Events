@@ -163,7 +163,7 @@ class PartialEditAttendeeHandlerTest extends TestCase
         $this->domainEventDispatcherService->shouldReceive('dispatch')
             ->once()
             ->with(Mockery::on(
-                fn (AttendeeEvent $event) => $event->type === DomainEventType::ATTENDEE_CANCELLED
+                fn (AttendeeEvent $event): bool => $event->type === DomainEventType::ATTENDEE_CANCELLED
                     && $event->attendeeId === self::ATTENDEE_ID
             ));
 
@@ -171,7 +171,7 @@ class PartialEditAttendeeHandlerTest extends TestCase
 
         Event::assertDispatched(
             CapacityChangedEvent::class,
-            fn (CapacityChangedEvent $event) => $event->direction === CapacityChangeDirection::INCREASED
+            fn (CapacityChangedEvent $event): bool => $event->direction === CapacityChangeDirection::INCREASED
                 && $event->eventId === self::EVENT_ID
                 && $event->productPriceId === self::PRODUCT_PRICE_ID
                 && $event->eventOccurrenceId === self::OCCURRENCE_ID
@@ -235,7 +235,7 @@ class PartialEditAttendeeHandlerTest extends TestCase
 
         Event::assertDispatched(
             CapacityChangedEvent::class,
-            fn (CapacityChangedEvent $event) => $event->direction === CapacityChangeDirection::DECREASED
+            fn (CapacityChangedEvent $event): bool => $event->direction === CapacityChangeDirection::DECREASED
                 && $event->productPriceId === self::PRODUCT_PRICE_ID
                 && $event->eventOccurrenceId === self::OCCURRENCE_ID
         );
@@ -272,7 +272,7 @@ class PartialEditAttendeeHandlerTest extends TestCase
         $this->domainEventDispatcherService->shouldReceive('dispatch')
             ->once()
             ->with(Mockery::on(
-                fn (AttendeeEvent $event) => $event->type === DomainEventType::ATTENDEE_CANCELLED
+                fn (AttendeeEvent $event): bool => $event->type === DomainEventType::ATTENDEE_CANCELLED
                     && $event->attendeeId === self::ATTENDEE_ID
             ));
 
@@ -287,7 +287,7 @@ class PartialEditAttendeeHandlerTest extends TestCase
 
         Event::assertDispatched(
             CapacityChangedEvent::class,
-            fn (CapacityChangedEvent $event) => $event->direction === CapacityChangeDirection::INCREASED
+            fn (CapacityChangedEvent $event): bool => $event->direction === CapacityChangeDirection::INCREASED
         );
     }
 

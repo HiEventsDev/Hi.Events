@@ -32,6 +32,6 @@ class LifecycleNudgeRegistry
      */
     public function all(): array
     {
-        return array_map(fn (LifecycleNudgeType $type) => $this->for($type), LifecycleNudgeType::cases());
+        return array_map(fn (LifecycleNudgeType $type): LifecycleNudgeInterface => $this->for($type), LifecycleNudgeType::cases());
     }
 }

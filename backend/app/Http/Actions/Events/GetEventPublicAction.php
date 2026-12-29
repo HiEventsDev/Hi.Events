@@ -50,9 +50,9 @@ class GetEventPublicAction extends BasePublicEventAction
         $values = is_array($value) ? $value : explode(',', (string) $value);
 
         return collect($values)
-            ->filter(static fn ($id) => is_scalar($id) && preg_match('/^\s*\d+\s*$/', (string) $id) === 1)
-            ->map(static fn ($id) => (int) $id)
-            ->filter(static fn (int $id) => $id > 0)
+            ->filter(static fn ($id): bool => is_scalar($id) && preg_match('/^\s*\d+\s*$/', (string) $id) === 1)
+            ->map(static fn ($id): int => (int) $id)
+            ->filter(static fn (int $id): bool => $id > 0)
             ->unique()
             ->take(self::MAX_FILTER_IDS)
             ->values()

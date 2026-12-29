@@ -272,7 +272,7 @@ class SeatClaimConcurrencyTest extends TestCase
 
         app(SeatClaimService::class)->claimForOrder(
             (new OrderDomainObject)->setId($orderId)->setEventId($this->eventId),
-            collect($seatUids)->map(fn (string $seatUid) => new SeatSelectionDTO(
+            collect($seatUids)->map(fn (string $seatUid): SeatSelectionDTO => new SeatSelectionDTO(
                 seat_uid: $seatUid,
                 event_occurrence_id: $this->occurrenceId,
                 product_id: $this->productId,

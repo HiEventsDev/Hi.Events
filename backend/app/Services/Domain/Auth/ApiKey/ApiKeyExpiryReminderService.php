@@ -33,8 +33,8 @@ class ApiKeyExpiryReminderService
         }
 
         $accountNames = $this->accountRepository
-            ->findWhereIn('id', $apiKeys->map(fn (PersonalAccessTokenDomainObject $apiKey) => $apiKey->getAccountId())->unique()->values()->all())
-            ->mapWithKeys(fn (AccountDomainObject $account) => [$account->getId() => $account->getName()]);
+            ->findWhereIn('id', $apiKeys->map(fn (PersonalAccessTokenDomainObject $apiKey): int => $apiKey->getAccountId())->unique()->values()->all())
+            ->mapWithKeys(fn (AccountDomainObject $account): array => [$account->getId() => $account->getName()]);
 
         foreach ($apiKeys as $apiKey) {
             $user = $apiKey->getUser();

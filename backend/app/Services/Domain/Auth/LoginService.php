@@ -193,7 +193,7 @@ class LoginService
             ]);
 
         $membershipsOfUnsuspendedAccounts = $activeMemberships
-            ->filter(fn (AccountUserDomainObject $accountUser) => $accountUser->getAccount()?->getSuspendedAt() === null)
+            ->filter(fn (AccountUserDomainObject $accountUser): bool => $accountUser->getAccount()?->getSuspendedAt() === null)
             ->values();
 
         if ($membershipsOfUnsuspendedAccounts->isEmpty() && $activeMemberships->isNotEmpty()) {
@@ -217,7 +217,7 @@ class LoginService
         }
 
         if ($requestedAccountId) {
-            $verifiedAccount = $accounts->firstWhere(fn (AccountDomainObject $account) => $account->getId() === $requestedAccountId);
+            $verifiedAccount = $accounts->firstWhere(fn (AccountDomainObject $account): bool => $account->getId() === $requestedAccountId);
 
             if ($verifiedAccount === null) {
                 throw new UnauthorizedException(__('Account not found'));
@@ -285,7 +285,7 @@ class LoginService
     {
         /** @var AccountUserDomainObject $currentAccount */
         $currentAccount = $userAccounts
-            ->first(fn (AccountUserDomainObject $userAccount) => $userAccount->getAccountId() === $accountId);
+            ->first(fn (AccountUserDomainObject $userAccount): bool => $userAccount->getAccountId() === $accountId);
 
         return Role::from($currentAccount->getRole());
     }

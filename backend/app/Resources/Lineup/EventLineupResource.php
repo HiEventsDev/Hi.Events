@@ -22,7 +22,7 @@ class EventLineupResource extends BaseResource
             'spaces' => EventSpaceResource::collection($this->spaces),
             'schedule_items' => ScheduleItemResource::collection($this->schedule_items),
             'venues' => ($this->venues ?? collect())
-                ->map(fn (EventLocationDomainObject $venue) => [
+                ->map(fn (EventLocationDomainObject $venue): array => [
                     'id' => $venue->getId(),
                     'location' => new LocationPublicResource($venue->getLocation()),
                 ])

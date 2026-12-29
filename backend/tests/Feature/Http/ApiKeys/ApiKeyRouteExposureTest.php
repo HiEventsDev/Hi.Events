@@ -184,9 +184,9 @@ class ApiKeyRouteExposureTest extends TestCase
     public function test_session_only_routes_are_a_deliberate_list(): void
     {
         $sessionOnly = collect($this->authenticatedRoutes())
-            ->filter(fn (Route $route) => $this->authGuards($route) === self::SESSION_ONLY_GUARD)
-            ->reject(fn (Route $route) => str_starts_with($route->uri(), 'admin/'))
-            ->map(fn (Route $route) => $this->describe($route))
+            ->filter(fn (Route $route): bool => $this->authGuards($route) === self::SESSION_ONLY_GUARD)
+            ->reject(fn (Route $route): bool => str_starts_with($route->uri(), 'admin/'))
+            ->map(fn (Route $route): string => $this->describe($route))
             ->sort()
             ->values()
             ->all();
@@ -213,8 +213,8 @@ class ApiKeyRouteExposureTest extends TestCase
     public function test_key_only_routes_are_a_deliberate_list(): void
     {
         $keyOnly = collect($this->authenticatedRoutes())
-            ->filter(fn (Route $route) => $this->authGuards($route) === self::API_KEY_ONLY_GUARD)
-            ->map(fn (Route $route) => $this->describe($route))
+            ->filter(fn (Route $route): bool => $this->authGuards($route) === self::API_KEY_ONLY_GUARD)
+            ->map(fn (Route $route): string => $this->describe($route))
             ->sort()
             ->values()
             ->all();
@@ -235,7 +235,7 @@ class ApiKeyRouteExposureTest extends TestCase
                 ->flatMap(fn ($attribute) => $attribute->newInstance()->permissions)
                 ->all();
 
-            $blocked = array_filter($required, static fn (Permission $permission) => in_array($permission, self::PERMISSIONS_KEYS_CANNOT_USE, true));
+            $blocked = array_filter($required, static fn (Permission $permission): bool => in_array($permission, self::PERMISSIONS_KEYS_CANNOT_USE, true));
 
             $this->assertSame([], array_values($blocked), $this->describe($route));
         }
@@ -248,14 +248,14 @@ class ApiKeyRouteExposureTest extends TestCase
     {
         return array_values(array_filter(
             RouteFacade::getRoutes()->getRoutes(),
-            fn (Route $route) => $this->authGuards($route) !== null,
+            fn (Route $route): bool => $this->authGuards($route) !== null,
         ));
     }
 
     private function authGuards(Route $route): ?string
     {
         return collect($route->gatherMiddleware())
-            ->first(static fn ($middleware) => is_string($middleware) && str_starts_with($middleware, 'auth:'));
+            ->first(static fn ($middleware): bool => is_string($middleware) && str_starts_with($middleware, 'auth:'));
     }
 
     private function describe(Route $route): string

@@ -59,9 +59,9 @@ class WidgetRepository extends BaseRepository implements WidgetRepositoryInterfa
             ->selectRaw('widget_id, currency, COUNT(*) AS order_count, COALESCE(SUM(total_gross - total_refunded), 0) AS revenue')
             ->get()
             ->groupBy('widget_id')
-            ->map(static fn (Collection $rows) => new WidgetStatsDTO(
+            ->map(static fn (Collection $rows): WidgetStatsDTO => new WidgetStatsDTO(
                 orders: (int) $rows->sum('order_count'),
-                revenue: $rows->mapWithKeys(static fn ($row) => [$row->currency => round((float) $row->revenue, 2)])->all(),
+                revenue: $rows->mapWithKeys(static fn ($row): array => [$row->currency => round((float) $row->revenue, 2)])->all(),
             )));
     }
 }

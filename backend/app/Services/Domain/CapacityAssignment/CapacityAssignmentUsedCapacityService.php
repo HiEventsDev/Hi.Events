@@ -15,6 +15,6 @@ class CapacityAssignmentUsedCapacityService
     {
         $productPrices = $this->productPriceRepository->findWhereIn('product_id', $productIds);
 
-        return $productPrices->sum(fn (ProductPriceDomainObject $productPrice) => $productPrice->getQuantitySold());
+        return $productPrices->sum(fn (ProductPriceDomainObject $productPrice): int => $productPrice->getQuantitySold());
     }
 }

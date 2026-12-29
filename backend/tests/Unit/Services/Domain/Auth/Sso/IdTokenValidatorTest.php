@@ -102,7 +102,7 @@ class IdTokenValidatorTest extends TestCase
 
     public function test_rejects_an_unsigned_token(): void
     {
-        $encode = static fn (array $data) => rtrim(strtr(base64_encode(json_encode($data)), '+/', '-_'), '=');
+        $encode = static fn (array $data): string => rtrim(strtr(base64_encode(json_encode($data)), '+/', '-_'), '=');
         $token = $encode(['alg' => 'none', 'kid' => 'test-key']).'.'.$encode([
             'iss' => self::OIDC_ISSUER,
             'aud' => self::OIDC_CLIENT_ID,

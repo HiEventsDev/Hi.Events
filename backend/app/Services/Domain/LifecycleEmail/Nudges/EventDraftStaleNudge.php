@@ -36,7 +36,7 @@ class EventDraftStaleNudge implements LifecycleNudgeInterface
                 createdBefore: Carbon::now()->subDays(self::MIN_AGE_DAYS),
                 limit: $limit,
             )
-            ->map(static fn (EventNudgeCandidateDTO $candidate) => new LifecycleNudgeCandidateDTO(
+            ->map(static fn (EventNudgeCandidateDTO $candidate): LifecycleNudgeCandidateDTO => new LifecycleNudgeCandidateDTO(
                 accountId: $candidate->accountId,
                 email: $candidate->email,
                 recipient: new LifecycleEmailRecipientDTO(

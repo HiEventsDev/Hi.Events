@@ -35,7 +35,7 @@ class SendOrganizerContactMessageHandlerTest extends TestCase
         $this->organizerRepository = Mockery::mock(OrganizerRepositoryInterface::class);
 
         $purifier = Mockery::mock(HtmlPurifierService::class);
-        $purifier->shouldReceive('purify')->andReturnUsing(fn (?string $value) => $value);
+        $purifier->shouldReceive('purify')->andReturnUsing(fn (?string $value): ?string => $value);
 
         $this->handler = new SendOrganizerContactMessageHandler(
             $this->mailer,

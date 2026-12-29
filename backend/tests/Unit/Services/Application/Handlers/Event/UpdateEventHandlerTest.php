@@ -143,7 +143,7 @@ class UpdateEventHandlerTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn ($attrs) => ($attrs['currency'] ?? null) === 'EUR'),
+                Mockery::on(fn ($attrs): bool => ($attrs['currency'] ?? null) === 'EUR'),
                 ['id' => 1, 'account_id' => 5],
             );
 
@@ -261,7 +261,7 @@ class UpdateEventHandlerTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn ($attrs) => $attrs['description'] === 'Existing description'),
+                Mockery::on(fn ($attrs): bool => $attrs['description'] === 'Existing description'),
                 ['id' => 1, 'account_id' => 5],
             );
 
@@ -299,7 +299,7 @@ class UpdateEventHandlerTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn ($attrs) => $attrs['description'] === null),
+                Mockery::on(fn ($attrs): bool => $attrs['description'] === null),
                 ['id' => 1, 'account_id' => 5],
             );
 
@@ -321,7 +321,7 @@ class UpdateEventHandlerTest extends TestCase
 
         $existing = $this->liveEvent(title: 'Event', description: 'Existing description');
 
-        $this->expectUpdate($existing, fn ($attrs) => $attrs['attributes'] === [['name' => 'venue_type', 'value' => 'warehouse', 'is_public' => true]]);
+        $this->expectUpdate($existing, fn ($attrs): bool => $attrs['attributes'] === [['name' => 'venue_type', 'value' => 'warehouse', 'is_public' => true]]);
 
         $this->handler->handle(new UpdateEventDTO(
             title: 'Event',
@@ -339,7 +339,7 @@ class UpdateEventHandlerTest extends TestCase
 
         $existing = $this->liveEvent(title: 'Event', description: 'Existing description');
 
-        $this->expectUpdate($existing, fn ($attrs) => ! array_key_exists('attributes', $attrs));
+        $this->expectUpdate($existing, fn ($attrs): bool => ! array_key_exists('attributes', $attrs));
 
         $this->handler->handle(new UpdateEventDTO(
             title: 'Event',

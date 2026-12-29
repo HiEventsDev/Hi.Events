@@ -30,7 +30,7 @@ class ProductResourcePublic extends JsonResource
             'is_before_sale_start_date' => $this->isBeforeSaleStartDate(),
             'is_after_sale_end_date' => $this->isAfterSaleEndDate(),
             'start_collapsed' => $this->getStartCollapsed(),
-            $this->mergeWhen($this->getShowQuantityRemaining(), fn () => [
+            $this->mergeWhen($this->getShowQuantityRemaining(), fn (): array => [
                 'quantity_available' => $this->getQuantityAvailable(),
             ]),
             'price' => $this->when(
@@ -39,7 +39,7 @@ class ProductResourcePublic extends JsonResource
             ),
             'prices' => $this->when(
                 (bool) $this->getProductPrices(),
-                fn () => ProductPriceResourcePublic::collectionWithAdditionalData($this->getProductPrices(), [
+                fn (): JsonResource => ProductPriceResourcePublic::collectionWithAdditionalData($this->getProductPrices(), [
                     ProductPriceResourcePublic::SHOW_QUANTITY_AVAILABLE => $this->getShowQuantityRemaining(),
                 ]),
             ),
@@ -48,7 +48,7 @@ class ProductResourcePublic extends JsonResource
                 (bool) $this->getTaxAndFees(),
                 fn () => TaxAndFeeResource::collection($this->getTaxAndFees())
             ),
-            $this->mergeWhen((bool) $this->getProductPrices(), fn () => [
+            $this->mergeWhen((bool) $this->getProductPrices(), fn (): array => [
                 'is_available' => $this->isAvailable(),
                 'is_sold_out' => $this->isSoldOut(),
             ]),

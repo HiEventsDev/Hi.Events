@@ -50,7 +50,7 @@ class OccurrenceBookingLimitsServiceTest extends TestCase
             ->with(
                 ['event_id' => 1],
                 ['*'],
-                Mockery::on(fn (array $orders) => array_map(fn (OrderAndDirection $o) => $o->getOrder(), $orders) === ['order', 'id']),
+                Mockery::on(fn (array $orders): bool => array_map(fn (OrderAndDirection $o): string => $o->getOrder(), $orders) === ['order', 'id']),
             )
             ->andReturn($products);
         $this->service->attachTo(collect([$occurrence]), 1);
@@ -114,7 +114,7 @@ class OccurrenceBookingLimitsServiceTest extends TestCase
         $withCapacity = $this->limitsFor($this->occurrence(1, capacity: 100), $products);
         $this->assertNull($withCapacity->allocation_total);
         $this->assertSame(100, $withCapacity->sellable);
-        $this->assertSame([[11, null, 'OCCURRENCE'], [12, null, 'EVENT']], array_map(fn ($a) => [$a->product_price_id, $a->quantity, $a->applies_to], $withCapacity->allocations));
+        $this->assertSame([[11, null, 'OCCURRENCE'], [12, null, 'EVENT']], array_map(fn ($a): array => [$a->product_price_id, $a->quantity, $a->applies_to], $withCapacity->allocations));
 
         $this->overrideRepository->shouldReceive('findWhereIn')->once()->andReturn(collect());
         $noLimits = $this->limitsFor($this->occurrence(2, capacity: null), $products);

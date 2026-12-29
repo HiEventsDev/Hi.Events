@@ -479,10 +479,10 @@ class DuplicateEventService
     private function restoreQuestionOrder(EventDomainObject $event, int $newEventId, array $oldToNewQuestionMap): void
     {
         $orderedNewQuestionIds = $event->getQuestions()
-            ->filter(fn (QuestionDomainObject $question) => isset($oldToNewQuestionMap[$question->getId()]))
+            ->filter(fn (QuestionDomainObject $question): bool => isset($oldToNewQuestionMap[$question->getId()]))
             ->sortBy([
-                fn (QuestionDomainObject $a, QuestionDomainObject $b) => $a->getOrder() <=> $b->getOrder(),
-                fn (QuestionDomainObject $a, QuestionDomainObject $b) => $a->getId() <=> $b->getId(),
+                fn (QuestionDomainObject $a, QuestionDomainObject $b): int => $a->getOrder() <=> $b->getOrder(),
+                fn (QuestionDomainObject $a, QuestionDomainObject $b): int => $a->getId() <=> $b->getId(),
             ])
             ->map(fn (QuestionDomainObject $question) => $oldToNewQuestionMap[$question->getId()])
             ->values()
@@ -502,7 +502,7 @@ class DuplicateEventService
                     static fn ($productId) => $oldProductToNewProductMap[$productId] ?? null,
                     $promoCode->getApplicableProductIds() ?? [],
                 ),
-                static fn ($productId) => $productId !== null,
+                static fn ($productId): bool => $productId !== null,
             ));
 
             $this->createPromoCodeService->createPromoCode(
@@ -643,7 +643,7 @@ class DuplicateEventService
     private function cloneEventImage(EventDomainObject $event, int $newEventId, ImageType $type): void
     {
         /** @var ImageDomainObject|null $image */
-        $image = $event->getImages()?->first(fn (ImageDomainObject $image) => $image->getType() === $type->name);
+        $image = $event->getImages()?->first(fn (ImageDomainObject $image): bool => $image->getType() === $type->name);
         if ($image === null) {
             return;
         }
@@ -763,7 +763,7 @@ class DuplicateEventService
         $oldToNewOccurrenceMap = [];
 
         $event->getEventOccurrences()
-            ?->filter(fn (EventOccurrenceDomainObject $occurrence) => Carbon::parse($occurrence->getStartDate())->utc()->gte($now)
+            ?->filter(fn (EventOccurrenceDomainObject $occurrence): bool => Carbon::parse($occurrence->getStartDate())->utc()->gte($now)
                 && ! $occurrence->isCancelled()
             )
             ->each(function (EventOccurrenceDomainObject $occurrence) use ($newEventId, &$oldToNewOccurrenceMap) {

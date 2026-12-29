@@ -37,7 +37,7 @@ class LiveEventNoSalesNudge implements LifecycleNudgeInterface
                 upcomingAfter: Carbon::now(),
                 limit: $limit,
             )
-            ->map(static fn (EventNudgeCandidateDTO $candidate) => new LifecycleNudgeCandidateDTO(
+            ->map(static fn (EventNudgeCandidateDTO $candidate): LifecycleNudgeCandidateDTO => new LifecycleNudgeCandidateDTO(
                 accountId: $candidate->accountId,
                 email: $candidate->email,
                 recipient: new LifecycleEmailRecipientDTO(

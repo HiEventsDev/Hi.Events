@@ -35,11 +35,11 @@ class EventOccurrenceGeneratorService
         ]);
 
         $existingByStartDate = collect($existingOccurrences)->keyBy(
-            fn (EventOccurrenceDomainObject $occ) => Carbon::parse($occ->getStartDate())->utc()->toDateTimeString()
+            fn (EventOccurrenceDomainObject $occ): string => Carbon::parse($occ->getStartDate())->utc()->toDateTimeString()
         );
 
         $existingIds = collect($existingOccurrences)
-            ->map(fn (EventOccurrenceDomainObject $occ) => $occ->getId())
+            ->map(fn (EventOccurrenceDomainObject $occ): int => $occ->getId())
             ->all();
         $occurrenceIdsInUse = $this->getOccurrenceIdsInUse($existingIds);
 

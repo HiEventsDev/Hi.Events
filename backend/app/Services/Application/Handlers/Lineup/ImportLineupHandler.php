@@ -110,9 +110,9 @@ class ImportLineupHandler
         if ($this->updatedProfileIds !== []) {
             $this->lineupEntryRepository
                 ->findWhereIn(EventLineupEntryDomainObjectAbstract::PROFILE_ID, $this->updatedProfileIds)
-                ->map(fn (EventLineupEntryDomainObject $entry) => $entry->getEventId())
+                ->map(fn (EventLineupEntryDomainObject $entry): int => $entry->getEventId())
                 ->unique()
-                ->reject(fn (int $eventId) => $eventId === $dto->event_id)
+                ->reject(fn (int $eventId): bool => $eventId === $dto->event_id)
                 ->each(fn (int $eventId) => $this->spamCheckDispatchService->dispatchForEvent($eventId));
         }
 
@@ -137,10 +137,10 @@ class ImportLineupHandler
 
         $this->entriesByProfileId = $this->lineupEntryRepository
             ->findWhere([EventLineupEntryDomainObjectAbstract::EVENT_ID => $eventId])
-            ->keyBy(fn (EventLineupEntryDomainObject $entry) => $entry->getProfileId());
+            ->keyBy(fn (EventLineupEntryDomainObject $entry): int => $entry->getProfileId());
 
         $this->nextSortOrder = ($this->entriesByProfileId->max(
-            fn (EventLineupEntryDomainObject $entry) => $entry->getSortOrder()
+            fn (EventLineupEntryDomainObject $entry): int => $entry->getSortOrder()
         ) ?? -1) + 1;
 
         $this->profilesByName = collect();
@@ -176,14 +176,14 @@ class ImportLineupHandler
         $this->slotKeys = $this->scheduleItemRepository
             ->loadRelation(new Relationship(EventScheduleItemPerformerDomainObject::class, name: 'performers'))
             ->findWhere([EventScheduleItemDomainObjectAbstract::EVENT_ID => $eventId])
-            ->mapWithKeys(fn (EventScheduleItemDomainObject $item) => [
+            ->mapWithKeys(fn (EventScheduleItemDomainObject $item): array => [
                 $this->slotKey(
                     CarbonImmutable::parse($item->getStartsAt(), 'UTC'),
                     CarbonImmutable::parse($item->getEndsAt(), 'UTC'),
                     $item->getEventSpaceId(),
                     $item->getTitle(),
                     ($item->getPerformers() ?? collect())
-                        ->map(fn (EventScheduleItemPerformerDomainObject $performer) => $performer->getEventLineupEntryId())
+                        ->map(fn (EventScheduleItemPerformerDomainObject $performer): int => $performer->getEventLineupEntryId())
                         ->all(),
                 ) => true,
             ])
@@ -209,7 +209,7 @@ class ImportLineupHandler
             EventLineupEntryDomainObjectAbstract::ROLE_LABEL => $person->role_label !== null && $person->role_label !== $entry->getRoleLabel()
                 ? $person->role_label
                 : null,
-        ], fn ($value) => $value !== null);
+        ], fn ($value): bool => $value !== null);
 
         if ($person->is_hidden !== null && $person->is_hidden !== $entry->getIsHidden()) {
             $changes[EventLineupEntryDomainObjectAbstract::IS_HIDDEN] = $person->is_hidden;
@@ -297,10 +297,10 @@ class ImportLineupHandler
     private function importSlot(ImportLineupSlotDTO $slot): void
     {
         $entryIds = collect($slot->people)
-            ->map(fn (string $name) => trim($name))
+            ->map(fn (string $name): string => trim($name))
             ->filter()
-            ->unique(fn (string $name) => $this->key($name))
-            ->map(fn (string $name) => $this->entryForName($name)->getId())
+            ->unique(fn (string $name): string => $this->key($name))
+            ->map(fn (string $name): int => $this->entryForName($name)->getId())
             ->values()
             ->all();
         $spaceId = $this->spaceIdForName($slot->stage);

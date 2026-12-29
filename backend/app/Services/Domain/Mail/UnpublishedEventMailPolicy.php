@@ -48,9 +48,9 @@ class UnpublishedEventMailPolicy
                 AccountUserDomainObjectAbstract::ACCOUNT_ID => $event->getAccountId(),
                 AccountUserDomainObjectAbstract::STATUS => UserStatus::ACTIVE->name,
             ])
-            ->map(fn (AccountUserDomainObject $accountUser) => $accountUser->getUser())
-            ->filter(fn (?UserDomainObject $user) => $user?->getEmailVerifiedAt() !== null)
-            ->map(fn (UserDomainObject $user) => mb_strtolower(trim($user->getEmail())))
+            ->map(fn (AccountUserDomainObject $accountUser): ?UserDomainObject => $accountUser->getUser())
+            ->filter(fn (?UserDomainObject $user): bool => $user?->getEmailVerifiedAt() !== null)
+            ->map(fn (UserDomainObject $user): string => mb_strtolower(trim($user->getEmail())))
             ->all();
 
         foreach ($recipientEmails as $recipientEmail) {

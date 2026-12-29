@@ -71,7 +71,7 @@ abstract class BaseAuthAction extends BaseAction
                 'role' => $payload->get('role'),
                 'auth_method' => $payload->get('auth_method'),
                 'sso_connection_id' => $payload->get('sso_connection_id'),
-            ], static fn ($value) => $value !== null))->tokenById(auth()->id());
+            ], static fn ($value): bool => $value !== null))->tokenById(auth()->id());
         } finally {
             $guard->setTTL($defaultTtl);
         }

@@ -147,7 +147,7 @@ class MessageDispatchServiceTest extends TestCase
 
         $this->service->dispatchMessage($message, MessageStatus::PENDING_REVIEW);
 
-        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job) => $job->messageData->is_test === true);
+        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job): bool => $job->messageData->is_test === true);
     }
 
     public function test_test_message_with_json_send_data_is_dispatched_as_a_test(): void
@@ -161,7 +161,7 @@ class MessageDispatchServiceTest extends TestCase
 
         $this->service->dispatchMessage($message);
 
-        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job) => $job->messageData->is_test === true);
+        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job): bool => $job->messageData->is_test === true);
     }
 
     public function test_message_without_is_test_in_send_data_is_dispatched_as_live(): void
@@ -172,7 +172,7 @@ class MessageDispatchServiceTest extends TestCase
 
         $this->service->dispatchMessage($message);
 
-        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job) => $job->messageData->is_test === false);
+        Bus::assertDispatched(SendMessagesJob::class, fn (SendMessagesJob $job): bool => $job->messageData->is_test === false);
     }
 
     private function makeMessage(?int $occurrenceId, array|string|null $sendData = null): MessageDomainObject

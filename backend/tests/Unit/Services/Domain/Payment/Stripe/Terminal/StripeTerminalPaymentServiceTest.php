@@ -166,7 +166,7 @@ class StripeTerminalPaymentServiceTest extends TestCase
         $this->orderRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => Carbon::parse($attributes[OrderDomainObjectAbstract::RESERVED_UNTIL])
+            ->withArgs(fn (int $id, array $attributes): bool => Carbon::parse($attributes[OrderDomainObjectAbstract::RESERVED_UNTIL])
                 ->equalTo(Carbon::now()->addMinutes(10)));
 
         $this->assertSame($order, $this->service->ensureProcessing($order, $this->event(), 9));
@@ -181,7 +181,7 @@ class StripeTerminalPaymentServiceTest extends TestCase
         $this->orderRepository
             ->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => is_string($attributes[OrderDomainObjectAbstract::RESERVED_UNTIL])
+            ->withArgs(fn (int $id, array $attributes): bool => is_string($attributes[OrderDomainObjectAbstract::RESERVED_UNTIL])
                 && Carbon::parse($attributes[OrderDomainObjectAbstract::RESERVED_UNTIL])->equalTo(Carbon::now()->addMinutes(30)));
 
         $this->assertSame($order, $this->service->ensureProcessing($order, $this->event(), 9));
@@ -287,7 +287,7 @@ class StripeTerminalPaymentServiceTest extends TestCase
         $this->readerProcessing('pi_other');
         $this->paymentIntentBelongsTo('pi_other', $this->order(createdAt: Carbon::now())->setId(99)->setStatus(OrderStatus::ABANDONED->name));
         $this->readers->shouldReceive('cancelAction')->once()->with('tmr_1', [], [])->ordered();
-        $this->readers->shouldReceive('processPaymentIntent')->once()->withArgs(fn (string $readerId, array $params) => $params['payment_intent'] === 'pi_1'
+        $this->readers->shouldReceive('processPaymentIntent')->once()->withArgs(fn (string $readerId, array $params): bool => $params['payment_intent'] === 'pi_1'
             && $params['process_config']['skip_tipping'] === true)->ordered();
 
         $this->assertSame($order, $this->service->ensureProcessing($order, $this->event(), 9));

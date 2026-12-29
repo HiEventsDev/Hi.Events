@@ -15,7 +15,7 @@ class EventResourcePublicTest extends TestCase
     public function test_public_resource_does_not_recap_occurrences_after_handler_preserves_linked_occurrence(): void
     {
         $occurrences = collect(range(1, 200))
-            ->map(fn (int $id) => $this->makeOccurrence($id))
+            ->map(fn (int $id): EventOccurrenceDomainObject => $this->makeOccurrence($id))
             ->push($this->makeOccurrence(250));
 
         $event = (new EventDomainObject)
@@ -38,7 +38,7 @@ class EventResourcePublicTest extends TestCase
 
         $this->assertCount(201, $resolvedOccurrences);
         $this->assertTrue(
-            collect($resolvedOccurrences)->contains(fn (array $occurrence) => $occurrence['id'] === 250)
+            collect($resolvedOccurrences)->contains(fn (array $occurrence): bool => $occurrence['id'] === 250)
         );
     }
 

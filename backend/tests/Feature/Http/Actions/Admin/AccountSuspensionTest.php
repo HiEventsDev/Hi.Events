@@ -76,7 +76,7 @@ class AccountSuspensionTest extends TestCase
         $this->suspend(['reason' => 'Phishing'])
             ->assertOk()
             ->assertJsonPath('data.suspension_reason', 'Phishing')
-            ->assertJsonPath('data.suspended_at', fn ($value) => $value !== null);
+            ->assertJsonPath('data.suspended_at', fn ($value): bool => $value !== null);
 
         $this->assertSame('DRAFT', DB::table('events')->where('id', $liveEventId)->value('status'));
         $this->assertSame('DRAFT', DB::table('events')->where('id', $reviewEventId)->value('status'));

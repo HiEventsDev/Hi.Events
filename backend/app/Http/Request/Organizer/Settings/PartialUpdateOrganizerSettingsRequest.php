@@ -85,7 +85,7 @@ class PartialUpdateOrganizerSettingsRequest extends BaseRequest
                     }
                 }
 
-                $enabledPixels = collect($pixels)->filter(fn ($p) => ! empty($p['enabled']));
+                $enabledPixels = collect($pixels)->filter(fn ($p): bool => ! empty($p['enabled']));
                 if ($enabledPixels->isNotEmpty() && ! $this->input('tracking_consent_acknowledged')) {
                     $validator->errors()->add(
                         'tracking_consent_acknowledged',
@@ -195,8 +195,8 @@ class PartialUpdateOrganizerSettingsRequest extends BaseRequest
             ?->getTrackingPixels();
 
         return collect(is_string($pixels) ? json_decode($pixels, true) : $pixels)
-            ->filter(fn ($pixel) => is_array($pixel) && ($pixel['provider'] ?? null) === TrackingPixelProvider::GOOGLE_TAG_MANAGER->value)
-            ->map(fn (array $pixel) => (string) ($pixel['pixel_id'] ?? ''))
+            ->filter(fn ($pixel): bool => is_array($pixel) && ($pixel['provider'] ?? null) === TrackingPixelProvider::GOOGLE_TAG_MANAGER->value)
+            ->map(fn (array $pixel): string => (string) ($pixel['pixel_id'] ?? ''))
             ->values()
             ->all();
     }

@@ -87,7 +87,7 @@ class OrdersExport implements FromCollection, WithHeadings, WithMapping, WithSty
     {
         $answers = $this->questions->map(function (QuestionDomainObject $question) use ($order) {
             $answer = $order->getQuestionAndAnswerViews()
-                ->first(fn ($qav) => $qav->getQuestionId() === $question->getId())?->getAnswer() ?? '';
+                ->first(fn ($qav): bool => $qav->getQuestionId() === $question->getId())?->getAnswer() ?? '';
 
             return $this->questionAnswerFormatter->getAnswerAsText(
                 $answer,
@@ -96,11 +96,11 @@ class OrdersExport implements FromCollection, WithHeadings, WithMapping, WithSty
         });
 
         $occurrenceDate = $order->getOrderItems()
-            ?->map(fn (OrderItemDomainObject $item) => $item->getEventOccurrence())
+            ?->map(fn (OrderItemDomainObject $item): ?EventOccurrenceDomainObject => $item->getEventOccurrence())
             ?->filter()
-            ?->unique(fn (EventOccurrenceDomainObject $occ) => $occ->getId())
-            ?->sortBy(fn (EventOccurrenceDomainObject $occ) => $occ->getStartDate())
-            ?->map(fn (EventOccurrenceDomainObject $occ) => Carbon::parse($occ->getStartDate())->format('Y-m-d H:i:s'))
+            ?->unique(fn (EventOccurrenceDomainObject $occ): int => $occ->getId())
+            ?->sortBy(fn (EventOccurrenceDomainObject $occ): string => $occ->getStartDate())
+            ?->map(fn (EventOccurrenceDomainObject $occ): string => Carbon::parse($occ->getStartDate())->format('Y-m-d H:i:s'))
             ?->implode(', ') ?? '';
 
         return array_merge([

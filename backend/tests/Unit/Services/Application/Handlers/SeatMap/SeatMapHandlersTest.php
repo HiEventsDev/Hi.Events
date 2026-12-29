@@ -37,7 +37,7 @@ class SeatMapHandlersTest extends TestCase
     public function test_create_stores_the_canonical_layout_and_seat_count(): void
     {
         $this->repository->shouldReceive('create')->once()
-            ->with(Mockery::on(fn (array $attributes) => $attributes[SeatMapDomainObjectAbstract::NAME] === 'Club night'
+            ->with(Mockery::on(fn (array $attributes): bool => $attributes[SeatMapDomainObjectAbstract::NAME] === 'Club night'
                 && $attributes[SeatMapDomainObjectAbstract::SEAT_COUNT] === 48
                 && $attributes[SeatMapDomainObjectAbstract::ORGANIZER_ID] === 3
                 && $attributes[SeatMapDomainObjectAbstract::ACCOUNT_ID] === 9
@@ -65,7 +65,7 @@ class SeatMapHandlersTest extends TestCase
         $this->expectLookup((new SeatMapDomainObject)->setId(5)->setVersion(4));
         $this->repository->shouldReceive('updateWhere')->once()
             ->with(
-                Mockery::on(fn (array $attributes) => $attributes[SeatMapDomainObjectAbstract::VERSION] === 5
+                Mockery::on(fn (array $attributes): bool => $attributes[SeatMapDomainObjectAbstract::VERSION] === 5
                     && $attributes[SeatMapDomainObjectAbstract::SEAT_COUNT] === 0),
                 [SeatMapDomainObjectAbstract::ID => 5, SeatMapDomainObjectAbstract::VERSION => 4],
             )

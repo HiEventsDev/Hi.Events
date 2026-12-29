@@ -172,7 +172,7 @@ class DemoSeedContext
             ->whereNotIn('id', $excludedIds ?: [0])
             ->orderBy('id')
             ->pluck('id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all();
     }
 

@@ -92,7 +92,7 @@ class DeleteSpamEventHandlerTest extends TestCase
         $this->accountDeletionService
             ->shouldReceive('requestDeletion')
             ->once()
-            ->withArgs(fn (int $accountId, int $requestedByUserId, AccountDeletionInitiator $initiator, ?string $reason, bool $executeImmediately) => $accountId === self::ACCOUNT_ID
+            ->withArgs(fn (int $accountId, int $requestedByUserId, AccountDeletionInitiator $initiator, ?string $reason, bool $executeImmediately): bool => $accountId === self::ACCOUNT_ID
                 && $requestedByUserId === self::REVIEWER_ID
                 && $initiator === AccountDeletionInitiator::ADMIN
                 && $executeImmediately)
@@ -173,7 +173,7 @@ class DeleteSpamEventHandlerTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn (array $attributes) => $attributes['status'] === EventSpamCheckStatus::CONFIRMED_SPAM->name
+                Mockery::on(fn (array $attributes): bool => $attributes['status'] === EventSpamCheckStatus::CONFIRMED_SPAM->name
                     && $attributes['reviewed_by_user_id'] === self::REVIEWER_ID),
                 ['event_id' => self::EVENT_ID, 'status' => EventSpamCheckStatus::FLAGGED->name],
             )

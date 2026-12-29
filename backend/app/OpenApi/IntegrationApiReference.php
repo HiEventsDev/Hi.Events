@@ -54,7 +54,7 @@ class IntegrationApiReference
 
         $json = json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
 
-        return preg_replace_callback('/^(?: {4})+/m', static fn (array $indent) => substr($indent[0], 0, intdiv(strlen($indent[0]), 2)), $json)."\n";
+        return preg_replace_callback('/^(?: {4})+/m', static fn (array $indent): string => substr($indent[0], 0, intdiv(strlen($indent[0]), 2)), $json)."\n";
     }
 
     public function published(): stdClass
@@ -130,7 +130,7 @@ class IntegrationApiReference
 
         $operations = array_filter(
             $pathItem,
-            static fn ($operation, string $key) => in_array($key, self::HTTP_METHODS, true)
+            static fn ($operation, string $key): bool => in_array($key, self::HTTP_METHODS, true)
                 && ! ($operation->{'x-'.self::SESSION_ONLY_EXTENSION} ?? false),
             ARRAY_FILTER_USE_BOTH,
         );

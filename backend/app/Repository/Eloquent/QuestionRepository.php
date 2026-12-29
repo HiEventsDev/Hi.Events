@@ -98,7 +98,7 @@ class QuestionRepository extends BaseRepository implements QuestionRepositoryInt
         return $this
             ->findWhere([
                 QuestionDomainObjectAbstract::EVENT_ID => $eventId,
-            ])->sortBy((fn (QuestionDomainObject $question) => $question->getOrder()));
+            ])->sortBy((fn (QuestionDomainObject $question): int => $question->getOrder()));
     }
 
     public function sortQuestions(int $eventId, array $orderedQuestionIds): void

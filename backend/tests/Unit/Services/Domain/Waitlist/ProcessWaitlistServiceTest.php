@@ -411,13 +411,13 @@ class ProcessWaitlistServiceTest extends TestCase
             ->shouldReceive('createNewOrder')
             ->once()
             ->with(
-                Mockery::on(fn ($v) => $v === $event->getId()),
-                Mockery::on(fn ($v) => $v instanceof EventDomainObject),
-                Mockery::on(fn ($v) => $v === 30),
-                Mockery::on(fn ($v) => $v === 'en'),
-                Mockery::on(fn ($v) => $v === null),
-                Mockery::on(fn ($v) => $v === null),
-                Mockery::on(fn ($v) => is_string($v) && ! empty($v)),
+                Mockery::on(fn ($v): bool => $v === $event->getId()),
+                Mockery::on(fn ($v): bool => $v instanceof EventDomainObject),
+                Mockery::on(fn ($v): bool => $v === 30),
+                Mockery::on(fn ($v): bool => $v === 'en'),
+                Mockery::on(fn ($v): bool => $v === null),
+                Mockery::on(fn ($v): bool => $v === null),
+                Mockery::on(fn ($v): bool => is_string($v) && ! empty($v)),
             )
             ->andReturn($order);
 
@@ -456,7 +456,7 @@ class ProcessWaitlistServiceTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn ($attrs) => $attrs['order_id'] === 100),
+                Mockery::on(fn ($attrs): bool => $attrs['order_id'] === 100),
                 ['id' => 1],
             );
 

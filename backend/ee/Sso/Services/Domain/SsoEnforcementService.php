@@ -155,7 +155,7 @@ class SsoEnforcementService
     public function namesOfOwnedEnforcingAccounts(int $userId): Collection
     {
         return $this->ownedEnforcingAccountUsers($userId)
-            ->map(fn (AccountUserDomainObject $accountUser) => $accountUser->getAccount()?->getName())
+            ->map(fn (AccountUserDomainObject $accountUser): ?string => $accountUser->getAccount()?->getName())
             ->filter()
             ->values();
     }
@@ -168,7 +168,7 @@ class SsoEnforcementService
         return $this->accountUserRepository
             ->loadRelation(new Relationship(AccountDomainObject::class, name: 'account'))
             ->findWhere(['user_id' => $userId, 'is_account_owner' => true, 'status' => UserStatus::ACTIVE->name])
-            ->filter(fn (AccountUserDomainObject $accountUser) => $this->findConnection($accountUser->getAccountId())?->isEnforcing() === true)
+            ->filter(fn (AccountUserDomainObject $accountUser): bool => $this->findConnection($accountUser->getAccountId())?->isEnforcing() === true)
             ->values();
     }
 
@@ -192,11 +192,11 @@ class SsoEnforcementService
         }
 
         $usableDomains = $this->domainService->usableDomains($accountId)
-            ->map(fn (AccountSsoDomainDomainObject $domain) => $domain->getDomain())
+            ->map(fn (AccountSsoDomainDomainObject $domain): string => $domain->getDomain())
             ->all();
         $withoutConnection = $this->usersWhoCannotUseConnection(
             $this->findConnection($accountId),
-            $users->map(fn (UserDomainObject $user) => $user->getId())->all(),
+            $users->map(fn (UserDomainObject $user): int => $user->getId())->all(),
         );
 
         $users->each(function (UserDomainObject $user) use ($usableDomains, $withoutConnection) {
@@ -217,11 +217,11 @@ class SsoEnforcementService
         $accountUsers = $this->members($accountId);
         $withoutConnection = $this->usersWhoCannotUseConnection(
             $this->findConnection($accountId),
-            $accountUsers->map(fn (AccountUserDomainObject $accountUser) => $accountUser->getUserId())->all(),
+            $accountUsers->map(fn (AccountUserDomainObject $accountUser): int => $accountUser->getUserId())->all(),
         );
 
         $members = $accountUsers
-            ->map(fn (AccountUserDomainObject $accountUser) => new SsoEnforcementMember(
+            ->map(fn (AccountUserDomainObject $accountUser): SsoEnforcementMember => new SsoEnforcementMember(
                 accountUserId: $accountUser->getId(),
                 userId: $accountUser->getUserId(),
                 email: $accountUser->getUser()?->getEmail() ?? '',
@@ -237,8 +237,8 @@ class SsoEnforcementService
 
         return new SsoEnforcementPreview(
             members: $members,
-            affectedCount: $members->filter(fn (SsoEnforcementMember $member) => $member->onVerifiedDomain && $member->ssoAvailable && ! $member->isAccountOwner)->count(),
-            outsideDomainCount: $members->filter(fn (SsoEnforcementMember $member) => ! $member->onVerifiedDomain && ! $member->isAccountOwner)->count(),
+            affectedCount: $members->filter(fn (SsoEnforcementMember $member): bool => $member->onVerifiedDomain && $member->ssoAvailable && ! $member->isAccountOwner)->count(),
+            outsideDomainCount: $members->filter(fn (SsoEnforcementMember $member): bool => ! $member->onVerifiedDomain && ! $member->isAccountOwner)->count(),
         );
     }
 
@@ -254,7 +254,7 @@ class SsoEnforcementService
         $members = $this->members($connection->getAccountId());
         $withoutConnection = $this->usersWhoCannotUseConnection(
             $connection,
-            $members->map(fn (AccountUserDomainObject $accountUser) => $accountUser->getUserId())->all(),
+            $members->map(fn (AccountUserDomainObject $accountUser): int => $accountUser->getUserId())->all(),
         );
         $newlyEnforcedUserIds = [];
 
@@ -339,7 +339,7 @@ class SsoEnforcementService
             return true;
         }
 
-        return $activeMemberships->contains(fn (AccountUserDomainObject $accountUser) => ! $this->memberRequiresSso($accountUser, $user->getEmail()));
+        return $activeMemberships->contains(fn (AccountUserDomainObject $accountUser): bool => ! $this->memberRequiresSso($accountUser, $user->getEmail()));
     }
 
     private function memberRequiresSso(AccountUserDomainObject $accountUser, string $email): bool
@@ -367,19 +367,19 @@ class SsoEnforcementService
 
         $accountUsers = $this->accountUserRepository->findWhere([['user_id', 'in', $userIds]]);
         $superAdminIds = $accountUsers
-            ->filter(fn (AccountUserDomainObject $accountUser) => $accountUser->getRole() === Role::SUPERADMIN->name)
-            ->map(fn (AccountUserDomainObject $accountUser) => $accountUser->getUserId())
+            ->filter(fn (AccountUserDomainObject $accountUser): bool => $accountUser->getRole() === Role::SUPERADMIN->name)
+            ->map(fn (AccountUserDomainObject $accountUser): int => $accountUser->getUserId())
             ->unique();
         $ownerIds = $accountUsers
-            ->filter(fn (AccountUserDomainObject $accountUser) => $accountUser->getIsAccountOwner())
-            ->map(fn (AccountUserDomainObject $accountUser) => $accountUser->getUserId())
+            ->filter(fn (AccountUserDomainObject $accountUser): bool => $accountUser->getIsAccountOwner())
+            ->map(fn (AccountUserDomainObject $accountUser): int => $accountUser->getUserId())
             ->unique()
             ->diff($superAdminIds);
 
         $linkedOwnerIds = $ownerIds->isEmpty() ? collect() : $this->userIdentityRepository
             ->findWhere([['user_id', 'in', $ownerIds->all()]])
-            ->filter(fn (UserIdentityDomainObject $identity) => $this->identitySignsInThrough($identity, $connection))
-            ->map(fn (UserIdentityDomainObject $identity) => $identity->getUserId());
+            ->filter(fn (UserIdentityDomainObject $identity): bool => $this->identitySignsInThrough($identity, $connection))
+            ->map(fn (UserIdentityDomainObject $identity): int => $identity->getUserId());
 
         return $superAdminIds->merge($ownerIds->diff($linkedOwnerIds))->values()->all();
     }
@@ -405,7 +405,7 @@ class SsoEnforcementService
     {
         return $this->accountUserRepository
             ->findWhere(['user_id' => $userId, 'sso_enforced' => true])
-            ->filter(fn (AccountUserDomainObject $accountUser) => $this->findConnection($accountUser->getAccountId())?->isEnforcing() === true)
+            ->filter(fn (AccountUserDomainObject $accountUser): bool => $this->findConnection($accountUser->getAccountId())?->isEnforcing() === true)
             ->values();
     }
 

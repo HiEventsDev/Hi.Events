@@ -106,7 +106,7 @@ class CreateBoxOfficeServiceTest extends TestCase
         $this->boxOfficeRepository
             ->shouldReceive('create')
             ->once()
-            ->withArgs(fn (array $attributes) => $attributes[BoxOfficeDomainObjectAbstract::PIN_HASH] === 'cloned-hash'
+            ->withArgs(fn (array $attributes): bool => $attributes[BoxOfficeDomainObjectAbstract::PIN_HASH] === 'cloned-hash'
                 && $attributes[BoxOfficeDomainObjectAbstract::CHECK_IN_LIST_ID] === 12)
             ->andReturn((new BoxOfficeDomainObject)->setId(6));
         $this->productAssociation->shouldReceive('addBoxOfficeToProducts')->once();
@@ -134,7 +134,7 @@ class CreateBoxOfficeServiceTest extends TestCase
         $this->boxOfficeRepository
             ->shouldReceive('create')
             ->once()
-            ->withArgs(fn (array $attributes) => $attributes[BoxOfficeDomainObjectAbstract::PIN_HASH] === null)
+            ->withArgs(fn (array $attributes): bool => $attributes[BoxOfficeDomainObjectAbstract::PIN_HASH] === null)
             ->andReturn((new BoxOfficeDomainObject)->setId(5));
         $this->productAssociation->shouldReceive('addBoxOfficeToProducts')->once();
 

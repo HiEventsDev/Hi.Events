@@ -42,7 +42,7 @@ class DeleteProfileHandler
         $this->databaseManager->transaction(function () use ($profileId) {
             $eventIds = $this->lineupEntryRepository
                 ->findWhere([EventLineupEntryDomainObjectAbstract::PROFILE_ID => $profileId])
-                ->map(fn (EventLineupEntryDomainObject $entry) => $entry->getEventId())
+                ->map(fn (EventLineupEntryDomainObject $entry): int => $entry->getEventId())
                 ->unique()
                 ->values()
                 ->all();

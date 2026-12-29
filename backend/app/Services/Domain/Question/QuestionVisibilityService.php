@@ -17,7 +17,7 @@ class QuestionVisibilityService
      */
     public function keyById(Collection $questions): Collection
     {
-        return $questions->keyBy(fn (QuestionDomainObject $question) => $question->getId());
+        return $questions->keyBy(fn (QuestionDomainObject $question): int => $question->getId());
     }
 
     /**
@@ -117,7 +117,7 @@ class QuestionVisibilityService
         }
 
         return (bool) $question->getProducts()?->contains(
-            fn (ProductDomainObject $product) => $product->getId() === $productId
+            fn (ProductDomainObject $product): bool => $product->getId() === $productId
         );
     }
 

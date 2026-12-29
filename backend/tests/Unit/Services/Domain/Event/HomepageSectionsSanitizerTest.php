@@ -23,15 +23,15 @@ class HomepageSectionsSanitizerTest extends TestCase
         $purifier->shouldReceive('purify')->andReturnUsing(fn (?string $html) => $html === null ? null : str_replace('<script>x</script>', '', $html));
 
         $images = m::mock(ImageRepositoryInterface::class);
-        $images->shouldReceive('findWhere')->with(m::on(fn ($where) => $where['type'] === 'EVENT_GALLERY'))
+        $images->shouldReceive('findWhere')->with(m::on(fn ($where): bool => $where['type'] === 'EVENT_GALLERY'))
             ->andReturn(new Collection([(new ImageDomainObject)->setId(10), (new ImageDomainObject)->setId(11)]));
-        $images->shouldReceive('findWhere')->with(m::on(fn ($where) => $where['type'] === 'EVENT_SPONSOR_LOGO'))
+        $images->shouldReceive('findWhere')->with(m::on(fn ($where): bool => $where['type'] === 'EVENT_SPONSOR_LOGO'))
             ->andReturn(new Collection([(new ImageDomainObject)->setId(20)]));
-        $images->shouldReceive('findWhere')->with(m::on(fn ($where) => $where['type'] === 'ORGANIZER_GALLERY'
+        $images->shouldReceive('findWhere')->with(m::on(fn ($where): bool => $where['type'] === 'ORGANIZER_GALLERY'
             && $where['entity_type'] === OrganizerDomainObject::class
             && $where['entity_id'] === 7))
             ->andReturn(new Collection([(new ImageDomainObject)->setId(30)]));
-        $images->shouldReceive('findWhere')->with(m::on(fn ($where) => $where['type'] === 'ORGANIZER_SPONSOR_LOGO'))
+        $images->shouldReceive('findWhere')->with(m::on(fn ($where): bool => $where['type'] === 'ORGANIZER_SPONSOR_LOGO'))
             ->andReturn(new Collection([(new ImageDomainObject)->setId(40)]));
 
         $this->sanitizer = new HomepageSectionsSanitizer($purifier, $images);

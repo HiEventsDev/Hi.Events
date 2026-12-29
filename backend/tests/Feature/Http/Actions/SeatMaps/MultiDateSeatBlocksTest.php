@@ -62,7 +62,7 @@ class MultiDateSeatBlocksTest extends TestCase
 
         $this->assertEqualsCanonicalizing(
             ["{$this->firstDateId}:".self::SEAT, "{$this->firstDateId}:".self::OTHER_SEAT, "{$this->secondDateId}:".self::OTHER_SEAT],
-            $this->blocks()->map(fn (object $block) => "$block->event_occurrence_id:$block->seat_uid")->all(),
+            $this->blocks()->map(fn (object $block): string => "$block->event_occurrence_id:$block->seat_uid")->all(),
         );
     }
 
@@ -107,7 +107,7 @@ class MultiDateSeatBlocksTest extends TestCase
         while (count($dateIds) < $dateCount) {
             $dateIds[] = $this->insertOccurrence(daysAhead: count($dateIds) + 1);
         }
-        $seatUids = array_map(fn (int $seat) => "e3.0.$seat", range(0, $seatCount - 1));
+        $seatUids = array_map(fn (int $seat): string => "e3.0.$seat", range(0, $seatCount - 1));
 
         $this->block(['event_occurrence_ids' => $dateIds], $seatUids)
             ->assertStatus(ResponseCodes::HTTP_UNPROCESSABLE_ENTITY)
@@ -128,7 +128,7 @@ class MultiDateSeatBlocksTest extends TestCase
 
     public function test_an_oversized_seat_list_is_refused_without_slow_validation(): void
     {
-        $seatUids = array_map(fn (int $seat) => "e9.$seat.1", range(0, 39_999));
+        $seatUids = array_map(fn (int $seat): string => "e9.$seat.1", range(0, 39_999));
 
         $startedAt = microtime(true);
         $this->release(['event_occurrence_ids' => [$this->firstDateId]], $seatUids)

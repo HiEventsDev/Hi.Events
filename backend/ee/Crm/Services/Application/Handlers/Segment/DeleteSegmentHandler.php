@@ -28,11 +28,11 @@ class DeleteSegmentHandler
     {
         $this->databaseManager->transaction(function () use ($organizerId, $segmentId): void {
             $blocking = $this->segmentRepository->findUsages($organizerId, [$segmentId])
-                ->filter(static fn (SegmentUsageDTO $usage) => $usage->blocks_deletion);
+                ->filter(static fn (SegmentUsageDTO $usage): bool => $usage->blocks_deletion);
 
             if ($blocking->isNotEmpty()) {
                 throw new ResourceConflictException(__('This segment is still in use: :usages. Cancel the campaign or change who the automation sends to first.', [
-                    'usages' => $blocking->map(fn (SegmentUsageDTO $usage) => $this->describe($usage))->implode(', '),
+                    'usages' => $blocking->map(fn (SegmentUsageDTO $usage): string => $this->describe($usage))->implode(', '),
                 ]));
             }
 

@@ -41,7 +41,7 @@ class OrderApplicationFeeCalculationServiceTest extends TestCase
             ->setOrderItems(collect($items));
 
         // Calculate gross manually for test accuracy
-        $total = collect($items)->reduce(fn ($carry, $item) => $carry + ($item->getPrice() * $item->getQuantity()), 0);
+        $total = collect($items)->reduce(fn ($carry, $item): int|float => $carry + ($item->getPrice() * $item->getQuantity()), 0);
         $order->setTotalGross($total);
 
         return $order;

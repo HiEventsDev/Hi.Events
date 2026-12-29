@@ -424,7 +424,7 @@ class ResaleCompletionAndRefundTest extends TestCase
         ]);
         $this->assertDatabaseHas('orders', ['id' => $this->sellerOrderId, 'total_refunded' => 0]);
         $this->assertSellerNotified(TicketResaleNotice::REFUND_FAILED_FOR_SELLER, '$47.50');
-        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail) => $mail->hasTo(self::ORGANIZER_EMAIL)
+        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail): bool => $mail->hasTo(self::ORGANIZER_EMAIL)
             && ! $mail->isSentToBuyers());
     }
 
@@ -646,7 +646,7 @@ class ResaleCompletionAndRefundTest extends TestCase
         $listingId = $this->list();
         $publicId = DB::table('attendees')->where('id', $this->sellerAttendeeId())->value('public_id');
 
-        $this->scan($publicId)->assertJsonPath("errors.$publicId", fn (string $error) => str_contains($error, 'listed for resale'));
+        $this->scan($publicId)->assertJsonPath("errors.$publicId", fn (string $error): bool => str_contains($error, 'listed for resale'));
         $this->organizerRequest('post', "/events/{$this->eventId}/attendees/{$publicId}/check_in", ['action' => 'check_in'])
             ->assertJsonFragment(['message' => 'This ticket is listed for resale and cannot be checked in.']);
         $this->assertSame(0, DB::table('attendee_check_ins')->where('attendee_id', $this->sellerAttendeeId())->count());
@@ -668,7 +668,7 @@ class ResaleCompletionAndRefundTest extends TestCase
         $publicId = DB::table('attendees')->where('id', $sellerAttendeeId)->value('public_id');
         $this->resellWhenAttendeeIsFirstRead($sellerAttendeeId, $listingId);
 
-        $this->scan($publicId)->assertJsonPath("errors.$publicId", fn (string $error) => str_contains($error, 'cancelled'));
+        $this->scan($publicId)->assertJsonPath("errors.$publicId", fn (string $error): bool => str_contains($error, 'cancelled'));
 
         $this->assertSame(0, DB::table('attendee_check_ins')->where('attendee_id', $sellerAttendeeId)->count());
     }
@@ -709,7 +709,7 @@ class ResaleCompletionAndRefundTest extends TestCase
         DB::table('event_settings')->where('event_id', $this->eventId)->update(['allow_ticket_resale' => false]);
         $publicId = DB::table('attendees')->where('id', $this->sellerAttendeeId())->value('public_id');
 
-        $this->scan($publicId)->assertJsonPath("errors.$publicId", fn (string $error) => str_contains($error, 'listed for resale'));
+        $this->scan($publicId)->assertJsonPath("errors.$publicId", fn (string $error): bool => str_contains($error, 'listed for resale'));
     }
 
     public function test_cancelling_the_sellers_order_closes_its_listings(): void
@@ -927,7 +927,7 @@ class ResaleCompletionAndRefundTest extends TestCase
 
     private function assertSellerNotified(TicketResaleNotice $notice, ?string $amount = null): void
     {
-        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail) => $mail->hasTo(self::SELLER_EMAIL)
+        Mail::assertQueued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail): bool => $mail->hasTo(self::SELLER_EMAIL)
             && $mail->envelope()->subject === $notice->subject()
             && ($amount === null || str_contains($mail->content()->with['summary'], $amount)));
     }

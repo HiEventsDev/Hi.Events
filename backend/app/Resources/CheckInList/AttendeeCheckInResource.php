@@ -24,11 +24,11 @@ class AttendeeCheckInResource extends JsonResource
             'created_at' => $this->getCreatedAt(),
             'check_in_list' => $this->when(
                 ! is_null($this->getCheckInList()),
-                fn () => (new CheckInListResource($this->getCheckInList()))->toArray($request)
+                fn (): array => (new CheckInListResource($this->getCheckInList()))->toArray($request)
             ),
             'attendee' => $this->when(
                 ! is_null($this->getAttendee()),
-                fn () => (new AttendeeResource($this->getAttendee()))->toArray($request)
+                fn (): array => (new AttendeeResource($this->getAttendee()))->toArray($request)
             ),
         ];
     }

@@ -89,7 +89,7 @@ class BoxOfficeSessionScopeService
         }
 
         $occurrence = $occurrences->first(
-            fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getId() === $requestedOccurrenceId
+            fn (EventOccurrenceDomainObject $occurrence): bool => $occurrence->getId() === $requestedOccurrenceId
                 && ! $occurrence->isCancelled(),
         );
 

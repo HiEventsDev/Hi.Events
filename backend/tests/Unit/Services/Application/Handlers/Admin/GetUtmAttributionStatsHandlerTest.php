@@ -34,7 +34,7 @@ class GetUtmAttributionStatsHandlerTest extends TestCase
 
         $repository->shouldReceive('getAttributionStats')
             ->once()
-            ->withArgs(fn (AttributionGroupBy $groupBy, ?string $from, ?string $to) => $groupBy === AttributionGroupBy::CAMPAIGN && $from === $expectedFrom && $to === $expectedTo)
+            ->withArgs(fn (AttributionGroupBy $groupBy, ?string $from, ?string $to): bool => $groupBy === AttributionGroupBy::CAMPAIGN && $from === $expectedFrom && $to === $expectedTo)
             ->andReturn($paginator);
 
         $repository->shouldReceive('getAttributionSummary')

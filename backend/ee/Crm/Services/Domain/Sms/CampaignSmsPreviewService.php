@@ -30,7 +30,7 @@ class CampaignSmsPreviewService
             $length = $this->lengthCalculator->measure($text);
 
             $variants[] = new SmsPreviewVariantDTO(
-                countries: array_map(static fn (SmsCountry $country) => $country->value, $countries),
+                countries: array_map(static fn (SmsCountry $country): string => $country->value, $countries),
                 text: $text,
                 characters: $length->characters,
                 parts: $length->parts,
@@ -52,11 +52,11 @@ class CampaignSmsPreviewService
         $enabled = $this->connectionService->enabledCountries($this->connectionService->findForOrganizer($organizerId));
         $countries = array_values(array_filter(
             SmsCountry::cases(),
-            static fn (SmsCountry $country) => $enabled === [] || in_array($country->value, $enabled, true),
+            static fn (SmsCountry $country): bool => $enabled === [] || in_array($country->value, $enabled, true),
         ));
 
         return array_values(array_filter([
-            array_values(array_filter($countries, static fn (SmsCountry $country) => ! $country->optsOutByReply())),
+            array_values(array_filter($countries, static fn (SmsCountry $country): bool => ! $country->optsOutByReply())),
             array_values(array_filter($countries, static fn (SmsCountry $country) => $country->optsOutByReply())),
         ]));
     }

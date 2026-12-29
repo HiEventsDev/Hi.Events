@@ -118,7 +118,7 @@ class ContactImportParserTest extends TestCase
     #[DataProvider('repeatedSuppressionReasons')]
     public function test_an_address_listed_more_than_once_keeps_its_strongest_suppression_reason(array $reasons, CrmEmailMarketingStatus $expected): void
     {
-        $parsed = $this->parse("Email,Reason\n".implode("\n", array_map(static fn (string $reason) => "ada@example.com,$reason", $reasons)));
+        $parsed = $this->parse("Email,Reason\n".implode("\n", array_map(static fn (string $reason): string => "ada@example.com,$reason", $reasons)));
 
         $this->assertSame(count($reasons), $parsed->total_rows);
         $this->assertSame(['ada@example.com'], array_keys($parsed->rows));
@@ -149,7 +149,7 @@ class ContactImportParserTest extends TestCase
 
     public function test_exactly_the_maximum_number_of_rows_is_accepted_and_one_more_is_refused(): void
     {
-        $rows = array_map(static fn (int $index) => "person$index@example.com", range(1, ContactImportParser::MAX_ROWS));
+        $rows = array_map(static fn (int $index): string => "person$index@example.com", range(1, ContactImportParser::MAX_ROWS));
 
         $this->assertCount(ContactImportParser::MAX_ROWS, $this->parse("Email\n".implode("\n", $rows))->rows);
 

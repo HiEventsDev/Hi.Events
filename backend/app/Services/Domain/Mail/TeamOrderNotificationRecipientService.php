@@ -49,11 +49,11 @@ class TeamOrderNotificationRecipientService
         return $this->userRepository
             ->findWhereIn(
                 field: 'id',
-                values: $subscribers->map(fn (AccountUserDomainObject $accountUser) => $accountUser->getUserId())->all(),
+                values: $subscribers->map(fn (AccountUserDomainObject $accountUser): int => $accountUser->getUserId())->all(),
                 additionalWhere: [['email_verified_at', 'not null', null]],
             )
-            ->reject(fn (UserDomainObject $user) => strtolower($user->getEmail()) === $excluded)
-            ->unique(fn (UserDomainObject $user) => strtolower($user->getEmail()))
+            ->reject(fn (UserDomainObject $user): bool => strtolower($user->getEmail()) === $excluded)
+            ->unique(fn (UserDomainObject $user): string => strtolower($user->getEmail()))
             ->values()
             ->all();
     }

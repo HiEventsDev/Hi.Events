@@ -68,7 +68,7 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
 
     public function getTaxRates(): ?Collection
     {
-        return $this->getTaxAndFees()?->filter(fn (TaxAndFeesDomainObject $taxAndFee) => $taxAndFee->isTax());
+        return $this->getTaxAndFees()?->filter(fn (TaxAndFeesDomainObject $taxAndFee): bool => $taxAndFee->isTax());
     }
 
     public function getTaxAndFees(): ?Collection
@@ -78,7 +78,7 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
 
     public function getFees(): ?Collection
     {
-        return $this->getTaxAndFees()?->filter(fn (TaxAndFeesDomainObject $taxAndFee) => $taxAndFee->isFee());
+        return $this->getTaxAndFees()?->filter(fn (TaxAndFeesDomainObject $taxAndFee): bool => $taxAndFee->isFee());
     }
 
     public function setAddons(Collection $addons): ProductDomainObject
@@ -95,7 +95,7 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
 
     public function getAddonProductIds(): ?array
     {
-        return $this->addons?->map(fn (ProductDomainObject $addon) => $addon->getId())->all();
+        return $this->addons?->map(fn (ProductDomainObject $addon): int => $addon->getId())->all();
     }
 
     public function isSoldOut(): bool
@@ -104,7 +104,7 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
             return true;
         }
 
-        return $this->getProductPrices()->every(fn (ProductPriceDomainObject $price) => $price->isSoldOut());
+        return $this->getProductPrices()->every(fn (ProductPriceDomainObject $price): bool => $price->isSoldOut());
     }
 
     public function markLockedTiers(): void
@@ -116,7 +116,7 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
         $earlierTierOpen = false;
 
         $this->getProductPrices()
-            ->sortBy(fn (ProductPriceDomainObject $price) => $price->getOrder())
+            ->sortBy(fn (ProductPriceDomainObject $price): int => $price->getOrder())
             ->each(function (ProductPriceDomainObject $price) use (&$earlierTierOpen) {
                 if ($price->getIsHidden()) {
                     return;
@@ -137,17 +137,17 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
         }
 
         $purchasablePrices = $this->getProductPrices()
-            ->filter(fn (ProductPriceDomainObject $price) => $this->isPricePurchasableNow($price));
+            ->filter(fn (ProductPriceDomainObject $price): bool => $this->isPricePurchasableNow($price));
 
         $availableCount = $purchasablePrices
-            ->sum(fn (ProductPriceDomainObject $price) => $price->getQuantityAvailable());
+            ->sum(fn (ProductPriceDomainObject $price): ?int => $price->getQuantityAvailable());
 
         if ($this->quantityAvailable !== null) {
             return min($availableCount, $this->quantityAvailable);
         }
 
         if ($this->getShowQuantityRemaining()
-            && $purchasablePrices->first(fn (ProductPriceDomainObject $price) => $price->getQuantityAvailable() === null)) {
+            && $purchasablePrices->first(fn (ProductPriceDomainObject $price): bool => $price->getQuantityAvailable() === null)) {
             return Constants::INFINITE;
         }
 
@@ -239,7 +239,7 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
 
     public function getPriceById(int $priceId): ?ProductPriceDomainObject
     {
-        return $this->getProductPrices()?->first(fn (ProductPriceDomainObject $price) => $price->getId() === $priceId);
+        return $this->getProductPrices()?->first(fn (ProductPriceDomainObject $price): bool => $price->getId() === $priceId);
     }
 
     public function isTieredType(): bool
@@ -265,7 +265,7 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
     public function getInitialQuantityAvailable(): ?int
     {
         if ($this->getType() === ProductPriceType::TIERED->name) {
-            return $this->getProductPrices()?->sum(fn (ProductPriceDomainObject $price) => $price->getInitialQuantityAvailable());
+            return $this->getProductPrices()?->sum(fn (ProductPriceDomainObject $price): ?int => $price->getInitialQuantityAvailable());
         }
 
         return $this->getProductPrices()?->first()?->getInitialQuantityAvailable();
@@ -273,7 +273,7 @@ class ProductDomainObject extends Generated\ProductDomainObjectAbstract implemen
 
     public function getQuantitySold(): int
     {
-        return $this->getProductPrices()?->sum(fn (ProductPriceDomainObject $price) => $price->getQuantitySold()) ?? 0;
+        return $this->getProductPrices()?->sum(fn (ProductPriceDomainObject $price): int => $price->getQuantitySold()) ?? 0;
     }
 
     public function setOffSaleReason(?string $offSaleReason): ProductDomainObject

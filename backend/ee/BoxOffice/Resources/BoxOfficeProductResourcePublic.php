@@ -27,7 +27,7 @@ class BoxOfficeProductResourcePublic extends JsonResource
             'is_hidden' => $this->getIsHidden(),
             'is_hidden_without_promo_code' => $this->getIsHiddenWithoutPromoCode(),
             'is_addon_only' => $this->getIsAddonOnly(),
-            'prices' => ($this->getProductPrices() ?? collect())->map(fn (ProductPriceDomainObject $price) => [
+            'prices' => ($this->getProductPrices() ?? collect())->map(fn (ProductPriceDomainObject $price): array => [
                 'id' => $price->getId(),
                 'label' => $price->getLabel(),
                 'price' => $price->getPrice(),

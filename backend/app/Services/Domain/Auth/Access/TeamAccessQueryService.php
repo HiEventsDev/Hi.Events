@@ -60,7 +60,7 @@ class TeamAccessQueryService
             ->loadRelation(new Relationship(domainObject: AccountUserDomainObject::class, name: 'currentAccountUser'))
             ->findUsersByAccountId($accountId);
 
-        $this->accessService->preload($users->map(fn (UserDomainObject $user) => $user->getCurrentAccountUser()));
+        $this->accessService->preload($users->map(fn (UserDomainObject $user): ?AccountUserDomainObject => $user->getCurrentAccountUser()));
 
         return $users
             ->map(function (UserDomainObject $user) use ($accessVia) {

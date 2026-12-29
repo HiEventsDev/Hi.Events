@@ -34,7 +34,7 @@ class ProductQuestionRuleTest extends TestCase
         $this->makeRule()->validate(
             attribute: 'products',
             value: [['product_id' => 1]],
-            fail: static fn () => null,
+            fail: static fn (): null => null,
         );
     }
 
@@ -45,7 +45,7 @@ class ProductQuestionRuleTest extends TestCase
         $this->makeRule()->validate(
             attribute: 'products',
             value: [['product_id' => 1, 'product_price_id' => 'abc']],
-            fail: static fn () => null,
+            fail: static fn (): null => null,
         );
     }
 
@@ -56,7 +56,7 @@ class ProductQuestionRuleTest extends TestCase
         $this->makeRule()->validate(
             attribute: 'products',
             value: [['product_id' => 1, 'product_price_id' => 999]],
-            fail: static fn () => null,
+            fail: static fn (): null => null,
         );
     }
 }

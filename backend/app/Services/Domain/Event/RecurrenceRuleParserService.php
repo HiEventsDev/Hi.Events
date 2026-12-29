@@ -218,7 +218,7 @@ class RecurrenceRuleParserService
 
         $dayNumbers = collect($daysOfWeek)
             ->map(fn (string $day) => $dayMap[strtolower($day)] ?? null)
-            ->filter(fn (?int $dayNumber) => $dayNumber !== null)
+            ->filter(fn (?int $dayNumber): bool => $dayNumber !== null)
             ->sort()
             ->values();
 

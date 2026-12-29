@@ -26,7 +26,7 @@ class SegmentResource extends BaseResource
             'description' => $this->getDescription(),
             'definition' => $hasRestrictedRules ? SegmentDefinitionNormalizer::withoutFinancialRules($definition) : $definition,
             'has_restricted_rules' => $hasRestrictedRules,
-            'usages' => array_map(static fn (SegmentUsageDTO $usage) => [
+            'usages' => array_map(static fn (SegmentUsageDTO $usage): array => [
                 /** @var 'CAMPAIGN'|'AUTOMATION' */
                 'type' => $usage->type,
                 'id' => $usage->id,

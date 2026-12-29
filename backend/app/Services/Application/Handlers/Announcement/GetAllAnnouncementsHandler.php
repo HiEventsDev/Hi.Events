@@ -30,9 +30,9 @@ class GetAllAnnouncementsHandler
         foreach ($announcements->items() as $announcement) {
             $announcement->setAttribute('target_names', match ($announcement->target_type) {
                 AnnouncementTargetType::ACCOUNTS->name => collect($announcement->target_account_ids)
-                    ->mapWithKeys(fn ($id) => [$id => $accountNames[$id] ?? "#{$id}"])->all(),
+                    ->mapWithKeys(fn ($id): array => [$id => $accountNames[$id] ?? "#{$id}"])->all(),
                 AnnouncementTargetType::USERS->name => collect($announcement->target_user_ids)
-                    ->mapWithKeys(fn ($id) => [$id => $userNames[$id] ?? "#{$id}"])->all(),
+                    ->mapWithKeys(fn ($id): array => [$id => $userNames[$id] ?? "#{$id}"])->all(),
                 default => [],
             });
         }
@@ -54,7 +54,7 @@ class GetAllAnnouncementsHandler
 
         return $this->accountRepository
             ->findWhereIn('id', $accountIds->all())
-            ->mapWithKeys(fn (AccountDomainObject $account) => [$account->getId() => $account->getName()])
+            ->mapWithKeys(fn (AccountDomainObject $account): array => [$account->getId() => $account->getName()])
             ->all();
     }
 
@@ -73,7 +73,7 @@ class GetAllAnnouncementsHandler
         return $this->userRepository
             ->includeDeleted()
             ->findWhereIn('id', $userIds->all())
-            ->mapWithKeys(fn (UserDomainObject $user) => [
+            ->mapWithKeys(fn (UserDomainObject $user): array => [
                 $user->getId() => $user->getDeletedAt() === null
                     ? $user->getFullName()
                     : $user->getFullName().' '.__('(deactivated)'),

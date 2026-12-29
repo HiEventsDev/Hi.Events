@@ -27,7 +27,7 @@ class GetBoxOfficeProductsPublicHandler
                     QuestionDomainObjectAbstract::EVENT_ID => $boxOffice->getEventId(),
                     QuestionDomainObjectAbstract::IS_HIDDEN => false,
                 ])
-                ->sortBy(fn (QuestionDomainObject $question) => $question->getOrder())
+                ->sortBy(fn (QuestionDomainObject $question): int => $question->getOrder())
                 ->values()
             : collect();
 

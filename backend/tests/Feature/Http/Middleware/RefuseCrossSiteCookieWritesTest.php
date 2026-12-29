@@ -26,7 +26,7 @@ class RefuseCrossSiteCookieWritesTest extends TestCase
 
         config(['cors.allowed_origins' => [self::FRONTEND_ORIGIN]]);
 
-        Route::middleware('api')->post('cross-site-probe', fn () => ['authenticated' => Auth::check()]);
+        Route::middleware('api')->post('cross-site-probe', fn (): array => ['authenticated' => Auth::check()]);
     }
 
     public function test_a_write_to_a_route_without_sign_in_from_another_site_goes_through_signed_out(): void

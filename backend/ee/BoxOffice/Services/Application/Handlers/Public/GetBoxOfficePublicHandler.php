@@ -66,12 +66,12 @@ class GetBoxOfficePublicHandler
                     ->loadRelation(OrganizerStripePlatformDomainObject::class)
                     ->findById($organizerId))
                 ->readers
-                ->filter(fn (TerminalReaderDTO $reader) => $reader->is_available)
-                ->map(fn (TerminalReaderDTO $reader) => $reader->toArray())
+                ->filter(fn (TerminalReaderDTO $reader): bool => $reader->is_available)
+                ->map(fn (TerminalReaderDTO $reader): array => $reader->toArray())
                 ->values()
                 ->all(),
         );
 
-        return collect($readers)->map(fn (array $reader) => TerminalReaderDTO::from($reader));
+        return collect($readers)->map(fn (array $reader): TerminalReaderDTO => TerminalReaderDTO::from($reader));
     }
 }

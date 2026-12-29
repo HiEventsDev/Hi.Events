@@ -52,7 +52,7 @@ class EarlyAccessService
     public function createAccessCode(int $organizerId, int $eventId, array $productIds): EarlyAccessGrantDTO
     {
         $products = $this->findOfferableTickets($organizerId, $eventId, $productIds);
-        $productIdsOnOffer = $products->map(static fn (ProductDomainObject $product) => $product->getId())->values()->all();
+        $productIdsOnOffer = $products->map(static fn (ProductDomainObject $product): int => $product->getId())->values()->all();
         $heldByOthers = array_intersect($productIdsOnOffer, $this->heldByOtherCampaigns($eventId, null));
         $hiddenNow = $this->hide($products);
 
@@ -181,7 +181,7 @@ class EarlyAccessService
                 [CrmCampaignDomainObjectAbstract::EARLY_ACCESS_HIDDEN_PRODUCT_IDS, 'not null', null],
                 $exceptCampaignId === null ? null : [CrmCampaignDomainObjectAbstract::ID, '!=', $exceptCampaignId],
             ]))
-            ->flatMap(static fn (CrmCampaignDomainObject $other) => $other->earlyAccessHiddenProductIds())
+            ->flatMap(static fn (CrmCampaignDomainObject $other): array => $other->earlyAccessHiddenProductIds())
             ->unique()
             ->values()
             ->all();

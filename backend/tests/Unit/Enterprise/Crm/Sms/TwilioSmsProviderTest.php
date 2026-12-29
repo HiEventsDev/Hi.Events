@@ -26,7 +26,7 @@ class TwilioSmsProviderTest extends TestCase
         $id = (new TwilioSmsProvider($http, new TwilioRequestSignature))->send(new SmsCredentialsDTO(...self::CREDENTIALS), '+353851234567', 'Hello', 'https://example.test/status');
 
         $this->assertSame('SM123', $id);
-        $http->assertSent(static fn (Request $request) => $request['To'] === '+353851234567'
+        $http->assertSent(static fn (Request $request): bool => $request['To'] === '+353851234567'
             && $request['MessagingServiceSid'] === self::CREDENTIALS['messaging_service_sid']
             && $request['StatusCallback'] === 'https://example.test/status');
     }
@@ -215,7 +215,7 @@ class TwilioSmsProviderTest extends TestCase
     {
         $http = new Factory;
         $transportError = $handlerContext === null ? null : new ConnectException($message, new GuzzleRequest('POST', 'https://api.twilio.com'), null, $handlerContext);
-        $http->fake(static fn () => throw new ConnectionException($message, 0, $transportError));
+        $http->fake(static fn (): never => throw new ConnectionException($message, 0, $transportError));
 
         try {
             (new TwilioSmsProvider($http, new TwilioRequestSignature))->send(new SmsCredentialsDTO(...self::CREDENTIALS), '+353851234567', 'Hello', null);

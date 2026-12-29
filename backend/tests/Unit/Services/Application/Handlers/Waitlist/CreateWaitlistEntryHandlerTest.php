@@ -173,7 +173,7 @@ class CreateWaitlistEntryHandlerTest extends TestCase
             ->shouldReceive('createEntry')
             ->once()
             ->with(
-                Mockery::on(fn (CreateWaitlistEntryDTO $rebuilt) => $rebuilt->event_occurrence_id === 42
+                Mockery::on(fn (CreateWaitlistEntryDTO $rebuilt): bool => $rebuilt->event_occurrence_id === 42
                     && $rebuilt->event_id === 10
                     && $rebuilt->product_price_id === 20
                     && $rebuilt->email === 'buyer@example.com'

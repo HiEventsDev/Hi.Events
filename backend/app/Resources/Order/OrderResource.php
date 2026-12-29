@@ -19,10 +19,10 @@ class OrderResource extends BaseResource
     {
         return [
             'id' => $this->getId(),
-            $this->mergeWhen($this->isPermitted(Permission::EDIT) && $this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
+            $this->mergeWhen($this->isPermitted(Permission::EDIT) && $this->isPermitted(Permission::VIEW_FINANCIALS), fn (): array => [
                 'short_id' => $this->getShortId(),
             ]),
-            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
+            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn (): array => [
                 'total_before_additions' => $this->getTotalBeforeAdditions(),
                 'total_gross' => $this->getTotalGross(),
                 'total_tax' => $this->getTotalTax(),
@@ -48,7 +48,7 @@ class OrderResource extends BaseResource
             'is_free_order' => $this->isFreeOrder(),
             'is_manually_created' => $this->getIsManuallyCreated(),
             'box_office_id' => $this->getBoxOfficeId(),
-            $this->mergeWhen($this->isBoxOfficeOrder(), fn () => [
+            $this->mergeWhen($this->isBoxOfficeOrder(), fn (): array => [
                 'box_office_operator_name' => $this->getBoxOfficeOperatorName(),
                 /** @var 'CASH'|'CARD'|'COMP'|'OTHER'|'FREE'|null */
                 'box_office_tender' => $this->getBoxOfficeTender(),
@@ -78,7 +78,7 @@ class OrderResource extends BaseResource
             ),
             'latest_invoice' => $this->when(
                 ! is_null($this->getLatestInvoice()),
-                fn () => (new InvoiceResource($this->getLatestInvoice()))->toArray($request),
+                fn (): array => (new InvoiceResource($this->getLatestInvoice()))->toArray($request),
             ),
         ];
     }

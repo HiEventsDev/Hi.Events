@@ -101,8 +101,8 @@ class UpdateOrganizerStatusHandlerTest extends TestCase
         $this->organizerRepository->shouldReceive('updateWhere')
             ->once()
             ->with(
-                m::on(fn ($attrs) => $attrs['status'] === OrganizerStatus::ARCHIVED->name),
-                m::on(fn ($where) => $where['id'] === 1 && $where['account_id'] === 10),
+                m::on(fn ($attrs): bool => $attrs['status'] === OrganizerStatus::ARCHIVED->name),
+                m::on(fn ($where): bool => $where['id'] === 1 && $where['account_id'] === 10),
             )
             ->andReturn(1);
 

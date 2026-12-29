@@ -36,7 +36,7 @@ class CreateBoxOfficeOrderPublicAction extends BaseAction
                 box_office: $request->attributes->get(AuthenticateBoxOfficeSession::BOX_OFFICE_ATTRIBUTE),
                 session: $request->attributes->get(AuthenticateBoxOfficeSession::SESSION_ATTRIBUTE),
                 idempotency_key: $request->validated('idempotency_key'),
-                items: collect($request->validated('items'))->map(fn (array $item) => new BoxOfficeOrderItemDTO(
+                items: collect($request->validated('items'))->map(fn (array $item): BoxOfficeOrderItemDTO => new BoxOfficeOrderItemDTO(
                     product_id: (int) $item['product_id'],
                     product_price_id: (int) $item['product_price_id'],
                     quantity: (int) $item['quantity'],

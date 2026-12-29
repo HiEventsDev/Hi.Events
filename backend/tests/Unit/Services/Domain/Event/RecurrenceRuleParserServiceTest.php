@@ -869,7 +869,7 @@ class RecurrenceRuleParserServiceTest extends TestCase
 
         $result = $this->service->parse($rule, 'UTC');
 
-        $additionalOccurrence = $result->first(fn ($o) => $o['start']->format('Y-m-d') === '2025-06-01');
+        $additionalOccurrence = $result->first(fn ($o): bool => $o['start']->format('Y-m-d') === '2025-06-01');
         $this->assertNotNull($additionalOccurrence);
         $this->assertEquals('00:00', $additionalOccurrence['start']->format('H:i'));
     }
@@ -1178,7 +1178,7 @@ class RecurrenceRuleParserServiceTest extends TestCase
 
         $result = $this->service->parse($rule, 'UTC');
 
-        $additionalOccurrence = $result->first(fn ($o) => $o['start']->format('Y-m-d') === '2025-06-01');
+        $additionalOccurrence = $result->first(fn ($o): bool => $o['start']->format('Y-m-d') === '2025-06-01');
         $this->assertNotNull($additionalOccurrence);
         $this->assertEquals('14:00', $additionalOccurrence['start']->format('H:i'));
         $this->assertEquals('16:00', $additionalOccurrence['end']->format('H:i'));

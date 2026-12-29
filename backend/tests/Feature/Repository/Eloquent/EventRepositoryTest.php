@@ -130,7 +130,7 @@ class EventRepositoryTest extends TestCase
         $result = $this->app->make(EventRepository::class)
             ->getAllEventsForAdmin(perPage: 100, sortBy: 'start_date', sortDirection: 'asc');
 
-        $ids = collect($result->items())->map(fn (EventDomainObject $e) => $e->getId())->all();
+        $ids = collect($result->items())->map(fn (EventDomainObject $e): int => $e->getId())->all();
 
         $this->assertLessThan(array_search($lateId, $ids, true), array_search($earlyId, $ids, true));
         $this->assertLessThan(array_search($this->eventWithoutOccurrencesId, $ids, true), array_search($lateId, $ids, true));
@@ -239,7 +239,7 @@ class EventRepositoryTest extends TestCase
     private function sitemapEventIds(): array
     {
         return collect($this->app->make(EventRepository::class)->getSitemapEvents(1, 10000)->items())
-            ->map(fn (EventDomainObject $event) => $event->getId())
+            ->map(fn (EventDomainObject $event): int => $event->getId())
             ->all();
     }
 
@@ -276,7 +276,7 @@ class EventRepositoryTest extends TestCase
         );
 
         return collect($result->items())
-            ->map(fn (EventDomainObject $event) => $event->getId())
+            ->map(fn (EventDomainObject $event): int => $event->getId())
             ->all();
     }
 

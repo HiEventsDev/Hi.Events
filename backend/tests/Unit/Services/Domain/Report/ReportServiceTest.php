@@ -47,7 +47,7 @@ class ReportServiceTest extends TestCase
         $this->setupCachePassthrough();
         $this->queryBuilder->shouldReceive('select')
             ->once()
-            ->with(Mockery::on(fn ($sql) => str_contains($sql, 'filtered_orders') && ! str_contains($sql, ':occurrence_id')), ['event_id' => 1, 'start_at' => '2026-03-01 00:00:00.000000', 'end_at' => '2026-03-31 23:59:59.999999'])
+            ->with(Mockery::on(fn ($sql): bool => str_contains($sql, 'filtered_orders') && ! str_contains($sql, ':occurrence_id')), ['event_id' => 1, 'start_at' => '2026-03-01 00:00:00.000000', 'end_at' => '2026-03-31 23:59:59.999999'])
             ->andReturn([]);
 
         $report = new ProductSalesReport($this->cache, $this->queryBuilder, $this->eventRepository);
@@ -62,7 +62,7 @@ class ReportServiceTest extends TestCase
         $this->queryBuilder->shouldReceive('select')
             ->once()
             ->with(
-                Mockery::on(fn ($sql) => str_contains($sql, ':occurrence_id')),
+                Mockery::on(fn ($sql): bool => str_contains($sql, ':occurrence_id')),
                 ['event_id' => 1, 'occurrence_id' => 10, 'start_at' => '2026-03-01 00:00:00.000000', 'end_at' => '2026-03-31 23:59:59.999999'],
             )
             ->andReturn([]);
@@ -79,7 +79,7 @@ class ReportServiceTest extends TestCase
         $this->queryBuilder->shouldReceive('select')
             ->once()
             ->with(
-                Mockery::on(fn ($sql) => str_contains($sql, 'event_daily_statistics') && ! str_contains($sql, 'event_occurrence_daily_statistics')),
+                Mockery::on(fn ($sql): bool => str_contains($sql, 'event_daily_statistics') && ! str_contains($sql, 'event_occurrence_daily_statistics')),
                 ['event_id' => 1],
             )
             ->andReturn([]);
@@ -96,7 +96,7 @@ class ReportServiceTest extends TestCase
         $this->queryBuilder->shouldReceive('select')
             ->once()
             ->with(
-                Mockery::on(fn ($sql) => str_contains($sql, 'event_occurrence_daily_statistics') && str_contains($sql, ':occurrence_id')),
+                Mockery::on(fn ($sql): bool => str_contains($sql, 'event_occurrence_daily_statistics') && str_contains($sql, ':occurrence_id')),
                 ['event_id' => 1, 'occurrence_id' => 10],
             )
             ->andReturn([]);
@@ -113,7 +113,7 @@ class ReportServiceTest extends TestCase
         $this->queryBuilder->shouldReceive('select')
             ->once()
             ->with(
-                Mockery::on(fn ($sql) => str_contains($sql, ':occurrence_id')),
+                Mockery::on(fn ($sql): bool => str_contains($sql, ':occurrence_id')),
                 ['event_id' => 1, 'occurrence_id' => 10, 'start_at' => '2026-03-01 00:00:00.000000', 'end_at' => '2026-03-31 23:59:59.999999'],
             )
             ->andReturn([]);
@@ -129,7 +129,7 @@ class ReportServiceTest extends TestCase
         $this->setupCachePassthrough();
         $this->queryBuilder->shouldReceive('select')
             ->once()
-            ->with(Mockery::on(fn ($sql) => ! str_contains($sql, ':occurrence_id')), ['event_id' => 1, 'start_at' => '2026-03-01 00:00:00.000000', 'end_at' => '2026-03-31 23:59:59.999999'])
+            ->with(Mockery::on(fn ($sql): bool => ! str_contains($sql, ':occurrence_id')), ['event_id' => 1, 'start_at' => '2026-03-01 00:00:00.000000', 'end_at' => '2026-03-31 23:59:59.999999'])
             ->andReturn([]);
 
         $report = new PromoCodesReport($this->cache, $this->queryBuilder, $this->eventRepository);
@@ -144,12 +144,12 @@ class ReportServiceTest extends TestCase
         $this->queryBuilder->shouldReceive('select')
             ->once()
             ->with(
-                Mockery::on(fn ($sql) => str_contains($sql, 'event_occurrences')
+                Mockery::on(fn ($sql): bool => str_contains($sql, 'event_occurrences')
                     && str_contains($sql, 'event_occurrence_statistics')
                     && str_contains($sql, 'WHERE eo.event_id = :event_id')
                     && ! str_contains($sql, ':start_date')
                     && ! str_contains($sql, ':end_date')),
-                Mockery::on(fn ($bindings) => $bindings === ['event_id' => 1]),
+                Mockery::on(fn ($bindings): bool => $bindings === ['event_id' => 1]),
             )
             ->andReturn([
                 (object) ['occurrence_id' => 1, 'products_sold' => 5, 'total_gross' => 100],

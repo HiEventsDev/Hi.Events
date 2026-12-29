@@ -131,7 +131,7 @@ class AccountDeletionServiceTest extends TestCase
         $this->mockUpcomingEventsWithCompletedOrders(['Summer Festival', 'Winter Gala']);
 
         $titles = $this->service->getBlockingEvents(1)
-            ->map(fn (EventDomainObject $event) => $event->getTitle())
+            ->map(fn (EventDomainObject $event): string => $event->getTitle())
             ->all();
 
         $this->assertSame(['Summer Festival', 'Winter Gala'], $titles);
@@ -216,7 +216,7 @@ class AccountDeletionServiceTest extends TestCase
 
         $this->deletionRequestRepository->shouldReceive('create')
             ->once()
-            ->withArgs(fn (array $attributes) => $attributes['scheduled_deletion_at']->diffInMinutes(now(), true) < 1)
+            ->withArgs(fn (array $attributes): bool => $attributes['scheduled_deletion_at']->diffInMinutes(now(), true) < 1)
             ->andReturn($this->makeDeletionRequest());
 
         $this->subscriptionCancellationService->shouldNotReceive('tryCancelAtPeriodEnd');
@@ -224,7 +224,7 @@ class AccountDeletionServiceTest extends TestCase
         $result = $this->service->requestDeletion(1, 5, AccountDeletionInitiator::ADMIN, executeImmediately: true);
 
         Mail::assertNotQueued(AccountDeletionRequestedEmail::class);
-        Bus::assertDispatched(ExecuteAccountDeletionJob::class, fn (ExecuteAccountDeletionJob $job) => $job->deletionRequestId === $result->getId());
+        Bus::assertDispatched(ExecuteAccountDeletionJob::class, fn (ExecuteAccountDeletionJob $job): bool => $job->deletionRequestId === $result->getId());
     }
 
     public function test_request_deletion_throws_when_gated(): void
@@ -335,7 +335,7 @@ class AccountDeletionServiceTest extends TestCase
 
         $this->deletionRequestRepository->shouldReceive('updateFromArray')
             ->once()
-            ->withArgs(fn (int $id, array $attributes) => $attributes['outcome'] === AccountDeletionOutcome::ANONYMIZE->name)
+            ->withArgs(fn (int $id, array $attributes): bool => $attributes['outcome'] === AccountDeletionOutcome::ANONYMIZE->name)
             ->andReturn($this->makeDeletionRequest(AccountDeletionRequestStatus::COMPLETED));
 
         $this->service->executeDeletion(10);

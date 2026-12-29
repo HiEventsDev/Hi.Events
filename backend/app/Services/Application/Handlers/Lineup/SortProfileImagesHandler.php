@@ -53,7 +53,7 @@ class SortProfileImagesHandler
                 new OrderAndDirection(ImageDomainObjectAbstract::SORT_ORDER),
                 new OrderAndDirection(ImageDomainObjectAbstract::ID),
             ])
-            ->map(fn (ImageDomainObject $image) => $image->getId())
+            ->map(fn (ImageDomainObject $image): int => $image->getId())
             ->all();
 
         if (array_diff($sortedImageIds, $profileImageIds) !== []) {

@@ -213,8 +213,8 @@ class UpdateLocationHandlerTest extends TestCase
 
     private function stubSanitizer(): void
     {
-        $this->sanitizer->shouldReceive('sanitizeText')->andReturnUsing(fn (?string $value) => $value);
-        $this->sanitizer->shouldReceive('sanitizeAddress')->andReturnUsing(fn (array $address) => $address);
+        $this->sanitizer->shouldReceive('sanitizeText')->andReturnUsing(fn (?string $value): ?string => $value);
+        $this->sanitizer->shouldReceive('sanitizeAddress')->andReturnUsing(fn (array $address): array => $address);
     }
 
     protected function tearDown(): void

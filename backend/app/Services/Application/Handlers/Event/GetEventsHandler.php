@@ -59,11 +59,11 @@ class GetEventsHandler
             );
 
         $seatedEventIds = $this->eventSeatMapRepository->findEventIdsWithSeatMaps(
-            $events->getCollection()->map(fn (EventDomainObject $event) => $event->getId())->all(),
+            $events->getCollection()->map(fn (EventDomainObject $event): int => $event->getId())->all(),
         );
 
         $events->getCollection()->each(
-            fn (EventDomainObject $event) => $event->setHasSeatMap(in_array($event->getId(), $seatedEventIds, true)),
+            fn (EventDomainObject $event): EventDomainObject => $event->setHasSeatMap(in_array($event->getId(), $seatedEventIds, true)),
         );
 
         return $events;

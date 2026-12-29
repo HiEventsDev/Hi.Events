@@ -255,9 +255,9 @@ class SsoEnforcementTest extends TestCase
             'code' => (new Google2FA)->getCurrentOtp($this->ownerSecret),
         ])->assertOk()->assertJsonStructure(['token']);
 
-        Mail::assertQueued(SsoBreakGlassSignInMail::class, fn (SsoBreakGlassSignInMail $mail) => $mail->hasTo($admin->email)
+        Mail::assertQueued(SsoBreakGlassSignInMail::class, fn (SsoBreakGlassSignInMail $mail): bool => $mail->hasTo($admin->email)
             && $mail->envelope()->subject === 'The account owner signed in without single sign-on');
-        Mail::assertQueued(SsoBreakGlassSignInMail::class, fn (SsoBreakGlassSignInMail $mail) => $mail->hasTo($owner->email)
+        Mail::assertQueued(SsoBreakGlassSignInMail::class, fn (SsoBreakGlassSignInMail $mail): bool => $mail->hasTo($owner->email)
             && $mail->envelope()->subject === 'You signed in without single sign-on');
     }
 
@@ -575,7 +575,7 @@ class SsoEnforcementTest extends TestCase
     private function teamSignInFor(User $owner, int $accountId): array
     {
         return collect($this->getJson('/users', $this->bearer($this->tokenFor($owner, $accountId)))->assertOk()->json('data'))
-            ->mapWithKeys(fn (array $user) => [$user['id'] => $user['sso_sign_in'] ?? null])
+            ->mapWithKeys(fn (array $user): array => [$user['id'] => $user['sso_sign_in'] ?? null])
             ->all();
     }
 

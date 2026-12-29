@@ -67,10 +67,10 @@ class SeedDemoEventsCommand extends Command
         $this->warnIfAccountUnverified($db, $owner);
 
         $builders = [
-            NightclubDemoEvent::KEY => fn () => (new NightclubDemoEvent($context, $timezone, $currency))->seed($owner),
-            ConferenceDemoEvent::KEY => fn () => (new ConferenceDemoEvent($context, $timezone, $currency))->seed($owner),
-            YogaDemoEvent::KEY => fn () => (new YogaDemoEvent($context, $timezone, $currency))->seed($owner),
-            FestivalDemoEvent::KEY => fn () => (new FestivalDemoEvent($context, $timezone, $currency))->seed($owner),
+            NightclubDemoEvent::KEY => fn (): SeededDemoEvent => (new NightclubDemoEvent($context, $timezone, $currency))->seed($owner),
+            ConferenceDemoEvent::KEY => fn (): SeededDemoEvent => (new ConferenceDemoEvent($context, $timezone, $currency))->seed($owner),
+            YogaDemoEvent::KEY => fn (): SeededDemoEvent => (new YogaDemoEvent($context, $timezone, $currency))->seed($owner),
+            FestivalDemoEvent::KEY => fn (): SeededDemoEvent => (new FestivalDemoEvent($context, $timezone, $currency))->seed($owner),
         ];
 
         $seeded = [];
@@ -222,7 +222,7 @@ class SeedDemoEventsCommand extends Command
 
         $this->table(
             ['Event', 'ID', 'Occurrences', 'Promo codes'],
-            array_map(static fn (SeededDemoEvent $event) => [
+            array_map(static fn (SeededDemoEvent $event): array => [
                 mb_strimwidth($event->title, 0, 52, '…'),
                 $event->event_id,
                 $event->occurrence_count,

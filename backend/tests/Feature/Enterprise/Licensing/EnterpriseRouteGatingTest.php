@@ -145,7 +145,7 @@ class EnterpriseRouteGatingTest extends TestCase
     {
         return array_filter(
             RouteFacade::getRoutes()->getRoutes(),
-            static fn (Route $route) => str_starts_with($route->getActionName(), 'HiEvents\\Enterprise\\'),
+            static fn (Route $route): bool => str_starts_with($route->getActionName(), 'HiEvents\\Enterprise\\'),
         );
     }
 
@@ -155,8 +155,8 @@ class EnterpriseRouteGatingTest extends TestCase
     private function licenceGates(Route $route): array
     {
         return collect($route->gatherMiddleware())
-            ->filter(static fn ($middleware) => is_string($middleware) && str_starts_with($middleware, 'ee.licensed:'))
-            ->map(static fn (string $middleware) => substr($middleware, strlen('ee.licensed:')))
+            ->filter(static fn ($middleware): bool => is_string($middleware) && str_starts_with($middleware, 'ee.licensed:'))
+            ->map(static fn (string $middleware): string => substr($middleware, strlen('ee.licensed:')))
             ->values()
             ->all();
     }

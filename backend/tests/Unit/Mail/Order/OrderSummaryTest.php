@@ -101,7 +101,7 @@ class OrderSummaryTest extends TestCase
             ->setTotalGross(42.50)
             ->setStatus($status->name)
             ->setOrderItems(collect(array_map(
-                fn (EventOccurrenceDomainObject $occurrence) => (new OrderItemDomainObject)->setEventOccurrence($occurrence),
+                fn (EventOccurrenceDomainObject $occurrence): OrderItemDomainObject => (new OrderItemDomainObject)->setEventOccurrence($occurrence),
                 $orderOccurrences,
             )));
 

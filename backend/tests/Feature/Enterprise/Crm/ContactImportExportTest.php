@@ -103,7 +103,7 @@ class ContactImportExportTest extends TestCase
 
     public function test_only_the_twenty_most_recent_imports_are_listed(): void
     {
-        DB::table('crm_imports')->insert(array_map(fn (int $index) => [
+        DB::table('crm_imports')->insert(array_map(fn (int $index): array => [
             'account_id' => $this->accountId,
             'organizer_id' => $this->organizerId,
             'file_name' => "file-$index.csv",
@@ -262,7 +262,7 @@ class ContactImportExportTest extends TestCase
     public function test_an_unusable_file_is_rejected_with_a_file_error_and_writes_nothing(string $csv, string $fileName): void
     {
         if ($csv === 'too_many') {
-            $csv = "Email\n".implode("\n", array_map(static fn (int $index) => "person$index@example.com", range(1, ContactImportParser::MAX_ROWS + 1)));
+            $csv = "Email\n".implode("\n", array_map(static fn (int $index): string => "person$index@example.com", range(1, ContactImportParser::MAX_ROWS + 1)));
         }
         $before = $this->crmState();
 
@@ -275,7 +275,7 @@ class ContactImportExportTest extends TestCase
 
     public function test_an_import_that_breaks_on_a_later_chunk_is_marked_failed_and_keeps_the_chunks_already_imported(): void
     {
-        $csv = "Email\n".implode("\n", array_map(static fn (int $index) => "person$index@example.com", range(1, 501)));
+        $csv = "Email\n".implode("\n", array_map(static fn (int $index): string => "person$index@example.com", range(1, 501)));
         $file = UploadedFile::fake()->createWithContent('contacts.csv', $csv);
         $realRepository = app(CrmContactRepositoryInterface::class);
         $contactRepository = Mockery::mock(CrmContactRepositoryInterface::class);
@@ -320,7 +320,7 @@ class ContactImportExportTest extends TestCase
         Bus::fake([ProcessContactImportChunkJob::class]);
         $tagId = $this->insertTag('Imported');
         $rows = 2 * ContactImportRunner::CHUNK_SIZE + 1;
-        $csv = "Email\n".implode("\n", array_map(static fn (int $index) => "person$index@example.com", range(1, $rows)))."\nnot-an-email\n";
+        $csv = "Email\n".implode("\n", array_map(static fn (int $index): string => "person$index@example.com", range(1, $rows)))."\nnot-an-email\n";
 
         $importId = $this->import($csv, ['tag_name' => 'Imported'])
             ->assertCreated()
@@ -388,7 +388,7 @@ class ContactImportExportTest extends TestCase
     public function test_an_import_cannot_create_a_tag_past_the_limit_but_can_reuse_one(): void
     {
         $now = now();
-        DB::table('crm_tags')->insert(array_map(fn (int $index) => [
+        DB::table('crm_tags')->insert(array_map(fn (int $index): array => [
             'account_id' => $this->accountId,
             'organizer_id' => $this->organizerId,
             'name' => "Tag $index",
@@ -463,8 +463,8 @@ class ContactImportExportTest extends TestCase
 
     public function test_the_export_honours_the_search_and_the_segment(): void
     {
-        $headers = fn () => $this->ownerHeaders();
-        $emails = fn (TestResponse $response) => array_column(array_slice($this->csvRows($response), 1), 0);
+        $headers = fn (): array => $this->ownerHeaders();
+        $emails = fn (TestResponse $response): array => array_column(array_slice($this->csvRows($response), 1), 0);
 
         $this->assertSame(['second@example.com'], $emails($this->crm('GET', 'contacts/export?query=second', [], $headers())->assertOk()));
         $this->assertSame(['ada@example.com'], $emails($this->crm('GET', "contacts/export?segment_id={$this->segmentId}", [], $headers())->assertOk()));
@@ -538,8 +538,8 @@ class ContactImportExportTest extends TestCase
      */
     private function csvRows(TestResponse $response): array
     {
-        $lines = array_values(array_filter(preg_split('/\r\n|\n/', ltrim($this->csv($response), "\xEF\xBB\xBF")), static fn (string $line) => $line !== ''));
+        $lines = array_values(array_filter(preg_split('/\r\n|\n/', ltrim($this->csv($response), "\xEF\xBB\xBF")), static fn (string $line): bool => $line !== ''));
 
-        return array_map(static fn (string $line) => str_getcsv($line, ',', '"', ''), $lines);
+        return array_map(static fn (string $line): array => str_getcsv($line, ',', '"', ''), $lines);
     }
 }

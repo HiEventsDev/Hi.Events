@@ -573,7 +573,7 @@ class CompleteOrderHandlerTest extends TestCase
         $secondProductPrice->shouldReceive('getId')->andReturn(2);
         $secondProductPrice->shouldReceive('getProductId')->andReturn(2);
 
-        $attendeeForFirstPrice = fn () => new CompleteOrderProductDataDTO(
+        $attendeeForFirstPrice = fn (): CompleteOrderProductDataDTO => new CompleteOrderProductDataDTO(
             product_price_id: 1,
             first_name: 'John',
             last_name: 'Doe',

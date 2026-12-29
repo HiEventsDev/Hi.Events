@@ -40,12 +40,12 @@ class GetTicketsByLookupTokenHandler
         }
 
         $events = $this->eventRepository
-            ->findWhereIn(EventDomainObjectAbstract::ID, $tickets->map(fn (AttendeeDomainObject $ticket) => $ticket->getEventId())->unique()->values()->all())
-            ->keyBy(fn (EventDomainObject $event) => $event->getId());
+            ->findWhereIn(EventDomainObjectAbstract::ID, $tickets->map(fn (AttendeeDomainObject $ticket): int => $ticket->getEventId())->unique()->values()->all())
+            ->keyBy(fn (EventDomainObject $event): int => $event->getId());
 
         return $tickets
             ->filter(fn (AttendeeDomainObject $ticket) => $events->has($ticket->getEventId()))
-            ->map(fn (AttendeeDomainObject $ticket) => new LookupTicketDTO(attendee: $ticket, event: $events->get($ticket->getEventId())))
+            ->map(fn (AttendeeDomainObject $ticket): LookupTicketDTO => new LookupTicketDTO(attendee: $ticket, event: $events->get($ticket->getEventId())))
             ->values();
     }
 }

@@ -259,7 +259,7 @@ class EventDomainObject extends Generated\EventDomainObjectAbstract implements I
         }
 
         return $this->eventOccurrences->min(
-            fn (EventOccurrenceDomainObject $o) => $o->getStartDate()
+            fn (EventOccurrenceDomainObject $o): string => $o->getStartDate()
         );
     }
 
@@ -270,17 +270,17 @@ class EventDomainObject extends Generated\EventDomainObjectAbstract implements I
         }
 
         $withEndDates = $this->eventOccurrences->filter(
-            fn (EventOccurrenceDomainObject $o) => $o->getEndDate() !== null
+            fn (EventOccurrenceDomainObject $o): bool => $o->getEndDate() !== null
         );
 
         if ($withEndDates->isEmpty()) {
             return $this->eventOccurrences->max(
-                fn (EventOccurrenceDomainObject $o) => $o->getStartDate()
+                fn (EventOccurrenceDomainObject $o): string => $o->getStartDate()
             );
         }
 
         return $withEndDates->max(
-            fn (EventOccurrenceDomainObject $o) => $o->getEndDate()
+            fn (EventOccurrenceDomainObject $o): ?string => $o->getEndDate()
         );
     }
 
@@ -326,9 +326,9 @@ class EventDomainObject extends Generated\EventDomainObjectAbstract implements I
         }
 
         $nextOccurrence = $this->eventOccurrences
-            ->filter(fn (EventOccurrenceDomainObject $o) => $o->getStatus() === EventOccurrenceStatus::ACTIVE->name)
-            ->filter(fn (EventOccurrenceDomainObject $o) => ! $o->isPast())
-            ->sortBy(fn (EventOccurrenceDomainObject $o) => $o->getStartDate())
+            ->filter(fn (EventOccurrenceDomainObject $o): bool => $o->getStatus() === EventOccurrenceStatus::ACTIVE->name)
+            ->filter(fn (EventOccurrenceDomainObject $o): bool => ! $o->isPast())
+            ->sortBy(fn (EventOccurrenceDomainObject $o): string => $o->getStartDate())
             ->first();
 
         return $nextOccurrence?->getStartDate();
@@ -341,7 +341,7 @@ class EventDomainObject extends Generated\EventDomainObjectAbstract implements I
         }
 
         return $this->eventOccurrences->contains(
-            fn (EventOccurrenceDomainObject $o) => $o->getStatus() === EventOccurrenceStatus::ACTIVE->name
+            fn (EventOccurrenceDomainObject $o): bool => $o->getStatus() === EventOccurrenceStatus::ACTIVE->name
                 && ! $o->isFuture()
                 && ! $o->isPast()
         );
@@ -369,7 +369,7 @@ class EventDomainObject extends Generated\EventDomainObjectAbstract implements I
         }
 
         $hasOccurrenceStillToCome = $this->eventOccurrences->contains(
-            fn (EventOccurrenceDomainObject $o) => ! $o->isPast()
+            fn (EventOccurrenceDomainObject $o): bool => ! $o->isPast()
         );
 
         return $hasOccurrenceStillToCome

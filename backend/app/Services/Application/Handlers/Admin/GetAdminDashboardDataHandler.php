@@ -103,7 +103,7 @@ class GetAdminDashboardDataHandler
 
         $rows = DB::select($query, ['since' => $since, 'limit' => $limit]);
 
-        return array_map(static fn (object $row) => [
+        return array_map(static fn (object $row): array => [
             'id' => $row->id,
             'name' => $row->name,
             'email' => $row->email,
@@ -139,7 +139,7 @@ class GetAdminDashboardDataHandler
             'since30d' => AdminDashboardPeriod::LAST_30_DAYS->since($now),
         ]);
 
-        return array_map(static fn (object $row) => [
+        return array_map(static fn (object $row): array => [
             'currency' => $row->currency,
             AdminDashboardPeriod::LAST_24_HOURS->value => ['gross' => (float) $row->gross_24h, 'net' => (float) $row->net_24h],
             AdminDashboardPeriod::LAST_7_DAYS->value => ['gross' => (float) $row->gross_7d, 'net' => (float) $row->net_7d],
@@ -168,7 +168,7 @@ class GetAdminDashboardDataHandler
             'completed' => OrderStatus::COMPLETED->name,
         ]);
 
-        return array_map(static fn (object $row) => [
+        return array_map(static fn (object $row): array => [
             'currency' => $row->currency,
             'orders_count' => (int) $row->orders_count,
             'total' => (float) $row->total,
@@ -268,7 +268,7 @@ class GetAdminDashboardDataHandler
             'limit' => $limit,
         ]);
 
-        return array_map(static fn (object $row) => [
+        return array_map(static fn (object $row): array => [
             'id' => $row->id,
             'title' => $row->title,
             'slug' => Str::slug($row->title),
@@ -327,7 +327,7 @@ class GetAdminDashboardDataHandler
             'limit' => $limit,
         ]);
 
-        return array_map(static fn (object $row) => [
+        return array_map(static fn (object $row): array => [
             'id' => $row->id,
             'title' => $row->title,
             'slug' => Str::slug($row->title),
@@ -387,7 +387,7 @@ class GetAdminDashboardDataHandler
             'limit' => $limit,
         ]);
 
-        return array_map(static fn (object $row) => [
+        return array_map(static fn (object $row): array => [
             'id' => $row->id,
             'title' => $row->title,
             'slug' => Str::slug($row->title),
@@ -430,7 +430,7 @@ class GetAdminDashboardDataHandler
 
         $rows = DB::select($query, ['limit' => $limit]);
 
-        return array_map(static fn (object $row) => [
+        return array_map(static fn (object $row): array => [
             'id' => $row->id,
             'name' => $row->name,
             'email' => $row->email,

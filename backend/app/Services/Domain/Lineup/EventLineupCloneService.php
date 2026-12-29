@@ -58,12 +58,12 @@ class EventLineupCloneService
             ])->getId();
 
             $performerRows = ($item->getPerformers() ?? collect())
-                ->map(fn (EventScheduleItemPerformerDomainObject $performer) => [
+                ->map(fn (EventScheduleItemPerformerDomainObject $performer): array => [
                     EventScheduleItemPerformerDomainObjectAbstract::EVENT_SCHEDULE_ITEM_ID => $newItemId,
                     EventScheduleItemPerformerDomainObjectAbstract::EVENT_LINEUP_ENTRY_ID => $entryMap[$performer->getEventLineupEntryId()] ?? null,
                     EventScheduleItemPerformerDomainObjectAbstract::SORT_ORDER => $performer->getSortOrder(),
                 ])
-                ->filter(fn (array $row) => $row[EventScheduleItemPerformerDomainObjectAbstract::EVENT_LINEUP_ENTRY_ID] !== null)
+                ->filter(fn (array $row): bool => $row[EventScheduleItemPerformerDomainObjectAbstract::EVENT_LINEUP_ENTRY_ID] !== null)
                 ->values()
                 ->all();
 

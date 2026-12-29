@@ -6,6 +6,7 @@ namespace HiEvents\Enterprise\Crm\Repository\Eloquent;
 
 use HiEvents\DomainObjects\CrmImportDomainObject;
 use HiEvents\DomainObjects\Generated\CrmImportDomainObjectAbstract;
+use HiEvents\DomainObjects\Interfaces\DomainObjectInterface;
 use HiEvents\DomainObjects\Status\CrmEmailMarketingStatus;
 use HiEvents\DomainObjects\Status\CrmImportStatus;
 use HiEvents\Enterprise\Crm\Repository\DTO\ImportChunkResultDTO;
@@ -45,7 +46,7 @@ class CrmImportRepository extends BaseRepository implements CrmImportRepositoryI
                 ->get());
 
             $users = $this->db->table('users')
-                ->whereIn('id', $imports->map(static fn (CrmImportDomainObject $import) => $import->getUserId())->filter()->unique()->all())
+                ->whereIn('id', $imports->map(static fn (CrmImportDomainObject $import): ?int => $import->getUserId())->filter()->unique()->all())
                 ->get(['id', 'first_name', 'last_name'])
                 ->keyBy('id');
 
@@ -61,7 +62,7 @@ class CrmImportRepository extends BaseRepository implements CrmImportRepositoryI
     {
         $this->runQuery(function () use ($importId, $rows): void {
             foreach (array_chunk($rows, self::ROWS_PER_INSERT) as $chunk) {
-                $this->db->table('crm_import_rows')->insert(array_map(static fn (array $row) => [
+                $this->db->table('crm_import_rows')->insert(array_map(static fn (array $row): array => [
                     'import_id' => $importId,
                     'email' => $row['email'],
                     'first_name' => $row['first_name'],
@@ -74,7 +75,7 @@ class CrmImportRepository extends BaseRepository implements CrmImportRepositoryI
 
     public function lockIfProcessing(int $importId): ?CrmImportDomainObject
     {
-        return $this->runQuery(fn () => $this->handleSingleResult($this->model->newQuery()
+        return $this->runQuery(fn (): ?DomainObjectInterface => $this->handleSingleResult($this->model->newQuery()
             ->where(CrmImportDomainObjectAbstract::ID, $importId)
             ->where(CrmImportDomainObjectAbstract::STATUS, CrmImportStatus::PROCESSING->value)
             ->lockForUpdate()
@@ -83,7 +84,7 @@ class CrmImportRepository extends BaseRepository implements CrmImportRepositoryI
 
     public function claimRows(int $importId, int $limit): array
     {
-        return $this->runQuery(fn () => array_map(static fn (object $row) => [
+        return $this->runQuery(fn (): array => array_map(static fn (object $row): array => [
             'email' => $row->email,
             'first_name' => $row->first_name,
             'last_name' => $row->last_name,
@@ -125,7 +126,7 @@ class CrmImportRepository extends BaseRepository implements CrmImportRepositoryI
 
     public function completeIfFinished(int $importId): bool
     {
-        return $this->runQuery(fn () => $this->db->table('crm_imports')
+        return $this->runQuery(fn (): bool => $this->db->table('crm_imports')
             ->where('id', $importId)
             ->where('status', CrmImportStatus::PROCESSING->value)
             ->whereNotExists(static fn ($rows) => $rows
@@ -149,7 +150,7 @@ class CrmImportRepository extends BaseRepository implements CrmImportRepositoryI
 
     private function fail(QueryBuilder $imports): void
     {
-        $failedIds = array_map(static fn (object $row) => (int) $row->id, $this->db->select(
+        $failedIds = array_map(static fn (object $row): int => (int) $row->id, $this->db->select(
             'UPDATE crm_imports SET status = ?, updated_at = ? WHERE status = ? AND id IN ('.$imports->select('id')->toSql().') RETURNING id',
             [CrmImportStatus::FAILED->value, now()->toDateTimeString(), CrmImportStatus::PROCESSING->value, ...$imports->getBindings()],
         ));

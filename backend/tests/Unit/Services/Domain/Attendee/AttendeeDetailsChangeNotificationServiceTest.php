@@ -84,7 +84,7 @@ class AttendeeDetailsChangeNotificationServiceTest extends TestCase
             ['email' => 'jane.roe@example.com', 'first_name' => 'Jane', 'last_name' => 'Roe'],
         );
 
-        Mail::assertQueued(AttendeeDetailsChangedMail::class, fn (AttendeeDetailsChangedMail $mail) => $mail->content()->with['changedFields'] === [
+        Mail::assertQueued(AttendeeDetailsChangedMail::class, fn (AttendeeDetailsChangedMail $mail): bool => $mail->content()->with['changedFields'] === [
             __('Email') => ['old' => 'old@example.com', 'new' => EmailMasker::mask('jane.roe@example.com')],
         ]);
     }
@@ -95,7 +95,7 @@ class AttendeeDetailsChangeNotificationServiceTest extends TestCase
 
         $this->service->notify(self::ATTENDEE_ID, self::EVENT_ID, 'old@example.com', false, ['first_name' => 'John'], ['first_name' => 'Jane']);
 
-        Mail::assertQueued(AttendeeDetailsChangedMail::class, fn (AttendeeDetailsChangedMail $mail) => $mail->content()->with['changedFields'] === [
+        Mail::assertQueued(AttendeeDetailsChangedMail::class, fn (AttendeeDetailsChangedMail $mail): bool => $mail->content()->with['changedFields'] === [
             __('First Name') => ['old' => 'John', 'new' => 'Jane'],
         ]);
     }

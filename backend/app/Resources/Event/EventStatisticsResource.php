@@ -19,7 +19,7 @@ class EventStatisticsResource extends BaseResource
             'total_views' => $this->getTotalViews(),
             'products_sold' => $this->getProductsSold(),
             'attendees_registered' => $this->getAttendeesRegistered(),
-            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
+            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn (): array => [
                 'sales_total_gross' => $this->getSalesTotalGross(),
                 'total_tax' => $this->getTotalTax(),
                 'sales_total_before_additions' => $this->getSalesTotalBeforeAdditions(),

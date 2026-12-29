@@ -25,7 +25,7 @@ abstract class BaseSeatingAction extends BaseAction
     {
         return ValidationException::withMessages(
             collect($exception->getErrors())
-                ->mapWithKeys(fn (string $message, string $path) => ["layout.$path" => $message])
+                ->mapWithKeys(fn (string $message, string $path): array => ["layout.$path" => $message])
                 ->all(),
         );
     }

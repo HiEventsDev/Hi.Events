@@ -213,7 +213,7 @@ class ContactProjectionTest extends TestCase
         $this->projectOrders($orderId);
 
         $this->assertSame($expectedTypes, $this->activityTypes('ada@example.com'));
-        $this->assertSame([$orderId], $this->activities('ada@example.com')->pluck('order_id')->unique()->map(static fn ($id) => (int) $id)->all());
+        $this->assertSame([$orderId], $this->activities('ada@example.com')->pluck('order_id')->unique()->map(static fn ($id): int => (int) $id)->all());
     }
 
     public function test_an_expired_reservation_is_an_abandoned_checkout_and_a_live_one_is_not_projected(): void
@@ -266,7 +266,7 @@ class ContactProjectionTest extends TestCase
 
         $this->projectOrders($orderId);
 
-        $this->assertSame([$active], $this->activities('ada@example.com', 'TICKET_HELD')->pluck('source_id')->map(static fn ($id) => (int) $id)->all());
+        $this->assertSame([$active], $this->activities('ada@example.com', 'TICKET_HELD')->pluck('source_id')->map(static fn ($id): int => (int) $id)->all());
         $checkIn = $this->activities('ada@example.com', 'CHECKED_IN')->sole();
         $this->assertSame($checkInId, (int) $checkIn->source_id);
         $this->assertSame('CHECK_IN', $checkIn->source_type);
@@ -467,7 +467,7 @@ class ContactProjectionTest extends TestCase
             ->where('contact_id', $this->contactId('ada@example.com'))
             ->orderBy('currency')
             ->get()
-            ->map(static fn (object $row) => [$row->currency, (float) $row->total_gross, (float) $row->total_refunded])
+            ->map(static fn (object $row): array => [$row->currency, (float) $row->total_gross, (float) $row->total_refunded])
             ->all();
 
         $this->assertSame([['EUR', 99.5, 0.0], ['USD', 80.0, 10.0]], $spend);
@@ -1352,7 +1352,7 @@ class ContactProjectionTest extends TestCase
                 && $job->accountId === $this->accountId
                 && $job->orderIds === [$updatedOrder, $deletedOrder, $expiredReservation, $withUpdatedAttendee, $withNewCheckIn];
         });
-        Bus::assertDispatched(ProjectWaitlistEntriesJob::class, static fn (ProjectWaitlistEntriesJob $job) => $job->entryIds === [$updatedEntry]);
+        Bus::assertDispatched(ProjectWaitlistEntriesJob::class, static fn (ProjectWaitlistEntriesJob $job): bool => $job->entryIds === [$updatedEntry]);
 
         $reconciledUntil = DB::table('crm_organizer_states')->where('organizer_id', $this->organizerId)->value('reconciled_until');
         $this->assertGreaterThan($since->toDateTimeString(), $reconciledUntil);
@@ -1369,7 +1369,7 @@ class ContactProjectionTest extends TestCase
 
         app()->call([new ReconcileContactsJob, 'handle']);
 
-        Bus::assertNotDispatched(ProjectOrdersJob::class, fn (ProjectOrdersJob $job) => $job->organizerId === $this->organizerId);
+        Bus::assertNotDispatched(ProjectOrdersJob::class, fn (ProjectOrdersJob $job): bool => $job->organizerId === $this->organizerId);
         $this->assertSame(
             $since->toDateTimeString(),
             DB::table('crm_organizer_states')->where('organizer_id', $this->organizerId)->value('reconciled_until'),
@@ -1401,7 +1401,7 @@ class ContactProjectionTest extends TestCase
         ReconcileContactsJob::dispatchSync();
 
         $this->assertSame(['ada@example.com'], $this->contactEmails());
-        $this->assertSame([$onKeptEvent], $this->activities('ada@example.com')->pluck('source_id')->map(static fn ($id) => (int) $id)->all());
+        $this->assertSame([$onKeptEvent], $this->activities('ada@example.com')->pluck('source_id')->map(static fn ($id): int => (int) $id)->all());
     }
 
     public function test_reconciliation_settles_an_initial_sync_whose_batch_finished_without_anyone_polling(): void
@@ -1500,7 +1500,7 @@ class ContactProjectionTest extends TestCase
             ->orderBy($order[1])
             ->orderBy($order[2] ?? $order[1])
             ->get($columns)
-            ->map(static fn (object $row) => (array) $row)
+            ->map(static fn (object $row): array => (array) $row)
             ->all();
 
         return [

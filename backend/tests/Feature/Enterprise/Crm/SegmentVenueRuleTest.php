@@ -129,6 +129,6 @@ class SegmentVenueRuleTest extends TestCase
             $segment,
         );
 
-        return collect($contacts->items())->map(static fn (CrmContactDomainObject $contact) => $contact->getEmail())->all();
+        return collect($contacts->items())->map(static fn (CrmContactDomainObject $contact): string => $contact->getEmail())->all();
     }
 }

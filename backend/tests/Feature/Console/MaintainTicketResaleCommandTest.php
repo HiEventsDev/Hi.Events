@@ -51,7 +51,7 @@ class MaintainTicketResaleCommandTest extends TestCase
         $this->assertListing($turnedOffId, TicketResaleListingStatus::CLOSED, TicketResaleCloseReason::RESALE_TURNED_OFF);
         $this->assertSame(3, DB::table('order_audit_logs')->where('action', OrderAuditAction::TICKET_RESALE_CLOSED->value)->count());
         $sellerNotices = Mail::queued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail) => $mail->hasTo(self::SELLER_EMAIL));
-        $holderNotices = Mail::queued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail) => ! $mail->hasTo(self::SELLER_EMAIL));
+        $holderNotices = Mail::queued(TicketResaleNoticeMail::class, fn (TicketResaleNoticeMail $mail): bool => ! $mail->hasTo(self::SELLER_EMAIL));
         $this->assertSame(
             [TicketResaleNotice::UNSOLD_FOR_SELLER->subject(), TicketResaleNotice::UNSOLD_FOR_SELLER->subject()],
             $sellerNotices->map(fn (TicketResaleNoticeMail $mail) => $mail->envelope()->subject)->values()->all(),
@@ -151,7 +151,7 @@ class MaintainTicketResaleCommandTest extends TestCase
     private function snapshot(): array
     {
         return [
-            'listings' => DB::table('ticket_resale_listings')->orderBy('id')->get()->map(fn ($listing) => (array) $listing)->all(),
+            'listings' => DB::table('ticket_resale_listings')->orderBy('id')->get()->map(fn ($listing): array => (array) $listing)->all(),
             'audit_entries' => DB::table('order_audit_logs')->count(),
             'verifications' => DB::table('self_service_verifications')->count(),
         ];

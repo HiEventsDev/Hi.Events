@@ -36,8 +36,8 @@ class LifecycleNudgeSweepService
         }
 
         $templates = $this->templateService->findAll()
-            ->filter(fn (LifecycleEmailTemplateDTO $template) => $template->enabledAt !== null)
-            ->keyBy(fn (LifecycleEmailTemplateDTO $template) => $template->nudgeType->name);
+            ->filter(fn (LifecycleEmailTemplateDTO $template): bool => $template->enabledAt !== null)
+            ->keyBy(fn (LifecycleEmailTemplateDTO $template): string => $template->nudgeType->name);
 
         $sent = 0;
         $nudgedEmails = [];

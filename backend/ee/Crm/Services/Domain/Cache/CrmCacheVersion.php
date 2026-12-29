@@ -28,7 +28,7 @@ class CrmCacheVersion
 
     public function current(int $organizerId): string
     {
-        return (string) $this->cache->rememberForever($this->versionKey($organizerId), static fn () => (string) Str::ulid());
+        return (string) $this->cache->rememberForever($this->versionKey($organizerId), static fn (): string => (string) Str::ulid());
     }
 
     /**

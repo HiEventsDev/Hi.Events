@@ -18,7 +18,7 @@ class OrderItemResource extends BaseResource
         return [
             'id' => $this->getId(),
             'order_id' => $this->getOrderId(),
-            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
+            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn (): array => [
                 'total_before_additions' => $this->getTotalBeforeAdditions(),
                 'price' => $this->getPrice(),
                 'price_before_discount' => $this->getPriceBeforeDiscount(),
@@ -31,7 +31,7 @@ class OrderItemResource extends BaseResource
             'item_name' => $this->getItemName(),
             'event_occurrence' => $this->when(
                 ! is_null($this->getEventOccurrence()),
-                fn () => new EventOccurrenceResource($this->getEventOccurrence()),
+                fn (): EventOccurrenceResource => new EventOccurrenceResource($this->getEventOccurrence()),
             ),
         ];
     }

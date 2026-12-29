@@ -39,11 +39,11 @@ class AttendeeResource extends JsonResource
             'notes' => $this->getNotes(),
             'event_occurrence' => $this->when(
                 ! is_null($this->getEventOccurrence()),
-                fn () => new EventOccurrenceResource($this->getEventOccurrence()),
+                fn (): EventOccurrenceResource => new EventOccurrenceResource($this->getEventOccurrence()),
             ),
             'product' => $this->when(
                 ! is_null($this->getProduct()),
-                fn () => new ProductResource($this->getProduct()),
+                fn (): ProductResource => new ProductResource($this->getProduct()),
             ),
             'check_ins' => $this->when(
                 condition: $this->getCheckIns() !== null,
@@ -51,16 +51,16 @@ class AttendeeResource extends JsonResource
             ),
             'order' => $this->when(
                 condition: ! is_null($this->getOrder()),
-                value: fn () => new OrderResource($this->getOrder())
+                value: fn (): OrderResource => new OrderResource($this->getOrder())
             ),
             'question_answers' => $this->when(
                 condition: $this->getQuestionAndAnswerViews() !== null,
                 value: fn () => QuestionAnswerViewResource::collection(
                     $this->getQuestionAndAnswerViews()
-                        ?->filter(fn ($qav) => $qav->getBelongsTo() === QuestionBelongsTo::PRODUCT->name)
+                        ?->filter(fn ($qav): bool => $qav->getBelongsTo() === QuestionBelongsTo::PRODUCT->name)
                 )
             ),
-            'resale' => $this->when($this->getResaleSummary() !== null, fn () => [
+            'resale' => $this->when($this->getResaleSummary() !== null, fn (): array => [
                 /** @var 'LISTED'|'SOLD'|null */
                 'status' => $this->getResaleSummary()->status,
                 'sold_order_id' => $this->getResaleSummary()->sold_order_id,

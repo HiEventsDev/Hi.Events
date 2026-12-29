@@ -108,8 +108,8 @@ class AccountUserAccessService
     {
         $pending = collect($accountUsers)
             ->filter()
-            ->reject(fn (AccountUserDomainObject $accountUser) => isset($this->resolved[$accountUser->getId()]))
-            ->keyBy(fn (AccountUserDomainObject $accountUser) => $accountUser->getId());
+            ->reject(fn (AccountUserDomainObject $accountUser): bool => isset($this->resolved[$accountUser->getId()]))
+            ->keyBy(fn (AccountUserDomainObject $accountUser): int => $accountUser->getId());
 
         if ($pending->isNotEmpty()) {
             $this->resolved = $this->resolveMany($pending) + $this->resolved;
@@ -150,11 +150,11 @@ class AccountUserAccessService
             ? collect()
             : $this->permissionRepository
                 ->findWhereIn('account_user_id', $restrictableIds)
-                ->groupBy(static fn (AccountUserPermissionDomainObject $row) => $row->getAccountUserId());
+                ->groupBy(static fn (AccountUserPermissionDomainObject $row): int => $row->getAccountUserId());
 
         $restrictedIds = array_values(array_filter(
             $restrictableIds,
-            static fn (int $id) => (AccountUserAccessScope::tryFrom((string) $accountUsers[$id]->getAccessScope()) ?? AccountUserAccessScope::RESTRICTED)
+            static fn (int $id): bool => (AccountUserAccessScope::tryFrom((string) $accountUsers[$id]->getAccessScope()) ?? AccountUserAccessScope::RESTRICTED)
                 === AccountUserAccessScope::RESTRICTED,
         ));
 
@@ -162,10 +162,10 @@ class AccountUserAccessService
             ? collect()
             : $this->grantRepository
                 ->findLiveGrantsForAccountUsers($restrictedIds)
-                ->groupBy(static fn (AccountUserAccessGrantDomainObject $grant) => $grant->getAccountUserId());
+                ->groupBy(static fn (AccountUserAccessGrantDomainObject $grant): int => $grant->getAccountUserId());
 
         $grantedEventIds = $grants->flatten(1)
-            ->map(static fn (AccountUserAccessGrantDomainObject $grant) => $grant->getEventId())
+            ->map(static fn (AccountUserAccessGrantDomainObject $grant): ?int => $grant->getEventId())
             ->filter()
             ->unique()
             ->values()
@@ -175,12 +175,12 @@ class AccountUserAccessService
             ? collect()
             : $this->eventRepository
                 ->findWhereIn('id', $grantedEventIds)
-                ->keyBy(static fn (EventDomainObject $event) => $event->getId());
+                ->keyBy(static fn (EventDomainObject $event): int => $event->getId());
 
         return $accountUsers->map(function (AccountUserDomainObject $accountUser, int $id) use ($roles, $overrides, $restrictedIds, $grants, $events) {
             $permissions = $roles[$id]->permissionsWith(
                 $overrides->get($id, collect())
-                    ->mapWithKeys(static fn (AccountUserPermissionDomainObject $row) => [$row->getPermission() => $row->getGranted()])
+                    ->mapWithKeys(static fn (AccountUserPermissionDomainObject $row): array => [$row->getPermission() => $row->getGranted()])
                     ->all(),
             );
 
@@ -191,18 +191,18 @@ class AccountUserAccessService
             $memberGrants = $grants->get($id, collect());
             $memberEvents = $memberGrants
                 ->map(static fn (AccountUserAccessGrantDomainObject $grant) => $events->get($grant->getEventId()))
-                ->filter(static fn (?EventDomainObject $event) => $event?->getAccountId() === $accountUser->getAccountId());
+                ->filter(static fn (?EventDomainObject $event): bool => $event?->getAccountId() === $accountUser->getAccountId());
 
             return new AccountUserAccess(
                 scope: AccountUserAccessScope::RESTRICTED,
                 permissions: $permissions,
                 organizerIds: $memberGrants
-                    ->map(static fn (AccountUserAccessGrantDomainObject $grant) => $grant->getOrganizerId())
+                    ->map(static fn (AccountUserAccessGrantDomainObject $grant): ?int => $grant->getOrganizerId())
                     ->filter()
                     ->values()
                     ->all(),
-                eventIds: $memberEvents->map(static fn (EventDomainObject $event) => $event->getId())->values()->all(),
-                parentOrganizerIds: $memberEvents->map(static fn (EventDomainObject $event) => $event->getOrganizerId())->unique()->values()->all(),
+                eventIds: $memberEvents->map(static fn (EventDomainObject $event): int => $event->getId())->values()->all(),
+                parentOrganizerIds: $memberEvents->map(static fn (EventDomainObject $event): ?int => $event->getOrganizerId())->unique()->values()->all(),
             );
         })->all();
     }

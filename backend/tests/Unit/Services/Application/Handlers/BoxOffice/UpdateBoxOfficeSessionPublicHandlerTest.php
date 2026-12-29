@@ -112,7 +112,7 @@ class UpdateBoxOfficeSessionPublicHandlerTest extends TestCase
         $this->sessionService
             ->shouldReceive('update')
             ->once()
-            ->withArgs(fn (string $token, BoxOfficeSessionDTO $session) => $token === 'bos_token'
+            ->withArgs(fn (string $token, BoxOfficeSessionDTO $session): bool => $token === 'bos_token'
                 && $session->event_occurrence_id === 2
                 && $session->stripe_terminal_reader_id === 9
                 && $session->operator_name === 'Sam'
@@ -150,7 +150,7 @@ class UpdateBoxOfficeSessionPublicHandlerTest extends TestCase
         $this->sessionService
             ->shouldReceive('update')
             ->once()
-            ->withArgs(fn (string $token, BoxOfficeSessionDTO $session) => $session->event_occurrence_id === 1
+            ->withArgs(fn (string $token, BoxOfficeSessionDTO $session): bool => $session->event_occurrence_id === 1
                 && $session->stripe_terminal_reader_id === 4);
         $this->readerRepository->shouldNotReceive('findFirstWhere');
 
@@ -180,7 +180,7 @@ class UpdateBoxOfficeSessionPublicHandlerTest extends TestCase
         $this->sessionService
             ->shouldReceive('update')
             ->once()
-            ->withArgs(fn (string $token, BoxOfficeSessionDTO $session) => $session->stripe_terminal_reader_id === null);
+            ->withArgs(fn (string $token, BoxOfficeSessionDTO $session): bool => $session->stripe_terminal_reader_id === null);
 
         $result = $this->handler->handle(new UpdateBoxOfficeSessionDTO(
             box_office_short_id: 'bo_x',
@@ -208,7 +208,7 @@ class UpdateBoxOfficeSessionPublicHandlerTest extends TestCase
         $this->sessionService
             ->shouldReceive('update')
             ->once()
-            ->withArgs(fn (string $token, BoxOfficeSessionDTO $session) => $session->authenticated_user_id === 21
+            ->withArgs(fn (string $token, BoxOfficeSessionDTO $session): bool => $session->authenticated_user_id === 21
                 && $session->authenticated_account_id === 3
                 && $session->pin_hash === null);
 

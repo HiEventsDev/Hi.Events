@@ -225,7 +225,7 @@ class SeatOrderItemBindingTest extends TestCase
         return app(CreateOrderHandler::class)->handle($this->eventId, new CreateOrderPublicDTO(
             products: collect([new ProductOrderDetailsDTO(
                 product_id: $this->productId,
-                quantities: collect(array_map(fn (array $seatUids) => new OrderProductPriceDTO(
+                quantities: collect(array_map(fn (array $seatUids): OrderProductPriceDTO => new OrderProductPriceDTO(
                     quantity: count($seatUids),
                     price_id: $this->priceId,
                     seat_uids: $seatUids,
@@ -251,7 +251,7 @@ class SeatOrderItemBindingTest extends TestCase
                 email: 'buyer@example.test',
                 questions: null,
             ),
-            products: collect(array_map(fn (?string $seatUid) => new CompleteOrderProductDataDTO(
+            products: collect(array_map(fn (?string $seatUid): CompleteOrderProductDataDTO => new CompleteOrderProductDataDTO(
                 product_price_id: $this->priceId,
                 first_name: 'Guest',
                 last_name: $seatUid ?? 'Unnamed',

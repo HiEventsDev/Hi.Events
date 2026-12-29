@@ -205,7 +205,7 @@ class UpdatePromoCodeHandlerTest extends TestCase
             ->shouldReceive('updateFromArray')
             ->once()
             ->with($promoCodeId, m::on(
-                static fn (array $attributes) => $attributes['discount_applies_to'] === PromoCodeDiscountAppliesToEnum::ORDER->name
+                static fn (array $attributes): bool => $attributes['discount_applies_to'] === PromoCodeDiscountAppliesToEnum::ORDER->name
             ))
             ->andReturn($existingPromoCode);
 

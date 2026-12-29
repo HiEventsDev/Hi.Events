@@ -212,7 +212,7 @@ class ProductDomainObjectTest extends TestCase
     private function lockedFlags(ProductDomainObject $product): array
     {
         return $product->getProductPrices()
-            ->map(fn (ProductPriceDomainObject $price) => $price->isLockedBehindEarlierTier())
+            ->map(fn (ProductPriceDomainObject $price): bool => $price->isLockedBehindEarlierTier())
             ->values()
             ->all();
     }

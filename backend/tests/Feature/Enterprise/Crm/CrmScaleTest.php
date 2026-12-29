@@ -44,7 +44,7 @@ class CrmScaleTest extends TestCase
 
         ReconcileContactsJob::dispatchSync();
 
-        $queued = Bus::dispatched(ReconcileOrganizerContactsJob::class)->map(static fn (ReconcileOrganizerContactsJob $job) => $job->organizerId);
+        $queued = Bus::dispatched(ReconcileOrganizerContactsJob::class)->map(static fn (ReconcileOrganizerContactsJob $job): int => $job->organizerId);
         $this->assertContains($this->organizerId, $queued);
         $this->assertContains($syncingOrganizerId, $queued);
         $this->assertNotContains($untouchedOrganizerId, $queued);
@@ -86,10 +86,10 @@ class CrmScaleTest extends TestCase
         [$job, $batch] = (new SeedContactSyncJob($this->accountId, $this->organizerId))->withFakeBatch();
         app()->call([$job, 'handle']);
 
-        $orders = collect($batch->added)->filter(static fn ($added) => $added instanceof ProjectOrdersJob);
-        $entries = collect($batch->added)->filter(static fn ($added) => $added instanceof ProjectWaitlistEntriesJob);
-        $this->assertSame([[$first, $second]], $orders->map(static fn (ProjectOrdersJob $added) => $added->orderIds)->values()->all());
-        $this->assertSame([[$entryId]], $entries->map(static fn (ProjectWaitlistEntriesJob $added) => $added->entryIds)->values()->all());
+        $orders = collect($batch->added)->filter(static fn ($added): bool => $added instanceof ProjectOrdersJob);
+        $entries = collect($batch->added)->filter(static fn ($added): bool => $added instanceof ProjectWaitlistEntriesJob);
+        $this->assertSame([[$first, $second]], $orders->map(static fn (ProjectOrdersJob $added): array => $added->orderIds)->values()->all());
+        $this->assertSame([[$entryId]], $entries->map(static fn (ProjectWaitlistEntriesJob $added): array => $added->entryIds)->values()->all());
         $this->assertCount(2, $batch->added);
     }
 
@@ -123,7 +123,7 @@ class CrmScaleTest extends TestCase
 
     public function test_the_seeder_stops_after_a_bounded_number_of_events_and_queues_itself_to_continue(): void
     {
-        $emptyEventIds = array_map(fn (int $i) => $this->createEvent($this->accountId, $this->organizerId, "Empty $i"), range(1, 205));
+        $emptyEventIds = array_map(fn (int $i): int => $this->createEvent($this->accountId, $this->organizerId, "Empty $i"), range(1, 205));
         $lastOrder = $this->insertOrder(['event_id' => end($emptyEventIds), 'email' => 'last@example.com']);
         $queries = 0;
         DB::listen(static function () use (&$queries): void {
@@ -144,7 +144,7 @@ class CrmScaleTest extends TestCase
 
         $this->assertSame(
             [[$lastOrder]],
-            collect($nextBatch->added)->filter(static fn ($added) => $added instanceof ProjectOrdersJob)->map(static fn (ProjectOrdersJob $added) => $added->orderIds)->values()->all(),
+            collect($nextBatch->added)->filter(static fn ($added): bool => $added instanceof ProjectOrdersJob)->map(static fn (ProjectOrdersJob $added): array => $added->orderIds)->values()->all(),
         );
     }
 
@@ -158,7 +158,7 @@ class CrmScaleTest extends TestCase
         [$job, $batch] = (new SeedContactSyncJob($this->accountId, $this->organizerId, SeedContactSyncJob::PHASE_ORDERS, $secondEventId, $skipped))->withFakeBatch();
         app()->call([$job, 'handle']);
 
-        $this->assertSame([[$resumed]], collect($batch->added)->filter(static fn ($added) => $added instanceof ProjectOrdersJob)->map(static fn (ProjectOrdersJob $added) => $added->orderIds)->values()->all());
+        $this->assertSame([[$resumed]], collect($batch->added)->filter(static fn ($added): bool => $added instanceof ProjectOrdersJob)->map(static fn (ProjectOrdersJob $added): array => $added->orderIds)->values()->all());
     }
 
     public function test_a_campaign_is_queued_in_waves_and_the_next_wave_waits_for_the_last_to_drain(): void
@@ -166,7 +166,7 @@ class CrmScaleTest extends TestCase
         Bus::fake([SendCampaignEmailJob::class, DispatchCampaignJob::class]);
         $total = CampaignDispatchService::WAVE_SIZE + 150;
         $campaignId = $this->insertCampaign(['status' => 'SENDING', 'sent_at' => now()]);
-        DB::table('crm_campaign_recipients')->insert(array_map(fn (int $index) => [
+        DB::table('crm_campaign_recipients')->insert(array_map(fn (int $index): array => [
             'campaign_id' => $campaignId,
             'organizer_id' => $this->organizerId,
             'email' => "bulk$index@example.com",
@@ -179,7 +179,7 @@ class CrmScaleTest extends TestCase
         $dispatcher->dispatch($campaignId);
 
         Bus::assertDispatchedTimes(SendCampaignEmailJob::class, CampaignDispatchService::WAVE_SIZE);
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === $campaignId && $job->delay !== null);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === $campaignId && $job->delay !== null);
 
         $this->travel(CampaignDispatchService::WAVE_DELAY_SECONDS)->seconds();
         $dispatcher->dispatch($campaignId);
@@ -193,7 +193,7 @@ class CrmScaleTest extends TestCase
         Bus::assertDispatchedTimes(SendCampaignEmailJob::class, $total);
         $this->assertSame(
             $total,
-            Bus::dispatched(SendCampaignEmailJob::class)->map(static fn (SendCampaignEmailJob $job) => $job->recipientId)->unique()->count(),
+            Bus::dispatched(SendCampaignEmailJob::class)->map(static fn (SendCampaignEmailJob $job): int => $job->recipientId)->unique()->count(),
         );
     }
 }

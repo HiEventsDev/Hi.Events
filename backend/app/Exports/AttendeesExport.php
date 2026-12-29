@@ -84,7 +84,7 @@ class AttendeesExport implements FromCollection, WithHeadings, WithMapping, With
     {
         $productAnswers = $this->productQuestions->map(function (QuestionDomainObject $question) use ($attendee) {
             $answer = $attendee->getQuestionAndAnswerViews()
-                ->first(fn ($qav) => $qav->getQuestionId() === $question->getId())?->getAnswer() ?? '';
+                ->first(fn ($qav): bool => $qav->getQuestionId() === $question->getId())?->getAnswer() ?? '';
 
             return $this->questionAnswerFormatter->getAnswerAsText(
                 $answer,
@@ -96,7 +96,7 @@ class AttendeesExport implements FromCollection, WithHeadings, WithMapping, With
             /** @var OrderDomainObject $order */
             $order = $attendee->getOrder();
             $answer = $order->getQuestionAndAnswerViews()
-                ->first(fn ($qav) => $qav->getQuestionId() === $question->getId())?->getAnswer() ?? '';
+                ->first(fn ($qav): bool => $qav->getQuestionId() === $question->getId())?->getAnswer() ?? '';
 
             return $this->questionAnswerFormatter->getAnswerAsText(
                 $answer,
@@ -110,7 +110,7 @@ class AttendeesExport implements FromCollection, WithHeadings, WithMapping, With
         if ($ticket && $ticket->getType() === ProductPriceType::TIERED->name) {
             $ticketName .= ' - '.$ticket
                 ->getProductPrices()
-                ->first(fn (ProductPriceDomainObject $tp) => $tp->getId() === $attendee->getProductPriceId())
+                ->first(fn (ProductPriceDomainObject $tp): bool => $tp->getId() === $attendee->getProductPriceId())
                 ->getLabel();
         }
 
@@ -120,7 +120,7 @@ class AttendeesExport implements FromCollection, WithHeadings, WithMapping, With
 
         $checkIns = $attendee->getCheckIns()
             ? $attendee->getCheckIns()
-                ->map(fn ($checkIn) => sprintf(
+                ->map(fn ($checkIn): string => sprintf(
                     '%s (%s)',
                     $checkIn->getCheckInList()?->getName() ?? __('Unknown'),
                     Carbon::parse($checkIn->getCreatedAt())->format('Y-m-d H:i:s')

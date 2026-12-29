@@ -172,7 +172,7 @@ class SendEventEmailMessagesServiceTest extends TestCase
         $dispatcher = Mockery::mock(Dispatcher::class);
         $dispatcher->shouldReceive('dispatch')
             ->andReturnUsing(function (SendEventEmailJob $job) {
-                $this->recipients[] = (fn () => $this->email)->call($job);
+                $this->recipients[] = (fn (): string => $this->email)->call($job);
             });
 
         return new SendEventEmailMessagesService(

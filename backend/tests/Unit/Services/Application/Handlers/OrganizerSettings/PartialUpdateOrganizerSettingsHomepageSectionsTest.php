@@ -61,7 +61,7 @@ class PartialUpdateOrganizerSettingsHomepageSectionsTest extends TestCase
 
         $this->sanitizer->shouldReceive('sanitizeForOrganizer')->once()->with($submitted, 7)->andReturn($clean);
         $this->settingsRepository->shouldReceive('updateWhere')->once()
-            ->with(m::on(fn (array $attributes) => $attributes['homepage_sections'] === $clean), m::any());
+            ->with(m::on(fn (array $attributes): bool => $attributes['homepage_sections'] === $clean), m::any());
 
         $this->handler->handle($this->dto(['homepage_sections' => $submitted]));
     }
@@ -70,7 +70,7 @@ class PartialUpdateOrganizerSettingsHomepageSectionsTest extends TestCase
     {
         $this->sanitizer->shouldNotReceive('sanitizeForOrganizer');
         $this->settingsRepository->shouldReceive('updateWhere')->once()
-            ->with(m::on(fn (array $attributes) => $attributes['homepage_sections'] === $this->existingSections), m::any());
+            ->with(m::on(fn (array $attributes): bool => $attributes['homepage_sections'] === $this->existingSections), m::any());
 
         $this->handler->handle($this->dto(['seo_title' => 'Promoter']));
     }
@@ -79,7 +79,7 @@ class PartialUpdateOrganizerSettingsHomepageSectionsTest extends TestCase
     {
         $this->sanitizer->shouldNotReceive('sanitizeForOrganizer');
         $this->settingsRepository->shouldReceive('updateWhere')->once()
-            ->with(m::on(fn (array $attributes) => $attributes['homepage_sections'] === null), m::any());
+            ->with(m::on(fn (array $attributes): bool => $attributes['homepage_sections'] === null), m::any());
 
         $this->handler->handle($this->dto(['homepage_sections' => null]));
     }

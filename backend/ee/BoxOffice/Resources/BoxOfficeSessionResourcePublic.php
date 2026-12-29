@@ -19,9 +19,9 @@ class BoxOfficeSessionResourcePublic extends JsonResource
             'operator_name' => $this->operator_name,
             'event_occurrence' => $this->when(
                 $this->event_occurrence !== null,
-                fn () => new EventOccurrenceResourcePublic($this->event_occurrence),
+                fn (): EventOccurrenceResourcePublic => new EventOccurrenceResourcePublic($this->event_occurrence),
             ),
-            'reader' => $this->when($this->reader !== null, fn () => [
+            'reader' => $this->when($this->reader !== null, fn (): array => [
                 'id' => $this->reader->id,
                 'label' => $this->reader->label,
             ]),

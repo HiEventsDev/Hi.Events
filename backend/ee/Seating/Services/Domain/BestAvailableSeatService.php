@@ -25,23 +25,23 @@ class BestAvailableSeatService
         bool $preventOrphans = false,
     ): array {
         $unavailable = array_flip($unavailableSeatUids);
-        $isCandidate = static fn (string $uid, array $seat) => ! isset($unavailable[$uid])
+        $isCandidate = static fn (string $uid, array $seat): bool => ! isset($unavailable[$uid])
             && in_array($seat['band'], $bandKeys, true)
             && ($accessibleOnly
                 ? $seat['accessible'] || $seat['companion']
                 : ! $seat['accessible'] && ! $seat['companion']);
 
-        $candidates = array_filter($index->seats(), fn (array $seat, string $uid) => $isCandidate($uid, $seat), ARRAY_FILTER_USE_BOTH);
+        $candidates = array_filter($index->seats(), fn (array $seat, string $uid): bool => $isCandidate($uid, $seat), ARRAY_FILTER_USE_BOTH);
 
         if (count($candidates) < $quantity) {
             return [];
         }
 
         $selections = [
-            fn () => $this->bestWindow($index, $candidates, $unavailableSeatUids, $quantity, avoidOrphans: true),
-            fn () => $this->bestWindow($index, $candidates, $unavailableSeatUids, $quantity, avoidOrphans: false),
-            fn () => $this->nearestWithinOneArea($index, $candidates, $quantity),
-            fn () => $this->nearest($index, array_keys($candidates), $quantity),
+            fn (): ?array => $this->bestWindow($index, $candidates, $unavailableSeatUids, $quantity, avoidOrphans: true),
+            fn (): ?array => $this->bestWindow($index, $candidates, $unavailableSeatUids, $quantity, avoidOrphans: false),
+            fn (): ?array => $this->nearestWithinOneArea($index, $candidates, $quantity),
+            fn (): ?array => $this->nearest($index, array_keys($candidates), $quantity),
         ];
 
         foreach ($selections as $selection) {
@@ -135,7 +135,7 @@ class BestAvailableSeatService
      */
     private function nearest(SeatMapIndex $index, array $uids, int $quantity): ?array
     {
-        usort($uids, static fn (string $a, string $b) => $index->distanceToFocalPoint($a) <=> $index->distanceToFocalPoint($b));
+        usort($uids, static fn (string $a, string $b): int => $index->distanceToFocalPoint($a) <=> $index->distanceToFocalPoint($b));
 
         $picked = [];
         $wheelchairSpaces = 0;
@@ -165,6 +165,6 @@ class BestAvailableSeatService
      */
     private function meanDistance(SeatMapIndex $index, array $uids): float
     {
-        return array_sum(array_map(static fn (string $uid) => $index->distanceToFocalPoint($uid), $uids)) / count($uids);
+        return array_sum(array_map(static fn (string $uid): float => $index->distanceToFocalPoint($uid), $uids)) / count($uids);
     }
 }

@@ -51,7 +51,7 @@ class GetSegmentOptionsAction extends BaseCrmAction
     {
         return array_slice(array_values(array_filter(
             array_map('intval', array_filter((array) $request->query($key, []), 'is_scalar')),
-            static fn (int $id) => $id > 0,
+            static fn (int $id): bool => $id > 0,
         )), 0, self::MAX_SELECTED_IDS);
     }
 }

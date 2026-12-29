@@ -13,7 +13,7 @@ class CreateOrderRequestTest extends TestCase
     public function test_rules_with_bound_route_returns_no_rules(): void
     {
         $request = new CreateOrderRequest;
-        $request->setRouteResolver(static fn () => new Route(['POST'], '/events/{event_id}/order', []));
+        $request->setRouteResolver(static fn (): Route => new Route(['POST'], '/events/{event_id}/order', []));
 
         $this->assertSame([], $request->rules());
     }

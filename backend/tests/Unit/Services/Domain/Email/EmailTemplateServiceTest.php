@@ -157,7 +157,7 @@ class EmailTemplateServiceTest extends TestCase
     {
         $locales = array_diff(Locale::getSupportedLocales(), [Locale::EN->value]);
 
-        return array_combine($locales, array_map(static fn (string $locale) => [$locale], $locales));
+        return array_combine($locales, array_map(static fn (string $locale): array => [$locale], $locales));
     }
 
     public function test_gets_event_level_template_when_exists(): void

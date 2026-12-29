@@ -105,7 +105,7 @@ class FeatureTipSelectionServiceTest extends TestCase
         $this->occurrenceRepository->shouldReceive('findNextUnfinishedForEvent')->andReturn($this->occurrenceInDays(30))->byDefault();
         $this->occurrenceRepository->shouldReceive('hasUpcomingAtCapacityRatio')->andReturnFalse()->byDefault();
         $this->productRepository->shouldReceive('loadRelation')->andReturnSelf();
-        $this->productRepository->shouldReceive('findWhere')->andReturnUsing(fn () => $this->products);
+        $this->productRepository->shouldReceive('findWhere')->andReturnUsing(fn (): Collection => $this->products);
         $this->orderRepository->shouldReceive('countWhere')->andReturn(0)->byDefault();
         $this->attendeeRepository->shouldReceive('countWhere')->andReturn(0)->byDefault();
         $this->checkInListRepository->shouldReceive('countWhere')->andReturn(0)->byDefault();

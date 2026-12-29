@@ -58,7 +58,7 @@ class CreateQuestionService
                 QuestionDomainObjectAbstract::CONDITION_VALUES => $question->getConditionValues(),
                 QuestionDomainObjectAbstract::DISQUALIFYING_OPTIONS => $question->getDisqualifyingOptions(),
                 QuestionDomainObjectAbstract::DISQUALIFICATION_MESSAGE => $question->getDisqualificationMessage(),
-                QuestionDomainObjectAbstract::ORDER => $eventQuestions->max(fn (QuestionDomainObject $eventQuestion) => $eventQuestion->getOrder()) + 1,
+                QuestionDomainObjectAbstract::ORDER => $eventQuestions->max(fn (QuestionDomainObject $eventQuestion): int => $eventQuestion->getOrder()) + 1,
             ], $this->questionTicketScopeService->resolveProductIds($question, $productIds));
 
             if ($createdQuestion->getConditionQuestionId() !== null) {

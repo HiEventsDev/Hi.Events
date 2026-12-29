@@ -34,8 +34,8 @@ class SubscriptionPriceService
         $currency = $this->currencyFor($catalog, strtoupper((string) $preferredCurrency));
 
         return collect($catalog)
-            ->filter(fn (array $entry) => isset($entry['amounts'][$currency]))
-            ->map(fn (array $entry) => new SubscriptionPriceDTO(
+            ->filter(fn (array $entry): bool => isset($entry['amounts'][$currency]))
+            ->map(fn (array $entry): SubscriptionPriceDTO => new SubscriptionPriceDTO(
                 interval: SubscriptionBillingInterval::from($entry['interval']),
                 priceId: $entry['price_id'],
                 unitAmount: $entry['amounts'][$currency],
@@ -51,7 +51,7 @@ class SubscriptionPriceService
     private function currencyFor(array $catalog, string $preferredCurrency): string
     {
         $offeredEverywhere = $catalog !== [] && collect($catalog)
-            ->every(fn (array $entry) => isset($entry['amounts'][$preferredCurrency]));
+            ->every(fn (array $entry): bool => isset($entry['amounts'][$preferredCurrency]));
 
         if ($offeredEverywhere) {
             return $preferredCurrency;
@@ -97,7 +97,7 @@ class SubscriptionPriceService
     private function fetchCatalog(): array
     {
         $intervalsByLookupKey = collect(SubscriptionBillingInterval::cases())
-            ->mapWithKeys(fn (SubscriptionBillingInterval $interval) => [$interval->priceLookupKey() => $interval]);
+            ->mapWithKeys(fn (SubscriptionBillingInterval $interval): array => [$interval->priceLookupKey() => $interval]);
 
         $prices = $this->stripeClientFactory->createForBilling()->prices->all([
             'lookup_keys' => $intervalsByLookupKey->keys()->all(),
@@ -107,7 +107,7 @@ class SubscriptionPriceService
 
         $catalog = [];
         foreach ($intervalsByLookupKey as $lookupKey => $interval) {
-            $price = collect($prices)->first(fn (Price $price) => $price->lookup_key === $lookupKey && $price->unit_amount !== null);
+            $price = collect($prices)->first(fn (Price $price): bool => $price->lookup_key === $lookupKey && $price->unit_amount !== null);
             if ($price === null) {
                 continue;
             }

@@ -313,7 +313,7 @@ class BulkOperationHttpTest extends TestCase
         Bus::fake([ProcessBulkOperationChunkJob::class]);
         $now = now();
         $total = BulkOperationProcessor::CHUNK_SIZE * 2 + 10;
-        $this->insertContactRows(array_map(fn (int $i) => [
+        $this->insertContactRows(array_map(fn (int $i): array => [
             'account_id' => $this->accountId,
             'organizer_id' => $this->organizerId,
             'email' => "bulk$i@example.com",
@@ -355,7 +355,7 @@ class BulkOperationHttpTest extends TestCase
         Bus::fake([ProcessBulkOperationChunkJob::class]);
         $now = now();
         $total = BulkOperationProcessor::CHUNK_SIZE + 10;
-        $this->insertContactRows(array_map(fn (int $i) => [
+        $this->insertContactRows(array_map(fn (int $i): array => [
             'account_id' => $this->accountId,
             'organizer_id' => $this->organizerId,
             'email' => "bulk$i@example.com",
@@ -439,7 +439,7 @@ class BulkOperationHttpTest extends TestCase
         Bus::fake([ProcessBulkOperationChunkJob::class]);
         $now = now();
         $total = BulkOperationProcessor::CHUNK_SIZE + 10;
-        $this->insertContactRows(array_map(fn (int $i) => [
+        $this->insertContactRows(array_map(fn (int $i): array => [
             'account_id' => $this->accountId,
             'organizer_id' => $this->organizerId,
             'email' => "bulk$i@example.com",
@@ -513,7 +513,7 @@ class BulkOperationHttpTest extends TestCase
 
         $this->assertSame(
             [$recentId, $runningId],
-            DB::table('crm_bulk_operation_contacts')->orderBy('operation_id')->pluck('operation_id')->map(static fn ($id) => (int) $id)->all(),
+            DB::table('crm_bulk_operation_contacts')->orderBy('operation_id')->pluck('operation_id')->map(static fn ($id): int => (int) $id)->all(),
         );
         $this->assertSame(3, DB::table('crm_bulk_operations')->whereIn('id', [$oldId, $recentId, $runningId])->count());
     }
@@ -540,7 +540,7 @@ class BulkOperationHttpTest extends TestCase
         DB::table('crm_bulk_operations')->where('id', $activeId)->update(['updated_at' => now()]);
         PruneCrmBulkOperationsJob::dispatchSync();
 
-        $this->assertSame([$activeId], DB::table('crm_bulk_operation_contacts')->pluck('operation_id')->map(static fn ($id) => (int) $id)->all());
+        $this->assertSame([$activeId], DB::table('crm_bulk_operation_contacts')->pluck('operation_id')->map(static fn ($id): int => (int) $id)->all());
     }
 
     public function test_a_backlog_of_old_snapshots_is_pruned_a_batch_at_a_time_until_none_are_left(): void
@@ -559,7 +559,7 @@ class BulkOperationHttpTest extends TestCase
     public function test_a_queued_tag_change_can_be_undone_for_ten_minutes_after_it_finished_however_long_it_took(): void
     {
         DB::table('crm_contact_tags')->insert(['contact_id' => $this->contactId, 'tag_id' => $this->tagId, 'created_at' => now()]);
-        $slow = fn (array $attributes) => $this->insertBulkOperation($this->organizerId, ['total' => 1, 'changed' => 1, 'created_at' => now()->subMinutes(45), ...$attributes]);
+        $slow = fn (array $attributes): int => $this->insertBulkOperation($this->organizerId, ['total' => 1, 'changed' => 1, 'created_at' => now()->subMinutes(45), ...$attributes]);
         $justFinishedId = $slow(['finished_at' => now()->subMinute()]);
         $longFinishedId = $slow(['finished_at' => now()->subMinutes(11)]);
         DB::table('crm_bulk_operation_contacts')->insert([
@@ -577,7 +577,7 @@ class BulkOperationHttpTest extends TestCase
     public function test_undoing_a_large_tag_change_reverses_every_contact_it_changed_and_nobody_else(): void
     {
         $alreadyTaggedId = $this->insertContact('bulk-already@example.com');
-        $changedIds = array_map(fn (int $index) => $this->insertContact("bulk-$index@example.com"), range(1, BulkOperationProcessor::CHUNK_SIZE + 5));
+        $changedIds = array_map(fn (int $index): int => $this->insertContact("bulk-$index@example.com"), range(1, BulkOperationProcessor::CHUNK_SIZE + 5));
         DB::table('crm_contact_tags')->insert(['contact_id' => $alreadyTaggedId, 'tag_id' => $this->tagId, 'created_at' => now()]);
 
         $operationId = $this->crm('POST', 'contacts/bulk/tags', [
@@ -619,6 +619,6 @@ class BulkOperationHttpTest extends TestCase
      */
     private function taggedContactIds(int $tagId): array
     {
-        return DB::table('crm_contact_tags')->where('tag_id', $tagId)->orderBy('contact_id')->pluck('contact_id')->map(static fn ($id) => (int) $id)->all();
+        return DB::table('crm_contact_tags')->where('tag_id', $tagId)->orderBy('contact_id')->pluck('contact_id')->map(static fn ($id): int => (int) $id)->all();
     }
 }

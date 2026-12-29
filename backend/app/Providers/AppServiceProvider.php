@@ -61,7 +61,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->scoped(LicenceService::class);
         $this->app->scoped(BoxOfficeSessionService::class);
         $this->app->scoped(AccountUserAccessService::class);
-        $this->app->bind(ClockInterface::class, fn () => FactoryImmutable::getDefaultInstance());
+        $this->app->bind(ClockInterface::class, fn (): FactoryImmutable => FactoryImmutable::getDefaultInstance());
     }
 
     /**
@@ -102,7 +102,7 @@ class AppServiceProvider extends ServiceProvider
 
         $parser->setChain(array_values(array_filter(
             $parser->getChain(),
-            static fn ($source) => $source instanceof AuthHeaders || $source instanceof Cookies,
+            static fn ($source): bool => $source instanceof AuthHeaders || $source instanceof Cookies,
         )));
     }
 
@@ -143,7 +143,7 @@ class AppServiceProvider extends ServiceProvider
 
         $this->app->bind(
             StripeClient::class,
-            fn () => new StripeClient(config('services.stripe.secret_key'))
+            fn (): StripeClient => new StripeClient(config('services.stripe.secret_key'))
         );
     }
 

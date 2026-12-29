@@ -55,7 +55,7 @@ class AccountFeatureFlagOverrideRepository extends BaseRepository implements Acc
                 'account_feature_flag_overrides.enabled',
                 'account_feature_flag_overrides.updated_at',
             ])
-            ->map(static fn ($row) => new FeatureFlagOverrideDTO(
+            ->map(static fn ($row): FeatureFlagOverrideDTO => new FeatureFlagOverrideDTO(
                 accountId: (int) $row->account_id,
                 accountName: (string) $row->account_name,
                 enabled: (bool) $row->enabled,

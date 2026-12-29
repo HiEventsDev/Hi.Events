@@ -84,7 +84,7 @@ class SignupFormTest extends TestCase
         $this->crm('PUT', "forms/{$this->signupFormId}", $this->signupFormBody(['show_on_organizer_page' => true]), $this->ownerHeaders())->assertOk();
         $second = $this->crm('POST', 'forms', $this->signupFormBody(['name' => 'Second', 'title' => 'Second list', 'show_on_organizer_page' => true]), $this->ownerHeaders())->json('data.id');
 
-        $this->assertSame([$second], DB::table('crm_signup_forms')->where('show_on_organizer_page', true)->pluck('id')->map(static fn ($id) => (int) $id)->all());
+        $this->assertSame([$second], DB::table('crm_signup_forms')->where('show_on_organizer_page', true)->pluck('id')->map(static fn ($id): int => (int) $id)->all());
         $this->json('GET', "/public/organizers/{$this->organizerId}/signup-form")->assertOk()->assertJsonPath('data.title', 'Second list');
     }
 
@@ -157,7 +157,7 @@ class SignupFormTest extends TestCase
         $this->freezeSecond();
         $this->submit(['email' => 'fan@example.com'])->assertStatus(202);
 
-        Mail::assertQueued(SubscriptionConfirmationMail::class, static fn (SubscriptionConfirmationMail $mail) => str_contains(
+        Mail::assertQueued(SubscriptionConfirmationMail::class, static fn (SubscriptionConfirmationMail $mail): bool => str_contains(
             $mail->render(),
             'This link expires in '.SubmitSignupFormHandler::CONFIRMATION_DAYS.' days.',
         ));
@@ -269,7 +269,7 @@ class SignupFormTest extends TestCase
     public function test_a_signup_is_rejected_when_the_bot_check_cannot_be_reached(): void
     {
         config(['services.turnstile.secret_key' => 'secret']);
-        Http::fake(['challenges.cloudflare.com/*' => static fn () => throw new ConnectionException('Connection timed out')]);
+        Http::fake(['challenges.cloudflare.com/*' => static fn (): never => throw new ConnectionException('Connection timed out')]);
 
         $this->submit(['email' => 'person@example.com', 'turnstile_token' => 'token'])
             ->assertUnprocessable()
@@ -310,7 +310,7 @@ class SignupFormTest extends TestCase
 
         $contact = DB::table('crm_contacts')->where('id', $this->secondContactId)->first();
         $this->assertSame(['Sam', 'Second', 'SUBSCRIBED'], [$contact->first_name, $contact->last_name, $contact->email_marketing_status]);
-        $this->assertSame([$this->tagId], DB::table('crm_contact_tags')->where('contact_id', $this->secondContactId)->pluck('tag_id')->map(static fn ($id) => (int) $id)->all());
+        $this->assertSame([$this->tagId], DB::table('crm_contact_tags')->where('contact_id', $this->secondContactId)->pluck('tag_id')->map(static fn ($id): int => (int) $id)->all());
     }
 
     public function test_an_old_link_has_expired_and_an_unknown_one_is_invalid(): void
@@ -451,9 +451,9 @@ class SignupFormTest extends TestCase
         DB::table('organizers')->where('id', $this->organizerId)->update(['name' => 'Free prizes at www.example.com']);
         $this->submit(['email' => 'second@example.com']);
 
-        Mail::assertQueued(SubscriptionConfirmationMail::class, static fn (SubscriptionConfirmationMail $mail) => $mail->hasTo('first@example.com')
+        Mail::assertQueued(SubscriptionConfirmationMail::class, static fn (SubscriptionConfirmationMail $mail): bool => $mail->hasTo('first@example.com')
             && $mail->envelope()->subject === 'Confirm your subscription to Test Organizer');
-        Mail::assertQueued(SubscriptionConfirmationMail::class, static fn (SubscriptionConfirmationMail $mail) => $mail->hasTo('second@example.com')
+        Mail::assertQueued(SubscriptionConfirmationMail::class, static fn (SubscriptionConfirmationMail $mail): bool => $mail->hasTo('second@example.com')
             && $mail->envelope()->subject === 'Confirm your subscription'
             && ! str_contains($mail->render(), 'example.com'));
     }

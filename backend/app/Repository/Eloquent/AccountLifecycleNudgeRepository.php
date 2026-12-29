@@ -76,7 +76,7 @@ class AccountLifecycleNudgeRepository extends BaseRepository implements AccountL
             $limit,
         ]);
 
-        return collect($rows)->map(static fn (object $row) => new AccountOwnerNudgeCandidateDTO(
+        return collect($rows)->map(static fn (object $row): AccountOwnerNudgeCandidateDTO => new AccountOwnerNudgeCandidateDTO(
             accountId: (int) $row->account_id,
             userId: (int) $row->user_id,
             email: $row->email,
@@ -145,7 +145,7 @@ class AccountLifecycleNudgeRepository extends BaseRepository implements AccountL
             $limit,
         ]);
 
-        return collect($rows)->map(static fn (object $row) => new StripeOnboardingNudgeCandidateDTO(
+        return collect($rows)->map(static fn (object $row): StripeOnboardingNudgeCandidateDTO => new StripeOnboardingNudgeCandidateDTO(
             accountId: (int) $row->account_id,
             userId: (int) $row->user_id,
             organizerId: (int) $row->organizer_id,
@@ -196,7 +196,7 @@ class AccountLifecycleNudgeRepository extends BaseRepository implements AccountL
             $limit,
         ]);
 
-        return collect($rows)->map(static fn (object $row) => new EventNudgeCandidateDTO(
+        return collect($rows)->map(static fn (object $row): EventNudgeCandidateDTO => new EventNudgeCandidateDTO(
             accountId: (int) $row->account_id,
             userId: (int) $row->user_id,
             eventId: (int) $row->event_id,
@@ -265,7 +265,7 @@ class AccountLifecycleNudgeRepository extends BaseRepository implements AccountL
             $limit,
         ]);
 
-        return collect($rows)->map(static fn (object $row) => new EventNudgeCandidateDTO(
+        return collect($rows)->map(static fn (object $row): EventNudgeCandidateDTO => new EventNudgeCandidateDTO(
             accountId: (int) $row->account_id,
             userId: (int) $row->user_id,
             eventId: (int) $row->event_id,
@@ -370,7 +370,7 @@ class AccountLifecycleNudgeRepository extends BaseRepository implements AccountL
             'limit' => $limit,
         ]);
 
-        return collect($rows)->map(static fn (object $row) => new LapsedPayerNudgeCandidateDTO(
+        return collect($rows)->map(static fn (object $row): LapsedPayerNudgeCandidateDTO => new LapsedPayerNudgeCandidateDTO(
             accountId: (int) $row->account_id,
             userId: (int) $row->user_id,
             eventId: (int) $row->event_id,
@@ -423,7 +423,7 @@ class AccountLifecycleNudgeRepository extends BaseRepository implements AccountL
             ->selectRaw('COUNT(DISTINCT n.id) FILTER (WHERE d.first_opened_at IS NOT NULL) AS opened')
             ->selectRaw('COUNT(DISTINCT n.id) FILTER (WHERE d.first_clicked_at IS NOT NULL) AS clicked')
             ->get()
-            ->mapWithKeys(static fn ($row) => [
+            ->mapWithKeys(static fn ($row): array => [
                 $row->nudge_type => new LifecycleNudgeSendCountsDTO(
                     total: (int) $row->total,
                     lastThirtyDays: (int) $row->recent,

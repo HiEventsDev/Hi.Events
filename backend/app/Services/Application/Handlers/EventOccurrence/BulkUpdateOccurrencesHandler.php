@@ -132,7 +132,7 @@ class BulkUpdateOccurrencesHandler
                 values: $eligibleIds,
                 columns: [OrderItemDomainObjectAbstract::EVENT_OCCURRENCE_ID],
             )
-            ->map(fn (OrderItemDomainObject $item) => $item->getEventOccurrenceId())
+            ->map(fn (OrderItemDomainObject $item): ?int => $item->getEventOccurrenceId())
             ->flip()
             ->all();
 
@@ -142,7 +142,7 @@ class BulkUpdateOccurrencesHandler
                 values: $eligibleIds,
                 columns: [AttendeeDomainObjectAbstract::EVENT_OCCURRENCE_ID],
             )
-            ->map(fn (AttendeeDomainObject $attendee) => $attendee->getEventOccurrenceId())
+            ->map(fn (AttendeeDomainObject $attendee): ?int => $attendee->getEventOccurrenceId())
             ->flip()
             ->all();
 
@@ -152,7 +152,7 @@ class BulkUpdateOccurrencesHandler
                 values: $eligibleIds,
                 columns: [BoxOfficeDomainObjectAbstract::EVENT_OCCURRENCE_ID],
             )
-            ->map(fn (BoxOfficeDomainObject $boxOffice) => $boxOffice->getEventOccurrenceId())
+            ->map(fn (BoxOfficeDomainObject $boxOffice): ?int => $boxOffice->getEventOccurrenceId())
             ->flip()
             ->all();
 
@@ -391,6 +391,6 @@ class BulkUpdateOccurrencesHandler
 
     private function collectIds(Collection $eligible): array
     {
-        return $eligible->map(fn (EventOccurrenceDomainObject $o) => $o->getId())->values()->all();
+        return $eligible->map(fn (EventOccurrenceDomainObject $o): int => $o->getId())->values()->all();
     }
 }

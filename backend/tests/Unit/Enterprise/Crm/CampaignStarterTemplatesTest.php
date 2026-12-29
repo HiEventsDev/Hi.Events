@@ -14,7 +14,7 @@ class CampaignStarterTemplatesTest extends TestCase
 {
     public static function locales(): array
     {
-        return array_map(static fn (string $locale) => [$locale], ['en', 'de', 'fr', 'es', 'ja', 'zh-cn', 'ru', 'se']);
+        return array_map(static fn (string $locale): array => [$locale], ['en', 'de', 'fr', 'es', 'ja', 'zh-cn', 'ru', 'se']);
     }
 
     #[DataProvider('locales')]

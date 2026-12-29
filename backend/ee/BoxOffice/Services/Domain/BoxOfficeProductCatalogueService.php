@@ -34,14 +34,14 @@ class BoxOfficeProductCatalogueService
             ->loadRelation(ProductPriceDomainObject::class)
             ->loadRelation(TaxAndFeesDomainObject::class)
             ->findWhere(['event_id' => $boxOffice->getEventId()])
-            ->sortBy(fn (ProductDomainObject $product) => $product->getOrder())
+            ->sortBy(fn (ProductDomainObject $product): int => $product->getOrder())
             ->values();
 
         $scopedProductIds = $this->boxOfficeRepository
             ->loadRelation(ProductDomainObject::class)
             ->findById($boxOffice->getId())
             ->getProducts()
-            ?->map(fn (ProductDomainObject $product) => $product->getId())
+            ?->map(fn (ProductDomainObject $product): int => $product->getId())
             ->all() ?? [];
 
         $sellable = $this->productFilterService
@@ -53,7 +53,7 @@ class BoxOfficeProductCatalogueService
                 allowPastOccurrence: true,
                 applyPlatformFee: false,
             )
-            ->filter(fn (ProductDomainObject $product) => $this->isSellable($product, $scopedProductIds))
+            ->filter(fn (ProductDomainObject $product): bool => $this->isSellable($product, $scopedProductIds))
             ->values();
 
         $quantities = $this->availableProductQuantitiesFetchService->getAvailableProductQuantities(

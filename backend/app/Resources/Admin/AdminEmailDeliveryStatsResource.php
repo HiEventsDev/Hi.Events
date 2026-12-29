@@ -16,7 +16,7 @@ class AdminEmailDeliveryStatsResource extends BaseResource
     {
         return [
             'delivery_webhook_configured' => $this->deliveryWebhookConfigured,
-            'categories' => $this->categories->map(static fn (EmailDeliveryCategoryStatsDTO $stats) => [
+            'categories' => $this->categories->map(static fn (EmailDeliveryCategoryStatsDTO $stats): array => [
                 'category' => $stats->category,
                 'sent' => $stats->sent,
                 'delivered' => $stats->delivered,

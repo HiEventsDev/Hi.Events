@@ -83,7 +83,7 @@ class GetEventFeatureTipHandler
         $cutoff = Carbon::now()->subDays(self::DAYS_BETWEEN_TIPS);
 
         return $dismissals->contains(
-            static fn (FeatureTipDismissalDomainObject $dismissal) => Carbon::parse($dismissal->getCreatedAt())->greaterThan($cutoff)
+            static fn (FeatureTipDismissalDomainObject $dismissal): bool => Carbon::parse($dismissal->getCreatedAt())->greaterThan($cutoff)
         );
     }
 }

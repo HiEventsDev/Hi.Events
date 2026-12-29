@@ -382,7 +382,7 @@ class EventStatisticsRefundServiceTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn (array $attrs) => $this->isRawIncrement($attrs['sales_total_gross'] ?? null, 'sales_total_gross', '-')
+                Mockery::on(fn (array $attrs): bool => $this->isRawIncrement($attrs['sales_total_gross'] ?? null, 'sales_total_gross', '-')
                     && $this->isRawIncrement($attrs['total_refunded'] ?? null, 'total_refunded', '+')
                     && $this->isRawIncrement($attrs['total_tax'] ?? null, 'total_tax', '-')
                     && $this->isRawIncrement($attrs['total_fee'] ?? null, 'total_fee', '-')
@@ -395,7 +395,7 @@ class EventStatisticsRefundServiceTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn (array $attrs) => $this->isRawIncrement($attrs['sales_total_gross'] ?? null, 'sales_total_gross', '-')
+                Mockery::on(fn (array $attrs): bool => $this->isRawIncrement($attrs['sales_total_gross'] ?? null, 'sales_total_gross', '-')
                     && $this->isRawIncrement($attrs['total_refunded'] ?? null, 'total_refunded', '+')
                     && $this->isVersionBump($attrs['version'] ?? null)
                 ),

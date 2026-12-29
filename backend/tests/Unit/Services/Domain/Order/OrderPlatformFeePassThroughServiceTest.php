@@ -25,7 +25,7 @@ class OrderPlatformFeePassThroughServiceTest extends TestCase
         $this->currencyConversionClient = $this->createMock(CurrencyConversionClientInterface::class);
 
         $this->currencyConversionClient->method('convert')->willReturnCallback(
-            fn (Currency $from, Currency $to, float $amount) => MoneyValue::fromFloat($amount, $to->getCurrencyCode())
+            fn (Currency $from, Currency $to, float $amount): MoneyValue => MoneyValue::fromFloat($amount, $to->getCurrencyCode())
         );
 
         $this->service = new OrderPlatformFeePassThroughService(
@@ -217,8 +217,8 @@ class OrderPlatformFeePassThroughServiceTest extends TestCase
         $currencyConversionClient->expects($this->once())
             ->method('convert')
             ->with(
-                $this->callback(fn (Currency $c) => $c->getCurrencyCode() === 'USD'),
-                $this->callback(fn (Currency $c) => $c->getCurrencyCode() === 'EUR'),
+                $this->callback(fn (Currency $c): bool => $c->getCurrencyCode() === 'USD'),
+                $this->callback(fn (Currency $c): bool => $c->getCurrencyCode() === 'EUR'),
                 0.30
             )
             ->willReturn(MoneyValue::fromFloat(0.27, 'EUR'));
@@ -286,8 +286,8 @@ class OrderPlatformFeePassThroughServiceTest extends TestCase
         $currencyConversionClient->expects($this->once())
             ->method('convert')
             ->with(
-                $this->callback(fn (Currency $c) => $c->getCurrencyCode() === 'EUR'),
-                $this->callback(fn (Currency $c) => $c->getCurrencyCode() === 'USD'),
+                $this->callback(fn (Currency $c): bool => $c->getCurrencyCode() === 'EUR'),
+                $this->callback(fn (Currency $c): bool => $c->getCurrencyCode() === 'USD'),
                 0.30
             )
             ->willReturn(MoneyValue::fromFloat(0.33, 'USD'));

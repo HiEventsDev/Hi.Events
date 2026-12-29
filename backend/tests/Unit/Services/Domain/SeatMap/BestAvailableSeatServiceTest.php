@@ -27,7 +27,7 @@ class BestAvailableSeatServiceTest extends TestCase
         $seats = $this->service->find($this->theatre, ['b_premium'], [], 2);
 
         $this->assertCount(2, $seats);
-        $this->assertSame(['Stalls · A-10', 'Stalls · A-11'], array_map(fn ($uid) => $this->theatre->labelOf($uid), $seats));
+        $this->assertSame(['Stalls · A-10', 'Stalls · A-11'], array_map(fn ($uid): string => $this->theatre->labelOf($uid), $seats));
     }
 
     public function test_never_strands_a_single_seat_when_an_alternative_exists(): void

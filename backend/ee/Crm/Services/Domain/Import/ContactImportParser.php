@@ -57,7 +57,7 @@ class ContactImportParser
                 throw new InvalidContactImportException(__('The file is empty.'));
             }
 
-            $columns = array_map(fn ($value) => $this->normalizeHeader($this->toUtf8((string) $value)), $header);
+            $columns = array_map(fn ($value): string => $this->normalizeHeader($this->toUtf8((string) $value)), $header);
             $emailColumn = $this->findColumn($columns, self::EMAIL_HEADERS);
 
             if ($emailColumn === null) {
@@ -79,7 +79,7 @@ class ContactImportParser
                 }
 
                 $total++;
-                $row = array_map(fn ($value) => $value === null ? null : $this->toUtf8((string) $value), $row);
+                $row = array_map(fn ($value): ?string => $value === null ? null : $this->toUtf8((string) $value), $row);
 
                 if ($total > self::MAX_ROWS) {
                     throw new InvalidContactImportException(__('This file has more than :max rows. Split it into smaller files.', ['max' => self::MAX_ROWS]));

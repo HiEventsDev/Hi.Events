@@ -157,7 +157,7 @@ class SpamEventsTest extends TestCase
 
         Queue::assertPushed(
             ExecuteAccountDeletionJob::class,
-            fn (ExecuteAccountDeletionJob $job) => $job->deletionRequestId === $deletionRequest->id,
+            fn (ExecuteAccountDeletionJob $job): bool => $job->deletionRequestId === $deletionRequest->id,
         );
     }
 

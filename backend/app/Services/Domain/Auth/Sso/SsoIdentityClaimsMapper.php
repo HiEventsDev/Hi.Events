@@ -123,8 +123,8 @@ class SsoIdentityClaimsMapper
         }
 
         return array_slice(array_values(array_filter(
-            array_map(fn (mixed $group) => is_string($group) ? mb_substr(trim($group), 0, 200) : null, $claims['groups']),
-            fn (?string $group) => $group !== null && $group !== '',
+            array_map(fn (mixed $group): ?string => is_string($group) ? mb_substr(trim($group), 0, 200) : null, $claims['groups']),
+            fn (?string $group): bool => $group !== null && $group !== '',
         )), 0, self::MAX_GROUPS);
     }
 

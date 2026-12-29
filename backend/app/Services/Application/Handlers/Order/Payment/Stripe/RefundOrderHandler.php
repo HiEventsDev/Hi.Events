@@ -45,7 +45,7 @@ class RefundOrderHandler
      */
     public function handle(RefundOrderDTO $refundOrderDTO): OrderDomainObject
     {
-        return $this->databaseManager->transaction(fn () => $this->refundOrder($refundOrderDTO));
+        return $this->databaseManager->transaction(fn (): OrderDomainObject => $this->refundOrder($refundOrderDTO));
     }
 
     private function fetchOrder(int $eventId, int $orderId): OrderDomainObject

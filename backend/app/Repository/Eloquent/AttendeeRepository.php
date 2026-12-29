@@ -6,6 +6,7 @@ use HiEvents\DomainObjects\AttendeeCheckInDomainObject;
 use HiEvents\DomainObjects\AttendeeDomainObject;
 use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\Generated\AttendeeDomainObjectAbstract;
+use HiEvents\DomainObjects\Interfaces\DomainObjectInterface;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\Http\DTO\QueryParamsDTO;
@@ -35,7 +36,7 @@ class AttendeeRepository extends BaseRepository implements AttendeeRepositoryInt
 
     public function findByIdLocked(int $id): AttendeeDomainObject
     {
-        return $this->runQuery(fn () => $this->handleSingleResult(Attendee::query()->where('id', $id)->lockForUpdate()->firstOrFail()));
+        return $this->runQuery(fn (): ?DomainObjectInterface => $this->handleSingleResult(Attendee::query()->where('id', $id)->lockForUpdate()->firstOrFail()));
     }
 
     public function findGuestTicketsByEmail(string $email): Collection
@@ -205,7 +206,7 @@ class AttendeeRepository extends BaseRepository implements AttendeeRepositoryInt
             ->groupBy('attendees.product_price_id')
             ->selectRaw('attendees.product_price_id, COUNT(*) AS quantity')
             ->pluck('quantity', 'product_price_id')
-            ->map(fn ($quantity) => (int) $quantity)
+            ->map(fn ($quantity): int => (int) $quantity)
             ->all());
     }
 
@@ -218,7 +219,7 @@ class AttendeeRepository extends BaseRepository implements AttendeeRepositoryInt
             ->selectRaw('attendees.product_price_id, COUNT(*) AS quantity')
             ->get()
             ->groupBy('product_price_id')
-            ->map(fn ($rows) => (int) $rows->max('quantity'))
+            ->map(fn ($rows): int => (int) $rows->max('quantity'))
             ->all());
     }
 

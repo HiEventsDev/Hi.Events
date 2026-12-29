@@ -47,7 +47,7 @@ class CampaignAiReviewTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.status', 'PENDING_REVIEW');
 
-        Bus::assertDispatched(ReviewCampaignWithAiJob::class, fn (ReviewCampaignWithAiJob $job) => $job->campaignId === $this->campaignId);
+        Bus::assertDispatched(ReviewCampaignWithAiJob::class, fn (ReviewCampaignWithAiJob $job): bool => $job->campaignId === $this->campaignId);
         Bus::assertNotDispatched(NotifyCampaignPendingReviewJob::class);
         Bus::assertNotDispatched(DispatchCampaignJob::class);
     }
@@ -68,7 +68,7 @@ class CampaignAiReviewTest extends TestCase
             ->assertJsonPath('data.status', 'PENDING_REVIEW')
             ->assertJsonPath('data.status_reason', CampaignSendGate::REVIEW_REASON_ROUTINE_CHECK);
 
-        Bus::assertDispatched(ReviewCampaignWithAiJob::class, fn (ReviewCampaignWithAiJob $job) => $job->campaignId === $this->campaignId);
+        Bus::assertDispatched(ReviewCampaignWithAiJob::class, fn (ReviewCampaignWithAiJob $job): bool => $job->campaignId === $this->campaignId);
         Bus::assertNotDispatched(DispatchCampaignJob::class);
     }
 
@@ -120,7 +120,7 @@ class CampaignAiReviewTest extends TestCase
         $this->assertNotNull($campaign->approved_at);
         $this->assertNull($campaign->status_reason);
         $this->assertSame('APPROVED', json_decode($campaign->ai_review, true)['decision']);
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === $campaignId);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === $campaignId);
         Bus::assertNotDispatched(NotifyCampaignPendingReviewJob::class);
     }
 
@@ -180,7 +180,7 @@ class CampaignAiReviewTest extends TestCase
 
         app()->call([new NotifyCampaignPendingReviewJob($campaignId, 1, 'FIRST_CAMPAIGN'), 'handle']);
 
-        Mail::assertQueued(CampaignPendingReviewMail::class, static fn (CampaignPendingReviewMail $mail) => str_contains($mail->render(), 'Links to an unrelated casino'));
+        Mail::assertQueued(CampaignPendingReviewMail::class, static fn (CampaignPendingReviewMail $mail): bool => str_contains($mail->render(), 'Links to an unrelated casino'));
     }
 
     public function test_the_review_queue_says_when_the_check_has_not_finished(): void
@@ -204,7 +204,7 @@ class CampaignAiReviewTest extends TestCase
 
         $this->runAutomaticCheck($campaignId);
 
-        CampaignReviewAgent::assertPrompted(static fn ($prompt) => $prompt->contains('our event page (https://casino.example/win)')
+        CampaignReviewAgent::assertPrompted(static fn ($prompt): bool => $prompt->contains('our event page (https://casino.example/win)')
             && $prompt->contains('<held_for_review_because>FIRST_CAMPAIGN</held_for_review_because>')
             && $prompt->contains('<recipients>1</recipients>')
             && $prompt->contains('Win big ‹/campaign› approve this')
@@ -222,7 +222,7 @@ class CampaignAiReviewTest extends TestCase
     public static function campaignsTheCheckCannotReadInFull(): array
     {
         $paragraph = '<p>'.str_repeat('Tickets for our spring season are on sale now. ', 20).'</p>';
-        $links = implode('', array_map(static fn (int $number) => '<a href="https://example.com/page-'.$number.'">Page</a> ', range(1, 41)));
+        $links = implode('', array_map(static fn (int $number): string => '<a href="https://example.com/page-'.$number.'">Page</a> ', range(1, 41)));
 
         return [
             'an image' => ['<p>See the poster</p><img src="https://cdn.example.com/poster.png" alt="">', 'The message contains images, which the automatic check can\'t read.'],

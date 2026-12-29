@@ -21,7 +21,7 @@ class AccountSubscriptionResource extends JsonResource
             'status' => $this->status,
             'current_period_end' => $this->currentPeriodEnd,
             'cancel_at_period_end' => $this->cancelAtPeriodEnd,
-            'prices' => array_map(fn (SubscriptionPriceDTO $price) => [
+            'prices' => array_map(fn (SubscriptionPriceDTO $price): array => [
                 /** @var 'month'|'year' */
                 'interval' => $price->interval->value,
                 'unit_amount' => $price->unitAmount,

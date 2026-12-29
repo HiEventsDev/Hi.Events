@@ -46,7 +46,7 @@ class EventSeatMapGuardTest extends TestCase
     public function test_removing_a_linked_band_is_a_conflict(): void
     {
         $layout = $this->fixture('conference');
-        $layout['bands'] = array_values(array_filter($layout['bands'], fn (array $band) => $band['key'] !== 'b_value'));
+        $layout['bands'] = array_values(array_filter($layout['bands'], fn (array $band): bool => $band['key'] !== 'b_value'));
 
         $this->expectException(SeatMapChangeConflictException::class);
 

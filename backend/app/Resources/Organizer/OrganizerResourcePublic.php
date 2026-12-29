@@ -24,11 +24,11 @@ class OrganizerResourcePublic extends JsonResource
             'status' => $this->getStatus(),
             'branding_removed' => $this->when(
                 $this->getBrandingRemoved() !== null,
-                fn () => (bool) $this->getBrandingRemoved(),
+                fn (): bool => (bool) $this->getBrandingRemoved(),
             ),
             'location' => $this->when(
                 condition: $this->getLocationRecord() !== null,
-                value: fn () => new LocationPublicResource($this->getLocationRecord()),
+                value: fn (): LocationPublicResource => new LocationPublicResource($this->getLocationRecord()),
             ),
             'images' => $this->when(
                 (bool) $this->getImages(),
@@ -40,7 +40,7 @@ class OrganizerResourcePublic extends JsonResource
             ),
             'settings' => $this->when(
                 condition: ! is_null($this->getOrganizerSettings()),
-                value: fn () => new OrganizerSettingsPublicResource($this->getOrganizerSettings())
+                value: fn (): OrganizerSettingsPublicResource => new OrganizerSettingsPublicResource($this->getOrganizerSettings())
             ),
         ];
     }

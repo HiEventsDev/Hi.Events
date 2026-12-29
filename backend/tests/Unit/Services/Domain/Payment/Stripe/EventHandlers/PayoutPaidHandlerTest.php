@@ -130,7 +130,7 @@ class PayoutPaidHandlerTest extends TestCase
 
         $this->stripePaymentsRepository->shouldReceive('updateWhere')
             ->with(
-                m::on(fn ($attrs) => $attrs[StripePaymentDomainObjectAbstract::PAYOUT_ID] === 'po_123' &&
+                m::on(fn ($attrs): bool => $attrs[StripePaymentDomainObjectAbstract::PAYOUT_ID] === 'po_123' &&
                     $attrs[StripePaymentDomainObjectAbstract::BALANCE_TRANSACTION_ID] === 'txn_123' &&
                     $attrs[StripePaymentDomainObjectAbstract::PAYOUT_STRIPE_FEE] === 50 &&
                     $attrs[StripePaymentDomainObjectAbstract::PAYOUT_NET_AMOUNT] === 535 &&
@@ -143,7 +143,7 @@ class PayoutPaidHandlerTest extends TestCase
 
         $this->stripePaymentsRepository->shouldReceive('updateWhere')
             ->with(
-                m::on(fn ($attrs) => $attrs[StripePaymentDomainObjectAbstract::PAYOUT_ID] === 'po_123' &&
+                m::on(fn ($attrs): bool => $attrs[StripePaymentDomainObjectAbstract::PAYOUT_ID] === 'po_123' &&
                     $attrs[StripePaymentDomainObjectAbstract::BALANCE_TRANSACTION_ID] === 'txn_456' &&
                     $attrs[StripePaymentDomainObjectAbstract::PAYOUT_STRIPE_FEE] === 100 &&
                     $attrs[StripePaymentDomainObjectAbstract::PAYOUT_NET_AMOUNT] === 1070 &&
@@ -250,7 +250,7 @@ class PayoutPaidHandlerTest extends TestCase
 
         $this->stripePayoutService->shouldReceive('createOrUpdatePayout')
             ->once()
-            ->with(m::on(fn ($dto) => $dto->payoutId === 'po_123'));
+            ->with(m::on(fn ($dto): bool => $dto->payoutId === 'po_123'));
 
         $this->handler->handleEvent($payout);
 
@@ -317,7 +317,7 @@ class PayoutPaidHandlerTest extends TestCase
 
         $this->stripePayoutService->shouldReceive('createOrUpdatePayout')
             ->once()
-            ->with(m::on(fn ($dto) => $dto->payoutId === 'po_123'));
+            ->with(m::on(fn ($dto): bool => $dto->payoutId === 'po_123'));
 
         $this->handler->handleEvent($payout);
 

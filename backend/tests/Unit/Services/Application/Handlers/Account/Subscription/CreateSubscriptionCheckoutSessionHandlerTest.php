@@ -110,7 +110,7 @@ class CreateSubscriptionCheckoutSessionHandlerTest extends TestCase
 
         $this->sessions->shouldReceive('create')
             ->once()
-            ->withArgs(fn (array $params) => $params['mode'] === 'subscription'
+            ->withArgs(fn (array $params): bool => $params['mode'] === 'subscription'
                 && $params['customer'] === 'cus_new'
                 && $params['currency'] === 'usd'
                 && $params['line_items'] === [['price' => 'price_yearly', 'quantity' => 1]]
@@ -134,7 +134,7 @@ class CreateSubscriptionCheckoutSessionHandlerTest extends TestCase
 
         $this->sessions->shouldReceive('create')
             ->once()
-            ->withArgs(fn (array $params) => $params['customer'] === 'cus_existing' && $params['currency'] === 'eur')
+            ->withArgs(fn (array $params): bool => $params['customer'] === 'cus_existing' && $params['currency'] === 'eur')
             ->andReturn(Session::constructFrom(['url' => 'https://checkout.stripe.com/c/cs_1']));
 
         $this->handler->handle(new CreateSubscriptionCheckoutSessionDTO(1, SubscriptionBillingInterval::YEAR));
@@ -153,7 +153,7 @@ class CreateSubscriptionCheckoutSessionHandlerTest extends TestCase
 
         $this->sessions->shouldReceive('create')
             ->once()
-            ->withArgs(fn (array $params) => $params['customer'] === 'cus_winner')
+            ->withArgs(fn (array $params): bool => $params['customer'] === 'cus_winner')
             ->andReturn(Session::constructFrom(['url' => 'https://checkout.stripe.com/c/cs_1']));
 
         $this->assertSame(
@@ -175,7 +175,7 @@ class CreateSubscriptionCheckoutSessionHandlerTest extends TestCase
 
         $this->sessions->shouldReceive('create')
             ->once()
-            ->withArgs(fn (array $params) => $params['customer'] === 'cus_fresh')
+            ->withArgs(fn (array $params): bool => $params['customer'] === 'cus_fresh')
             ->andReturn(Session::constructFrom(['url' => 'https://checkout.stripe.com/c/cs_1']));
 
         $this->assertSame(

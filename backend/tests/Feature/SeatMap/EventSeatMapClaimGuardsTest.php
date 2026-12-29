@@ -41,8 +41,8 @@ class EventSeatMapClaimGuardsTest extends TestCase
         $this->insertOccurrences(110);
         $orderId = $this->insertOrder(OrderStatus::COMPLETED->name);
         $stalls = collect(SeatMapIndex::fromLayout($layout)->seats())
-            ->filter(fn (array $seat) => str_starts_with($seat['label'], 'Stalls'))
-            ->map(fn (array $seat, string $uid) => ['seat_uid' => $uid, 'band_key' => $seat['band'], 'seat_label' => $seat['label']])
+            ->filter(fn (array $seat): bool => str_starts_with($seat['label'], 'Stalls'))
+            ->map(fn (array $seat, string $uid): array => ['seat_uid' => $uid, 'band_key' => $seat['band'], 'seat_label' => $seat['label']])
             ->values()
             ->all();
         $this->insertClaimsOnEveryDate($orderId, $stalls);

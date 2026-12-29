@@ -30,7 +30,7 @@ class GetAccountDeletionStatusHandler
             cannotDeleteReason: $cannotDeleteReason,
             expectedOutcome: $this->accountDeletionService->determineOutcome($accountId)->name,
             blockingEvents: $blockingEvents
-                ->map(fn (EventDomainObject $event) => new AccountDeletionBlockingEventDTO(
+                ->map(fn (EventDomainObject $event): AccountDeletionBlockingEventDTO => new AccountDeletionBlockingEventDTO(
                     id: $event->getId(),
                     title: $event->getTitle(),
                 ))

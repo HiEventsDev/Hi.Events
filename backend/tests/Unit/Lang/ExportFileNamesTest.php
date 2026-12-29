@@ -35,6 +35,6 @@ class ExportFileNamesTest extends TestCase
     {
         $locales = Locale::getSupportedLocales();
 
-        return array_combine($locales, array_map(static fn (string $locale) => [$locale], $locales));
+        return array_combine($locales, array_map(static fn (string $locale): array => [$locale], $locales));
     }
 }

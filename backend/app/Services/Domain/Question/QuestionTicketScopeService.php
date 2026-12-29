@@ -38,7 +38,7 @@ class QuestionTicketScopeService
                 ProductDomainObjectAbstract::EVENT_ID => $question->getEventId(),
                 ProductDomainObjectAbstract::PRODUCT_TYPE => ProductType::TICKET->name,
             ])
-            ->map(fn (ProductDomainObject $product) => $product->getId())
+            ->map(fn (ProductDomainObject $product): int => $product->getId())
             ->values()
             ->all();
     }
@@ -51,7 +51,7 @@ class QuestionTicketScopeService
                 QuestionDomainObjectAbstract::BELONGS_TO => QuestionBelongsTo::PRODUCT->name,
                 QuestionDomainObjectAbstract::APPLIES_TO_ALL_TICKETS => true,
             ])
-            ->map(fn (QuestionDomainObject $question) => $question->getId())
+            ->map(fn (QuestionDomainObject $question): int => $question->getId())
             ->values()
             ->all();
 

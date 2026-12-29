@@ -21,6 +21,7 @@ use HiEvents\Repository\Interfaces\ProductRepositoryInterface;
 use HiEvents\Repository\Interfaces\WidgetRepositoryInterface;
 use HiEvents\Services\Application\Handlers\Widget\DTO\UpsertWidgetDTO;
 use HiEvents\Services\Domain\Widget\WidgetStatsService;
+use Illuminate\Support\Collection;
 
 class UpsertWidgetHandler
 {
@@ -40,7 +41,7 @@ class UpsertWidgetHandler
     {
         $storedSettings = $dto->widget_id === null ? [] : $this->findWidget($dto)->getSettings();
 
-        $settings = array_filter($dto->settings, static fn ($value) => $value !== null);
+        $settings = array_filter($dto->settings, static fn ($value): bool => $value !== null);
 
         if ($dto->event_id !== null) {
             $settings = $this->withEventSelections($dto->event_id, $settings, $storedSettings);
@@ -92,7 +93,7 @@ class UpsertWidgetHandler
             settings: $settings,
             storedSettings: $storedSettings,
             key: 'products',
-            findExisting: fn (array $ids) => $this->productRepository->findWhereIn(
+            findExisting: fn (array $ids): Collection => $this->productRepository->findWhereIn(
                 ProductDomainObjectAbstract::ID,
                 $ids,
                 [ProductDomainObjectAbstract::EVENT_ID => $eventId],
@@ -104,7 +105,7 @@ class UpsertWidgetHandler
             settings: $settings,
             storedSettings: $storedSettings,
             key: 'categories',
-            findExisting: fn (array $ids) => $this->productCategoryRepository->findWhereIn(
+            findExisting: fn (array $ids): Collection => $this->productCategoryRepository->findWhereIn(
                 ProductCategoryDomainObjectAbstract::ID,
                 $ids,
                 [ProductCategoryDomainObjectAbstract::EVENT_ID => $eventId],

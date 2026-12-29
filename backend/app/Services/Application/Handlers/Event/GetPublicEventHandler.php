@@ -226,7 +226,7 @@ class GetPublicEventHandler
         }
 
         if ($verifiedOccurrence !== null
-            && ! $occurrences->contains(fn (EventOccurrenceDomainObject $o) => $o->getId() === $verifiedOccurrence->getId())) {
+            && ! $occurrences->contains(fn (EventOccurrenceDomainObject $o): bool => $o->getId() === $verifiedOccurrence->getId())) {
             $occurrences->push($verifiedOccurrence);
         }
 

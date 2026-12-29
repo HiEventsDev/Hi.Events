@@ -174,12 +174,12 @@ class HeldBackSeatTest extends TestCase
     {
         return app(SeatAvailabilityService::class)
             ->occupiedSeats($this->occurrenceId)
-            ->first(fn (OccupiedSeatDTO $seat) => $seat->seat_uid === $seatUid);
+            ->first(fn (OccupiedSeatDTO $seat): bool => $seat->seat_uid === $seatUid);
     }
 
     private function claim(OrderDomainObject $order, array $seatUids, bool $allowBlocked = false): void
     {
-        $this->service->claimForOrder($order, collect($seatUids)->map(fn (string $seatUid) => new SeatSelectionDTO(
+        $this->service->claimForOrder($order, collect($seatUids)->map(fn (string $seatUid): SeatSelectionDTO => new SeatSelectionDTO(
             seat_uid: $seatUid,
             event_occurrence_id: $this->occurrenceId,
             product_id: $this->productId,

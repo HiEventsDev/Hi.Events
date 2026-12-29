@@ -255,7 +255,7 @@ class EventSpamCheckContentServiceTest extends TestCase
             ->setBillingTier($tier)
             ->setSortOrder($sortOrder)
             ->setProfile((new ProfileDomainObject)->setName($name));
-        $performers = fn (int ...$entryIds) => new Collection(array_map(
+        $performers = fn (int ...$entryIds): Collection => new Collection(array_map(
             fn (int $entryId) => (new EventScheduleItemPerformerDomainObject)->setEventLineupEntryId($entryId),
             $entryIds,
         ));

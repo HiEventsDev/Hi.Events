@@ -28,7 +28,7 @@ class GetSignupFormsAction extends BaseCrmAction
         $forms = $this->signupFormRepository->findWhere(
             where: [CrmSignupFormDomainObjectAbstract::ORGANIZER_ID => $organizerId],
             orderAndDirections: [new OrderAndDirection(CrmSignupFormDomainObjectAbstract::ID, OrderAndDirection::DIRECTION_DESC)],
-        )->each(static fn (CrmSignupFormDomainObject $form) => $form->setWaitingCount($waiting[$form->getId()] ?? 0));
+        )->each(static fn (CrmSignupFormDomainObject $form): CrmSignupFormDomainObject => $form->setWaitingCount($waiting[$form->getId()] ?? 0));
 
         return $this->resourceResponse(SignupFormResource::class, $forms);
     }

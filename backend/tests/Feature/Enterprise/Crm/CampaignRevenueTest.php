@@ -207,7 +207,7 @@ class CampaignRevenueTest extends TestCase
         $repository = app(CrmCampaignRepositoryInterface::class);
 
         return $repository->getAttributedRevenue($repository->findById($campaignId ?? $this->campaignId))
-            ->map(static fn (object $row) => [
+            ->map(static fn (object $row): array => [
                 'currency' => $row->currency,
                 'attributed_orders' => (int) $row->attributed_orders,
                 'attributed_revenue' => (float) $row->attributed_revenue,

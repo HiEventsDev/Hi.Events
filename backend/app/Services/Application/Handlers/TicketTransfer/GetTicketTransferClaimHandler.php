@@ -45,10 +45,10 @@ class GetTicketTransferClaimHandler
         return $this->questionRepository
             ->loadRelation(new Relationship(ProductDomainObject::class))
             ->findWhere([QuestionDomainObjectAbstract::EVENT_ID => $eventId])
-            ->filter(fn (QuestionDomainObject $question) => $question->getBelongsTo() === QuestionBelongsTo::PRODUCT->name
+            ->filter(fn (QuestionDomainObject $question): bool => $question->getBelongsTo() === QuestionBelongsTo::PRODUCT->name
                 && ! $question->getIsHidden()
-                && $question->getProducts()?->contains(fn (ProductDomainObject $product) => $product->getId() === $productId))
-            ->sortBy(fn (QuestionDomainObject $question) => $question->getOrder())
+                && $question->getProducts()?->contains(fn (ProductDomainObject $product): bool => $product->getId() === $productId))
+            ->sortBy(fn (QuestionDomainObject $question): int => $question->getOrder())
             ->values();
     }
 }

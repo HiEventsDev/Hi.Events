@@ -79,7 +79,7 @@ class WebhookDeliveryRetryTest extends TestCase
         Queue::assertPushedOn(
             self::WEBHOOK_QUEUE,
             SecureCallWebhookJob::class,
-            fn (SecureCallWebhookJob $job) => $job->connection === null && $job->tries === 3,
+            fn (SecureCallWebhookJob $job): bool => $job->connection === null && $job->tries === 3,
         );
     }
 
@@ -165,7 +165,7 @@ class WebhookDeliveryRetryTest extends TestCase
             ->where('webhook_id', $this->webhookId)
             ->orderBy('id')
             ->pluck('response_code')
-            ->map(fn ($code) => (int) $code)
+            ->map(fn ($code): int => (int) $code)
             ->all();
     }
 }

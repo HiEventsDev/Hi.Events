@@ -290,7 +290,7 @@ class CampaignHttpTest extends TestCase
         $this->insertCampaign(['status' => 'CANCELLED', 'status_reason' => 'AUTOMATION_SKIPPED', 'automation_id' => 999999, 'automation_run_key' => 'date:three']);
         $this->insertCampaign(['subject' => 'Autumn elsewhere'], $this->otherOrganizerId);
 
-        $ids = fn (string $query) => array_column($this->crm('GET', 'campaigns'.$query, [], $this->ownerHeaders())->assertOk()->json('data'), 'id');
+        $ids = fn (string $query): array => array_column($this->crm('GET', 'campaigns'.$query, [], $this->ownerHeaders())->assertOk()->json('data'), 'id');
 
         $this->assertSame([$rejectedAutomatedId, $automatedId, $labelledId, $autumnId, $this->campaignId], $ids(''));
         $this->assertSame([$automatedId, $labelledId, $autumnId], $ids('?query=autumn'));
@@ -383,7 +383,7 @@ class CampaignHttpTest extends TestCase
             ->assertJsonPath('data.scheduled_at', null)
             ->assertJsonPath('data.is_editable', false);
 
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === $campaignId);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === $campaignId);
         Bus::assertNotDispatched(NotifyCampaignPendingReviewJob::class);
     }
 
@@ -614,7 +614,7 @@ class CampaignHttpTest extends TestCase
 
     public function test_a_test_email_the_mail_service_would_not_take_is_reported_instead_of_crashing(): void
     {
-        app('mail.manager')->extend('down', static fn () => new class extends AbstractTransport
+        app('mail.manager')->extend('down', static fn (): object => new class extends AbstractTransport
         {
             protected function doSend(SentMessage $message): void
             {
@@ -725,7 +725,7 @@ class CampaignHttpTest extends TestCase
             return;
         }
 
-        Bus::assertDispatched(DispatchCampaignJob::class, fn (DispatchCampaignJob $job) => $job->campaignId === $this->campaignId);
+        Bus::assertDispatched(DispatchCampaignJob::class, fn (DispatchCampaignJob $job): bool => $job->campaignId === $this->campaignId);
         Bus::assertNotDispatched(NotifyCampaignPendingReviewJob::class);
     }
 
@@ -761,7 +761,7 @@ class CampaignHttpTest extends TestCase
         $sent = $this->campaign($this->campaignId);
         $this->assertSame(['SENDING', null], [$sent->status, $sent->scheduled_at]);
         $this->assertNotNull($sent->launched_at);
-        Bus::assertDispatched(DispatchCampaignJob::class, fn (DispatchCampaignJob $job) => $job->campaignId === $this->campaignId);
+        Bus::assertDispatched(DispatchCampaignJob::class, fn (DispatchCampaignJob $job): bool => $job->campaignId === $this->campaignId);
     }
 
     public function test_a_scheduled_campaign_approved_after_its_time_is_sent_straight_away(): void
@@ -776,7 +776,7 @@ class CampaignHttpTest extends TestCase
         $this->assertTrue(app(CampaignLaunchService::class)->approve($campaign, Carbon::parse($campaign->getUpdatedAt())));
 
         $this->assertSame(['SENDING', null], [$this->campaign($this->campaignId)->status, $this->campaign($this->campaignId)->scheduled_at]);
-        Bus::assertDispatched(DispatchCampaignJob::class, fn (DispatchCampaignJob $job) => $job->campaignId === $this->campaignId);
+        Bus::assertDispatched(DispatchCampaignJob::class, fn (DispatchCampaignJob $job): bool => $job->campaignId === $this->campaignId);
     }
 
     public function test_moving_an_approved_scheduled_campaign_back_to_draft_withdraws_it_and_needs_a_new_review(): void
@@ -1470,12 +1470,12 @@ class CampaignHttpTest extends TestCase
         Bus::fake();
         $approvedId = $this->insertCampaign(['status' => 'PENDING_REVIEW', 'status_reason' => 'FIRST_CAMPAIGN']);
         $rejectedId = $this->insertCampaign(['status' => 'PENDING_REVIEW', 'status_reason' => 'UNTRUSTED_ACCOUNT']);
-        $headers = fn () => $this->superAdminHeaders();
+        $headers = fn (): array => $this->superAdminHeaders();
 
         $this->json('POST', "/admin/crm/campaigns/$approvedId/approve", $this->reviewed($approvedId), $headers())->assertOk();
         $this->assertSame(['SENDING', null], [$this->campaign($approvedId)->status, $this->campaign($approvedId)->status_reason]);
         Bus::assertDispatchedTimes(DispatchCampaignJob::class, 1);
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === $approvedId);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === $approvedId);
 
         $this->json('POST', "/admin/crm/campaigns/$rejectedId/reject", [], $headers())->assertOk();
         $this->assertSame(['REJECTED', 'REJECTED_BY_REVIEW'], [$this->campaign($rejectedId)->status, $this->campaign($rejectedId)->status_reason]);

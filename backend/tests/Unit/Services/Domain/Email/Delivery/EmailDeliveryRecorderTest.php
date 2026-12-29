@@ -50,7 +50,7 @@ class EmailDeliveryRecorderTest extends TestCase
     public function test_strips_email_suffixes_from_the_category(): void
     {
         $this->repository->shouldReceive('create')->once()->withArgs(
-            static fn (array $attributes) => $attributes['category'] === 'ticket_lookup',
+            static fn (array $attributes): bool => $attributes['category'] === 'ticket_lookup',
         );
 
         $this->recorder->record($this->sentMessage(), 'HiEvents\\Mail\\TicketLookup\\TicketLookupEmail');
@@ -59,7 +59,7 @@ class EmailDeliveryRecorderTest extends TestCase
     public function test_keeps_class_names_without_a_suffix(): void
     {
         $this->repository->shouldReceive('create')->once()->withArgs(
-            static fn (array $attributes) => $attributes['category'] === 'order_summary',
+            static fn (array $attributes): bool => $attributes['category'] === 'order_summary',
         );
 
         $this->recorder->record($this->sentMessage(), 'HiEvents\\Mail\\Order\\OrderSummary');
@@ -68,7 +68,7 @@ class EmailDeliveryRecorderTest extends TestCase
     public function test_records_no_category_when_the_mailable_is_unknown(): void
     {
         $this->repository->shouldReceive('create')->once()->withArgs(
-            static fn (array $attributes) => $attributes['category'] === null,
+            static fn (array $attributes): bool => $attributes['category'] === null,
         );
 
         $this->recorder->record($this->sentMessage(), null);
@@ -81,7 +81,7 @@ class EmailDeliveryRecorderTest extends TestCase
         $sent->getOriginalMessage()->getHeaders()->addHeader('X-Message-ID', 'ses-0100');
 
         $this->repository->shouldReceive('create')->once()->withArgs(
-            static fn (array $attributes) => $attributes['provider_message_id'] === 'ses-0100',
+            static fn (array $attributes): bool => $attributes['provider_message_id'] === 'ses-0100',
         );
 
         $this->recorder->record($sent, null);

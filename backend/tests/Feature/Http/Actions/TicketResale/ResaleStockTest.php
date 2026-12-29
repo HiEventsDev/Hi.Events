@@ -448,6 +448,6 @@ class ResaleStockTest extends TestCase
                 'event_occurrence_id' => $occurrenceId ?? $this->occurrenceId,
                 'quantities' => [['price_id' => $priceId ?? $this->priceId, 'quantity' => $quantity]],
             ]],
-        ], static fn ($value) => $value !== null));
+        ], static fn ($value): bool => $value !== null));
     }
 }

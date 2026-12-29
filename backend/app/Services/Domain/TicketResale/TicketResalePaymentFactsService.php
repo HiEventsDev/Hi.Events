@@ -32,7 +32,7 @@ class TicketResalePaymentFactsService
         $payment = $order->getStripePayment();
         $fees = $this->platformFeeRepository->findWhere([OrderPaymentPlatformFeeDomainObjectAbstract::ORDER_ID => $order->getId()]);
         $feeInOrderCurrency = $fees
-            ->first(fn (OrderPaymentPlatformFeeDomainObject $fee) => strtoupper($fee->getCurrency()) === strtoupper($order->getCurrency()));
+            ->first(fn (OrderPaymentPlatformFeeDomainObject $fee): bool => strtoupper($fee->getCurrency()) === strtoupper($order->getCurrency()));
 
         return new TicketResalePaymentFactsDTO(
             paid_online_through_stripe: $order->isOrderCompleted()
@@ -75,7 +75,7 @@ class TicketResalePaymentFactsService
         ]);
 
         return $refunds->isNotEmpty()
-            && $refunds->every(fn (OrderRefundDomainObject $refund) => $this->isSucceededResaleRefund($refund));
+            && $refunds->every(fn (OrderRefundDomainObject $refund): bool => $this->isSucceededResaleRefund($refund));
     }
 
     private function isSucceededResaleRefund(OrderRefundDomainObject $refund): bool

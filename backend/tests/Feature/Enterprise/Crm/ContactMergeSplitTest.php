@@ -199,7 +199,7 @@ class ContactMergeSplitTest extends TestCase
             ['automation_id' => $otherAutomationId, 'contact_id' => $this->sourceId],
             ['automation_id' => $otherAutomationId, 'contact_id' => $this->targetId],
         ]);
-        $members = static fn (int $id) => DB::table('crm_automation_memberships')->where('automation_id', $id)->orderBy('contact_id')->pluck('contact_id')->map(static fn ($contactId) => (int) $contactId)->all();
+        $members = static fn (int $id) => DB::table('crm_automation_memberships')->where('automation_id', $id)->orderBy('contact_id')->pluck('contact_id')->map(static fn ($contactId): int => (int) $contactId)->all();
 
         app(MergeContactsHandler::class)->handle($this->organizerId, $this->targetId, $this->sourceId);
 

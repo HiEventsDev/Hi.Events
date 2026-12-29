@@ -336,7 +336,7 @@ class McpSetupToolsTest extends TestCase
     private function mailsTo(string $email): int
     {
         return Mail::mailer()->getSymfonyTransport()->messages()
-            ->filter(static fn (SentMessage $message): bool => collect($message->getEnvelope()->getRecipients())->contains(fn ($address) => $address->getAddress() === $email))
+            ->filter(static fn (SentMessage $message): bool => collect($message->getEnvelope()->getRecipients())->contains(fn ($address): bool => $address->getAddress() === $email))
             ->count();
     }
 }

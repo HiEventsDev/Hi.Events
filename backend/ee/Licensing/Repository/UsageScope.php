@@ -20,7 +20,7 @@ final class UsageScope
                 ->orWhere('events.status', '!=', EventStatus::ARCHIVED->name))
             ->when($accountId !== null, static fn (Builder $events) => $events->where('events.account_id', $accountId))
             ->where(static fn (Builder $events) => $events
-                ->whereNotExists(static fn (Builder $occurrences) => self::occurrencesOfEvent($occurrences))
+                ->whereNotExists(static fn (Builder $occurrences): Builder => self::occurrencesOfEvent($occurrences))
                 ->orWhereExists(static fn (Builder $occurrences) => self::occurrencesOfEvent($occurrences)
                     ->where('event_occurrences.status', '!=', EventOccurrenceStatus::CANCELLED->name)
                     ->whereRaw('COALESCE(event_occurrences.end_date, event_occurrences.start_date) >= ?', [now()])));

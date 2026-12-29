@@ -389,14 +389,14 @@ class SendMessageHandlerTest extends TestCase
     {
         $this->dispatchPendingReviewSend(isTest: true);
 
-        Bus::assertDispatched(ReviewMessageWithAiJob::class, fn (ReviewMessageWithAiJob $job) => $job->recipientsCount === 1);
+        Bus::assertDispatched(ReviewMessageWithAiJob::class, fn (ReviewMessageWithAiJob $job): bool => $job->recipientsCount === 1);
     }
 
     public function test_ai_review_of_a_real_send_counts_the_whole_audience(): void
     {
         $this->dispatchPendingReviewSend(isTest: false);
 
-        Bus::assertDispatched(ReviewMessageWithAiJob::class, fn (ReviewMessageWithAiJob $job) => $job->recipientsCount === 250);
+        Bus::assertDispatched(ReviewMessageWithAiJob::class, fn (ReviewMessageWithAiJob $job): bool => $job->recipientsCount === 250);
     }
 
     private function dispatchPendingReviewSend(bool $isTest): void

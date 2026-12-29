@@ -182,9 +182,9 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
     public function getSeatLabels(): array
     {
         return ($this->getAttendees() ?? collect())
-            ->filter(fn (AttendeeDomainObject $attendee) => $attendee->getSeatLabel() !== null
+            ->filter(fn (AttendeeDomainObject $attendee): bool => $attendee->getSeatLabel() !== null
                 && $attendee->getStatus() !== AttendeeStatus::CANCELLED->name)
-            ->map(fn (AttendeeDomainObject $attendee) => $attendee->getSeatLabel())
+            ->map(fn (AttendeeDomainObject $attendee): ?string => $attendee->getSeatLabel())
             ->values()
             ->all();
     }
@@ -192,9 +192,9 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
     public function getSingleEventOccurrence(): ?EventOccurrenceDomainObject
     {
         $occurrences = ($this->getOrderItems() ?? collect())
-            ->map(fn (OrderItemDomainObject $item) => $item->getEventOccurrence())
+            ->map(fn (OrderItemDomainObject $item): ?EventOccurrenceDomainObject => $item->getEventOccurrence())
             ->filter()
-            ->unique(fn (EventOccurrenceDomainObject $occurrence) => $occurrence->getId());
+            ->unique(fn (EventOccurrenceDomainObject $occurrence): int => $occurrence->getId());
 
         return $occurrences->count() === 1 ? $occurrences->first() : null;
     }
@@ -273,7 +273,7 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
 
     public function getLatestInvoice(): ?InvoiceDomainObject
     {
-        return $this->getInvoices()?->sortByDesc(fn (InvoiceDomainObject $invoice) => $invoice->getId())->first();
+        return $this->getInvoices()?->sortByDesc(fn (InvoiceDomainObject $invoice): int => $invoice->getId())->first();
     }
 
     public function getStripePayment(): ?StripePaymentDomainObject
@@ -299,7 +299,7 @@ class OrderDomainObject extends Generated\OrderDomainObjectAbstract implements I
             throw new RuntimeException('Cannot calculate total quantity, order items are null');
         }
 
-        return $this->getOrderItems()->sum(fn (OrderItemDomainObject $item) => $item->getQuantity());
+        return $this->getOrderItems()->sum(fn (OrderItemDomainObject $item): int => $item->getQuantity());
     }
 
     public function getQuestionAndAnswerViews(): ?Collection

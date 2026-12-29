@@ -82,7 +82,7 @@ class CreateAttendeeCheckInService
     private function fetchAttendees(CheckInListDomainObject $checkInList, Collection $attendeesAndActions): Collection
     {
         $publicIds = $attendeesAndActions->map(
-            fn (AttendeeAndActionDTO $attendeeAndAction) => $attendeeAndAction->public_id
+            fn (AttendeeAndActionDTO $attendeeAndAction): string => $attendeeAndAction->public_id
         );
 
         return $this->checkInListDataService->getAttendees($checkInList, $publicIds);
@@ -102,7 +102,7 @@ class CreateAttendeeCheckInService
      */
     private function fetchExistingCheckIns(Collection $attendees, CheckInListDomainObject $checkInList): Collection
     {
-        $attendeeIds = $attendees->map(fn (AttendeeDomainObject $attendee) => $attendee->getId())->toArray();
+        $attendeeIds = $attendees->map(fn (AttendeeDomainObject $attendee): int => $attendee->getId())->toArray();
 
         return $this->attendeeCheckInRepository->findWhereIn(
             field: AttendeeCheckInDomainObjectAbstract::ATTENDEE_ID,
@@ -121,8 +121,8 @@ class CreateAttendeeCheckInService
     private function fetchOfflinePaymentOrderIds(Collection $attendees): Collection
     {
         $awaitingPaymentOrderIds = $attendees
-            ->filter(fn (AttendeeDomainObject $attendee) => $attendee->getStatus() === AttendeeStatus::AWAITING_PAYMENT->name)
-            ->map(fn (AttendeeDomainObject $attendee) => $attendee->getOrderId())
+            ->filter(fn (AttendeeDomainObject $attendee): bool => $attendee->getStatus() === AttendeeStatus::AWAITING_PAYMENT->name)
+            ->map(fn (AttendeeDomainObject $attendee): int => $attendee->getOrderId())
             ->unique()
             ->values();
 
@@ -193,7 +193,7 @@ class CreateAttendeeCheckInService
         $this->checkInListDataService->verifyAttendeeBelongsToCheckInList($checkInList, $attendee);
 
         $attendeeAction = $attendeesAndActions->first(
-            fn (AttendeeAndActionDTO $action) => $action->public_id === $attendee->getPublicId()
+            fn (AttendeeAndActionDTO $action): bool => $action->public_id === $attendee->getPublicId()
         );
         $checkInAction = $attendeeAction->action;
 
@@ -259,7 +259,7 @@ class CreateAttendeeCheckInService
     private function getExistingCheckIn(Collection $existingCheckIns, AttendeeDomainObject $attendee): ?object
     {
         return $existingCheckIns->first(
-            fn ($checkIn) => $checkIn->getAttendeeId() === $attendee->getId()
+            fn ($checkIn): bool => $checkIn->getAttendeeId() === $attendee->getId()
         );
     }
 

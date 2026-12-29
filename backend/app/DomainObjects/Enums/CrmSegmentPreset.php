@@ -56,7 +56,7 @@ enum CrmSegmentPreset: string
     {
         return [
             'match' => CrmSegmentMatch::ALL->value,
-            'rules' => array_map(static fn (array $rule) => [
+            'rules' => array_map(static fn (array $rule): array => [
                 'field' => $rule[0]->value,
                 'operator' => $rule[1]->value,
                 'value' => $rule[2],

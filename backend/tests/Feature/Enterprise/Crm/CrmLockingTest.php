@@ -103,7 +103,7 @@ class CrmLockingTest extends TestCase
 
     public static function audienceWrites(): array
     {
-        $upsert = static fn (self $test, ?int $contactId, string $email) => new UpsertContactDTO(
+        $upsert = static fn (self $test, ?int $contactId, string $email): UpsertContactDTO => new UpsertContactDTO(
             account_id: $test->accountId,
             organizer_id: $test->organizerId,
             first_name: 'Augusta',
@@ -129,22 +129,22 @@ class CrmLockingTest extends TestCase
 
                 return static fn () => app(SetPrimaryContactEmailHandler::class)->handle($test->organizerId, $test->adaId, $emailId);
             }],
-            'adding a contact' => [static fn (self $test) => static fn () => app(CreateContactHandler::class)->handle($upsert($test, null, 'grace@example.com'))],
-            'renaming a contact' => [static fn (self $test) => static fn () => app(UpdateContactHandler::class)->handle($upsert($test, $test->adaId, 'ada@example.com'))],
-            'deleting a contact' => [static fn (self $test) => static fn () => app(DeleteContactHandler::class)->handle($test->organizerId, $test->adaId)],
+            'adding a contact' => [static fn (self $test): Closure => static fn () => app(CreateContactHandler::class)->handle($upsert($test, null, 'grace@example.com'))],
+            'renaming a contact' => [static fn (self $test): Closure => static fn () => app(UpdateContactHandler::class)->handle($upsert($test, $test->adaId, 'ada@example.com'))],
+            'deleting a contact' => [static fn (self $test): Closure => static fn () => app(DeleteContactHandler::class)->handle($test->organizerId, $test->adaId)],
             'tagging a contact' => [static function (self $test): Closure {
                 $tagId = $test->insertTag('VIP');
 
                 return static fn () => app(SetContactTagsHandler::class)->handle($test->organizerId, $test->adaId, [$tagId]);
             }],
-            'adding a note' => [static fn (self $test) => static fn () => app(CreateContactNoteHandler::class)->handle($test->organizerId, $test->adaId, $test->owner->id, 'Owner', 'Called about parking')],
+            'adding a note' => [static fn (self $test): Closure => static fn () => app(CreateContactNoteHandler::class)->handle($test->organizerId, $test->adaId, $test->owner->id, 'Owner', 'Called about parking')],
             'staff unsubscribing a contact' => [static function (self $test): Closure {
                 $contact = app(CrmContactRepositoryInterface::class)->findById($test->adaId);
 
                 return static fn () => app(ConsentRecorder::class)->record($contact, CrmConsentAction::OPT_OUT, CrmConsentSource::MANUAL);
             }],
-            'a text opt-out' => [static fn (self $test) => static fn () => app(ConsentRecorder::class)->recordSmsConsent($test->organizerId, $test->adaId, '+353851234567', CrmConsentAction::OPT_OUT, CrmConsentSource::SMS_REPLY)],
-            'unsubscribing several contacts' => [static fn (self $test) => static fn () => app(ConsentRecorder::class)->recordOptOuts($test->organizerId, [$test->adaId], $test->owner->id)],
+            'a text opt-out' => [static fn (self $test): Closure => static fn () => app(ConsentRecorder::class)->recordSmsConsent($test->organizerId, $test->adaId, '+353851234567', CrmConsentAction::OPT_OUT, CrmConsentSource::SMS_REPLY)],
+            'unsubscribing several contacts' => [static fn (self $test): Closure => static fn () => app(ConsentRecorder::class)->recordOptOuts($test->organizerId, [$test->adaId], $test->owner->id)],
             'reactivating a bounce' => [static function (self $test): Closure {
                 $test->insertConsent($test->adaId, 'ada@example.com', 'BOUNCED', now()->subDays(40));
                 $dto = new ClearBounceDTO(
@@ -239,8 +239,8 @@ class CrmLockingTest extends TestCase
 
                 return static fn () => app(CreateBulkOperationHandler::class)->handle($dto);
             }],
-            'a bulk unsubscribe' => [static fn (self $test) => static fn () => app(CreateBulkOperationHandler::class)->handle($test->bulkOperation(CrmBulkAction::UNSUBSCRIBE))],
-            'a bulk delete' => [static fn (self $test) => static fn () => app(CreateBulkOperationHandler::class)->handle($test->bulkOperation(CrmBulkAction::DELETE))],
+            'a bulk unsubscribe' => [static fn (self $test): Closure => static fn () => app(CreateBulkOperationHandler::class)->handle($test->bulkOperation(CrmBulkAction::UNSUBSCRIBE))],
+            'a bulk delete' => [static fn (self $test): Closure => static fn () => app(CreateBulkOperationHandler::class)->handle($test->bulkOperation(CrmBulkAction::DELETE))],
             'an import' => [static function (self $test) use ($csv): Closure {
                 $file = $csv("Email\ngrace@example.com\n");
 
@@ -395,7 +395,7 @@ class CrmLockingTest extends TestCase
         $state = [];
 
         foreach (['crm_contacts', 'crm_contact_emails', 'crm_consent_events', 'crm_sms_consent_events', 'crm_contact_tags', 'crm_contact_notes', 'crm_deleted_contacts'] as $table) {
-            $state[$table] = DB::table($table)->orderBy('id')->get()->map(static fn (object $row) => (array) $row)->all();
+            $state[$table] = DB::table($table)->orderBy('id')->get()->map(static fn (object $row): array => (array) $row)->all();
         }
 
         return $state;

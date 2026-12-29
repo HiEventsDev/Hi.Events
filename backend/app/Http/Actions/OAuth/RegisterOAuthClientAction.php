@@ -64,7 +64,7 @@ class RegisterOAuthClientAction extends BaseAction
         ]);
 
         if ($validator->fails()) {
-            $redirectUriFailed = collect($validator->errors()->keys())->contains(fn (string $key) => str_starts_with($key, 'redirect_uris'));
+            $redirectUriFailed = collect($validator->errors()->keys())->contains(fn (string $key): bool => str_starts_with($key, 'redirect_uris'));
 
             throw new OAuthException(
                 $redirectUriFailed ? OAuthErrorCode::INVALID_REDIRECT_URI : OAuthErrorCode::INVALID_CLIENT_METADATA,

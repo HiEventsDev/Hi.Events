@@ -233,7 +233,7 @@ class PaymentIntentSucceededHandler
 
         return $this->stripePaymentsRepository
             ->findWhere([StripePaymentDomainObjectAbstract::ORDER_ID => $stripePayment->getOrderId()])
-            ->contains(fn (StripePaymentDomainObjectAbstract $payment) => $payment->getPaymentIntentId() !== $stripePayment->getPaymentIntentId()
+            ->contains(fn (StripePaymentDomainObjectAbstract $payment): bool => $payment->getPaymentIntentId() !== $stripePayment->getPaymentIntentId()
                 && $payment->getChargeId() !== null);
     }
 

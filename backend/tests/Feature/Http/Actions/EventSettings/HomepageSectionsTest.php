@@ -78,10 +78,10 @@ class HomepageSectionsTest extends TestCase
         $eventId = $this->createEventWithSettings($owner, $accountId);
 
         $builtIns = array_map(
-            fn (string $type) => ['id' => strtolower($type), 'type' => $type],
+            fn (string $type): array => ['id' => strtolower($type), 'type' => $type],
             ['TICKETS', 'ABOUT', 'LINEUP', 'SCHEDULE', 'LOCATION', 'ORGANIZER', 'MORE_EVENTS'],
         );
-        $custom = array_map(fn (int $i) => ['id' => "text_$i", 'type' => 'TEXT', 'body' => "<p>$i</p>"], range(1, 34));
+        $custom = array_map(fn (int $i): array => ['id' => "text_$i", 'type' => 'TEXT', 'body' => "<p>$i</p>"], range(1, 34));
 
         $this->patchJson("/events/$eventId/settings", [
             'homepage_sections' => [...$builtIns, ...$custom],

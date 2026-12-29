@@ -138,7 +138,7 @@ class ChargeRefundUpdatedHandlerTest extends TestCase
 
         $this->domainEventDispatcherService->shouldReceive('dispatch')
             ->once()
-            ->with(Mockery::on(fn (OrderEvent $event) => $event->type === DomainEventType::ORDER_REFUNDED
+            ->with(Mockery::on(fn (OrderEvent $event): bool => $event->type === DomainEventType::ORDER_REFUNDED
                 && $event->orderId === self::ORDER_ID));
 
         $this->mailer->shouldNotReceive('to');

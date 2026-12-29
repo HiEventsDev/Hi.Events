@@ -47,8 +47,8 @@ class CrmLicensingTest extends TestCase
     public function test_routes_that_create_or_configure_carry_the_crm_licence_gate_and_reads_and_removals_do_not(): void
     {
         $gates = collect(RouteFacade::getRoutes()->getRoutes())
-            ->filter(static fn (Route $route) => str_starts_with($route->uri(), 'organizers/{organizer_id}/crm/'))
-            ->mapWithKeys(static fn (Route $route) => [
+            ->filter(static fn (Route $route): bool => str_starts_with($route->uri(), 'organizers/{organizer_id}/crm/'))
+            ->mapWithKeys(static fn (Route $route): array => [
                 implode('|', array_diff($route->methods(), ['HEAD'])).' '.substr($route->uri(), strlen('organizers/{organizer_id}/')) => in_array('ee.licensed:crm', $route->gatherMiddleware(), true),
             ]);
 
@@ -61,8 +61,8 @@ class CrmLicensingTest extends TestCase
     public function test_approving_a_campaign_needs_the_crm_licence_while_listing_and_rejecting_do_not(): void
     {
         $gates = collect(RouteFacade::getRoutes()->getRoutes())
-            ->filter(static fn (Route $route) => str_starts_with($route->uri(), 'admin/crm/'))
-            ->mapWithKeys(static fn (Route $route) => [
+            ->filter(static fn (Route $route): bool => str_starts_with($route->uri(), 'admin/crm/'))
+            ->mapWithKeys(static fn (Route $route): array => [
                 implode('|', array_diff($route->methods(), ['HEAD'])).' '.$route->uri() => in_array('ee.licensed:crm', $route->gatherMiddleware(), true),
             ])
             ->all();
@@ -83,7 +83,7 @@ class CrmLicensingTest extends TestCase
         Bus::fake();
         $pendingId = $this->insertCampaign(['status' => 'PENDING_REVIEW', 'status_reason' => 'FIRST_CAMPAIGN']);
         $this->insertRecipient($pendingId, $this->contactId, 'ada@example.com');
-        $headers = fn () => $this->memberHeaders($this->superAdmin ??= $this->addAccountUser($this->accountId, Role::SUPERADMIN));
+        $headers = fn (): array => $this->memberHeaders($this->superAdmin ??= $this->addAccountUser($this->accountId, Role::SUPERADMIN));
         $this->lapse($licence);
 
         $this->json('POST', "/admin/crm/campaigns/$pendingId/approve", [], $headers())
@@ -101,10 +101,10 @@ class CrmLicensingTest extends TestCase
     public function test_the_expensive_crm_routes_are_rate_limited_under_their_own_names(): void
     {
         $throttles = collect(RouteFacade::getRoutes()->getRoutes())
-            ->filter(static fn (Route $route) => str_starts_with($route->uri(), 'organizers/{organizer_id}/crm/'))
-            ->mapWithKeys(static fn (Route $route) => [
+            ->filter(static fn (Route $route): bool => str_starts_with($route->uri(), 'organizers/{organizer_id}/crm/'))
+            ->mapWithKeys(static fn (Route $route): array => [
                 implode('|', array_diff($route->methods(), ['HEAD'])).' '.substr($route->uri(), strlen('organizers/{organizer_id}/')) => collect($route->gatherMiddleware())
-                    ->first(static fn ($middleware) => is_string($middleware) && str_starts_with($middleware, 'throttle:') && substr_count($middleware, ',') === 2),
+                    ->first(static fn ($middleware): bool => is_string($middleware) && str_starts_with($middleware, 'throttle:') && substr_count($middleware, ',') === 2),
             ])
             ->filter()
             ->all();
@@ -137,8 +137,8 @@ class CrmLicensingTest extends TestCase
     public function test_public_audience_routes_are_rate_limited_under_their_own_names(): void
     {
         $routes = collect(RouteFacade::getRoutes()->getRoutes())
-            ->filter(static fn (Route $route) => str_starts_with($route->uri(), 'public/crm/') || $route->uri() === 'public/organizers/{organizer_id}/signup-form')
-            ->keyBy(static fn (Route $route) => implode('|', array_diff($route->methods(), ['HEAD'])).' '.substr($route->uri(), strlen('public/')));
+            ->filter(static fn (Route $route): bool => str_starts_with($route->uri(), 'public/crm/') || $route->uri() === 'public/organizers/{organizer_id}/signup-form')
+            ->keyBy(static fn (Route $route): string => implode('|', array_diff($route->methods(), ['HEAD'])).' '.substr($route->uri(), strlen('public/')));
 
         $this->assertEquals(
             [
@@ -152,11 +152,11 @@ class CrmLicensingTest extends TestCase
                 'POST crm/unsubscribe/{token}/resubscribe' => 'throttle:30,1,crm-resubscribe',
             ],
             $routes->map(static fn (Route $route) => collect($route->gatherMiddleware())
-                ->first(static fn ($middleware) => is_string($middleware) && str_starts_with($middleware, 'throttle:') && $middleware !== 'throttle:api'))->all(),
+                ->first(static fn ($middleware): bool => is_string($middleware) && str_starts_with($middleware, 'throttle:') && $middleware !== 'throttle:api'))->all(),
         );
 
         $withoutTheSharedApiLimit = $routes
-            ->reject(static fn (Route $route) => in_array(ThrottleRequests::class.':api', RouteFacade::gatherRouteMiddleware($route), true))
+            ->reject(static fn (Route $route): bool => in_array(ThrottleRequests::class.':api', RouteFacade::gatherRouteMiddleware($route), true))
             ->keys()
             ->all();
         $this->assertSame(['POST crm/unsubscribe/{token}'], $withoutTheSharedApiLimit);
@@ -211,7 +211,7 @@ class CrmLicensingTest extends TestCase
     public function test_without_a_crm_licence_data_can_still_be_removed_and_contacts_unsubscribed(string $licence): void
     {
         $this->lapse($licence);
-        $headers = fn () => $this->ownerHeaders();
+        $headers = fn (): array => $this->ownerHeaders();
 
         $this->crm('POST', "contacts/{$this->contactId}/unsubscribe", [], $headers())
             ->assertOk()

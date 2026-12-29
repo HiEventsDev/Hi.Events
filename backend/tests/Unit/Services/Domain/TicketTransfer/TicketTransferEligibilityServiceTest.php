@@ -92,7 +92,7 @@ class TicketTransferEligibilityServiceTest extends TestCase
 
     public function test_a_sixth_transfer_started_within_a_day_is_refused(): void
     {
-        $recent = fn () => $this->transfer(TicketTransferStatus::CANCELLED->name, createdAt: '2026-11-25 09:00:00');
+        $recent = fn (): TicketTransferDomainObject => $this->transfer(TicketTransferStatus::CANCELLED->name, createdAt: '2026-11-25 09:00:00');
         $older = $this->transfer(TicketTransferStatus::CANCELLED->name, createdAt: '2026-11-23 09:00:00');
 
         $this->assertNull($this->service->blockOnStarting($this->context(transfers: [$recent(), $recent(), $recent(), $recent(), $older])));
@@ -104,7 +104,7 @@ class TicketTransferEligibilityServiceTest extends TestCase
 
     public function test_accepting_ignores_the_pending_transfer_and_the_daily_attempt_limit(): void
     {
-        $recent = fn (string $status) => $this->transfer($status, createdAt: '2026-11-25 09:00:00');
+        $recent = fn (string $status): TicketTransferDomainObject => $this->transfer($status, createdAt: '2026-11-25 09:00:00');
         $context = $this->context(transfers: [
             $recent(TicketTransferStatus::PENDING->name),
             $recent(TicketTransferStatus::CANCELLED->name),

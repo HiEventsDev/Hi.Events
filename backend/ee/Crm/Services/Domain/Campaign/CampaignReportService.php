@@ -51,12 +51,12 @@ class CampaignReportService
 
         $events = $this->eventRepository->findWhereIn(
             'id',
-            $campaigns->map(static fn (CrmCampaignDomainObject $campaign) => $campaign->getEventId())->filter()->unique()->values()->all(),
+            $campaigns->map(static fn (CrmCampaignDomainObject $campaign): ?int => $campaign->getEventId())->filter()->unique()->values()->all(),
         )->keyBy(static fn ($event) => $event->getId());
 
         $segments = $this->segmentRepository->findWhereIn(
             'id',
-            $campaigns->map(static fn (CrmCampaignDomainObject $campaign) => $campaign->getSegmentId())->filter()->unique()->values()->all(),
+            $campaigns->map(static fn (CrmCampaignDomainObject $campaign): ?int => $campaign->getSegmentId())->filter()->unique()->values()->all(),
         )->keyBy(static fn ($segment) => $segment->getId());
 
         $textsWaiting = $this->textsWaitingForSendingHours($campaigns);
@@ -86,17 +86,17 @@ class CampaignReportService
     private function textsWaitingForSendingHours(Collection $campaigns): Collection
     {
         $sendingTexts = $campaigns
-            ->filter(static fn (CrmCampaignDomainObject $campaign) => $campaign->isSms() && $campaign->getStatus() === CrmCampaignStatus::SENDING->value)
-            ->map(static fn (CrmCampaignDomainObject $campaign) => $campaign->getId())
+            ->filter(static fn (CrmCampaignDomainObject $campaign): bool => $campaign->isSms() && $campaign->getStatus() === CrmCampaignStatus::SENDING->value)
+            ->map(static fn (CrmCampaignDomainObject $campaign): int => $campaign->getId())
             ->values()
             ->all();
         $now = now();
 
         return $this->campaignRepository
             ->countPendingRecipientsByCountry($sendingTexts)
-            ->filter(static fn (object $row) => SmsCountry::tryFrom($row->phone_country)?->allowsSendingAt($now) === false)
+            ->filter(static fn (object $row): bool => SmsCountry::tryFrom($row->phone_country)?->allowsSendingAt($now) === false)
             ->groupBy('campaign_id')
-            ->map(static fn (Collection $rows) => $rows->map(static fn (object $row) => [
+            ->map(static fn (Collection $rows) => $rows->map(static fn (object $row): array => [
                 'country' => $row->phone_country,
                 'pending_count' => (int) $row->pending_count,
                 'next_sending_at' => SmsCountry::from($row->phone_country)->nextSendingTime($now)->toIso8601String(),
@@ -109,8 +109,8 @@ class CampaignReportService
      */
     private function deliveryStats(Collection $campaigns): Collection
     {
-        $campaigns = $campaigns->keyBy(static fn (CrmCampaignDomainObject $campaign) => $campaign->getId());
-        $cached = $this->cache->many($campaigns->map(fn (CrmCampaignDomainObject $campaign) => $this->statsKey($campaign))->values()->all());
+        $campaigns = $campaigns->keyBy(static fn (CrmCampaignDomainObject $campaign): int => $campaign->getId());
+        $cached = $this->cache->many($campaigns->map(fn (CrmCampaignDomainObject $campaign): string => $this->statsKey($campaign))->values()->all());
         $stats = $campaigns
             ->map(fn (CrmCampaignDomainObject $campaign) => $cached[$this->statsKey($campaign)] ?? null)
             ->filter();
@@ -130,7 +130,7 @@ class CampaignReportService
             });
         }
 
-        return $stats->map(static fn (array $row) => (object) $row);
+        return $stats->map(static fn (array $row): \stdClass => (object) $row);
     }
 
     /**
@@ -168,7 +168,7 @@ class CampaignReportService
             $campaign->getOrganizerId(),
             'campaign-revenue:'.$campaign->getId().':'.$campaign->getSentAt(),
             self::REVENUE_CACHE_SECONDS,
-            fn (): array => $this->campaignRepository->getAttributedRevenue($campaign)->map(static fn (object $row) => [
+            fn (): array => $this->campaignRepository->getAttributedRevenue($campaign)->map(static fn (object $row): array => [
                 'currency' => $row->currency,
                 'attributed_orders' => (int) $row->attributed_orders,
                 'attributed_revenue' => (float) $row->attributed_revenue,

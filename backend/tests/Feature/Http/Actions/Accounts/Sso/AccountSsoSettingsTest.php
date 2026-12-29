@@ -347,7 +347,7 @@ class AccountSsoSettingsTest extends TestCase
             ->assertOk();
 
         $this->assertNotSame('Changed the identity provider to https://acme.okta.test', $expected);
-        Mail::assertQueued(SsoSettingsChangedMail::class, fn (SsoSettingsChangedMail $mail) => $mail->content()->with['change'] === $expected);
+        Mail::assertQueued(SsoSettingsChangedMail::class, fn (SsoSettingsChangedMail $mail): bool => $mail->content()->with['change'] === $expected);
     }
 
     private function url(string $suffix = ''): string

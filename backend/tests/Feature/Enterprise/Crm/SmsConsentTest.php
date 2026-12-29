@@ -200,7 +200,7 @@ class SmsConsentTest extends TestCase
                 ->where('contact_id', $contactId)
                 ->orderBy('occurred_at')
                 ->get()
-                ->map(static fn (object $event) => $event->action.':'.$event->source_type)
+                ->map(static fn (object $event): string => $event->action.':'.$event->source_type)
                 ->all(),
         );
     }
@@ -307,7 +307,7 @@ class SmsConsentTest extends TestCase
         $this->assertNotSame($keptId, (int) $split->id);
         $this->assertSame([self::MOBILE, 'SUBSCRIBED'], [$split->phone, $split->sms_marketing_status]);
         $this->assertSame('NOT_SUBSCRIBED', $this->contact('ada@example.com')->sms_marketing_status);
-        $this->assertSame([(int) $split->id], DB::table('crm_sms_consent_events')->where('organizer_id', $this->organizerId)->pluck('contact_id')->map(static fn ($id) => (int) $id)->unique()->values()->all());
+        $this->assertSame([(int) $split->id], DB::table('crm_sms_consent_events')->where('organizer_id', $this->organizerId)->pluck('contact_id')->map(static fn ($id): int => (int) $id)->unique()->values()->all());
     }
 
     public function test_text_subscribers_and_contacts_with_a_number_can_be_segmented(): void

@@ -111,7 +111,7 @@ class PublicEventProductSelectionTest extends TestCase
     private function fetch(string $query): array
     {
         return collect($this->getJson("/public/events/{$this->eventId}$query")->assertOk()->json('data.product_categories') ?? [])
-            ->mapWithKeys(fn (array $category) => [
+            ->mapWithKeys(fn (array $category): array => [
                 $category['id'] => collect($category['products'] ?? [])->pluck('id')->all(),
             ])
             ->all();

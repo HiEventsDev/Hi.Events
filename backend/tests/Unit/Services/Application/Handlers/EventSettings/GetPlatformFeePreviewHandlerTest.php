@@ -86,8 +86,8 @@ class GetPlatformFeePreviewHandlerTest extends TestCase
 
         $this->currencyConversionClient->shouldReceive('convert')
             ->with(
-                Mockery::on(fn ($c) => $c->getCurrencyCode() === 'GBP'),
-                Mockery::on(fn ($c) => $c->getCurrencyCode() === 'EUR'),
+                Mockery::on(fn ($c): bool => $c->getCurrencyCode() === 'GBP'),
+                Mockery::on(fn ($c): bool => $c->getCurrencyCode() === 'EUR'),
                 1.0,
             )
             ->andReturn(MoneyValue::fromFloat(1.15, 'EUR'));

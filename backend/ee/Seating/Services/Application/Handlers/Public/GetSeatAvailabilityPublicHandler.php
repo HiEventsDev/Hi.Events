@@ -34,7 +34,7 @@ class GetSeatAvailabilityPublicHandler
         $availability = $occurrence === null ? null : $this->cache->remember(
             sprintf('seat_availability:%d:%d', $eventId, $occurrenceId),
             self::CACHE_SECONDS,
-            fn () => $this->seatAvailabilityService->forOccurrence($eventId, $occurrenceId),
+            fn (): ?SeatAvailabilityDTO => $this->seatAvailabilityService->forOccurrence($eventId, $occurrenceId),
         );
 
         if ($availability === null) {

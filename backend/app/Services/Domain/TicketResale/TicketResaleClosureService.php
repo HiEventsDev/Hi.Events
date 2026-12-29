@@ -54,7 +54,7 @@ class TicketResaleClosureService
             ->findWhereIn(TicketResaleListingDomainObjectAbstract::ATTENDEE_ID, $attendeeIds, [
                 TicketResaleListingDomainObjectAbstract::STATUS => TicketResaleListingStatus::LISTED->name,
             ])
-            ->each(fn (TicketResaleListingDomainObject $listing) => $this->close($listing, $reason));
+            ->each(fn (TicketResaleListingDomainObject $listing): bool => $this->close($listing, $reason));
     }
 
     public function closeForOrder(int $orderId, TicketResaleCloseReason $reason): void
@@ -64,7 +64,7 @@ class TicketResaleClosureService
                 TicketResaleListingDomainObjectAbstract::ORDER_ID => $orderId,
                 TicketResaleListingDomainObjectAbstract::STATUS => TicketResaleListingStatus::LISTED->name,
             ])
-            ->each(fn (TicketResaleListingDomainObject $listing) => $this->close($listing, $reason));
+            ->each(fn (TicketResaleListingDomainObject $listing): bool => $this->close($listing, $reason));
     }
 
     /**
@@ -129,7 +129,7 @@ class TicketResaleClosureService
     private function closeEach(Collection $listings, TicketResaleCloseReason $reason): int
     {
         return $listings
-            ->filter(fn (TicketResaleListingDomainObject $listing) => $this->close($listing, $reason))
+            ->filter(fn (TicketResaleListingDomainObject $listing): bool => $this->close($listing, $reason))
             ->count();
     }
 

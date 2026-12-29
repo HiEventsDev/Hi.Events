@@ -276,13 +276,13 @@ class AutomationHttpTest extends TestCase
 
         $this->crm('POST', "automations/$id/enable", [], $this->ownerHeaders())->assertOk();
 
-        $this->assertSame([$this->contactId], DB::table('crm_automation_memberships')->where('automation_id', $id)->pluck('contact_id')->map(static fn ($contactId) => (int) $contactId)->all());
+        $this->assertSame([$this->contactId], DB::table('crm_automation_memberships')->where('automation_id', $id)->pluck('contact_id')->map(static fn ($contactId): int => (int) $contactId)->all());
         $this->assertNotNull(DB::table('crm_automations')->where('id', $id)->value('segment_definition_hash'));
         $this->assertSame(0, DB::table('crm_campaigns')->where('automation_id', $id)->count());
 
         $this->travel(15)->minutes();
         app(AutomationRunner::class)->run(app(CrmAutomationRepositoryInterface::class)->findById($id));
-        $this->assertSame([$this->contactId], DB::table('crm_automation_memberships')->where('automation_id', $id)->pluck('contact_id')->map(static fn ($contactId) => (int) $contactId)->all());
+        $this->assertSame([$this->contactId], DB::table('crm_automation_memberships')->where('automation_id', $id)->pluck('contact_id')->map(static fn ($contactId): int => (int) $contactId)->all());
         $this->assertSame(0, DB::table('crm_campaigns')->where('automation_id', $id)->count());
 
         $this->crm('POST', "automations/$id/disable", [], $this->ownerHeaders())->assertOk();
@@ -320,7 +320,7 @@ class AutomationHttpTest extends TestCase
 
     public function test_an_organizer_can_have_at_most_fifty_automations(): void
     {
-        DB::table('crm_automations')->insert(array_map(fn (int $i) => [
+        DB::table('crm_automations')->insert(array_map(fn (int $i): array => [
             'account_id' => $this->accountId,
             'organizer_id' => $this->organizerId,
             'name' => "Automation $i",
@@ -377,7 +377,7 @@ class AutomationHttpTest extends TestCase
 
         $this->assertSame(
             [['CANCELLED', 'AUTOMATION_STOPPED'], ['CANCELLED', 'AUTOMATION_STOPPED'], ['PENDING_REVIEW', 'FIRST_CAMPAIGN']],
-            array_map(fn (int $campaignId) => [$this->campaign($campaignId)->status, $this->campaign($campaignId)->status_reason], [$inReviewId, $sendingId, $manualId]),
+            array_map(fn (int $campaignId): array => [$this->campaign($campaignId)->status, $this->campaign($campaignId)->status_reason], [$inReviewId, $sendingId, $manualId]),
         );
         $this->assertSame(
             ['SKIPPED', 'SENT', 'SKIPPED'],

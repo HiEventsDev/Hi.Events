@@ -46,7 +46,7 @@ class TrustedDeviceServiceTest extends TestCase
         $this->repository
             ->shouldReceive('updateWhere')
             ->once()
-            ->withArgs(fn (array $attributes, array $where) => $where['user_id'] === 5
+            ->withArgs(fn (array $attributes, array $where): bool => $where['user_id'] === 5
                 && $where['token_hash'] === hash('sha256', 'device-token')
                 && $where[0][0] === 'expires_at')
             ->andReturn(1);

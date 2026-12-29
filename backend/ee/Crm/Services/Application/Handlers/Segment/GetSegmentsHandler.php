@@ -24,7 +24,7 @@ class GetSegmentsHandler
     public function handle(int $accountId, int $organizerId): SegmentListDTO
     {
         $presets = array_map(
-            static fn (CrmSegmentPreset $preset) => new PresetSegmentDTO(key: $preset->value, definition: $preset->definition()),
+            static fn (CrmSegmentPreset $preset): PresetSegmentDTO => new PresetSegmentDTO(key: $preset->value, definition: $preset->definition()),
             $this->availablePresets($accountId),
         );
 
@@ -34,10 +34,10 @@ class GetSegmentsHandler
         );
 
         $usages = $this->segmentRepository
-            ->findUsages($organizerId, $segments->map(static fn (CrmSegmentDomainObject $segment) => $segment->getId())->all())
+            ->findUsages($organizerId, $segments->map(static fn (CrmSegmentDomainObject $segment): int => $segment->getId())->all())
             ->groupBy('segment_id');
 
-        $segments->each(static fn (CrmSegmentDomainObject $segment) => $segment->setUsages(
+        $segments->each(static fn (CrmSegmentDomainObject $segment): CrmSegmentDomainObject => $segment->setUsages(
             $usages->get($segment->getId(), collect())->values()->all(),
         ));
 
@@ -53,7 +53,7 @@ class GetSegmentsHandler
 
         return array_values(array_filter(
             CrmSegmentPreset::cases(),
-            static fn (CrmSegmentPreset $preset) => $offersTextMessages || $preset !== CrmSegmentPreset::SMS_SUBSCRIBERS,
+            static fn (CrmSegmentPreset $preset): bool => $offersTextMessages || $preset !== CrmSegmentPreset::SMS_SUBSCRIBERS,
         ));
     }
 }

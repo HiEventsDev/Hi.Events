@@ -89,7 +89,7 @@ class SeatedOrderCompletionGuardTest extends TestCase
         $layout = $this->layout;
         $layout['areas'][0]['elements'][5]['seats'] = array_values(array_filter(
             $layout['areas'][0]['elements'][5]['seats'],
-            fn (array $seat) => $seat['uid'] !== self::SEAT,
+            fn (array $seat): bool => $seat['uid'] !== self::SEAT,
         ));
         $this->updateEventSeatMap($this->eventSeatMapId, ['layout' => json_encode($layout)]);
 
@@ -244,7 +244,7 @@ class SeatedOrderCompletionGuardTest extends TestCase
     {
         app(SeatClaimService::class)->claimForOrder(
             (new OrderDomainObject)->setId($orderId)->setEventId($this->eventId),
-            collect($seatUids)->map(fn (string $seatUid) => new SeatSelectionDTO(
+            collect($seatUids)->map(fn (string $seatUid): SeatSelectionDTO => new SeatSelectionDTO(
                 seat_uid: $seatUid,
                 event_occurrence_id: $this->occurrenceId,
                 product_id: $this->productId,
@@ -261,7 +261,7 @@ class SeatedOrderCompletionGuardTest extends TestCase
     {
         return array_values(array_filter(
             $this->executedStatements,
-            static fn (string $sql) => str_contains($sql, 'pg_advisory_xact_lock'),
+            static fn (string $sql): bool => str_contains($sql, 'pg_advisory_xact_lock'),
         ));
     }
 

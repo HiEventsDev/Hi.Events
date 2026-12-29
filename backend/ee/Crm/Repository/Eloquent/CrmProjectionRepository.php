@@ -93,7 +93,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             ->orderBy('id')
             ->limit($limit)
             ->pluck('id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -106,7 +106,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             ->orderBy('id')
             ->limit($limit)
             ->pluck('id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -119,7 +119,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             ->orderBy('id')
             ->limit($limit)
             ->pluck('id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -139,7 +139,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             ->orderBy('a.order_id')
             ->limit($limit)
             ->pluck('a.order_id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -160,7 +160,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             ->orderBy('a.source_id')
             ->limit($limit)
             ->pluck('a.source_id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -184,7 +184,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             ],
         ));
 
-        return array_map(static fn (object $row) => (int) $row->id, $rows);
+        return array_map(static fn (object $row): int => (int) $row->id, $rows);
     }
 
     public function findWaitlistEntryIdsForEmail(int $organizerId, string $email): array
@@ -196,7 +196,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             ->whereRaw(self::WAITLIST_EMAIL.' = ?', [$email])
             ->orderBy('w.id')
             ->pluck('w.id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -234,7 +234,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             $bindings,
         ));
 
-        return array_map(static fn (object $row) => (int) $row->id, $rows);
+        return array_map(static fn (object $row): int => (int) $row->id, $rows);
     }
 
     public function findWaitlistEntryIdsChangedSince(int $organizerId, CarbonInterface $since, CarbonInterface $until, int $afterEntryId, int $limit): array
@@ -257,7 +257,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             ->orderBy('waitlist_entries.id')
             ->limit($limit)
             ->pluck('waitlist_entries.id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -507,7 +507,7 @@ class CrmProjectionRepository extends BaseRepository implements CrmProjectionRep
             'email_updated_at' => $now->toDateTimeString(),
         ]);
 
-        return array_map(static fn (object $row) => (int) $row->contact_id, $created);
+        return array_map(static fn (object $row): int => (int) $row->contact_id, $created);
     }
 
     /**

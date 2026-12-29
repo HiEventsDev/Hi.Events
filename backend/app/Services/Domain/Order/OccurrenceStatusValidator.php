@@ -49,7 +49,7 @@ class OccurrenceStatusValidator
     private function resolveOccurrences(OrderDomainObject $order): iterable
     {
         $occurrenceIds = $order->getOrderItems()
-            ?->map(fn (OrderItemDomainObject $item) => $item->getEventOccurrenceId())
+            ?->map(fn (OrderItemDomainObject $item): ?int => $item->getEventOccurrenceId())
             ->filter()
             ->unique()
             ->values();

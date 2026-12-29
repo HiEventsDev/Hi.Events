@@ -65,7 +65,7 @@ class EventToolsTest extends McpToolTestCase
         $this->api->shouldReceive('get')->andReturn($this->ok($this->event()));
         $this->api->shouldReceive('send')
             ->once()
-            ->withArgs(fn (string $method, string $action, array $parameters, array $body) => array_key_exists('description', $body) && $body['description'] === null)
+            ->withArgs(fn (string $method, string $action, array $parameters, array $body): bool => array_key_exists('description', $body) && $body['description'] === null)
             ->andReturn($this->ok($this->event()));
 
         (new UpdateEventTool($this->api))->handle(new Request(['event_id' => 12, 'description' => null]));

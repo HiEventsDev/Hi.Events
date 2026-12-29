@@ -192,7 +192,7 @@ class UpdateEventTypeHandler
     {
         $productIds = $this->productRepository
             ->findWhere([ProductDomainObjectAbstract::EVENT_ID => $eventId])
-            ->map(fn (ProductDomainObject $product) => $product->getId())
+            ->map(fn (ProductDomainObject $product): int => $product->getId())
             ->all();
 
         if ($productIds === []) {

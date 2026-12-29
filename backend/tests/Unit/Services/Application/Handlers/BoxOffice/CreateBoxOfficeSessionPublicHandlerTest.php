@@ -90,7 +90,7 @@ class CreateBoxOfficeSessionPublicHandlerTest extends TestCase
     {
         $this->sessionService->shouldReceive('create')
             ->once()
-            ->withArgs(fn (...$args) => $args[4] === $userId)
+            ->withArgs(fn (...$args): bool => $args[4] === $userId)
             ->andReturn(new CreatedBoxOfficeSessionDTO(
                 token: 'bos_test',
                 session: new BoxOfficeSessionDTO(
@@ -127,8 +127,8 @@ class CreateBoxOfficeSessionPublicHandlerTest extends TestCase
     {
         $this->operatorAuthorizer->shouldNotReceive('canOperateWithoutPin');
         $this->pinService->shouldReceive('verify')->with('1234', 'hash')->once()->andReturnTrue();
-        $this->pinAttemptLimiter->shouldReceive('reserveAttempt')->once()->with(Mockery::on(fn (BoxOfficeDomainObject $boxOffice) => $boxOffice->getId() === 12), '127.0.0.1');
-        $this->pinAttemptLimiter->shouldReceive('recordSuccess')->once()->with(Mockery::on(fn (BoxOfficeDomainObject $boxOffice) => $boxOffice->getId() === 12), '127.0.0.1');
+        $this->pinAttemptLimiter->shouldReceive('reserveAttempt')->once()->with(Mockery::on(fn (BoxOfficeDomainObject $boxOffice): bool => $boxOffice->getId() === 12), '127.0.0.1');
+        $this->pinAttemptLimiter->shouldReceive('recordSuccess')->once()->with(Mockery::on(fn (BoxOfficeDomainObject $boxOffice): bool => $boxOffice->getId() === 12), '127.0.0.1');
         $this->expectSessionCreatedWithUserId(null);
 
         $session = $this->handler->handle(new CreateBoxOfficeSessionDTO(
@@ -146,7 +146,7 @@ class CreateBoxOfficeSessionPublicHandlerTest extends TestCase
     public function test_an_authorized_user_who_submits_a_wrong_pin_is_rejected(): void
     {
         $this->pinService->shouldReceive('verify')->with('9999', 'hash')->once()->andReturnFalse();
-        $this->pinAttemptLimiter->shouldReceive('reserveAttempt')->once()->with(Mockery::on(fn (BoxOfficeDomainObject $boxOffice) => $boxOffice->getId() === 12), '127.0.0.1');
+        $this->pinAttemptLimiter->shouldReceive('reserveAttempt')->once()->with(Mockery::on(fn (BoxOfficeDomainObject $boxOffice): bool => $boxOffice->getId() === 12), '127.0.0.1');
         $this->pinAttemptLimiter->shouldNotReceive('recordSuccess');
         $this->sessionService->shouldNotReceive('create');
 

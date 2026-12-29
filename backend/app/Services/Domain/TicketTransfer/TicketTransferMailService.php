@@ -34,7 +34,7 @@ class TicketTransferMailService
                 ticketTitle: $context->product->getTitle(),
                 maskedSenderEmail: EmailMasker::mask($transfer->getSenderEmail()),
                 claimUrl: sprintf(Url::getFrontEndUrlFromConfig(Url::TICKET_TRANSFER_CLAIM), $token),
-                expiresAtFormatted: $this->withLocale($transfer->getLocale(), static fn () => DateHelper::formatWeekdayDateTime(
+                expiresAtFormatted: $this->withLocale($transfer->getLocale(), static fn (): string => DateHelper::formatWeekdayDateTime(
                     Carbon::parse($transfer->getExpiresAt(), 'UTC')->setTimezone($context->event->getTimezone()),
                 )),
             ));

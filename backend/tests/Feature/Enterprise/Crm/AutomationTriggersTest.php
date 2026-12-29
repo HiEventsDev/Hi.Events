@@ -64,7 +64,7 @@ class AutomationTriggersTest extends TestCase
         $campaign = $this->campaigns($automationId)->sole();
         $this->assertStringStartsWith("abandon:{$this->eventId}:", $campaign->automation_run_key);
         $this->assertSame([$this->eventId, true, true, 'SENDING'], [(int) $campaign->event_id, (bool) $campaign->audience_is_explicit, (bool) $campaign->skips_buyers, $campaign->status]);
-        $this->assertSame([$contactId], DB::table('crm_campaign_recipients')->where('campaign_id', $campaign->id)->pluck('contact_id')->map(static fn ($id) => (int) $id)->all());
+        $this->assertSame([$contactId], DB::table('crm_campaign_recipients')->where('campaign_id', $campaign->id)->pluck('contact_id')->map(static fn ($id): int => (int) $id)->all());
     }
 
     #[DataProvider('triggersBatchedWhileInReview')]
@@ -146,7 +146,7 @@ class AutomationTriggersTest extends TestCase
         $this->assertSame('PENDING_REVIEW', $campaign->status);
 
         $this->assertTrue(app(CampaignLaunchService::class)->reject(app(CrmCampaignRepositoryInterface::class)->findById((int) $campaign->id), null));
-        $this->assertSame([[$contactId, 'SKIPPED']], DB::table('crm_campaign_recipients')->where('campaign_id', $campaign->id)->get()->map(static fn ($row) => [(int) $row->contact_id, $row->status])->all());
+        $this->assertSame([[$contactId, 'SKIPPED']], DB::table('crm_campaign_recipients')->where('campaign_id', $campaign->id)->get()->map(static fn ($row): array => [(int) $row->contact_id, $row->status])->all());
 
         $this->travel(15)->minutes();
         $this->runAutomation($automationId);
@@ -191,7 +191,7 @@ class AutomationTriggersTest extends TestCase
 
         $this->runAutomation($automationId);
 
-        $this->assertSame([$inFlightId], $this->campaigns($automationId)->pluck('id')->map(static fn ($id) => (int) $id)->all());
+        $this->assertSame([$inFlightId], $this->campaigns($automationId)->pluck('id')->map(static fn ($id): int => (int) $id)->all());
         $this->assertSame('DRAFT', $this->campaigns($automationId)->sole()->status);
     }
 
@@ -495,7 +495,7 @@ class AutomationTriggersTest extends TestCase
         $this->travel(15)->minutes();
         $this->runAutomation($automationId);
 
-        $this->assertSame([2, 1], $this->campaigns($automationId)->pluck('recipients_count')->map(static fn ($count) => (int) $count)->all());
+        $this->assertSame([2, 1], $this->campaigns($automationId)->pluck('recipients_count')->map(static fn ($count): int => (int) $count)->all());
         $this->assertNull(DB::table('crm_automations')->where('id', $automationId)->value('last_failure_reason'));
         $this->assertCount(3, $this->members($automationId));
     }
@@ -513,7 +513,7 @@ class AutomationTriggersTest extends TestCase
         $this->travel(15)->minutes();
         $this->runAutomation($automationId);
 
-        $this->assertSame([2, 1], $this->campaigns($automationId)->pluck('recipients_count')->map(static fn ($count) => (int) $count)->all());
+        $this->assertSame([2, 1], $this->campaigns($automationId)->pluck('recipients_count')->map(static fn ($count): int => (int) $count)->all());
         $this->assertNull(DB::table('crm_automations')->where('id', $automationId)->value('last_failure_reason'));
     }
 
@@ -563,7 +563,7 @@ class AutomationTriggersTest extends TestCase
         $this->runAutomation($automationId);
         $joining = SegmentEnteredTrigger::MAX_ENTRANTS_PER_RUN + 1;
         foreach (array_chunk(range(1, $joining), 1000) as $numbers) {
-            $this->insertContactRows(array_map(fn (int $number) => [
+            $this->insertContactRows(array_map(fn (int $number): array => [
                 'account_id' => $this->accountId,
                 'organizer_id' => $this->organizerId,
                 'email' => "joiner$number@example.com",
@@ -585,7 +585,7 @@ class AutomationTriggersTest extends TestCase
 
         $this->travel(15)->minutes();
         $this->runAutomation($automationId);
-        $this->assertSame([SegmentEnteredTrigger::MAX_ENTRANTS_PER_RUN, 1], $this->campaigns($automationId)->pluck('recipients_count')->map(static fn ($count) => (int) $count)->all());
+        $this->assertSame([SegmentEnteredTrigger::MAX_ENTRANTS_PER_RUN, 1], $this->campaigns($automationId)->pluck('recipients_count')->map(static fn ($count): int => (int) $count)->all());
         $this->assertCount($joining, $this->members($automationId));
     }
 
@@ -756,6 +756,6 @@ class AutomationTriggersTest extends TestCase
      */
     private function members(int $automationId): array
     {
-        return DB::table('crm_automation_memberships')->where('automation_id', $automationId)->orderBy('contact_id')->pluck('contact_id')->map(static fn ($id) => (int) $id)->all();
+        return DB::table('crm_automation_memberships')->where('automation_id', $automationId)->orderBy('contact_id')->pluck('contact_id')->map(static fn ($id): int => (int) $id)->all();
     }
 }

@@ -88,7 +88,7 @@ class SmsConnectionService
 
         $usedElsewhere = $this->connectionRepository
             ->findWhere([CrmSmsConnectionDomainObjectAbstract::MESSAGING_SERVICE_SID => $messagingServiceSid])
-            ->contains(static fn (CrmSmsConnectionDomainObject $connection) => $connection->getOrganizerId() !== $organizerId);
+            ->contains(static fn (CrmSmsConnectionDomainObject $connection): bool => $connection->getOrganizerId() !== $organizerId);
 
         if ($usedElsewhere) {
             throw $this->usedByAnotherOrganizer();

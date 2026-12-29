@@ -227,7 +227,7 @@ class BaseRepositoryTest extends TestCase
             orderAndDirections: [new OrderAndDirection('name', 'asc')],
         );
 
-        $names = $results->map(fn (WidgetDomainObject $w) => $w->getName())->all();
+        $names = $results->map(fn (WidgetDomainObject $w): ?string => $w->getName())->all();
         $this->assertSame(['A', 'B', 'C'], $names);
     }
 

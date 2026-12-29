@@ -52,7 +52,7 @@ class CrmSegmentRepository extends BaseRepository implements CrmSegmentRepositor
             ->orderBy('type')
             ->orderBy('id')
             ->get()
-            ->map(static fn (object $row) => new SegmentUsageDTO(
+            ->map(static fn (object $row): SegmentUsageDTO => new SegmentUsageDTO(
                 segment_id: (int) $row->segment_id,
                 type: $row->type,
                 id: (int) $row->id,

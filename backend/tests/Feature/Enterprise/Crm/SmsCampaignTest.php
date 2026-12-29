@@ -172,7 +172,7 @@ class SmsCampaignTest extends TestCase
         app(CampaignDispatchService::class)->dispatch($campaignId);
 
         Bus::assertNotDispatched(SendCampaignSmsJob::class);
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->delay !== null
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->delay !== null
             && Carbon::parse($job->delay)->equalTo(now()->addMinutes(CampaignDispatchService::MAX_SENDING_HOURS_WAIT_MINUTES)));
     }
 
@@ -301,7 +301,7 @@ class SmsCampaignTest extends TestCase
         app(CampaignDispatchService::class)->dispatch($campaignId);
 
         Bus::assertDispatchedTimes(SendCampaignSmsJob::class, 1);
-        Bus::assertDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job) => $job->recipientId === $recipientId);
+        Bus::assertDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job): bool => $job->recipientId === $recipientId);
 
         (new SendCampaignSmsJob($recipientId))->handle(app(SmsCampaignDeliveryService::class));
 
@@ -612,7 +612,7 @@ class SmsCampaignTest extends TestCase
             app(CampaignDispatchService::class)->dispatch($campaignId);
         }
 
-        Bus::assertDispatchedTimes(static fn (DispatchCampaignJob $job) => $job->delay !== null, 1);
+        Bus::assertDispatchedTimes(static fn (DispatchCampaignJob $job): bool => $job->delay !== null, 1);
     }
 
     public function test_the_dispatcher_keeps_waking_until_sending_hours_open_and_then_sends(): void
@@ -626,7 +626,7 @@ class SmsCampaignTest extends TestCase
         while (now()->lessThan(Carbon::parse('2026-11-17 09:00:00', 'UTC'))) {
             (new UniqueLock(app(CacheRepository::class)))->release(new DispatchCampaignJob($campaignId));
             app(CampaignDispatchService::class)->dispatch($campaignId);
-            $wakeUp = Carbon::parse(Bus::dispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->delay !== null)->last()->delay);
+            $wakeUp = Carbon::parse(Bus::dispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->delay !== null)->last()->delay);
             $this->assertTrue($wakeUp->greaterThan(now()));
             $this->assertTrue($wakeUp->lessThanOrEqualTo(now()->addMinutes(CampaignDispatchService::MAX_SENDING_HOURS_WAIT_MINUTES)));
             $wakeUps[] = $wakeUp->toDateTimeString();
@@ -664,7 +664,7 @@ class SmsCampaignTest extends TestCase
         $this->runDispatcher($campaignId);
 
         Bus::assertDispatchedTimes(SendCampaignSmsJob::class, 1);
-        Bus::assertDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job) => $job->recipientId === $irishRecipientId);
+        Bus::assertDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job): bool => $job->recipientId === $irishRecipientId);
         app(SmsCampaignDeliveryService::class)->deliver($irishRecipientId);
         app(SmsCampaignDeliveryService::class)->deliver($americanRecipientId);
         $this->assertSame(['+353851234567'], array_column($this->provider->sent, 'to'));
@@ -678,14 +678,14 @@ class SmsCampaignTest extends TestCase
         $this->runDispatcher($campaignId);
 
         Bus::assertDispatchedTimes(SendCampaignSmsJob::class, 1);
-        $wakeUps = Bus::dispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->delay !== null && Carbon::parse($job->delay)->greaterThan(now()->addSeconds(CampaignDispatchService::WAVE_DELAY_SECONDS)));
+        $wakeUps = Bus::dispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->delay !== null && Carbon::parse($job->delay)->greaterThan(now()->addSeconds(CampaignDispatchService::WAVE_DELAY_SECONDS)));
         $this->assertCount(1, $wakeUps);
         $this->assertTrue(Carbon::parse($wakeUps->first()->delay)->equalTo($expectedWakeUp));
 
         Carbon::setTestNow(SmsCountry::US->nextSendingTime(now()));
         $this->runDispatcher($campaignId);
 
-        Bus::assertDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job) => $job->recipientId === $americanRecipientId);
+        Bus::assertDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job): bool => $job->recipientId === $americanRecipientId);
         app(SmsCampaignDeliveryService::class)->deliver($americanRecipientId);
         $this->assertSame(['+353851234567', '+14155552671'], array_column($this->provider->sent, 'to'));
         $this->assertSame('SENT', $this->campaign($campaignId)->status);
@@ -703,12 +703,12 @@ class SmsCampaignTest extends TestCase
         $this->assertLessThan($irishRecipientId, $americanRecipientId);
 
         $this->runDispatcher($campaignId);
-        Bus::assertNotDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job) => $job->recipientId === $americanRecipientId);
+        Bus::assertNotDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job): bool => $job->recipientId === $americanRecipientId);
 
         Carbon::setTestNow(now()->addMinutes(5));
         $this->runDispatcher($campaignId);
 
-        Bus::assertDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job) => $job->recipientId === $americanRecipientId);
+        Bus::assertDispatched(SendCampaignSmsJob::class, static fn (SendCampaignSmsJob $job): bool => $job->recipientId === $americanRecipientId);
     }
 
     public static function recipientOrders(): array
@@ -913,7 +913,7 @@ class SmsCampaignTest extends TestCase
         $this->assertSame([
             ['countries' => ['IE'], 'text' => $message."\nOpt out: ".app(CampaignUnsubscribeTokenService::class)->sampleSmsUrl()],
             ['countries' => ['US'], 'text' => $message."\nReply STOP to opt out."],
-        ], array_map(static fn (array $variant) => ['countries' => $variant['countries'], 'text' => $variant['text']], $preview['variants']));
+        ], array_map(static fn (array $variant): array => ['countries' => $variant['countries'], 'text' => $variant['text']], $preview['variants']));
         $this->assertTrue($preview['uses_placeholders']);
         $this->assertNull($preview['estimate']);
         $this->assertArrayNotHasKey('html', $preview);
@@ -937,7 +937,7 @@ class SmsCampaignTest extends TestCase
             viewer: new CampaignRecipientDTO(first_name: 'Grace', last_name: 'Hopper'),
         ));
 
-        $this->assertSame($expectedCountries, array_map(static fn (SmsPreviewVariantDTO $variant) => $variant->countries, $preview->variants));
+        $this->assertSame($expectedCountries, array_map(static fn (SmsPreviewVariantDTO $variant): array => $variant->countries, $preview->variants));
         $this->assertFalse($preview->uses_placeholders);
         $this->assertTrue($preview->variants[0]->is_unicode);
     }
@@ -1044,7 +1044,7 @@ class SmsCampaignTest extends TestCase
         $otherCampaignId = $this->insertCampaign(['channel' => 'SMS', 'subject' => null, 'body' => 'Elsewhere'], $otherOrganizerId);
         $otherEventId = $this->createEvent($this->accountId, $otherOrganizerId, 'Other Event');
         $body = ['body' => 'See you at {{ event_title | default: "the show" }}'];
-        $texts = static fn (TestResponse $response) => array_column($response->assertOk()->json('data.variants'), 'text');
+        $texts = static fn (TestResponse $response): array => array_column($response->assertOk()->json('data.variants'), 'text');
 
         $this->crm('POST', 'campaigns/sms-preview', [...$body, 'campaign_id' => $otherCampaignId], $this->ownerHeaders())->assertNotFound();
         $this->crm('POST', 'campaigns/sms-preview', [...$body, 'campaign_id' => 999999999], $this->ownerHeaders())->assertNotFound();
@@ -1121,7 +1121,7 @@ class SmsCampaignTest extends TestCase
             ->assertJsonPath('data.status', 'SENDING');
 
         $this->assertSame(['+353851234567'], DB::table('crm_campaign_recipients')->where('campaign_id', $campaignId)->pluck('phone')->all());
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === $campaignId);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === $campaignId);
     }
 
     public function test_a_text_campaign_nobody_can_receive_is_not_sent(): void
@@ -1151,14 +1151,14 @@ class SmsCampaignTest extends TestCase
 
         Bus::assertNotDispatched(DispatchCampaignJob::class);
         Bus::assertDispatched(NotifyCampaignPendingReviewJob::class);
-        $this->assertSame([['+353851234567', 'PENDING']], DB::table('crm_campaign_recipients')->where('campaign_id', $campaignId)->get()->map(static fn (object $row) => [$row->phone, $row->status])->all());
+        $this->assertSame([['+353851234567', 'PENDING']], DB::table('crm_campaign_recipients')->where('campaign_id', $campaignId)->get()->map(static fn (object $row): array => [$row->phone, $row->status])->all());
         $this->assertSame([], $this->provider->sent);
 
         $this->json('POST', "/admin/crm/campaigns/$campaignId/approve", ['reviewed_version' => $this->campaign($campaignId)->updated_at], $this->headersFor($this->addAccountUser($this->accountId, Role::SUPERADMIN), $this->accountId))
             ->assertOk();
 
         $this->assertSame('SENDING', $this->campaign($campaignId)->status);
-        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job) => $job->campaignId === $campaignId);
+        Bus::assertDispatched(DispatchCampaignJob::class, static fn (DispatchCampaignJob $job): bool => $job->campaignId === $campaignId);
     }
 
     public function test_a_text_offering_early_access_must_carry_the_event_link(): void
@@ -1452,7 +1452,7 @@ class SmsCampaignTest extends TestCase
         $this->assertSame(['PAUSED', $reason], [$this->campaign($campaignId)->status, $this->campaign($campaignId)->status_reason]);
         $this->assertSame(
             [['SKIPPED', 'CAMPAIGN_STOPPED'], ['SKIPPED', 'CAMPAIGN_STOPPED']],
-            DB::table('crm_campaign_recipients')->where('campaign_id', $campaignId)->orderBy('id')->get()->map(static fn (object $recipient) => [$recipient->status, $recipient->failure_reason])->all(),
+            DB::table('crm_campaign_recipients')->where('campaign_id', $campaignId)->orderBy('id')->get()->map(static fn (object $recipient): array => [$recipient->status, $recipient->failure_reason])->all(),
         );
         $this->assertSame([], $this->provider->sent);
         Mail::assertQueued(CampaignNotSentMail::class, 1);
@@ -1483,7 +1483,7 @@ class SmsCampaignTest extends TestCase
         $this->assertSame(
             [['SKIPPED', 'CAMPAIGN_STOPPED'], ['SKIPPED', 'CAMPAIGN_STOPPED']],
             DB::table('crm_campaign_recipients')->whereIn('id', [$firstId, $secondId])->orderBy('id')->get()
-                ->map(static fn (object $recipient) => [$recipient->status, $recipient->failure_reason])->all(),
+                ->map(static fn (object $recipient): array => [$recipient->status, $recipient->failure_reason])->all(),
         );
         $this->assertSame([], $this->provider->sent);
     }
@@ -1787,7 +1787,7 @@ class SmsCampaignTest extends TestCase
         $url = $kind === 'inbound' ? $service->inboundUrl($publicId) : $service->statusUrl($publicId);
         ksort($params);
 
-        return base64_encode(hash_hmac('sha1', $url.implode('', array_map(static fn ($key, $value) => $key.$value, array_keys($params), $params)), $authToken, true));
+        return base64_encode(hash_hmac('sha1', $url.implode('', array_map(static fn ($key, $value): string => $key.$value, array_keys($params), $params)), $authToken, true));
     }
 
     private function useRealSignatures(): string
@@ -1834,7 +1834,7 @@ class SmsCampaignTest extends TestCase
 
             public function findSender(SmsCredentialsDTO $credentials): ?SmsSenderDTO
             {
-                return collect($this->listSenders($credentials))->first(static fn (SmsSenderDTO $sender) => $sender->sid === $credentials->messaging_service_sid);
+                return collect($this->listSenders($credentials))->first(static fn (SmsSenderDTO $sender): bool => $sender->sid === $credentials->messaging_service_sid);
             }
 
             public function configureInbound(SmsCredentialsDTO $credentials, string $inboundUrl): void {}

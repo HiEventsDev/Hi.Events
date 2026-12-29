@@ -24,7 +24,7 @@ class ScheduleItemResource extends BaseResource
             'ends_at' => $this->getEndsAt(),
             'event_space_id' => $this->getEventSpaceId(),
             'lineup_entry_ids' => ($this->getPerformers() ?? collect())
-                ->map(fn (EventScheduleItemPerformerDomainObject $performer) => $performer->getEventLineupEntryId())
+                ->map(fn (EventScheduleItemPerformerDomainObject $performer): int => $performer->getEventLineupEntryId())
                 ->values()
                 ->all(),
         ];

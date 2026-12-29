@@ -35,7 +35,7 @@ class ContactActivityResource extends BaseResource
             'first_name' => $this->getFirstName(),
             'last_name' => $this->getLastName(),
             'occurred_at' => $this->getOccurredAt(),
-            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
+            $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn (): array => [
                 'amount' => $this->getAmount() === null ? null : (float) $this->getAmount(),
                 'currency' => $this->getCurrency(),
             ]),

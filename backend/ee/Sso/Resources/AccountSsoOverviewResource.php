@@ -20,7 +20,7 @@ class AccountSsoOverviewResource extends JsonResource
             'redirect_uri' => $this->redirectUri,
             'stats' => [
                 'domain_count' => $this->domains->count(),
-                'verified_domain_count' => $this->domains->filter(fn (AccountSsoDomainDomainObject $domain) => $domain->isUsable())->count(),
+                'verified_domain_count' => $this->domains->filter(fn (AccountSsoDomainDomainObject $domain): bool => $domain->isUsable())->count(),
                 'sso_sign_ins_last_30_days' => $this->ssoSignInsLast30Days,
             ],
         ];

@@ -33,7 +33,7 @@ class WidgetResource extends BaseResource
             'stats' => [
                 'views' => $stats->views,
                 'orders' => $stats->orders,
-                $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn () => [
+                $this->mergeWhen($this->isPermitted(Permission::VIEW_FINANCIALS), fn (): array => [
                     /** @var array<string, float> */
                     'revenue' => (object) $stats->revenue,
                 ]),

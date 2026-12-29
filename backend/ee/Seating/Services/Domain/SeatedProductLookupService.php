@@ -32,7 +32,7 @@ class SeatedProductLookupService
     public function bandKeysFor(int $productId): array
     {
         return $this->linksFor($productId)
-            ->map(fn (EventSeatMapBandProductDomainObject $link) => $link->getBandKey())
+            ->map(fn (EventSeatMapBandProductDomainObject $link): string => $link->getBandKey())
             ->all();
     }
 
@@ -46,7 +46,7 @@ class SeatedProductLookupService
         }
 
         return $this->linksFor($productId)
-            ->first(fn (EventSeatMapBandProductDomainObject $link) => $link->getBandKey() === $bandKey)
+            ->first(fn (EventSeatMapBandProductDomainObject $link): bool => $link->getBandKey() === $bandKey)
             ?->getPriceAdjustment() ?? 0;
     }
 
@@ -64,9 +64,9 @@ class SeatedProductLookupService
     public function bandKeysByProduct(int $eventId): array
     {
         return $this->linksForEvent($eventId)
-            ->groupBy(fn (EventSeatMapBandProductDomainObject $link) => $link->getProductId())
+            ->groupBy(fn (EventSeatMapBandProductDomainObject $link): int => $link->getProductId())
             ->map(fn (Collection $productLinks) => $productLinks
-                ->map(fn (EventSeatMapBandProductDomainObject $link) => $link->getBandKey())
+                ->map(fn (EventSeatMapBandProductDomainObject $link): string => $link->getBandKey())
                 ->unique()
                 ->sort()
                 ->values()

@@ -32,7 +32,7 @@ class CampaignHtmlSanitizer
     {
         preg_match_all('/<img\b[^>]*>/i', (string) $html, $matches);
 
-        return count(array_filter($matches[0], static fn (string $tag) => ! preg_match('/\balt\s*=\s*"[^"]*\S[^"]*"/i', $tag)));
+        return count(array_filter($matches[0], static fn (string $tag): bool => ! preg_match('/\balt\s*=\s*"[^"]*\S[^"]*"/i', $tag)));
     }
 
     private function isOwnImage(string $tag): bool

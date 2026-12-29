@@ -86,7 +86,7 @@ class FinancialActionGatesTest extends TestCase
             ->assertOk()
             ->assertJsonPath('updated_ids', [$this->occurrenceId]);
 
-        Queue::assertPushed(BulkCancelOccurrencesJob::class, fn (BulkCancelOccurrencesJob $job) => $job->occurrenceIds === [$this->occurrenceId] && $job->refundOrders === false);
+        Queue::assertPushed(BulkCancelOccurrencesJob::class, fn (BulkCancelOccurrencesJob $job): bool => $job->occurrenceIds === [$this->occurrenceId] && $job->refundOrders === false);
         Queue::assertPushed(BulkCancelOccurrencesJob::class, 1);
     }
 
@@ -96,7 +96,7 @@ class FinancialActionGatesTest extends TestCase
 
         $this->postJson($this->bulkPath(), $this->bulkCancel(refundOrders: true), $this->headers($organizer))->assertOk();
 
-        Queue::assertPushed(BulkCancelOccurrencesJob::class, fn (BulkCancelOccurrencesJob $job) => $job->refundOrders === true);
+        Queue::assertPushed(BulkCancelOccurrencesJob::class, fn (BulkCancelOccurrencesJob $job): bool => $job->refundOrders === true);
     }
 
     public function test_financial_report_exports_need_financials_but_check_in_exports_do_not(): void

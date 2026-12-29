@@ -26,7 +26,7 @@ class EditOrganizerHandler
     public function handle(EditOrganizerDTO $organizerData): OrganizerDomainObject
     {
         return $this->databaseManager->transaction(
-            fn () => $this->editOrganizer($organizerData)
+            fn (): OrganizerDomainObject => $this->editOrganizer($organizerData)
         );
     }
 

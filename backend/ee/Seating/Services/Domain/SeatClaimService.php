@@ -51,8 +51,8 @@ class SeatClaimService
     ): void {
         $this->claimForOrder(
             $order,
-            $items->flatMap(fn (ProcessedOrderItemDTO $item) => array_map(
-                fn (string $seatUid) => new SeatSelectionDTO(
+            $items->flatMap(fn (ProcessedOrderItemDTO $item): array => array_map(
+                fn (string $seatUid): SeatSelectionDTO => new SeatSelectionDTO(
                     seat_uid: $seatUid,
                     event_occurrence_id: $item->order_item->getEventOccurrenceId(),
                     product_id: $item->order_item->getProductId(),
@@ -87,7 +87,7 @@ class SeatClaimService
         $eventSeatMap = $this->eventSeatMapFor($order->getEventId());
         $index = $this->eventSeatMapLookup->indexFor($order->getEventId());
         $unsellable = $selections
-            ->reject(fn (SeatSelectionDTO $selection) => $index->has($selection->seat_uid)
+            ->reject(fn (SeatSelectionDTO $selection): bool => $index->has($selection->seat_uid)
                 && in_array($index->bandOf($selection->seat_uid), $this->seatedProductLookup->bandKeysFor($selection->product_id), true))
             ->pluck('seat_uid')
             ->unique()
@@ -102,7 +102,7 @@ class SeatClaimService
         foreach ($selections->groupBy('event_occurrence_id') as $occurrenceId => $occurrenceSelections) {
             $seatUids = $occurrenceSelections
                 ->pluck('seat_uid')
-                ->reject(fn (string $uid) => $index->isZone($uid))
+                ->reject(fn (string $uid): bool => $index->isZone($uid))
                 ->values()
                 ->all();
 
@@ -121,8 +121,8 @@ class SeatClaimService
             $fullZones = $this->fullZones((int) $occurrenceId, $occurrenceSelections, $index);
             $inserted = $this->seatClaimRepository->insertIgnoringConflicts(
                 $occurrenceSelections
-                    ->reject(fn (SeatSelectionDTO $selection) => in_array($selection->seat_uid, $fullZones, true))
-                    ->map(fn (SeatSelectionDTO $selection) => $this->row($order, $selection, $index, $holdReasons))
+                    ->reject(fn (SeatSelectionDTO $selection): bool => in_array($selection->seat_uid, $fullZones, true))
+                    ->map(fn (SeatSelectionDTO $selection): array => $this->row($order, $selection, $index, $holdReasons))
                     ->values()
                     ->all(),
             );
@@ -153,7 +153,7 @@ class SeatClaimService
         $this->seatClaimRepository->deleteDeadClaimsForSeats($occurrenceIds, $seatUids);
         $this->seatClaimRepository->deleteBlocks($occurrenceIds, $seatUids);
 
-        $blocked = $this->seatClaimRepository->insertBlocks($eventId, $occurrenceIds, array_map(fn (string $seatUid) => [
+        $blocked = $this->seatClaimRepository->insertBlocks($eventId, $occurrenceIds, array_map(fn (string $seatUid): array => [
             'seat_uid' => $seatUid,
             'band_key' => $index->bandOf($seatUid),
             'seat_label' => $index->labelOf($seatUid),
@@ -163,11 +163,11 @@ class SeatClaimService
         return new SeatBlockResultDTO(
             blocked: $blocked->count(),
             skipped: collect($occurrenceIds)
-                ->map(fn (int $occurrenceId) => new SkippedSeatBlockDTO(
+                ->map(fn (int $occurrenceId): SkippedSeatBlockDTO => new SkippedSeatBlockDTO(
                     event_occurrence_id: $occurrenceId,
                     seat_uids: array_values(array_diff($seatUids, $blockedByOccurrence->get($occurrenceId)?->pluck('seat_uid')->all() ?? [])),
                 ))
-                ->filter(fn (SkippedSeatBlockDTO $skipped) => $skipped->seat_uids !== [])
+                ->filter(fn (SkippedSeatBlockDTO $skipped): bool => $skipped->seat_uids !== [])
                 ->values()
                 ->all(),
         );
@@ -322,7 +322,7 @@ class SeatClaimService
     public function pairWithAttendees(int $orderId): void
     {
         $claims = $this->claimsForOrder($orderId);
-        $unpaired = $claims->filter(fn (SeatClaimDomainObject $claim) => $claim->getAttendeeId() === null);
+        $unpaired = $claims->filter(fn (SeatClaimDomainObject $claim): bool => $claim->getAttendeeId() === null);
 
         if ($unpaired->isEmpty()) {
             return;
@@ -335,7 +335,7 @@ class SeatClaimService
         ]);
 
         $claimedAttendeeIds = $claims
-            ->map(fn (SeatClaimDomainObject $claim) => $claim->getAttendeeId())
+            ->map(fn (SeatClaimDomainObject $claim): ?int => $claim->getAttendeeId())
             ->filter()
             ->all();
 
@@ -345,7 +345,7 @@ class SeatClaimService
                 continue;
             }
 
-            $key = $unpaired->search(fn (SeatClaimDomainObject $claim) => $claim->getSeatUid() === $attendee->getSeatUid()
+            $key = $unpaired->search(fn (SeatClaimDomainObject $claim): bool => $claim->getSeatUid() === $attendee->getSeatUid()
                 && $claim->getEventOccurrenceId() === $attendee->getEventOccurrenceId()
                 && $claim->getProductPriceId() === $attendee->getProductPriceId());
 
@@ -397,7 +397,7 @@ class SeatClaimService
             OrderItemDomainObjectAbstract::EVENT_OCCURRENCE_ID => $attendee->getEventOccurrenceId(),
         ]);
 
-        return ($items->first(fn (OrderItemDomainObject $item) => $item->getBandKey() === $bandKey) ?? $items->first())?->getId();
+        return ($items->first(fn (OrderItemDomainObject $item): bool => $item->getBandKey() === $bandKey) ?? $items->first())?->getId();
     }
 
     /**
@@ -454,9 +454,9 @@ class SeatClaimService
     {
         return $selections
             ->pluck('seat_uid')
-            ->filter(fn (string $uid) => $index->isZone($uid))
+            ->filter(fn (string $uid): bool => $index->isZone($uid))
             ->countBy()
-            ->filter(fn (int $requested, string $zoneUid) => $this->seatClaimRepository->countLiveForZone($occurrenceId, $zoneUid) + $requested > $index->zoneCapacity($zoneUid))
+            ->filter(fn (int $requested, string $zoneUid): bool => $this->seatClaimRepository->countLiveForZone($occurrenceId, $zoneUid) + $requested > $index->zoneCapacity($zoneUid))
             ->keys()
             ->all();
     }
@@ -493,7 +493,7 @@ class SeatClaimService
     private function assertSelectionIsConsistent(Collection $selections, SeatMapIndex $index): void
     {
         $repeatsASeat = $selections
-            ->reject(fn (SeatSelectionDTO $selection) => $index->isZone($selection->seat_uid))
+            ->reject(fn (SeatSelectionDTO $selection): bool => $index->isZone($selection->seat_uid))
             ->groupBy('event_occurrence_id')
             ->contains(fn (Collection $occurrenceSeats) => $occurrenceSeats->pluck('seat_uid')->duplicates()->isNotEmpty());
         if ($repeatsASeat) {
@@ -503,7 +503,7 @@ class SeatClaimService
         $mixesBands = $selections
             ->whereNotNull('order_item_id')
             ->groupBy('order_item_id')
-            ->contains(fn (Collection $itemSeats) => $itemSeats->map(fn (SeatSelectionDTO $selection) => $index->bandOf($selection->seat_uid))->unique()->count() > 1);
+            ->contains(fn (Collection $itemSeats): bool => $itemSeats->map(fn (SeatSelectionDTO $selection): string => $index->bandOf($selection->seat_uid))->unique()->count() > 1);
         if ($mixesBands) {
             throw new SeatSelectionInvalidException(__('Seats from different price bands cannot share one ticket line'));
         }
@@ -525,7 +525,7 @@ class SeatClaimService
 
         if ($orphans !== []) {
             throw new SeatSelectionInvalidException(__('Please do not leave a single empty seat: :seats', [
-                'seats' => implode(', ', array_map(fn (string $uid) => $index->labelOf($uid), $orphans)),
+                'seats' => implode(', ', array_map(fn (string $uid): string => $index->labelOf($uid), $orphans)),
             ]));
         }
     }
@@ -539,7 +539,7 @@ class SeatClaimService
             SeatClaimDomainObjectAbstract::ORDER_ID => $movedClaim->getOrderId(),
             SeatClaimDomainObjectAbstract::EVENT_OCCURRENCE_ID => $movedClaim->getEventOccurrenceId(),
         ])
-            ->map(fn (SeatClaimDomainObject $claim) => $claim->getId() === $movedClaim->getId() ? $seatUid : $claim->getSeatUid())
+            ->map(fn (SeatClaimDomainObject $claim): string => $claim->getId() === $movedClaim->getId() ? $seatUid : $claim->getSeatUid())
             ->values()
             ->all();
     }

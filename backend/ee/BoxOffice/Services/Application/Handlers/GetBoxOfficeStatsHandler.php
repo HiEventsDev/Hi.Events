@@ -47,9 +47,9 @@ class GetBoxOfficeStatsHandler
 
         return new BoxOfficeStatsDTO(
             currency: $boxOffice->getEvent()->getCurrency(),
-            orders: $rows->sum(fn (BoxOfficeSummaryRowDTO $row) => $row->orders),
-            gross: round($rows->sum(fn (BoxOfficeSummaryRowDTO $row) => $row->gross), 2),
-            refunded: round($rows->sum(fn (BoxOfficeSummaryRowDTO $row) => $row->refunded), 2),
+            orders: $rows->sum(fn (BoxOfficeSummaryRowDTO $row): int => $row->orders),
+            gross: round($rows->sum(fn (BoxOfficeSummaryRowDTO $row): float => $row->gross), 2),
+            refunded: round($rows->sum(fn (BoxOfficeSummaryRowDTO $row): float => $row->refunded), 2),
             by_tender: $this->groupRows($rows, 'tender'),
             by_operator: $this->groupRows($rows, 'operatorName', 'operator_name'),
             by_day: $this->groupRows($rows, 'day'),
@@ -60,11 +60,11 @@ class GetBoxOfficeStatsHandler
     {
         return $rows
             ->groupBy(fn (BoxOfficeSummaryRowDTO $row) => $row->{$property})
-            ->map(fn (Collection $group, string $value) => [
+            ->map(fn (Collection $group, string $value): array => [
                 ($key ?? $property) => $value,
-                'orders' => $group->sum(fn (BoxOfficeSummaryRowDTO $row) => $row->orders),
-                'gross' => round($group->sum(fn (BoxOfficeSummaryRowDTO $row) => $row->gross), 2),
-                'refunded' => round($group->sum(fn (BoxOfficeSummaryRowDTO $row) => $row->refunded), 2),
+                'orders' => $group->sum(fn (BoxOfficeSummaryRowDTO $row): int => $row->orders),
+                'gross' => round($group->sum(fn (BoxOfficeSummaryRowDTO $row): float => $row->gross), 2),
+                'refunded' => round($group->sum(fn (BoxOfficeSummaryRowDTO $row): float => $row->refunded), 2),
             ])
             ->values()
             ->all();

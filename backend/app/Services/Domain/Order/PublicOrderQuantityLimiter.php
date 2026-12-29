@@ -45,9 +45,9 @@ class PublicOrderQuantityLimiter
             function () use ($key, $budget, $quantity, $createOrder, $sessionId) {
                 $liveOrders = $this->liveReservations($this->cache->get($key, []));
                 $liveQuantity = $liveOrders
-                    ->reject(fn (OrderDomainObject $order) => $order->getSessionId() === $sessionId && ! $order->hasPaymentLink())
+                    ->reject(fn (OrderDomainObject $order): bool => $order->getSessionId() === $sessionId && ! $order->hasPaymentLink())
                     ->sum(fn (OrderDomainObject $order) => $order->getOrderItems()
-                        ?->sum(fn (OrderItemDomainObject $item) => $item->getQuantity()) ?? 0);
+                        ?->sum(fn (OrderItemDomainObject $item): int => $item->getQuantity()) ?? 0);
 
                 if ($liveQuantity > 0 && $liveQuantity + $quantity > $budget) {
                     throw new OrderReservationLimitExceededException(
@@ -59,7 +59,7 @@ class PublicOrderQuantityLimiter
 
                 $this->cache->put(
                     $key,
-                    [...$liveOrders->map(fn (OrderDomainObject $live) => $live->getId())->all(), $order->getId()],
+                    [...$liveOrders->map(fn (OrderDomainObject $live): int => $live->getId())->all(), $order->getId()],
                     self::TRACKING_SECONDS,
                 );
 

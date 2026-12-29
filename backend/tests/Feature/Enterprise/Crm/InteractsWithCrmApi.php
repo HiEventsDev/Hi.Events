@@ -214,8 +214,8 @@ trait InteractsWithCrmApi
     protected function registeredCrmRoutes(): array
     {
         return collect(RouteFacade::getRoutes()->getRoutes())
-            ->filter(static fn (Route $route) => str_starts_with($route->uri(), 'organizers/{organizer_id}/crm/'))
-            ->map(static fn (Route $route) => implode('|', array_diff($route->methods(), ['HEAD'])).' '.substr($route->uri(), strlen('organizers/{organizer_id}/')))
+            ->filter(static fn (Route $route): bool => str_starts_with($route->uri(), 'organizers/{organizer_id}/crm/'))
+            ->map(static fn (Route $route): string => implode('|', array_diff($route->methods(), ['HEAD'])).' '.substr($route->uri(), strlen('organizers/{organizer_id}/')))
             ->sort()
             ->values()
             ->all();
@@ -252,8 +252,8 @@ trait InteractsWithCrmApi
         foreach ([...$tables, 'promo_codes'] as $table) {
             $state[$table] = DB::table($table)
                 ->get()
-                ->map(static fn (object $row) => (array) $row)
-                ->sortBy(static fn (array $row) => json_encode($row))
+                ->map(static fn (object $row): array => (array) $row)
+                ->sortBy(static fn (array $row): string|false => json_encode($row))
                 ->values()
                 ->all();
         }

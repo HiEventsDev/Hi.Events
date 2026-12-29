@@ -19,7 +19,7 @@ class EventProductValidationService
     {
         $validProductIds = $this->productRepository->findWhere([
             'event_id' => $eventId,
-        ])->map(fn (ProductDomainObject $product) => $product->getId())
+        ])->map(fn (ProductDomainObject $product): int => $product->getId())
             ->toArray();
 
         $invalidProductIds = array_diff($productIds, $validProductIds);

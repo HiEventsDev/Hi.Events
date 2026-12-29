@@ -84,8 +84,8 @@ class GetBoxOfficeBestAvailableSeatsPublicHandlerTest extends TestCase
 
         [$premium, $standard] = $this->handler->handle($this->request([self::ADULT => 2, self::STANDARD => 2]));
 
-        $this->assertSame(['b_premium', 'b_premium'], array_map(fn (string $uid) => $index->bandOf($uid), $premium));
-        $this->assertSame(['b_standard', 'b_standard'], array_map(fn (string $uid) => $index->bandOf($uid), $standard));
+        $this->assertSame(['b_premium', 'b_premium'], array_map(fn (string $uid): string => $index->bandOf($uid), $premium));
+        $this->assertSame(['b_standard', 'b_standard'], array_map(fn (string $uid): string => $index->bandOf($uid), $standard));
     }
 
     public function test_a_band_without_enough_free_seats_returns_nothing_for_its_items(): void
@@ -116,7 +116,7 @@ class GetBoxOfficeBestAvailableSeatsPublicHandlerTest extends TestCase
             event_id: 5,
             event_occurrence_id: 7,
             items: array_map(
-                fn (int $productId, int $quantity) => new BoxOfficeSeatRequestItemDTO(product_id: $productId, quantity: $quantity),
+                fn (int $productId, int $quantity): BoxOfficeSeatRequestItemDTO => new BoxOfficeSeatRequestItemDTO(product_id: $productId, quantity: $quantity),
                 array_keys($quantities),
                 $quantities,
             ),
@@ -126,9 +126,9 @@ class GetBoxOfficeBestAvailableSeatsPublicHandlerTest extends TestCase
 
     private function assertSeatsAreConsecutiveInOneRow(array $seatUids): void
     {
-        $positions = array_map(fn (string $uid) => explode('.', $uid), $seatUids);
-        $this->assertCount(1, array_unique(array_map(fn (array $parts) => $parts[0].'.'.$parts[1], $positions)));
-        $numbers = array_map(fn (array $parts) => (int) $parts[2], $positions);
+        $positions = array_map(fn (string $uid): array => explode('.', $uid), $seatUids);
+        $this->assertCount(1, array_unique(array_map(fn (array $parts): string => $parts[0].'.'.$parts[1], $positions)));
+        $numbers = array_map(fn (array $parts): int => (int) $parts[2], $positions);
         sort($numbers);
         $this->assertSame(range($numbers[0], $numbers[0] + count($numbers) - 1), $numbers);
     }

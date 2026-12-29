@@ -42,7 +42,7 @@ class SsoEnforcementHandler
         }
 
         $updated = $this->databaseManager->transaction(
-            fn () => $this->enforcementService->enable($connection, $exemptAccountUserIds),
+            fn (): AccountSsoConnectionDomainObject => $this->enforcementService->enable($connection, $exemptAccountUserIds),
         );
         $this->changeNotifier->notifyOwner($accountId, $actorUserId, 'Required single sign-on for members on verified domains');
 

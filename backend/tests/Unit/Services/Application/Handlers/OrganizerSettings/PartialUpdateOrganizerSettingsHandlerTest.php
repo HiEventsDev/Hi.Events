@@ -175,7 +175,7 @@ class PartialUpdateOrganizerSettingsHandlerTest extends TestCase
             ->shouldReceive('updateWhere')
             ->once()
             ->with(
-                Mockery::on(fn (array $attributes) => $attributes['first_day_of_week'] === $expected),
+                Mockery::on(fn (array $attributes): bool => $attributes['first_day_of_week'] === $expected),
                 Mockery::any()
             );
         $this->settingsRepository->shouldReceive('findFirst')->with(10)->once()->andReturn($existingSettings);

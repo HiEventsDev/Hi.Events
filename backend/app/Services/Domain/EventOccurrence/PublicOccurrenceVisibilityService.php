@@ -83,7 +83,7 @@ class PublicOccurrenceVisibilityService
         return $event->getProductCategories()
             ?->contains(
                 fn (ProductCategoryDomainObject $category) => $category->getProducts()
-                    ?->contains(fn (ProductDomainObject $product) => $product->getWaitlistEnabled() === true) ?? false
+                    ?->contains(fn (ProductDomainObject $product): bool => $product->getWaitlistEnabled() === true) ?? false
             ) ?? false;
     }
 }

@@ -67,7 +67,7 @@ class EmailDeliveryRepository extends BaseRepository implements EmailDeliveryRep
             ->selectRaw('COUNT(first_clicked_at) AS clicked')
             ->orderByDesc('sent')
             ->get()
-            ->map(static fn (object $row) => new EmailDeliveryCategoryStatsDTO(
+            ->map(static fn (object $row): EmailDeliveryCategoryStatsDTO => new EmailDeliveryCategoryStatsDTO(
                 category: $row->category,
                 sent: (int) $row->sent,
                 delivered: (int) $row->delivered,

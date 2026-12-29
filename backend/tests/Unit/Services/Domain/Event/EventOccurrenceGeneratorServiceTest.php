@@ -142,7 +142,7 @@ class EventOccurrenceGeneratorServiceTest extends TestCase
         $event = $this->createMockEvent();
         $recurrenceRule = ['frequency' => 'daily'];
 
-        $candidates = collect(range(0, 500))->map(fn (int $i) => [
+        $candidates = collect(range(0, 500))->map(fn (int $i): array => [
             'start' => CarbonImmutable::parse('2025-03-01 10:00:00')->addDays($i),
             'end' => null,
             'capacity' => null,

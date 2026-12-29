@@ -57,17 +57,17 @@ class QuestionLogicServiceTest extends TestCase
     public static function invalidLogicProvider(): array
     {
         return [
-            'missing parent' => [fn () => [self::makeQuestion(2)->setConditionQuestionId(9)->setConditionValues(['Yes']), []], 'condition_question_id'],
-            'depends on itself' => [fn () => [self::makeQuestion(1, ['Yes'])->setConditionQuestionId(1)->setConditionValues(['Yes']), [self::makeQuestion(1, ['Yes'])]], 'condition_question_id'],
-            'parent without options' => [fn () => [self::makeQuestion(2)->setConditionQuestionId(1)->setConditionValues(['Yes']), [self::makeQuestion(1)]], 'condition_question_id'],
-            'order question on attendee parent' => [fn () => [self::makeQuestion(2)->setConditionQuestionId(1)->setConditionValues(['Yes']), [self::makeQuestion(1, ['Yes'])->setBelongsTo('PRODUCT')]], 'condition_question_id'],
-            'no answers chosen' => [fn () => [self::makeQuestion(2)->setConditionQuestionId(1)->setConditionValues([]), [self::makeQuestion(1, ['Yes'])]], 'condition_values'],
-            'unknown answer' => [fn () => [self::makeQuestion(2)->setConditionQuestionId(1)->setConditionValues(['Maybe']), [self::makeQuestion(1, ['Yes'])]], 'condition_values'],
-            'loop' => [fn () => [self::makeQuestion(1, ['Yes'])->setConditionQuestionId(2)->setConditionValues(['Yes']), [self::makeQuestion(1, ['Yes']), self::makeQuestion(2, ['Yes'])->setConditionQuestionId(1)->setConditionValues(['Yes'])]], 'condition_question_id'],
-            'ineligible on text question' => [fn () => [self::makeQuestion(1)->setDisqualifyingOptions(['x'])->setDisqualificationMessage('No'), []], 'disqualifying_options'],
-            'ineligible answer not an option' => [fn () => [self::makeQuestion(1, ['Yes', 'No'])->setDisqualifyingOptions(['Maybe'])->setDisqualificationMessage('No'), []], 'disqualifying_options'],
-            'every answer ineligible' => [fn () => [self::makeQuestion(1, ['Yes', 'No'])->setDisqualifyingOptions(['Yes', 'No'])->setDisqualificationMessage('No'), []], 'disqualifying_options'],
-            'no ineligible message' => [fn () => [self::makeQuestion(1, ['Yes', 'No'])->setDisqualifyingOptions(['No'])->setDisqualificationMessage(' '), []], 'disqualification_message'],
+            'missing parent' => [fn (): array => [self::makeQuestion(2)->setConditionQuestionId(9)->setConditionValues(['Yes']), []], 'condition_question_id'],
+            'depends on itself' => [fn (): array => [self::makeQuestion(1, ['Yes'])->setConditionQuestionId(1)->setConditionValues(['Yes']), [self::makeQuestion(1, ['Yes'])]], 'condition_question_id'],
+            'parent without options' => [fn (): array => [self::makeQuestion(2)->setConditionQuestionId(1)->setConditionValues(['Yes']), [self::makeQuestion(1)]], 'condition_question_id'],
+            'order question on attendee parent' => [fn (): array => [self::makeQuestion(2)->setConditionQuestionId(1)->setConditionValues(['Yes']), [self::makeQuestion(1, ['Yes'])->setBelongsTo('PRODUCT')]], 'condition_question_id'],
+            'no answers chosen' => [fn (): array => [self::makeQuestion(2)->setConditionQuestionId(1)->setConditionValues([]), [self::makeQuestion(1, ['Yes'])]], 'condition_values'],
+            'unknown answer' => [fn (): array => [self::makeQuestion(2)->setConditionQuestionId(1)->setConditionValues(['Maybe']), [self::makeQuestion(1, ['Yes'])]], 'condition_values'],
+            'loop' => [fn (): array => [self::makeQuestion(1, ['Yes'])->setConditionQuestionId(2)->setConditionValues(['Yes']), [self::makeQuestion(1, ['Yes']), self::makeQuestion(2, ['Yes'])->setConditionQuestionId(1)->setConditionValues(['Yes'])]], 'condition_question_id'],
+            'ineligible on text question' => [fn (): array => [self::makeQuestion(1)->setDisqualifyingOptions(['x'])->setDisqualificationMessage('No'), []], 'disqualifying_options'],
+            'ineligible answer not an option' => [fn (): array => [self::makeQuestion(1, ['Yes', 'No'])->setDisqualifyingOptions(['Maybe'])->setDisqualificationMessage('No'), []], 'disqualifying_options'],
+            'every answer ineligible' => [fn (): array => [self::makeQuestion(1, ['Yes', 'No'])->setDisqualifyingOptions(['Yes', 'No'])->setDisqualificationMessage('No'), []], 'disqualifying_options'],
+            'no ineligible message' => [fn (): array => [self::makeQuestion(1, ['Yes', 'No'])->setDisqualifyingOptions(['No'])->setDisqualificationMessage(' '), []], 'disqualification_message'],
         ];
     }
 

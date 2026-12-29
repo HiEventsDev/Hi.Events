@@ -221,7 +221,7 @@ class CampaignContentTest extends TestCase
     public function test_an_organizer_can_keep_at_most_the_maximum_number_of_templates(): void
     {
         $now = now();
-        DB::table('crm_campaign_templates')->insert(array_map(fn (int $index) => [
+        DB::table('crm_campaign_templates')->insert(array_map(fn (int $index): array => [
             'account_id' => $this->accountId,
             'organizer_id' => $this->organizerId,
             'name' => "Template $index",

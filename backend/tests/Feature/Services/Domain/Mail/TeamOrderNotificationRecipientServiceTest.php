@@ -35,7 +35,7 @@ class TeamOrderNotificationRecipientServiceTest extends TestCase
         $english = $this->subscribedMember('en');
 
         $locales = collect($this->recipientsFor(null))
-            ->mapWithKeys(fn (UserDomainObject $user) => [strtolower($user->getEmail()) => $user->getLocale()])
+            ->mapWithKeys(fn (UserDomainObject $user): array => [strtolower($user->getEmail()) => $user->getLocale()])
             ->sortKeys()
             ->all();
 

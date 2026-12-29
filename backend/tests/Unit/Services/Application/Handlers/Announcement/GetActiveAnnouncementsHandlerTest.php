@@ -67,7 +67,7 @@ class GetActiveAnnouncementsHandlerTest extends TestCase
         $result = $this->handler->handle(new GetActiveAnnouncementsDTO(userId: 7, accountId: 3));
 
         $this->assertCount(2, $result);
-        $this->assertSame([20, 30], $result->map(fn (AnnouncementDomainObject $a) => $a->getId())->all());
+        $this->assertSame([20, 30], $result->map(fn (AnnouncementDomainObject $a): int => $a->getId())->all());
     }
 
     public function test_empty_result_skips_mark_seen(): void

@@ -122,7 +122,7 @@ class MarkOrderAsPaidServiceTest extends TestCase
         $this->domainEventDispatcherService->shouldReceive('dispatch')
             ->once()
             ->with(Mockery::on(
-                fn (OrderEvent $event) => $event->type === DomainEventType::ORDER_MARKED_AS_PAID
+                fn (OrderEvent $event): bool => $event->type === DomainEventType::ORDER_MARKED_AS_PAID
                     && $event->orderId === self::ORDER_ID
             ));
 
@@ -134,7 +134,7 @@ class MarkOrderAsPaidServiceTest extends TestCase
 
         Event::assertDispatched(
             OrderStatusChangedEvent::class,
-            fn (OrderStatusChangedEvent $event) => $event->order->getId() === self::ORDER_ID
+            fn (OrderStatusChangedEvent $event): bool => $event->order->getId() === self::ORDER_ID
                 && $event->order->isOrderCompleted()
                 && $event->sendEmails === false
         );
@@ -197,7 +197,7 @@ class MarkOrderAsPaidServiceTest extends TestCase
 
         $this->sendOrderDetailsService->shouldReceive('sendCustomerOrderSummary')
             ->once()
-            ->withArgs(fn (OrderDomainObject $order, $event, $organizer, $eventSettings, ?InvoiceDomainObject $invoice) => $invoice?->getId() === 77
+            ->withArgs(fn (OrderDomainObject $order, $event, $organizer, $eventSettings, ?InvoiceDomainObject $invoice): bool => $invoice?->getId() === 77
                 && $invoice->getStatus() === InvoiceStatus::PAID->name);
 
         $this->service->markOrderAsPaid(self::ORDER_ID, self::EVENT_ID);

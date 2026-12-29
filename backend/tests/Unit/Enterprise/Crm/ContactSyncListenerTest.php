@@ -59,7 +59,7 @@ class ContactSyncListenerTest extends TestCase
         $this->listener(allowsCrm: true)->handle($event);
 
         Bus::assertDispatchedTimes(SyncContactsForOrderJob::class, 1);
-        Bus::assertDispatched(SyncContactsForOrderJob::class, static fn (SyncContactsForOrderJob $job) => $job->orderId === 500);
+        Bus::assertDispatched(SyncContactsForOrderJob::class, static fn (SyncContactsForOrderJob $job): bool => $job->orderId === 500);
     }
 
     public function test_nothing_is_queued_for_an_organizer_that_is_not_tracked(): void
@@ -97,7 +97,7 @@ class ContactSyncListenerTest extends TestCase
         $listener->handle($event);
         $listener->handle($event);
 
-        Bus::assertDispatched(SyncContactsForOrderJob::class, static fn (SyncContactsForOrderJob $job) => $job->orderId === 7);
+        Bus::assertDispatched(SyncContactsForOrderJob::class, static fn (SyncContactsForOrderJob $job): bool => $job->orderId === 7);
     }
 
     public function test_once_an_organizer_is_tracked_the_answer_is_cached(): void

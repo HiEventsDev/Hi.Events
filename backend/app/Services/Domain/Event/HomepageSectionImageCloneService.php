@@ -29,8 +29,8 @@ class HomepageSectionImageCloneService
         }
 
         $sourceImages = ($sourceEvent->getImages() ?? collect())
-            ->filter(fn (ImageDomainObject $image) => in_array($image->getType(), [ImageType::EVENT_GALLERY->name, ImageType::EVENT_SPONSOR_LOGO->name], true))
-            ->keyBy(fn (ImageDomainObject $image) => $image->getId());
+            ->filter(fn (ImageDomainObject $image): bool => in_array($image->getType(), [ImageType::EVENT_GALLERY->name, ImageType::EVENT_SPONSOR_LOGO->name], true))
+            ->keyBy(fn (ImageDomainObject $image): int => $image->getId());
 
         $newImageIds = [];
         $copy = function (int $imageId) use ($sourceImages, $newEventId, &$newImageIds): ?int {

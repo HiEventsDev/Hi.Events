@@ -30,7 +30,7 @@ class CancelMessageHandler
         }
 
         $cancellableStatusNames = array_map(
-            static fn (MessageStatus $status) => $status->name,
+            static fn (MessageStatus $status): string => $status->name,
             self::CANCELLABLE_STATUSES,
         );
 

@@ -147,7 +147,7 @@ class BoxOfficeCartValidationServiceTest extends TestCase
 
         $this->assertSame(['e1.0.0', 'e1.0.1'], $details->first()->quantities->first()->seat_uids);
         $this->seatSelectionValidation->shouldHaveReceived('validate')->once()->withArgs(
-            fn (int $eventId, array $products, bool $enforceSelectionRules) => $eventId === 7
+            fn (int $eventId, array $products, bool $enforceSelectionRules): bool => $eventId === 7
                 && $products[0]['event_occurrence_id'] === 55
                 && $products[0]['quantities'][0]['seat_uids'] === ['e1.0.0', 'e1.0.1']
                 && $enforceSelectionRules === false,
@@ -322,7 +322,7 @@ class BoxOfficeCartValidationServiceTest extends TestCase
         $this->occurrenceEligibility
             ->shouldReceive('assertOccurrencePurchasable')
             ->once()
-            ->withArgs(fn (...$args) => $args[0] === 7 && $args[1] === 55 && $args[2] === 2 && ($args[5] ?? null) === true || true);
+            ->withArgs(fn (...$args): bool => $args[0] === 7 && $args[1] === 55 && $args[2] === 2 && ($args[5] ?? null) === true || true);
         $this->occurrenceEligibility->shouldReceive('assertProductsVisibleOnOccurrence')->once()->with(55, [1]);
 
         $this->service->validate($this->data([

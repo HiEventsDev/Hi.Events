@@ -29,7 +29,7 @@ class BlockSeatsAction extends BaseSeatBlockAction
 
         return $this->jsonResponse([
             'blocked' => $result->blocked,
-            'skipped' => array_map(static fn (SkippedSeatBlockDTO $skipped) => [
+            'skipped' => array_map(static fn (SkippedSeatBlockDTO $skipped): array => [
                 'event_occurrence_id' => $skipped->event_occurrence_id,
                 'seat_uids' => $skipped->seat_uids,
             ], $result->skipped),

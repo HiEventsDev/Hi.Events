@@ -67,7 +67,7 @@ class AccountSsoConnectionSecretTest extends TestCase
 
         $this->assertConnectionUnchanged();
         $this->assertNull($member->fresh()->tokens_valid_after);
-        Http::assertNotSent(fn (Request $request) => str_starts_with($request->url(), self::ROGUE_ISSUER));
+        Http::assertNotSent(fn (Request $request): bool => str_starts_with($request->url(), self::ROGUE_ISSUER));
 
         $this->putJson($this->url(), $this->payload(['issuer' => self::ROGUE_ISSUER, 'client_secret' => 'rogue-secret']), $this->ownerHeaders())
             ->assertOk()

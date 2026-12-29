@@ -54,7 +54,7 @@ class CrmOrganizerStateRepository extends BaseRepository implements CrmOrganizer
             ->orderBy(CrmOrganizerStateDomainObjectAbstract::ID)
             ->limit($limit)
             ->pluck(CrmOrganizerStateDomainObjectAbstract::ORGANIZER_ID, CrmOrganizerStateDomainObjectAbstract::ID)
-            ->map(static fn ($organizerId) => (int) $organizerId));
+            ->map(static fn ($organizerId): int => (int) $organizerId));
     }
 
     public function advanceReconciledUntil(int $stateId, CarbonInterface $until): void
@@ -74,7 +74,7 @@ class CrmOrganizerStateRepository extends BaseRepository implements CrmOrganizer
     {
         $forAccount = static fn ($query) => $accountId === null ? $query : $query->where('account_id', $accountId);
 
-        return $this->runQuery(fn () => $forAccount($this->db->table('crm_contacts'))->exists()
+        return $this->runQuery(fn (): bool => $forAccount($this->db->table('crm_contacts'))->exists()
             || $forAccount($this->db->table('crm_automations')->where('is_enabled', true)->whereNull('deleted_at'))->exists()
             || $forAccount($this->db->table('crm_signup_forms')->where('status', CrmSignupFormStatus::ACTIVE->value)->whereNull('deleted_at'))->exists()
             || $forAccount($this->db->table('crm_campaigns')->where(static fn ($campaigns) => $campaigns

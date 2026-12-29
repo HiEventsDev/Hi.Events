@@ -54,7 +54,7 @@ class GetAudienceOverviewHandler
                 ? []
                 : $this->insightsRepository
                     ->findLiveEventsNotCollectingOptIn($organizerId, now(), self::NAMED_EVENTS)
-                    ->map(static fn (object $event) => ['id' => (int) $event->id, 'title' => $event->title])
+                    ->map(static fn (object $event): array => ['id' => (int) $event->id, 'title' => $event->title])
                     ->all(),
             revenue_concentration: $canViewFinancials
                 ? $this->cacheVersion->remember(
@@ -85,7 +85,7 @@ class GetAudienceOverviewHandler
             'average_events_per_buyer' => round((float) $totals->average_events_per_buyer, 2),
             'monthly_buyers' => $this->insightsRepository
                 ->getMonthlyBuyers($organizerId, $timezone, $firstMonth)
-                ->map(static fn (object $row) => [
+                ->map(static fn (object $row): array => [
                     'month' => $row->month,
                     'new_buyers' => (int) $row->new_buyers,
                     'returning_buyers' => (int) $row->returning_buyers,
@@ -96,7 +96,7 @@ class GetAudienceOverviewHandler
 
     private function computeRevenueConcentration(int $organizerId): array
     {
-        return $this->insightsRepository->getRevenueConcentration($organizerId)->map(static fn (object $row) => [
+        return $this->insightsRepository->getRevenueConcentration($organizerId)->map(static fn (object $row): array => [
             'currency' => $row->currency,
             'total_net' => (float) $row->total_net,
             'top_decile_net' => (float) $row->top_decile_net,

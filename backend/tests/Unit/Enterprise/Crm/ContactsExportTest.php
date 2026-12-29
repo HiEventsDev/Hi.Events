@@ -100,9 +100,9 @@ class ContactsExportTest extends TestCase
      */
     private function rows(string $csv): array
     {
-        $lines = array_values(array_filter(explode("\n", substr($csv, 3)), static fn (string $line) => $line !== ''));
+        $lines = array_values(array_filter(explode("\n", substr($csv, 3)), static fn (string $line): bool => $line !== ''));
 
-        return array_map(static fn (string $line) => str_getcsv($line, ',', '"', ''), $lines);
+        return array_map(static fn (string $line): array => str_getcsv($line, ',', '"', ''), $lines);
     }
 
     private function contact(string $email): CrmContactDomainObject

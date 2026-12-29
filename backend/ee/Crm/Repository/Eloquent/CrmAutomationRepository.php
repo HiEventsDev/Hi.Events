@@ -59,7 +59,7 @@ class CrmAutomationRepository extends BaseRepository implements CrmAutomationRep
                 ->keyBy('automation_id');
 
             return $this->handleResults($this->model->where('organizer_id', $organizerId)->orderBy('id')->get())
-                ->each(static fn (CrmAutomationDomainObject $automation) => $automation
+                ->each(static fn (CrmAutomationDomainObject $automation): CrmAutomationDomainObject => $automation
                     ->setSentCount((int) ($stats->get($automation->getId())->sent_count ?? 0))
                     ->setLastSentAt($stats->get($automation->getId())->last_sent_at ?? null));
         });
@@ -79,14 +79,14 @@ class CrmAutomationRepository extends BaseRepository implements CrmAutomationRep
             ->orderBy('crm_automations.id')
             ->limit($limit)
             ->pluck('crm_automations.account_id', 'crm_automations.id')
-            ->map(static fn ($accountId) => (int) $accountId));
+            ->map(static fn ($accountId): int => (int) $accountId));
     }
 
     public function findLiveUpcomingEventIds(int $organizerId, CarbonInterface $now): array
     {
         return $this->runQuery(fn () => $this->liveUpcomingEvents($organizerId, $now)
             ->pluck('events.id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -97,7 +97,7 @@ class CrmAutomationRepository extends BaseRepository implements CrmAutomationRep
             ->where('status', '<>', EventStatus::DRAFT->name)
             ->whereNull('deleted_at')
             ->pluck('id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -108,7 +108,7 @@ class CrmAutomationRepository extends BaseRepository implements CrmAutomationRep
             ->orderBy('events.id')
             ->limit(self::MAX_EVENTS_PER_RUN)
             ->pluck('events.id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -235,7 +235,7 @@ class CrmAutomationRepository extends BaseRepository implements CrmAutomationRep
         ', $automation->getOrganizerId(), $abandonedFrom, $abandonedUntil, [
             'automation' => $automation->getId(),
             'limit' => self::MAX_ABANDONED_CONTACTS_PER_RUN,
-        ])))->map(static fn (object $row) => (object) ['event_id' => (int) $row->event_id, 'contact_id' => (int) $row->contact_id]);
+        ])))->map(static fn (object $row): \stdClass => (object) ['event_id' => (int) $row->event_id, 'contact_id' => (int) $row->contact_id]);
     }
 
     /**
@@ -383,7 +383,7 @@ class CrmAutomationRepository extends BaseRepository implements CrmAutomationRep
             ->orderBy('id')
             ->limit($limit)
             ->pluck('id')
-            ->map(static fn ($id) => (int) $id)
+            ->map(static fn ($id): int => (int) $id)
             ->all());
     }
 
@@ -414,7 +414,7 @@ class CrmAutomationRepository extends BaseRepository implements CrmAutomationRep
     {
         foreach (array_chunk($contactIds, 1000) as $chunk) {
             $this->runQuery(fn () => $this->db->table('crm_automation_memberships')->insertOrIgnore(array_map(
-                static fn (int $contactId) => ['automation_id' => $automationId, 'contact_id' => $contactId],
+                static fn (int $contactId): array => ['automation_id' => $automationId, 'contact_id' => $contactId],
                 $chunk,
             )));
         }

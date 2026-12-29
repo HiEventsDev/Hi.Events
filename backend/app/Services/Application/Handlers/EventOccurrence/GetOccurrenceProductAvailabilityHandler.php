@@ -51,7 +51,7 @@ class GetOccurrenceProductAvailabilityHandler
             );
         }
 
-        return $quantities->map(fn (AvailableProductQuantitiesDTO $quantity) => new OccurrenceProductAvailabilityDTO(
+        return $quantities->map(fn (AvailableProductQuantitiesDTO $quantity): OccurrenceProductAvailabilityDTO => new OccurrenceProductAvailabilityDTO(
             product_id: $quantity->product_id,
             product_price_id: $quantity->price_id,
             quantity_sold: $sold[$quantity->product_type][$quantity->price_id] ?? 0,

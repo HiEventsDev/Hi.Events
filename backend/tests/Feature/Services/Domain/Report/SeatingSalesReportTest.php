@@ -108,7 +108,7 @@ class SeatingSalesReportTest extends TestCase
         $this->assertSame('Stalls', $this->row($rows, 'b_premium', 'a1')['area_name']);
         $this->assertSame(
             ['b_premium:a1', 'b_premium:a2', 'b_premium:total', 'b_standard:a1', 'b_standard:total', 'b_value:a2', 'b_value:total'],
-            $rows->map(fn (array $row) => $row['band_key'].':'.($row['area_id'] ?? 'total'))->all(),
+            $rows->map(fn (array $row): string => $row['band_key'].':'.($row['area_id'] ?? 'total'))->all(),
         );
     }
 
@@ -138,7 +138,7 @@ class SeatingSalesReportTest extends TestCase
 
     private function row(Collection $rows, string $bandKey, ?string $areaId): array
     {
-        return $rows->first(fn (array $row) => $row['band_key'] === $bandKey && $row['area_id'] === $areaId)
+        return $rows->first(fn (array $row): bool => $row['band_key'] === $bandKey && $row['area_id'] === $areaId)
             ?? $this->fail("No row for $bandKey / ".($areaId ?? 'total'));
     }
 

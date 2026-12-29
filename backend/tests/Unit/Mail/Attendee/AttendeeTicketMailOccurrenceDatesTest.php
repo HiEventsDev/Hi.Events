@@ -172,7 +172,7 @@ class AttendeeTicketMailOccurrenceDatesTest extends TestCase
 
         $data = null;
         $attachment->attachWith(
-            fn () => null,
+            fn (): null => null,
             function ($resolver) use (&$data) {
                 $data = $resolver();
             },

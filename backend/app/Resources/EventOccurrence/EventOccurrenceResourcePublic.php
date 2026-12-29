@@ -30,7 +30,7 @@ class EventOccurrenceResourcePublic extends BaseResource
             'start_date' => $this->getStartDate(),
             'end_date' => $this->getEndDate(),
             'status' => $this->getStatus(),
-            $this->mergeWhen($showCapacity, fn () => [
+            $this->mergeWhen($showCapacity, fn (): array => [
                 'capacity' => $this->getCapacity(),
                 'available_capacity' => $this->getAvailableCapacity(),
             ]),
@@ -40,7 +40,7 @@ class EventOccurrenceResourcePublic extends BaseResource
             'is_active' => $this->isActive(),
             'event_location' => $this->when(
                 condition: $this->getEventLocation() !== null,
-                value: fn () => new EventLocationResourcePublic($this->getEventLocation(), $this->includeOnlineConnectionDetails),
+                value: fn (): EventLocationResourcePublic => new EventLocationResourcePublic($this->getEventLocation(), $this->includeOnlineConnectionDetails),
             ),
         ];
     }

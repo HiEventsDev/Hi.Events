@@ -148,7 +148,7 @@ class OrderCreateRequestValidationService
                 foreach ($products as $productAndQuantities) {
                     $allProducts = $this->getProducts(['products' => [$productAndQuantities]]);
                     $productIndex = collect($data['products'])->search(
-                        fn ($p) => $p === $productAndQuantities,
+                        fn ($p): bool => $p === $productAndQuantities,
                     );
                     $this->validateSingleProductDetails(
                         $event,
@@ -199,12 +199,12 @@ class OrderCreateRequestValidationService
         $productLines = collect($data['products']);
 
         foreach ($requestedQuantities as $productId => $priceQuantities) {
-            $product = $products->first(fn (ProductDomainObject $p) => $p->getId() === $productId);
-            $productIndex = $productLines->search(fn ($line) => (int) $line['product_id'] === $productId);
+            $product = $products->first(fn (ProductDomainObject $p): bool => $p->getId() === $productId);
+            $productIndex = $productLines->search(fn ($line): bool => (int) $line['product_id'] === $productId);
 
             $this->validateProductPricesQuantity(
                 quantities: collect($priceQuantities)
-                    ->map(fn ($quantity, $priceId) => ['price_id' => $priceId, 'quantity' => $quantity])
+                    ->map(fn ($quantity, $priceId): array => ['price_id' => $priceId, 'quantity' => $quantity])
                     ->values()
                     ->all(),
                 product: $product,
@@ -293,13 +293,13 @@ class OrderCreateRequestValidationService
         $productLines = collect($data['products']);
 
         $requestedQuantities = $productLines
-            ->groupBy(fn ($line) => (int) $line['product_id'])
+            ->groupBy(fn ($line): int => (int) $line['product_id'])
             ->map(fn ($lines) => $lines->sum(fn ($line) => collect($line['quantities'])->sum('quantity')));
 
-        $selectedProductIds = $requestedQuantities->filter(fn ($quantity) => $quantity > 0)->keys();
+        $selectedProductIds = $requestedQuantities->filter(fn ($quantity): bool => $quantity > 0)->keys();
 
         $selectedAddonOnlyProducts = $this->getProducts($data)
-            ->filter(fn (ProductDomainObject $product) => $product->getIsAddonOnly()
+            ->filter(fn (ProductDomainObject $product): bool => $product->getIsAddonOnly()
                 && $selectedProductIds->contains($product->getId()));
 
         if ($selectedAddonOnlyProducts->isEmpty()) {
@@ -307,7 +307,7 @@ class OrderCreateRequestValidationService
         }
 
         $parentIdsByAddon = $this->productRepository->findParentProductIds(
-            $selectedAddonOnlyProducts->map(fn (ProductDomainObject $product) => $product->getId())->values()->all(),
+            $selectedAddonOnlyProducts->map(fn (ProductDomainObject $product): int => $product->getId())->values()->all(),
         );
 
         foreach ($selectedAddonOnlyProducts as $addon) {
@@ -315,7 +315,7 @@ class OrderCreateRequestValidationService
                 ->contains(fn ($parentId) => $selectedProductIds->contains($parentId));
 
             if (! $hasSelectedParent) {
-                $productIndex = $productLines->search(fn ($line) => (int) $line['product_id'] === $addon->getId());
+                $productIndex = $productLines->search(fn ($line): bool => (int) $line['product_id'] === $addon->getId());
                 throw ValidationException::withMessages([
                     'products.'.(is_int($productIndex) ? $productIndex : 0) => __(':product is an add-on and can only be purchased with the product it belongs to', [
                         'product' => $addon->getTitle(),
@@ -352,13 +352,13 @@ class OrderCreateRequestValidationService
                 eventId: $eventId,
                 occurrenceId: (int) $occurrenceId,
                 additionalQuantity: (int) $products
-                    ->filter(fn ($product) => in_array((int) $product['product_id'], $ticketProductIds, true))
-                    ->sum(fn ($product) => $this->quantityNeedingUnsoldStock($product['quantities'], $availability)),
+                    ->filter(fn ($product): bool => in_array((int) $product['product_id'], $ticketProductIds, true))
+                    ->sum(fn ($product): int => $this->quantityNeedingUnsoldStock($product['quantities'], $availability)),
                 occurrence: $availability->occurrence,
                 reservedQuantity: $availability->occurrenceReservedQuantity,
             );
 
-            $productIds = $products->pluck('product_id')->map(fn ($id) => (int) $id)->all();
+            $productIds = $products->pluck('product_id')->map(fn ($id): int => (int) $id)->all();
             $this->occurrenceEligibilityService->assertProductsVisibleOnOccurrence(
                 (int) $occurrenceId,
                 $productIds,
@@ -380,7 +380,7 @@ class OrderCreateRequestValidationService
     private function quantityNeedingUnsoldStock(array $quantities, AvailableProductQuantitiesResponseDTO $availability): int
     {
         return (int) collect($quantities)->sum(
-            fn ($quantity) => (int) ($quantity['quantity'] ?? 0) - $availability->resaleUnitsNeeded(
+            fn ($quantity): int => (int) ($quantity['quantity'] ?? 0) - $availability->resaleUnitsNeeded(
                 (int) ($quantity['price_id'] ?? 0),
                 (int) ($quantity['quantity'] ?? 0),
             )
@@ -393,8 +393,8 @@ class OrderCreateRequestValidationService
     private function getTicketProductIds(array $data): array
     {
         return $this->getProducts($data)
-            ->filter(fn (ProductDomainObject $product) => $product->getProductType() === ProductType::TICKET->name)
-            ->map(fn (ProductDomainObject $product) => $product->getId())
+            ->filter(fn (ProductDomainObject $product): bool => $product->getProductType() === ProductType::TICKET->name)
+            ->map(fn (ProductDomainObject $product): int => $product->getId())
             ->values()
             ->all();
     }
@@ -424,7 +424,7 @@ class OrderCreateRequestValidationService
         }
 
         /** @var ProductDomainObject $product */
-        $product = $products->filter(fn ($t) => $t->getId() === $productId)->first();
+        $product = $products->filter(fn ($t): bool => $t->getId() === $productId)->first();
         if (! $product) {
             throw new NotFoundHttpException(sprintf('Product ID %d not found', $productId));
         }
@@ -524,13 +524,13 @@ class OrderCreateRequestValidationService
         $capacityMaximum = $this->availableProductQuantities
             ->productQuantities
             ->where('product_id', $product->getId())
-            ->map(fn (AvailableProductQuantitiesDTO $price) => $price->capacities)
+            ->map(fn (AvailableProductQuantitiesDTO $price): ?Collection => $price->capacities)
             ->flatten()
-            ->min(fn (CapacityAssignmentDomainObject $capacity) => $capacity->getCapacity());
+            ->min(fn (CapacityAssignmentDomainObject $capacity): ?int => $capacity->getCapacity());
 
         $productAvailableQuantity = $this->availableProductQuantities
             ->productQuantities
-            ->first(fn (AvailableProductQuantitiesDTO $price) => $price->product_id === $product->getId())
+            ->first(fn (AvailableProductQuantitiesDTO $price): bool => $price->product_id === $product->getId())
             ->quantity_available;
 
         $minPerOrder = min((int) $product->getMinPerOrder() ?: 1,
@@ -652,14 +652,14 @@ class OrderCreateRequestValidationService
             }
 
             $productPrices = $product->getProductPrices();
-            $validPriceIds = $productPrices?->map(fn (ProductPriceDomainObject $price) => $price->getId());
+            $validPriceIds = $productPrices?->map(fn (ProductPriceDomainObject $price): int => $price->getId());
             if (! in_array($priceId, $validPriceIds->toArray(), true)) {
                 $errors["products.$productIndex.quantities.$quantityIndex.price_id"] = __('Invalid price ID');
 
                 continue;
             }
 
-            $selectedPrice = $productPrices?->first(fn (ProductPriceDomainObject $price) => $price->getId() === $priceId);
+            $selectedPrice = $productPrices?->first(fn (ProductPriceDomainObject $price): bool => $price->getId() === $priceId);
             if ((int) $quantity > 0 && $selectedPrice?->isLockedBehindEarlierTier()) {
                 $errors["products.$productIndex.quantities.$quantityIndex.price_id"] = __('This price is not on sale yet');
 
@@ -699,7 +699,7 @@ class OrderCreateRequestValidationService
 
             /** @var ProductPriceDomainObject $productPrice */
             $productPrice = $product->getProductPrices()
-                ?->first(fn (ProductPriceDomainObject $price) => $price->getId() === $productQuantity['price_id']);
+                ?->first(fn (ProductPriceDomainObject $price): bool => $price->getId() === $productQuantity['price_id']);
 
             $requestedQuantity = $requestedQuantities[$product->getId()][$productQuantity['price_id']]
                 ?? $productQuantity['quantity'];
@@ -737,10 +737,10 @@ class OrderCreateRequestValidationService
                 continue;
             }
 
-            $productIds = $capacity->getProducts()->map(fn (ProductDomainObject $product) => $product->getId());
+            $productIds = $capacity->getProducts()->map(fn (ProductDomainObject $product): int => $product->getId());
             $totalQuantity = collect($data['products'])
-                ->filter(fn ($product) => in_array($product['product_id'], $productIds->toArray(), true))
-                ->sum(fn ($product) => $this->quantityNeedingUnsoldStock($product['quantities'], $this->availableProductQuantities));
+                ->filter(fn ($product): bool => in_array($product['product_id'], $productIds->toArray(), true))
+                ->sum(fn ($product): int => $this->quantityNeedingUnsoldStock($product['quantities'], $this->availableProductQuantities));
 
             if ($totalQuantity === 0) {
                 continue;

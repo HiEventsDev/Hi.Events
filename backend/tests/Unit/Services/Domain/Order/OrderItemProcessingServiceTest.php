@@ -147,11 +147,11 @@ class OrderItemProcessingServiceTest extends TestCase
         $productRepository = Mockery::mock(ProductRepositoryInterface::class);
         $productRepository->shouldReceive('loadRelation')->andReturnSelf();
         $productRepository->shouldReceive('findFirstWhere')
-            ->andReturnUsing(static fn (array $where) => $products[$where['id']]);
+            ->andReturnUsing(static fn (array $where): ProductDomainObject => $products[$where['id']]);
 
         $taxCalculationService = Mockery::mock(TaxAndFeeCalculationService::class);
         $taxCalculationService->shouldReceive('calculateTaxAndFeesForProduct')
-            ->andReturnUsing(static fn ($product, float $price, int $quantity) => new TaxCalculationResponse(
+            ->andReturnUsing(static fn ($product, float $price, int $quantity): TaxCalculationResponse => new TaxCalculationResponse(
                 feeTotal: 0.0,
                 taxTotal: round($price * 0.10 * $quantity, 2),
                 rollUp: [],
@@ -184,7 +184,7 @@ class OrderItemProcessingServiceTest extends TestCase
         return $service->process(
             order: $order,
             productsOrderDetails: collect(array_map(
-                static fn (array $line) => new ProductOrderDetailsDTO(
+                static fn (array $line): ProductOrderDetailsDTO => new ProductOrderDetailsDTO(
                     product_id: $line[0],
                     quantities: collect([new OrderProductPriceDTO(quantity: $line[1], price_id: $line[0] * 10)]),
                 ),

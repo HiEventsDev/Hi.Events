@@ -44,7 +44,7 @@ class InvoiceCreateService
             'order_id' => $orderId,
             'account_id' => $event->getAccountId(),
             'invoice_number' => $this->getLatestInvoiceNumber($event->getId(), $eventSettings),
-            'items' => collect($order->getOrderItems())->map(fn (OrderItemDomainObject $item) => $item->toArray())->toArray(),
+            'items' => collect($order->getOrderItems())->map(fn (OrderItemDomainObject $item): array => $item->toArray())->toArray(),
             'taxes_and_fees' => $order->getTaxesAndFeesRollup(),
             'issue_date' => now()->toDateString(),
             'status' => $order->isOrderCompleted() ? InvoiceStatus::PAID->name : InvoiceStatus::UNPAID->name,

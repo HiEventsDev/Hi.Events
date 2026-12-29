@@ -46,7 +46,7 @@ class BoxOfficeOperatorAuthorizerTest extends TestCase
 
         $accessService = Mockery::mock(AccountUserAccessService::class);
         $accessService->shouldReceive('forAccountUser')->andReturnUsing(
-            static fn (AccountUserDomainObject $accountUser) => new AccountUserAccess(
+            static fn (AccountUserDomainObject $accountUser): AccountUserAccess => new AccountUserAccess(
                 scope: AccountUserAccessScope::ACCOUNT,
                 permissions: Role::from($accountUser->getRole())->defaultPermissions(),
             ),

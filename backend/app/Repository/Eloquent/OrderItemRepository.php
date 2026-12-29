@@ -37,7 +37,7 @@ class OrderItemRepository extends BaseRepository implements OrderItemRepositoryI
 
     public function getReservedTicketQuantityForOccurrence(int $occurrenceId): int
     {
-        return $this->runQuery(fn () => (int) $this->reservedItemsQuery()
+        return $this->runQuery(fn (): int => (int) $this->reservedItemsQuery()
             ->where('order_items.event_occurrence_id', $occurrenceId)
             ->where('order_items.product_type', ProductType::TICKET->name)
             ->sum('order_items.quantity'));
@@ -51,7 +51,7 @@ class OrderItemRepository extends BaseRepository implements OrderItemRepositoryI
             ->groupBy('order_items.product_price_id')
             ->selectRaw('order_items.product_price_id, SUM(order_items.quantity) AS quantity')
             ->pluck('quantity', 'product_price_id')
-            ->map(fn ($quantity) => (int) $quantity)
+            ->map(fn ($quantity): int => (int) $quantity)
             ->all());
     }
 
@@ -62,7 +62,7 @@ class OrderItemRepository extends BaseRepository implements OrderItemRepositoryI
             ->groupBy('order_items.product_price_id')
             ->selectRaw('order_items.product_price_id, SUM(order_items.quantity) AS quantity')
             ->pluck('quantity', 'product_price_id')
-            ->map(fn ($quantity) => (int) $quantity)
+            ->map(fn ($quantity): int => (int) $quantity)
             ->all());
     }
 
@@ -75,7 +75,7 @@ class OrderItemRepository extends BaseRepository implements OrderItemRepositoryI
             ->selectRaw('order_items.product_price_id, SUM(order_items.quantity) AS quantity')
             ->get()
             ->groupBy('product_price_id')
-            ->map(fn ($rows) => (int) $rows->max('quantity'))
+            ->map(fn ($rows): int => (int) $rows->max('quantity'))
             ->all());
     }
 
@@ -85,7 +85,7 @@ class OrderItemRepository extends BaseRepository implements OrderItemRepositoryI
             ->whereIn('order_items.product_id', $productIds)
             ->distinct()
             ->pluck('order_items.product_id')
-            ->map(fn ($productId) => (int) $productId)
+            ->map(fn ($productId): int => (int) $productId)
             ->all());
     }
 
@@ -101,7 +101,7 @@ class OrderItemRepository extends BaseRepository implements OrderItemRepositoryI
         );
 
         return new Paginator(
-            items: collect($rows)->map(fn ($row) => $this->toProductPurchaseDTO($row)),
+            items: collect($rows)->map(fn ($row): ProductPurchaseDTO => $this->toProductPurchaseDTO($row)),
             total: $total,
             perPage: $perPage,
             currentPage: $page,
@@ -113,7 +113,7 @@ class OrderItemRepository extends BaseRepository implements OrderItemRepositoryI
         [$sql, $bindings] = $this->filteredProductPurchasesQuery($filter);
 
         return LazyCollection::make(fn () => $this->db->cursor($sql.' '.self::PRODUCT_PURCHASE_ORDERING, $bindings))
-            ->map(fn ($row) => $this->toProductPurchaseDTO($row));
+            ->map(fn ($row): ProductPurchaseDTO => $this->toProductPurchaseDTO($row));
     }
 
     public function getProductPurchaseSummary(ProductPurchaseFilterDTO $filter): ProductPurchaseSummaryDTO

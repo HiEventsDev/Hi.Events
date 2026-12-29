@@ -49,7 +49,7 @@ class SendOrderDetailsServiceTest extends TestCase
             ->shouldReceive('sendTickets')
             ->twice()
             ->andReturnUsing(function (OrderDomainObject $order, Collection $attendees) use (&$sentGroups): void {
-                $sentGroups[] = $attendees->map(fn (AttendeeDomainObject $a) => $a->getId())->all();
+                $sentGroups[] = $attendees->map(fn (AttendeeDomainObject $a): int => $a->getId())->all();
             });
 
         $this->service($order)->sendOrderSummaryAndTicketEmails($order);

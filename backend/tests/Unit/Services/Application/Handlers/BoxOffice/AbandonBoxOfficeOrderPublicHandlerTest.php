@@ -76,7 +76,7 @@ class AbandonBoxOfficeOrderPublicHandlerTest extends TestCase
         $reserved = (new OrderDomainObject)->setId(41)->setEventId(7)->setStatus(OrderStatus::RESERVED->name);
         $abandoned = (new OrderDomainObject)->setId(41)->setStatus(OrderStatus::ABANDONED->name);
         $this->lookup->shouldReceive('findOrFail')->with($boxOffice, 'o_x')->andReturn($reserved, $reserved, $abandoned);
-        $this->terminalPaymentService->shouldReceive('releaseCardPayment')->once()->withArgs(fn ($order, $event, $readerId) => $order === $reserved && $readerId === 9);
+        $this->terminalPaymentService->shouldReceive('releaseCardPayment')->once()->withArgs(fn ($order, $event, $readerId): bool => $order === $reserved && $readerId === 9);
         $this->orderRepository->shouldReceive('updateFromArray')->once()->with(41, [OrderDomainObjectAbstract::STATUS => OrderStatus::ABANDONED->name]);
         $this->attendeeRepository->shouldReceive('updateWhere')->once()->with(['status' => AttendeeStatus::CANCELLED->name], ['order_id' => 41]);
 

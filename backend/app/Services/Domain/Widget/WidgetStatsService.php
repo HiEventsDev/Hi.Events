@@ -23,7 +23,7 @@ class WidgetStatsService
     public function attachStats(Collection $widgets): Collection
     {
         $stats = $this->widgetRepository->getStatsForWidgets(
-            $widgets->map(static fn (WidgetDomainObject $widget) => $widget->getId())->values()->all(),
+            $widgets->map(static fn (WidgetDomainObject $widget): int => $widget->getId())->values()->all(),
         );
 
         return $widgets->each(function (WidgetDomainObject $widget) use ($stats) {

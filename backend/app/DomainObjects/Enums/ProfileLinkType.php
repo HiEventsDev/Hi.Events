@@ -46,11 +46,11 @@ enum ProfileLinkType: string
     public static function linksFromUrls(array $urls): array
     {
         return collect($urls)
-            ->map(fn (string $url) => trim($url))
+            ->map(fn (string $url): string => trim($url))
             ->filter()
             ->unique()
             ->values()
-            ->map(fn (string $url) => [
+            ->map(fn (string $url): array => [
                 'type' => self::fromUrl($url)->value,
                 'url' => $url,
             ])

@@ -139,7 +139,7 @@ class UserIdentityService
     {
         $names = $this->userIdentityRepository
             ->findWhere(['user_id' => $userId])
-            ->map(fn (UserIdentityDomainObject $identity) => $this->providerName($identity->getProviderKey()))
+            ->map(fn (UserIdentityDomainObject $identity): ?string => $this->providerName($identity->getProviderKey()))
             ->filter()
             ->unique()
             ->values();

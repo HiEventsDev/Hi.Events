@@ -59,7 +59,7 @@ class GetEventAudienceHandler
             'expected_tickets' => $turnout->expected_tickets === null ? null : (int) round((float) $turnout->expected_tickets),
             'likely_no_show_contacts' => (int) $turnout->likely_no_show_contacts,
             'top_contacts' => $this->contactSummaryMapper->map($this->insightsRepository->getEventTopContacts($organizerId, $eventId, self::TOP_CONTACTS)),
-            'overlaps' => $this->insightsRepository->getEventOverlaps($organizerId, $eventId, self::OVERLAPS)->map(static fn (object $row) => [
+            'overlaps' => $this->insightsRepository->getEventOverlaps($organizerId, $eventId, self::OVERLAPS)->map(static fn (object $row): array => [
                 'event_id' => (int) $row->event_id,
                 'title' => $row->title,
                 'shared_contacts' => (int) $row->shared_contacts,
