@@ -32,6 +32,7 @@ class EditOrderPublicHandler
     {
         $this->loadAndValidateEvent($dto->eventId);
         $order = $this->loadAndValidateOrder($dto->orderShortId, $dto->eventId);
+        $this->assertOrderHasAnActiveDate($order);
 
         if ($dto->email !== null && $dto->email !== $order->getEmail()) {
             $this->verifiedTicketAccessService->assertControlsOrder($dto->sessionToken, $order);

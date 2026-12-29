@@ -25,6 +25,7 @@ class ResendOrderConfirmationPublicHandler
     {
         $this->loadAndValidateEvent($dto->eventId);
         $order = $this->loadAndValidateOrder($dto->orderShortId, $dto->eventId);
+        $this->assertOrderHasAnActiveDate($order);
 
         $this->selfServiceResendEmailService->resendOrderConfirmation(
             orderId: $order->getId(),

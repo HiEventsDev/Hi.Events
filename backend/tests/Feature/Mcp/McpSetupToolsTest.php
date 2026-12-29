@@ -224,6 +224,27 @@ class McpSetupToolsTest extends TestCase
         $this->callTool($this->apiKey, 'add_attendee', $jane)->assertJsonPath('result.isError', true);
     }
 
+    public function test_repeating_add_attendee_to_ask_for_the_ticket_emails_it_once(): void
+    {
+        $this->useRealMailer();
+        $ticketId = $this->callTool($this->apiKey, 'create_ticket', [
+            'event_id' => $this->eventId, 'title' => 'Speaker pass', 'type' => 'FREE', 'quantity_available' => 5,
+        ])->json('result.structuredContent.ticket.id');
+        $jane = ['event_id' => $this->eventId, 'ticket_id' => $ticketId, 'first_name' => 'Jane', 'last_name' => 'Doe', 'email' => 'jane@example.com'];
+
+        $this->callTool($this->apiKey, 'add_attendee', ['send_ticket' => false] + $jane)->assertJsonPath('result.isError', false);
+        $this->assertSame(0, $this->mailsTo('jane@example.com'));
+
+        $this->callTool($this->apiKey, 'add_attendee', ['send_ticket' => true] + $jane)
+            ->assertJsonPath('result.isError', false)
+            ->assertJsonPath('result.structuredContent.already_added', true);
+        $this->assertSame(1, $this->mailsTo('jane@example.com'));
+
+        $this->callTool($this->apiKey, 'add_attendee', ['send_ticket' => true] + $jane)->assertJsonPath('result.isError', false);
+        $this->assertSame(1, $this->mailsTo('jane@example.com'));
+        $this->assertSame(1, DB::table('attendees')->where('event_id', $this->eventId)->where('email', 'jane@example.com')->count());
+    }
+
     public function test_ticket_design_updates_keep_earlier_choices(): void
     {
         $this->callTool($this->apiKey, 'update_ticket_design', ['event_id' => $this->eventId, 'enabled' => true, 'accent_color' => '#6D28D9'])

@@ -2,6 +2,7 @@
 
 namespace HiEvents\Services\Application\Handlers\Order;
 
+use HiEvents\DomainObjects\Enums\OrderCheckoutAccess;
 use HiEvents\DomainObjects\Enums\PaymentProviders;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
@@ -46,24 +47,28 @@ class TransitionOrderToOfflinePaymentHandler
         return $this->databaseManager->transaction(function () use ($dto) {
             $this->transactionLockService->lockOrder($dto->orderShortId);
 
-            $eventId = $this->orderRepository->findByShortId($dto->orderShortId)?->getEventId();
+            $order = $this->orderRepository->findByShortId($dto->orderShortId);
 
-            if ($eventId === null) {
+            if ($order === null) {
                 throw new ResourceConflictException(__('Order not found'));
             }
 
-            $this->transactionLockService->lockEvent($eventId);
+            $access = $this->checkoutAccessService->resolve($order);
+
+            if (! $access->canPay()) {
+                throw new UnauthorizedException(
+                    __('Sorry, we could not verify your session. Please restart your order.')
+                );
+            }
+
+            $this->assertOrderIsReserved($order);
+
+            $this->transactionLockService->lockEvent($order->getEventId());
 
             /** @var OrderDomainObjectAbstract $order */
             $order = $this->orderRepository
                 ->loadRelation(OrderItemDomainObject::class)
                 ->findByShortId($dto->orderShortId);
-
-            if (! $this->checkoutAccessService->resolve($order)->canPay()) {
-                throw new UnauthorizedException(
-                    __('Sorry, we could not verify your session. Please restart your order.')
-                );
-            }
 
             /** @var EventSettingDomainObject $eventSettings */
             $eventSettings = $this->eventSettingsRepository->findFirstWhere([
@@ -99,7 +104,7 @@ class TransitionOrderToOfflinePaymentHandler
                 ),
             );
 
-            return $order;
+            return $order->setAccessedViaPaymentLink($access === OrderCheckoutAccess::PAYMENT_LINK);
         });
     }
 
@@ -120,9 +125,7 @@ class TransitionOrderToOfflinePaymentHandler
         OrderDomainObject $order,
         EventSettingDomainObject $settings,
     ): void {
-        if (! $order->isOrderReserved()) {
-            throw new ResourceConflictException(__('Order is not in the correct status to transition to offline payment'));
-        }
+        $this->assertOrderIsReserved($order);
 
         if ($order->isReservedOrderExpired()) {
             throw new ResourceConflictException(__('Order reservation has expired'));
@@ -130,6 +133,16 @@ class TransitionOrderToOfflinePaymentHandler
 
         if (collect($settings->getPaymentProviders())->contains(PaymentProviders::OFFLINE->value) === false) {
             throw new UnauthorizedException(__('Offline payments are not enabled for this event'));
+        }
+    }
+
+    /**
+     * @throws ResourceConflictException
+     */
+    private function assertOrderIsReserved(OrderDomainObject $order): void
+    {
+        if (! $order->isOrderReserved()) {
+            throw new ResourceConflictException(__('Order is not in the correct status to transition to offline payment'));
         }
     }
 }

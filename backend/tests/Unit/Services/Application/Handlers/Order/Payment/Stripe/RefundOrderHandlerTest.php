@@ -5,6 +5,7 @@ namespace Tests\Unit\Services\Application\Handlers\Order\Payment\Stripe;
 use HiEvents\DomainObjects\Generated\OrderDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
 use HiEvents\DomainObjects\Status\OrderRefundStatus;
+use HiEvents\DomainObjects\Status\OrderStatus;
 use HiEvents\DomainObjects\StripePaymentDomainObject;
 use HiEvents\Exceptions\RefundNotPossibleException;
 use HiEvents\Repository\Interfaces\OrderRefundRepositoryInterface;
@@ -35,6 +36,10 @@ class RefundOrderHandlerTest extends TestCase
 
     private StripePaymentIntentRefundService|MockInterface $refundService;
 
+    private OrderCancelService|MockInterface $orderCancelService;
+
+    private TransactionLockService|MockInterface $transactionLockService;
+
     private RefundOrderHandler $handler;
 
     private array $refundRequest = [];
@@ -53,14 +58,17 @@ class RefundOrderHandlerTest extends TestCase
         $databaseManager = Mockery::mock(DatabaseManager::class);
         $databaseManager->shouldReceive('transaction')->andReturnUsing(fn (callable $callback) => $callback());
 
+        $this->orderCancelService = Mockery::mock(OrderCancelService::class);
+        $this->transactionLockService = Mockery::mock(TransactionLockService::class);
+
         $this->handler = new RefundOrderHandler(
             $this->refundService,
             $this->orderRepository,
             $this->orderRefundRepository,
-            Mockery::mock(OrderCancelService::class),
+            $this->orderCancelService,
             $databaseManager,
             $stripeClientFactory,
-            Mockery::mock(TransactionLockService::class)->shouldIgnoreMissing(),
+            $this->transactionLockService,
         );
     }
 
@@ -155,14 +163,58 @@ class RefundOrderHandlerTest extends TestCase
         $this->assertSame(['mark:'.OrderRefundStatus::REFUND_PENDING->name, 'stripe-refund'], $calls);
     }
 
-    private function givenDTO(bool $notifyBuyer = false, float $amount = 50.0): RefundOrderDTO
+    public function test_refunding_and_cancelling_cancels_an_order_that_is_still_active(): void
+    {
+        $this->givenOrderStatusUnderTheEventLock(OrderStatus::COMPLETED);
+        $this->orderCancelService->shouldReceive('cancelOrder')->once();
+
+        $this->handler->handle($this->givenDTO(cancelOrder: true));
+
+        $this->assertSame(5000, $this->refundRequest['amount']->toMinorUnit());
+    }
+
+    public function test_an_order_cancelled_while_this_refund_waited_is_refunded_without_cancelling_it_again(): void
+    {
+        $this->givenOrderStatusUnderTheEventLock(OrderStatus::CANCELLED);
+        $this->orderCancelService->shouldNotReceive('cancelOrder');
+
+        $this->handler->handle($this->givenDTO(cancelOrder: true));
+
+        $this->assertSame(5000, $this->refundRequest['amount']->toMinorUnit());
+    }
+
+    private function givenOrderStatusUnderTheEventLock(OrderStatus $statusOnceLocked): void
+    {
+        $status = OrderStatus::COMPLETED->name;
+        $this->transactionLockService->shouldReceive('lockEvent')->once()->with(self::EVENT_ID)
+            ->andReturnUsing(function () use (&$status, $statusOnceLocked) {
+                $status = $statusOnceLocked->name;
+            });
+
+        $this->orderRepository->shouldReceive('loadRelation')->andReturnSelf();
+        $this->orderRepository->shouldReceive('findFirstWhere')->andReturnUsing(function () use (&$status) {
+            return (new OrderDomainObject)
+                ->setId(self::ORDER_ID)
+                ->setEventId(self::EVENT_ID)
+                ->setCurrency('USD')
+                ->setStatus($status)
+                ->setTotalGross(100.0)
+                ->setTotalRefunded(0.0)
+                ->setStripePayment(new StripePaymentDomainObject);
+        });
+        $this->orderRepository->shouldReceive('updateFromArray')->andReturn(new OrderDomainObject);
+        $this->givenFailedRefunds(0);
+        $this->givenStripeAcceptsTheRefund();
+    }
+
+    private function givenDTO(bool $notifyBuyer = false, float $amount = 50.0, bool $cancelOrder = false): RefundOrderDTO
     {
         return new RefundOrderDTO(
             event_id: self::EVENT_ID,
             order_id: self::ORDER_ID,
             amount: $amount,
             notify_buyer: $notifyBuyer,
-            cancel_order: false,
+            cancel_order: $cancelOrder,
         );
     }
 

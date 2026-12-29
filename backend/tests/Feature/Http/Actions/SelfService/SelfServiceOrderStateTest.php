@@ -77,14 +77,26 @@ class SelfServiceOrderStateTest extends TestCase
         Queue::assertNothingPushed();
     }
 
-    public function test_a_ticket_for_a_cancelled_date_cannot_be_changed_or_emailed(): void
+    public function test_an_order_or_ticket_for_a_cancelled_date_cannot_be_changed_or_emailed(): void
     {
         DB::table('event_occurrences')->where('id', $this->occurrenceId)->update(['status' => EventOccurrenceStatus::CANCELLED->name]);
 
+        $this->editOrder()->assertConflict();
+        $this->resendOrder()->assertConflict();
         $this->editAttendee()->assertConflict();
         $this->resendTicket()->assertConflict();
 
         Queue::assertNothingPushed();
+    }
+
+    public function test_an_order_with_another_date_still_running_can_be_changed_and_emailed(): void
+    {
+        $item = DB::table('order_items')->where('order_id', $this->orderId)->first();
+        $this->insertOrderItem($this->orderId, $item->product_id, $item->product_price_id, $this->insertOccurrence(daysAhead: 20), 1);
+        DB::table('event_occurrences')->where('id', $this->occurrenceId)->update(['status' => EventOccurrenceStatus::CANCELLED->name]);
+
+        $this->editOrder()->assertOk();
+        $this->resendOrder()->assertOk();
     }
 
     #[TestWith([OrderStatus::COMPLETED])]

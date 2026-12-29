@@ -12,6 +12,8 @@ use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\ResourceNotFoundException;
 use HiEvents\Services\Domain\Order\OrderCancelService;
 use HiEvents\Services\Domain\SelfService\OrderAuditLogService;
+use HiEvents\Services\Infrastructure\Lock\TransactionLockService;
+use Illuminate\Database\DatabaseManager;
 use Throwable;
 
 class CancelBoxOfficeOrderPublicHandler
@@ -22,6 +24,8 @@ class CancelBoxOfficeOrderPublicHandler
         private readonly BoxOfficeOrderLookupService $orderLookupService,
         private readonly OrderCancelService $orderCancelService,
         private readonly OrderAuditLogService $orderAuditLogService,
+        private readonly DatabaseManager $databaseManager,
+        private readonly TransactionLockService $transactionLockService,
     ) {}
 
     /**
@@ -36,34 +40,38 @@ class CancelBoxOfficeOrderPublicHandler
         string $ipAddress,
         ?string $userAgent,
     ): OrderDomainObject {
-        $order = $this->orderLookupService->findOrFail($boxOffice, $orderShortId);
+        return $this->databaseManager->transaction(function () use ($boxOffice, $orderShortId, $operatorName, $ipAddress, $userAgent) {
+            $this->transactionLockService->lockEvent($boxOffice->getEventId());
 
-        if (! $order->isOrderCompleted()) {
-            throw new ResourceConflictException(__('Only completed sales can be voided'));
-        }
+            $order = $this->orderLookupService->findOrFail($boxOffice, $orderShortId);
 
-        if ($order->getBoxOfficeTender() === BoxOfficeTender::CARD->value) {
-            throw new ResourceConflictException(__('Card sales must be refunded by an organizer from the Orders page'));
-        }
+            if (! $order->isOrderCompleted()) {
+                throw new ResourceConflictException(__('Only completed sales can be voided'));
+            }
 
-        $completedAt = $order->getBoxOfficeCompletedAt();
+            if ($order->getBoxOfficeTender() === BoxOfficeTender::CARD->value) {
+                throw new ResourceConflictException(__('Card sales must be refunded by an organizer from the Orders page'));
+            }
 
-        if ($completedAt === null || Carbon::parse($completedAt)->diffInMinutes(now()) > self::VOID_WINDOW_MINUTES) {
-            throw new ResourceConflictException(__('This sale can no longer be voided at the door. Ask an organizer to cancel it.'));
-        }
+            $completedAt = $order->getBoxOfficeCompletedAt();
 
-        $this->orderCancelService->cancelOrder($order);
+            if ($completedAt === null || Carbon::parse($completedAt)->diffInMinutes(now()) > self::VOID_WINDOW_MINUTES) {
+                throw new ResourceConflictException(__('This sale can no longer be voided at the door. Ask an organizer to cancel it.'));
+            }
 
-        $this->orderAuditLogService->logBoxOfficeAction(
-            action: OrderAuditAction::BOX_OFFICE_ORDER_VOIDED,
-            eventId: $order->getEventId(),
-            orderId: $order->getId(),
-            operatorName: $operatorName,
-            details: ['tender' => $order->getBoxOfficeTender()],
-            ipAddress: $ipAddress,
-            userAgent: $userAgent,
-        );
+            $this->orderCancelService->cancelOrder($order);
 
-        return $this->orderLookupService->findOrFail($boxOffice, $orderShortId);
+            $this->orderAuditLogService->logBoxOfficeAction(
+                action: OrderAuditAction::BOX_OFFICE_ORDER_VOIDED,
+                eventId: $order->getEventId(),
+                orderId: $order->getId(),
+                operatorName: $operatorName,
+                details: ['tender' => $order->getBoxOfficeTender()],
+                ipAddress: $ipAddress,
+                userAgent: $userAgent,
+            );
+
+            return $this->orderLookupService->findOrFail($boxOffice, $orderShortId);
+        });
     }
 }

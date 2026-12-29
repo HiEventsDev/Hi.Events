@@ -8,6 +8,7 @@ use HiEvents\DomainObjects\EventOccurrenceDomainObject;
 use HiEvents\DomainObjects\EventSettingDomainObject;
 use HiEvents\DomainObjects\Generated\AttendeeDomainObjectAbstract;
 use HiEvents\DomainObjects\OrderDomainObject;
+use HiEvents\DomainObjects\OrderItemDomainObject;
 use HiEvents\DomainObjects\Status\AttendeeStatus;
 use HiEvents\Exceptions\ResourceConflictException;
 use HiEvents\Exceptions\SelfServiceDisabledException;
@@ -61,6 +62,25 @@ trait SelfServiceValidationTrait
         }
 
         return $order;
+    }
+
+    /**
+     * @throws ResourceConflictException
+     */
+    private function assertOrderHasAnActiveDate(OrderDomainObject $order): void
+    {
+        $dates = $this->orderRepository
+            ->loadRelation(new Relationship(domainObject: OrderItemDomainObject::class, nested: [
+                new Relationship(EventOccurrenceDomainObject::class, name: 'event_occurrence'),
+            ]))
+            ->findById($order->getId())
+            ->getOrderItems()
+            ?->map(fn (OrderItemDomainObject $item) => $item->getEventOccurrence())
+            ->filter();
+
+        if ($dates?->isNotEmpty() && $dates->every(fn (EventOccurrenceDomainObject $date) => $date->isCancelled())) {
+            throw new ResourceConflictException(__('This event date has been cancelled'));
+        }
     }
 
     /**

@@ -10,6 +10,7 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\DB;
 use PHPOpenSourceSaver\JWTAuth\Facades\JWTAuth;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Concerns\UsesApiKeys;
 use Tests\Feature\Support\InsertsRecurringEventRows;
 use Tests\TestCase;
 
@@ -17,6 +18,7 @@ class GetOrganizerReportActionTest extends TestCase
 {
     use DatabaseTransactions;
     use InsertsRecurringEventRows;
+    use UsesApiKeys;
 
     private const LOCAL_DAY_START_UTC = '2026-03-10T15:00:00Z';
 
@@ -147,6 +149,23 @@ class GetOrganizerReportActionTest extends TestCase
             ->streamedContent();
 
         $this->assertContains('Acme Tickets Fee', str_getcsv(explode("\n", $csv)[0]));
+    }
+
+    public function test_an_api_key_gets_the_same_column_names_whatever_the_users_language_and_app_name(): void
+    {
+        config(['app.name' => 'Acme Tickets']);
+        DB::table('users')->where('id', $this->userId)->update(['locale' => 'es']);
+        $headers = $this->apiKeyHeaders($this->createApiKey(User::find($this->userId), $this->accountId));
+
+        $taxSummary = $this->get("/organizers/{$this->organizerId}/reports/tax_summary/export", $headers)->assertOk();
+        $platformFees = $this->get("/organizers/{$this->organizerId}/reports/platform_fees/export", $headers)->assertOk();
+
+        $this->assertStringContainsString('filename="tax_summary_', $taxSummary->headers->get('Content-Disposition'));
+        $this->assertSame(
+            ['Event ID', 'Event Name', 'Currency', 'Tax Name', 'Tax Rate', 'Total Collected', 'Order Count'],
+            str_getcsv(explode("\n", $taxSummary->streamedContent())[0]),
+        );
+        $this->assertContains('Hi.Events Fee', str_getcsv(explode("\n", $platformFees->streamedContent())[0]));
     }
 
     private function localDayReport(string $reportType, array $extra = []): array

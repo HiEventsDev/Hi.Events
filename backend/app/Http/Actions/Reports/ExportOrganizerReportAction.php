@@ -9,9 +9,11 @@ use HiEvents\Http\Actions\BaseAction;
 use HiEvents\Http\Request\Report\GetOrganizerReportRequest;
 use HiEvents\Services\Application\Handlers\Reports\DTO\GetOrganizerReportDTO;
 use HiEvents\Services\Application\Handlers\Reports\GetOrganizerReportHandler;
+use HiEvents\Services\Domain\Auth\AuthUserService;
 use HiEvents\Services\Domain\Report\DTO\PaginatedReportDTO;
 use HiEvents\Services\Infrastructure\Export\SpreadsheetFormulaEscaper;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\App;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
@@ -20,9 +22,14 @@ class ExportOrganizerReportAction extends BaseAction
 {
     private const MAX_EXPORT_ROWS = 15000;
 
+    private const API_LOCALE = 'en';
+
+    private const API_APP_NAME = 'Hi.Events';
+
     public function __construct(
         private readonly GetOrganizerReportHandler $reportHandler,
         private readonly SpreadsheetFormulaEscaper $formulaEscaper,
+        private readonly AuthUserService $authUserService,
     ) {}
 
     /**
@@ -58,6 +65,10 @@ class ExportOrganizerReportAction extends BaseAction
         $data = $reportData instanceof PaginatedReportDTO
             ? $reportData->data
             : $reportData;
+
+        if ($this->authUserService->isApiKeyRequest()) {
+            App::setLocale(self::API_LOCALE);
+        }
 
         $filename = $this->getFileBaseName($reportType).'_'.date('Y-m-d_H-i-s').'.csv';
 
@@ -102,7 +113,7 @@ class ExportOrganizerReportAction extends BaseAction
                 __('Payment Date'),
                 __('Order Reference'),
                 __('Amount Paid'),
-                __(':appName Fee', ['appName' => config('app.name')]),
+                __(':appName Fee', ['appName' => $this->authUserService->isApiKeyRequest() ? self::API_APP_NAME : config('app.name')]),
                 __('VAT Rate'),
                 __('VAT on Fee'),
                 __('Total Fee'),
